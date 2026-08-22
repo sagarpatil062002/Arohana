@@ -3,84 +3,77 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CaseStudy } from '@/types';
+import { TagPill } from '@/components/ui/TagPill';
 
 interface CaseStudyCardProps {
-  caseStudy: CaseStudy;
+  study: CaseStudy;
   index?: number;
   featured?: boolean;
 }
 
-export function CaseStudyCard({ caseStudy, index, featured = false }: CaseStudyCardProps) {
+export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardProps) {
   return (
-    <article className="group flex flex-col bg-white hover:bg-peach border border-borderWarm hover:border-terracotta/50 transition-all duration-500 overflow-hidden shadow-subtle hover:shadow-hover">
-      {/* Image Container */}
-      <Link
-        href={`/work/${caseStudy.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden bg-charcoal-dark"
-      >
+    <Link
+      href={`/work/${study.slug}`}
+      className={`group relative rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/60 hover:bg-stodio-cardHover transition-all duration-500 overflow-hidden flex flex-col justify-between shadow-card hover:shadow-glow ${
+        featured ? 'lg:col-span-2' : ''
+      }`}
+    >
+      {/* Top Media Container */}
+      <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-stodio-surface">
         <Image
-          src={caseStudy.heroImage}
-          alt={caseStudy.title}
+          src={study.heroImage}
+          alt={study.title}
           fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
-        
-        {index !== undefined && (
-          <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 border border-borderWarm text-[11px] font-mono font-medium text-terracotta">
-            {(index + 1).toString().padStart(2, '0')}
-          </div>
-        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-stodio-card via-stodio-card/20 to-transparent" />
 
-        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md p-2 border border-borderWarm text-charcoal group-hover:text-terracotta group-hover:border-terracotta/50 transition-all duration-300">
-          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+        {/* Top Badges */}
+        <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+          <TagPill variant="dark">{study.sector}</TagPill>
+          {index !== undefined && (
+            <span className="w-8 h-8 rounded-full bg-stodio-card/80 backdrop-blur-md border border-stodio-border text-[11px] font-mono text-stodio-white flex items-center justify-center font-semibold">
+              0{index + 1}
+            </span>
+          )}
         </div>
-      </Link>
+      </div>
 
-      {/* Content Container */}
-      <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
-        <div>
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            {caseStudy.tags.slice(0, 3).map((tag) => (
+      {/* Bottom Content Container */}
+      <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-1.5">
+            {study.tags.slice(0, 3).map((tag, idx) => (
               <span
-                key={tag}
-                className="text-[10px] uppercase font-semibold tracking-wider px-2.5 py-1 bg-cream text-neutralGrey border border-borderWarm"
+                key={idx}
+                className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface"
               >
                 {tag}
               </span>
             ))}
           </div>
 
-          {/* Client Name */}
-          <span className="text-xs font-mono text-terracotta uppercase tracking-widest block mb-2 font-medium">
-            {caseStudy.title}
-          </span>
-
-          {/* Business Shift Headline */}
-          <h3 className="text-lg sm:text-xl font-normal text-charcoal leading-snug mb-3 group-hover:text-terracotta-dark transition-colors editorial-serif">
-            <Link href={`/work/${caseStudy.slug}`}>{caseStudy.subtitle}</Link>
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+            {study.title}
           </h3>
 
-          {/* Short Description */}
-          <p className="text-xs sm:text-sm text-neutralGrey line-clamp-2 leading-relaxed mb-6">
-            {caseStudy.situation[0]}
+          <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed line-clamp-2">
+            {study.subtitle}
           </p>
         </div>
 
-        {/* Action Link */}
-        <div className="pt-4 border-t border-borderWarm flex items-center justify-between">
-          <Link
-            href={`/work/${caseStudy.slug}`}
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-charcoal group-hover:text-terracotta transition-colors"
-          >
-            <span>View Case Study</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-terracotta" />
-          </Link>
-          <span className="text-[11px] text-neutralGrey font-mono">{caseStudy.snapshot.location}</span>
+        {/* Action Footer */}
+        <div className="pt-4 border-t border-stodio-border flex items-center justify-between">
+          <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
+            View Case Study
+          </span>
+          <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all duration-300">
+            <ArrowUpRight className="w-4 h-4" />
+          </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

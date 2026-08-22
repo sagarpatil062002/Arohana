@@ -1,65 +1,131 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
 import { FOOTER_NAVIGATION, SITE_METADATA } from '@/data/navigation';
+import { TagPill } from '@/components/ui/TagPill';
 
 export function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubmitted(true);
+    }
   };
 
   return (
-    <footer className="bg-cream-alt border-t border-borderWarm text-neutralGrey pt-20 pb-12">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Brand Master Pitch & Primary Conversion Callout */}
-        <div className="pb-16 border-b border-borderWarm grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8">
-            <span className="text-xs font-mono text-terracotta uppercase tracking-widest block mb-3 font-semibold">
-              Ārohana Consultancy
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal tracking-tight leading-tight editorial-serif max-w-2xl">
+    <footer className="w-full px-3 md:px-6 pb-6 pt-12">
+      {/* Massive Stodio Curved Dark Container */}
+      <div className="max-w-7xl mx-auto rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
+        {/* Subtle Ambient Radial Glow */}
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
+
+        {/* Top Block: Brand Intro & Quick Project Inquiry Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-stodio-dashed border-stodio-border">
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3">
+              <TagPill>+ SYSTEM: ĀROHANA</TagPill>
+              <span className="text-[11px] font-mono text-stodio-muted uppercase">
+                EST. YR2020
+              </span>
+            </div>
+
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-stodio-white leading-snug">
               We build brands, businesses & experiences.
-            </h2>
-            <p className="text-sm md:text-base text-neutralGrey mt-4 max-w-xl font-light leading-relaxed">
-              Combining commercial thinking, sector experience, digital execution, hospitality consulting, and on-ground production across India and high-altitude frontiers.
+            </h3>
+
+            <p className="text-sm md:text-base text-stodio-muted font-light leading-relaxed max-w-lg">
+              Combining commercial strategy, culinary operations, high-altitude production, and boots-on-the-ground execution across India and beyond.
             </p>
+
+            {/* Direct Contact Pills */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={`mailto:${SITE_METADATA.contact.email}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red transition-all group"
+              >
+                <Mail className="w-3.5 h-3.5 text-stodio-red group-hover:text-white" />
+                <span>{SITE_METADATA.contact.email}</span>
+                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white" />
+              </a>
+
+              <a
+                href={`tel:${SITE_METADATA.contact.phone}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red transition-all group"
+              >
+                <Phone className="w-3.5 h-3.5 text-stodio-red group-hover:text-white" />
+                <span>{SITE_METADATA.contact.displayPhone}</span>
+                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white" />
+              </a>
+            </div>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-charcoal-button text-white text-xs font-medium uppercase tracking-widest hover:bg-terracotta hover:text-white rounded-full transition-all duration-300 shadow-subtle group"
-            >
-              <span>Start a Conversation</span>
-              <ArrowUpRight className="w-4 h-4 text-terracotta group-hover:text-white transition-colors" />
-            </Link>
-            <Link
-              href="/work"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border border-borderWarm text-charcoal text-xs font-medium uppercase tracking-widest hover:bg-peach hover:border-terracotta/40 rounded-full transition-all duration-300"
-            >
-              <span>Explore Selected Work</span>
-            </Link>
+          {/* Quick Inquiry Form */}
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <div>
+              <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block mb-2 font-semibold">
+                Quick Inquiry
+              </span>
+              <p className="text-sm text-stodio-muted">
+                Have a project or consulting requirement? Leave your email to start a conversation.
+              </p>
+            </div>
+
+            {submitted ? (
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-red/50 flex items-center gap-3 text-sm text-stodio-white">
+                <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0" />
+                <span>Thank you. We will reach out within 24 hours.</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="relative">
+                <div className="flex items-center rounded-full border border-stodio-border bg-stodio-surface hover:border-stodio-red focus-within:border-stodio-red p-1.5 transition-all duration-300">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address..."
+                    className="w-full bg-transparent px-5 py-2.5 text-xs sm:text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="w-10 h-10 rounded-full bg-stodio-red text-white flex items-center justify-center flex-shrink-0 hover:bg-stodio-redHover hover:rotate-45 transition-all duration-300 shadow-glow"
+                    aria-label="Submit inquiry"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <div className="flex items-center gap-6 text-xs font-mono text-stodio-subtle uppercase">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                Currently accepting select Q3/Q4 engagements
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Footer Navigation Columns */}
-        <div className="py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 border-b border-borderWarm">
-          {/* Column 1: Core Navigation */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-charcoal mb-6 font-mono">
-              Navigation
-            </h4>
-            <ul className="space-y-3">
-              {FOOTER_NAVIGATION.primary.map((item) => (
-                <li key={item.href}>
+        {/* Middle Block: 3-Column Navigation Directory */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 py-12 border-b border-stodio-dashed border-stodio-border">
+          {/* Column 1: Main Pages */}
+          <div className="space-y-4 md:border-l md:border-stodio-border md:pl-6">
+            <span className="text-[11px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+              01 / Architecture
+            </span>
+            <ul className="space-y-2.5">
+              {FOOTER_NAVIGATION.primary.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={item.href}
-                    className="text-xs text-neutralGrey hover:text-terracotta transition-colors flex items-center gap-1 group"
+                    href={link.href}
+                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-200"
                   >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="w-3 h-3 text-terracotta opacity-0 group-hover:opacity-100 transition-opacity" />
+                    {link.label}
                   </Link>
                 </li>
               ))}
@@ -67,109 +133,76 @@ export function Footer() {
           </div>
 
           {/* Column 2: Featured Case Studies */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-charcoal mb-6 font-mono">
-              Featured Case Studies
-            </h4>
-            <ul className="space-y-3">
-              {FOOTER_NAVIGATION.caseStudies.map((item) => (
-                <li key={item.href}>
+          <div className="space-y-4 md:border-l md:border-stodio-border md:pl-6">
+            <span className="text-[11px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+              02 / Featured Proof
+            </span>
+            <ul className="space-y-2.5">
+              {FOOTER_NAVIGATION.caseStudies.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={item.href}
-                    className="text-xs text-neutralGrey hover:text-terracotta transition-colors flex items-center gap-1 group"
+                    href={link.href}
+                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-200"
                   >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="w-3 h-3 text-terracotta opacity-0 group-hover:opacity-100 transition-opacity" />
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Sector Experience */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-charcoal mb-6 font-mono">
-              Sector Expertise
-            </h4>
-            <ul className="space-y-3">
-              {FOOTER_NAVIGATION.sectors.map((item) => (
-                <li key={item.href}>
+          {/* Column 3: Sectors Covered */}
+          <div className="space-y-4 md:border-l md:border-stodio-border md:pl-6">
+            <span className="text-[11px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+              03 / Sectors
+            </span>
+            <ul className="space-y-2.5">
+              {FOOTER_NAVIGATION.sectors.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={item.href}
-                    className="text-xs text-neutralGrey hover:text-terracotta transition-colors"
+                    href={link.href}
+                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-200"
                   >
-                    {item.label}
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Column 4: Direct Contact & Office Presence */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-charcoal mb-6 font-mono">
-              Direct Contact
-            </h4>
-            <div className="space-y-4 text-xs text-neutralGrey">
-              <div>
-                <span className="text-[10px] text-neutralGrey uppercase tracking-wider block mb-1">
-                  Inquiries & Strategy
-                </span>
-                <a
-                  href={`mailto:${SITE_METADATA.contact.email}`}
-                  className="text-charcoal hover:text-terracotta transition-colors flex items-center gap-2 font-mono"
-                >
-                  <Mail className="w-3.5 h-3.5 text-terracotta" />
-                  <span>{SITE_METADATA.contact.email}</span>
-                </a>
-              </div>
-
-              <div>
-                <span className="text-[10px] text-neutralGrey uppercase tracking-wider block mb-1">
-                  Telephone
-                </span>
-                <a
-                  href={`tel:${SITE_METADATA.contact.phone}`}
-                  className="text-charcoal hover:text-terracotta transition-colors flex items-center gap-2 font-mono"
-                >
-                  <Phone className="w-3.5 h-3.5 text-terracotta" />
-                  <span>{SITE_METADATA.contact.displayPhone}</span>
-                </a>
-              </div>
-
-              <div className="pt-2">
-                <span className="text-[10px] text-neutralGrey uppercase tracking-wider block mb-1">
-                  Operational Presence
-                </span>
-                <p className="flex items-center gap-2 text-charcoal">
-                  <MapPin className="w-3.5 h-3.5 text-terracotta flex-shrink-0" />
-                  <span>{SITE_METADATA.contact.presence}</span>
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutralGrey gap-4">
-          <p>
-            © {new Date().getFullYear()} Ārohana Consultancy. All rights reserved. Proprietary Static Portfolio.
-          </p>
+        {/* Massive Stodio Bottom Branding Headline */}
+        <div className="pt-12 pb-8 text-center select-none">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-bold tracking-tighter text-stodio-surface hover:text-stodio-border transition-colors duration-500 uppercase leading-none">
+            ĀROHANA
+          </h2>
+        </div>
 
-          <div className="flex items-center gap-6">
-            <Link href="/indian-army-projects" className="hover:text-terracotta transition-colors">
-              Army Engagements
+        {/* Bottom Bar: Copyright, Legal & Presence */}
+        <div className="pt-6 border-t border-stodio-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stodio-subtle">
+          <div>
+            © {new Date().getFullYear()} Ārohana Consultancy. All rights reserved.
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-3 h-3 text-stodio-red" />
+              <span>Goa · Kolhapur · Delhi · Ladakh</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link href="/contact" className="hover:text-stodio-white transition-colors">
+              Contact
             </Link>
-            <Link href="/tourin" className="hover:text-terracotta transition-colors">
+            <span>/</span>
+            <Link href="/army-projects" className="hover:text-stodio-white transition-colors">
+              Army Work
+            </Link>
+            <span>/</span>
+            <Link href="/tourin" className="hover:text-stodio-white transition-colors">
               Tourin
             </Link>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-1 text-charcoal hover:text-terracotta transition-colors font-medium"
-            >
-              <span>Back to top</span>
-              <ArrowUp className="w-3.5 h-3.5 text-terracotta" />
-            </button>
           </div>
         </div>
       </div>

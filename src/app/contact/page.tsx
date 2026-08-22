@@ -1,6 +1,9 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, ShieldCheck, ArrowRight, MessageSquare } from 'lucide-react';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { TagPill } from '@/components/ui/TagPill';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { SITE_METADATA } from '@/data/navigation';
 
 export const metadata = {
@@ -8,114 +11,203 @@ export const metadata = {
   description: SITE_METADATA.seo.contact.description,
 };
 
+const CONTACT_FAQS = [
+  {
+    question: 'How does Ārohana initiate a new client engagement?',
+    answer:
+      'We start with a diagnostic discussion directly with the founder to understand your core commercial challenge, current bottlenecks, and specific objectives. If there is mutual alignment, we propose a clear scope — whether a monthly retainer, a consulting sprint, or a project production brief.',
+  },
+  {
+    question: 'Do you work with businesses outside Goa and Maharashtra?',
+    answer:
+      'Yes. Ārohana works with clients across India (Delhi, Bangalore, Ladakh, Mumbai, Goa, Kolhapur) and select international markets. For production and on-ground hospitality consulting, our team deploys on-site anywhere in India.',
+  },
+  {
+    question: 'What is the typical turnaround for project proposals?',
+    answer:
+      'Following our initial discovery conversation, tailored proposals and scope documents are typically delivered within 48 to 72 business hours.',
+  },
+  {
+    question: 'How do you handle confidential defence or corporate briefs?',
+    answer:
+      'We operate under strict confidentiality and standard non-disclosure protocols. We have extensive experience delivering sensitive defence communication and high-security projects.',
+  },
+];
+
 export default function ContactPage() {
   return (
-    <div className="pb-28 bg-cream">
+    <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
-      <section className="pt-8 md:pt-16 pb-16 md:pb-24 border-b border-borderWarm bg-cream relative">
+      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl">
-            <span className="text-xs font-mono text-terracotta uppercase tracking-widest block mb-4 font-semibold">
-              Direct Inquiries & Briefs
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal text-charcoal leading-[1.1] mb-6 editorial-serif text-balance">
-              Let’s talk about what you’re building.
+          <div className="max-w-4xl space-y-6">
+            <div className="flex items-center gap-3">
+              <TagPill variant="red">Direct Inquiries & Briefs</TagPill>
+              <span className="text-xs font-mono text-stodio-muted uppercase">
+                Direct Founder Access
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
+              {SITE_METADATA.seo.contact.h1}
             </h1>
-            <p className="text-lg sm:text-xl text-neutralGrey font-light leading-relaxed">
-              Every conversation starts with understanding your business, your commercial bottlenecks, and what actually needs to be created, fixed, or scaled.
+
+            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              Every conversation starts with understanding your business, your commercial reality, and what actually needs to be created, fixed, or scaled.
             </p>
           </div>
         </div>
       </section>
 
       {/* 2. CONTACT FORM & DIRECT CHANNELS GRID */}
-      <section className="py-20 md:py-28 bg-cream-alt/30">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Interactive Contact Form */}
-            <div className="lg:col-span-7">
-              <span className="text-xs font-mono text-terracotta uppercase tracking-widest block mb-4 font-semibold">
-                Structured Inquiry
-              </span>
+            {/* Left Column: Interactive Stodio Contact Form */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+                <TagPill>Structured Inquiry</TagPill>
+              </div>
               <ContactForm />
             </div>
 
-            {/* Right Column: Direct Founder Contacts & Presence */}
-            <div className="lg:col-span-5 space-y-8">
+            {/* Right Column: Direct Founder Contacts, Hours & Trust Indicators */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
+                <TagPill>Direct Channels</TagPill>
+              </div>
+
               {/* Direct Founder Card */}
-              <div className="p-8 bg-white border border-borderWarm rounded-sm space-y-6 shadow-subtle">
+              <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-card">
                 <div>
-                  <span className="text-[10px] font-mono text-terracotta uppercase tracking-widest block mb-1 font-semibold">
-                    Direct Contact
-                  </span>
-                  <h3 className="text-xl font-normal text-charcoal editorial-serif">
+                  <TagPill variant="red">Founder Contact</TagPill>
+                  <h3 className="text-2xl font-bold text-stodio-white mt-3">
                     Madhura Hawal
                   </h3>
-                  <p className="text-xs text-neutralGrey">Founder & Principal Consultant</p>
+                  <p className="text-xs text-stodio-muted font-mono uppercase mt-0.5">
+                    Founder & Principal Consultant
+                  </p>
                 </div>
 
                 <div className="space-y-4 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
+                  {/* Email */}
+                  <a
+                    href={`mailto:${SITE_METADATA.contact.email}`}
+                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
+                        <Mail className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Email Address</span>
+                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors">
+                          {SITE_METADATA.contact.email}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red group-hover:translate-x-1 transition-all" />
+                  </a>
+
+                  {/* Phone */}
+                  <a
+                    href={`tel:${SITE_METADATA.contact.phone}`}
+                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
+                        <Phone className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Telephone / WhatsApp</span>
+                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors">
+                          {SITE_METADATA.contact.displayPhone}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red group-hover:translate-x-1 transition-all" />
+                  </a>
+
+                  {/* Hours */}
+                  <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
+                      <Clock className="w-4 h-4" />
+                    </div>
                     <div>
-                      <span className="text-[10px] uppercase text-neutralGrey block font-mono">Email Directly</span>
-                      <a
-                        href={`mailto:${SITE_METADATA.contact.email}`}
-                        className="text-charcoal hover:text-terracotta font-mono transition-colors font-medium"
-                      >
-                        {SITE_METADATA.contact.email}
-                      </a>
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Business Hours</span>
+                      <span className="text-xs text-stodio-white">
+                        {SITE_METADATA.contact.hours}
+                      </span>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
-                    <Phone className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
-                    <div>
-                      <span className="text-[10px] uppercase text-neutralGrey block font-mono">Telephone / WhatsApp</span>
-                      <a
-                        href={`tel:${SITE_METADATA.contact.phone}`}
-                        className="text-charcoal hover:text-terracotta font-mono transition-colors font-medium"
-                      >
-                        {SITE_METADATA.contact.displayPhone}
-                      </a>
+                  {/* Geographic Presence */}
+                  <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
+                      <MapPin className="w-4 h-4" />
                     </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 pt-2 border-t border-borderWarm">
-                    <MapPin className="w-4 h-4 text-terracotta flex-shrink-0 mt-1" />
                     <div>
-                      <span className="text-[10px] uppercase text-neutralGrey block font-mono">Geographic Reach</span>
-                      <p className="text-charcoal text-xs font-light">
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Geographic Reach</span>
+                      <span className="text-xs text-stodio-white">
                         {SITE_METADATA.contact.presence}
-                      </p>
+                      </span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Engagement Expectations Card */}
-              <div className="p-8 bg-white border border-borderWarm rounded-sm space-y-4 shadow-subtle">
-                <div className="flex items-center gap-2 text-xs font-mono text-terracotta uppercase tracking-wider font-semibold">
+              {/* Trust Indicators Card */}
+              <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-4 shadow-card">
+                <div className="flex items-center gap-2 text-xs font-mono text-stodio-red uppercase font-semibold">
                   <ShieldCheck className="w-4 h-4" />
                   <span>How We Respond</span>
                 </div>
-                <ul className="space-y-3 text-xs text-neutralGrey font-light leading-relaxed">
+                <ul className="space-y-2.5 text-xs text-stodio-muted leading-relaxed">
                   <li className="flex items-start gap-2">
-                    <span className="text-terracotta font-bold">·</span>
-                    <span className="text-charcoal">Direct founder response within 24–48 business hours.</span>
+                    <span className="text-stodio-red font-bold">·</span>
+                    <span>Direct founder review within 24 business hours.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-terracotta font-bold">·</span>
-                    <span className="text-charcoal">No generic sales rep qualification calls — direct strategic discussion.</span>
+                    <span className="text-stodio-red font-bold">·</span>
+                    <span>No generic sales qualification calls — direct strategic discussion.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-terracotta font-bold">·</span>
-                    <span className="text-charcoal">Strict non-disclosure on sensitive institutional or private corporate briefs.</span>
+                    <span className="text-stodio-red font-bold">·</span>
+                    <span>Strict non-disclosure on sensitive institutional or private briefs.</span>
                   </li>
                 </ul>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 3. FREQUENTLY ASKED QUESTIONS (STODIO ACCORDION) */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
+        <div className="max-w-4xl mx-auto px-6 md:px-12">
+          <SectionHeading
+            number="03"
+            tag="FAQ"
+            title="Frequently Asked Questions"
+            subtitle="Everything you need to know about working with Ārohana Consultancy."
+          />
+
+          <FaqAccordion items={CONTACT_FAQS} />
+        </div>
+      </section>
+
+      {/* 4. CLOSING STATEMENT */}
+      <section className="py-24 md:py-36 bg-stodio-bg text-center">
+        <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-6">
+          <TagPill variant="red">Quick Note</TagPill>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-stodio-white">
+            “Tell us about your project.”
+          </h2>
+          <p className="text-base text-stodio-muted">
+            We look forward to understanding what you are building.
+          </p>
         </div>
       </section>
     </div>

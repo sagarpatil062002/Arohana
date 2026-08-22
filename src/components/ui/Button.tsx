@@ -1,65 +1,79 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 
 interface ButtonProps {
   children: React.ReactNode;
   href?: string;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'outline' | 'editorial';
+  variant?: 'red' | 'white' | 'dark' | 'ghost' | 'nav';
   size?: 'sm' | 'md' | 'lg';
-  icon?: boolean;
-  external?: boolean;
-  className?: string;
+  icon?: 'arrow' | 'upRight' | 'dot' | 'none';
   onClick?: () => void;
+  className?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
+  external?: boolean;
+  avatarImg?: string;
 }
 
 export function Button({
   children,
   href,
-  variant = 'primary',
+  variant = 'red',
   size = 'md',
-  icon = true,
-  external = false,
-  className,
+  icon = 'arrow',
   onClick,
+  className = '',
   type = 'button',
   disabled = false,
+  external = false,
+  avatarImg,
 }: ButtonProps) {
-  const baseStyles =
-    'inline-flex items-center justify-center font-medium tracking-wide transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-terracotta disabled:opacity-50 disabled:cursor-not-allowed group';
+  // Stodio Pill Variant Styles
+  const variantStyles = {
+    red: 'bg-stodio-red text-stodio-white hover:bg-stodio-redHover shadow-glow',
+    white: 'bg-stodio-white text-stodio-bg hover:bg-stodio-light',
+    dark: 'bg-stodio-card border border-stodio-border text-stodio-white hover:border-stodio-red hover:bg-stodio-surface',
+    ghost: 'bg-transparent border border-stodio-border text-stodio-white hover:bg-stodio-card hover:border-stodio-red',
+    nav: 'bg-stodio-card border border-stodio-border text-stodio-white hover:border-stodio-red hover:bg-stodio-surface',
+  };
 
   const sizeStyles = {
-    sm: 'text-xs px-4 py-2 gap-1.5',
-    md: 'text-sm px-6 py-3.5 gap-2',
-    lg: 'text-base px-8 py-4 gap-2.5',
+    sm: 'px-4 py-2 text-xs',
+    md: 'px-5 py-2.5 text-xs sm:text-sm',
+    lg: 'px-7 py-3.5 text-sm sm:text-base font-medium',
   };
 
-  const variantStyles = {
-    primary:
-      'bg-charcoal-button text-white hover:bg-terracotta hover:text-white active:scale-[0.99] font-medium shadow-subtle',
-    secondary:
-      'bg-white hover:bg-peach text-charcoal border border-borderWarm hover:border-terracotta/50 shadow-subtle',
-    ghost:
-      'text-charcoal hover:text-terracotta px-0 py-0 hover:bg-transparent tracking-wide',
-    outline:
-      'border border-terracotta text-terracotta hover:bg-terracotta hover:text-white',
-    editorial:
-      'text-charcoal hover:text-terracotta border-b border-borderWarm hover:border-terracotta pb-1 rounded-none px-0 tracking-wider text-xs uppercase',
-  };
+  const content = (
+    <span className="flex items-center gap-2.5">
+      {avatarImg && (
+        <span className="w-6 h-6 rounded-full overflow-hidden flex-shrink-0 border border-stodio-border">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={avatarImg} alt="avatar" className="w-full h-full object-cover" />
+        </span>
+      )}
+      {icon === 'dot' && (
+        <span className="w-2 h-2 rounded-full bg-stodio-red animate-pulse flex-shrink-0" />
+      )}
 
-  const combinedClass = twMerge(
-    clsx(baseStyles, sizeStyles[size], variantStyles[variant], className)
+      {/* Stodio Sliding Dual-Text Container */}
+      <span className="btn-stodio-text-slide font-medium tracking-tight">
+        <span>{children}</span>
+        <span aria-hidden="true">{children}</span>
+      </span>
+
+      {icon === 'arrow' && (
+        <ArrowRight className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0" />
+      )}
+      {icon === 'upRight' && (
+        <ArrowUpRight className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
+      )}
+    </span>
   );
 
-  const IconElement = external ? (
-    <ArrowUpRight className="w-4 h-4 text-terracotta transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-  ) : (
-    <ArrowRight className="w-4 h-4 text-terracotta group-hover:text-white transition-all duration-300 group-hover:translate-x-1" />
-  );
+  const baseClasses = `group relative inline-flex items-center justify-center rounded-pill hover:rounded-2xl transition-all duration-300 font-sans cursor-pointer select-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   if (href) {
     if (external) {
@@ -68,18 +82,15 @@ export function Button({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={combinedClass}
+          className={baseClasses}
         >
-          <span>{children}</span>
-          {icon && IconElement}
+          {content}
         </a>
       );
     }
-
     return (
-      <Link href={href} className={combinedClass}>
-        <span>{children}</span>
-        {icon && IconElement}
+      <Link href={href} className={baseClasses}>
+        {content}
       </Link>
     );
   }
@@ -89,10 +100,9 @@ export function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={combinedClass}
+      className={`${baseClasses} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
     >
-      <span>{children}</span>
-      {icon && IconElement}
+      {content}
     </button>
   );
 }

@@ -3,143 +3,115 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Filter, Shield } from 'lucide-react';
+import { ArrowUpRight, Filter } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { ProjectDirectoryCard } from '@/components/work/ProjectDirectoryCard';
-import { LogoStrip } from '@/components/ui/LogoStrip';
 import { CASE_STUDIES } from '@/data/case-studies';
-import { PROJECT_DIRECTORY, SECTORS } from '@/data/projects';
-import { SectorType } from '@/types';
+import { PROJECT_DIRECTORY } from '@/data/projects';
 import { SITE_METADATA } from '@/data/navigation';
+import { SectorType } from '@/types';
+
+const SECTOR_FILTERS: { label: string; value: 'all' | SectorType }[] = [
+  { label: 'All Projects', value: 'all' },
+  { label: 'Hospitality & F&B', value: 'Hospitality & F&B' },
+  { label: 'Real Estate & Built Env.', value: 'Real Estate & Built Environment' },
+  { label: 'Healthcare & Clinical', value: 'Healthcare' },
+  { label: 'Lifestyle & Consumer', value: 'Lifestyle & Consumer' },
+  { label: 'Entertainment & Media', value: 'Entertainment & Media' },
+  { label: 'Travel & Tourism', value: 'Travel & Tourism' },
+  { label: 'Institutional & Community', value: 'Institutional / Community' },
+];
 
 export default function WorkPage() {
-  const [selectedSector, setSelectedSector] = useState<string>('All');
+  const [activeFilter, setActiveFilter] = useState<'all' | SectorType>('all');
 
-  const filteredProjects =
-    selectedSector === 'All'
-      ? PROJECT_DIRECTORY
-      : PROJECT_DIRECTORY.filter((p) => p.sector === selectedSector);
+  const filteredProjects = activeFilter === 'all'
+    ? PROJECT_DIRECTORY
+    : PROJECT_DIRECTORY.filter((p) => p.sector === activeFilter);
 
   return (
-    <div className="pb-28 bg-cream">
+    <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
-      <section className="pt-8 md:pt-16 pb-20 md:pb-28 border-b border-borderWarm bg-cream relative">
+      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl">
-            <span className="text-xs font-mono text-terracotta uppercase tracking-widest block mb-4 font-semibold">
-              Selected Work & Portfolio
-            </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal text-charcoal leading-[1.1] mb-8 editorial-serif text-balance">
-              The work is the proof.
+          <div className="max-w-4xl space-y-6">
+            <div className="flex items-center gap-3">
+              <TagPill variant="red">Portfolio & Verified Work</TagPill>
+              <span className="text-xs font-mono text-stodio-muted uppercase">
+                06 Primary Case Studies · 50+ Projects
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
+              {SITE_METADATA.seo.work.h1}
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-neutralGrey font-light leading-relaxed max-w-3xl mb-10">
-              A selection of businesses and projects showing how Ārohana thinks, creates and executes across very different environments — from multi-vertical industrial groups and luxury hospitality to high-altitude community and ceremonial initiatives.
+
+            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              From corporate brand architectures and high-altitude documentary productions to restaurant turnarounds and military publications — here is what we’ve built, fixed, and scaled.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Button href="#featured-cases">
-                <span>View featured case studies</span>
+
+            <div className="flex flex-wrap items-center gap-4 pt-4">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Start a Project
               </Button>
-              <Button href="#project-directory" variant="secondary">
-                <span>Browse sector directory</span>
+              <Button href="#project-directory" variant="dark" size="lg" icon="upRight">
+                Explore Full Directory
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. FEATURED CASE STUDIES GRID */}
-      <section id="featured-cases" className="py-24 md:py-36 border-b border-borderWarm bg-cream-alt/30">
+      {/* 2. FEATURED CASE STUDIES (6 PRIMARY CASE STUDIES) */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="01"
-            tag="Featured Case Studies"
-            title="In-depth narratives of strategy and execution."
-            subtitle="Explore how we diagnosed specific business challenges, engineered strategic positioning, and executed multidisciplinary workstreams."
+            tag="Primary Proof"
+            title="Featured Case Studies"
+            subtitle="Deep-dive stories highlighting the situation, real challenge, thinking, workstreams, and verified results."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {CASE_STUDIES.map((cs, idx) => (
-              <CaseStudyCard key={cs.slug} caseStudy={cs} index={idx} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {CASE_STUDIES.map((study, index) => (
+              <CaseStudyCard key={study.slug} study={study} index={index} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. INDIAN ARMY PROJECTS SPECIAL CALLOUT */}
-      <section className="py-16 md:py-20 border-b border-borderWarm bg-cream relative">
+      {/* 3. PROJECT DIRECTORY / GRID (SECTOR FILTERING) */}
+      <section id="project-directory" className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="p-8 sm:p-12 bg-white border border-terracotta/40 rounded-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-subtle">
-            <div className="space-y-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-terracotta uppercase tracking-widest font-semibold">
-                <Shield className="w-3.5 h-3.5" />
-                <span>Specialised High-Altitude & Institutional Portfolio</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-normal text-charcoal editorial-serif">
-                Selected Indian Army Projects & Frontier Engagements
-              </h3>
-              <p className="text-sm text-neutralGrey font-light leading-relaxed">
-                Explore our specialized body of work across Western Command, 14 Corps, Fire & Fury Corps, regimental commemorative books, and border welfare programs.
-              </p>
-            </div>
+          <SectionHeading
+            number="02"
+            tag="Complete Archive"
+            title="Project Directory by Sector"
+            subtitle="Explore additional projects and consulting engagements across our seven practice areas."
+          />
 
-            <Button href="/indian-army-projects" variant="primary" className="whitespace-nowrap">
-              <span>View Army Portfolio</span>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. CLIENT / PROJECT DIRECTORY (SECTOR GRID) */}
-      <section id="project-directory" className="py-24 md:py-36 border-b border-borderWarm bg-cream">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <span className="text-xs font-mono text-terracotta uppercase tracking-widest mb-3 block font-semibold">
-                02 / Directory
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal editorial-serif">
-                Client & Project Directory
-              </h2>
-              <p className="text-sm text-neutralGrey mt-2 font-light">
-                Broader index of client engagements and specialized projects grouped across industry verticals.
-              </p>
-            </div>
-
-            {/* Sector Filter Bar */}
-            <div className="flex flex-wrap items-center gap-2">
+          {/* Sector Filter Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 [mask-image:linear-gradient(to_right,black_85%,transparent)]">
+            {SECTOR_FILTERS.map((filter) => (
               <button
-                onClick={() => setSelectedSector('All')}
-                className={`px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-full transition-all shadow-subtle ${
-                  selectedSector === 'All'
-                    ? 'bg-charcoal-button text-white'
-                    : 'bg-white border border-borderWarm text-neutralGrey hover:text-charcoal hover:bg-peach'
+                key={filter.value}
+                onClick={() => setActiveFilter(filter.value)}
+                className={`px-4 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer select-none ${
+                  activeFilter === filter.value
+                    ? 'bg-stodio-red text-white shadow-glow'
+                    : 'bg-stodio-card border border-stodio-border text-stodio-muted hover:text-white hover:border-stodio-border/80'
                 }`}
               >
-                All Sectors ({PROJECT_DIRECTORY.length})
+                {filter.label}
               </button>
-              {SECTORS.map((sector) => {
-                const count = PROJECT_DIRECTORY.filter((p) => p.sector === sector).length;
-                return (
-                  <button
-                    key={sector}
-                    onClick={() => setSelectedSector(sector)}
-                    className={`px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-full transition-all shadow-subtle ${
-                      selectedSector === sector
-                        ? 'bg-charcoal-button text-white'
-                        : 'bg-white border border-borderWarm text-neutralGrey hover:text-charcoal hover:bg-peach'
-                    }`}
-                  >
-                    {sector} ({count})
-                  </button>
-                );
-              })}
-            </div>
+            ))}
           </div>
 
-          {/* Directory Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {/* Projects Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project) => (
               <ProjectDirectoryCard key={project.id} project={project} />
             ))}
@@ -147,24 +119,22 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* 5. BRANDS WORKED WITH LOGO STRIP */}
-      <LogoStrip />
-
-      {/* 6. CLOSING CTA */}
-      <section className="py-24 md:py-36 bg-peach/50 text-center">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-8">
-          <span className="text-xs font-mono text-terracotta uppercase tracking-widest block font-semibold">
-            Next Step
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-normal text-charcoal leading-tight editorial-serif text-balance">
-            “Want to see what this could look like for your business?”
+      {/* 4. CLOSING CTA */}
+      <section className="py-24 md:py-36 bg-stodio-bg text-center">
+        <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
+          <TagPill variant="red">Have a Challenge?</TagPill>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-tight">
+            Have a similar business challenge?
           </h2>
-          <p className="text-base sm:text-lg text-neutralGrey font-light max-w-xl mx-auto">
-            Let’s discuss your current commercial context, operational priorities, and narrative goals.
+          <p className="text-base sm:text-lg text-stodio-muted">
+            Let’s start with the context, not a template.
           </p>
-          <div className="pt-4">
-            <Button href="/contact" size="lg">
-              <span>Start a conversation</span>
+          <div className="pt-4 flex items-center justify-center gap-4">
+            <Button href="/contact" variant="red" size="lg" icon="arrow">
+              Start a Conversation
+            </Button>
+            <Button href="/services" variant="dark" size="lg" icon="upRight">
+              View All Services
             </Button>
           </div>
         </div>

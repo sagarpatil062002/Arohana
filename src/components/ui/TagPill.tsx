@@ -1,0 +1,40 @@
+import React from 'react';
+
+interface TagPillProps {
+  children: React.ReactNode;
+  variant?: 'dark' | 'light' | 'red' | 'subtle';
+  className?: string;
+}
+
+export function TagPill({
+  children,
+  variant = 'dark',
+  className = '',
+}: TagPillProps) {
+  const variantStyles = {
+    dark: 'bg-stodio-card border-stodio-border text-stodio-white hover:border-stodio-red/50',
+    light: 'bg-stodio-light border-stodio-border text-stodio-bg hover:border-stodio-red/50',
+    red: 'bg-stodio-red/10 border-stodio-red/30 text-stodio-red',
+    subtle: 'bg-stodio-surface border-stodio-borderSubtle text-stodio-muted',
+  };
+
+  return (
+    <div
+      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[11px] font-mono uppercase tracking-wider transition-colors duration-300 shadow-sm ${variantStyles[variant]} ${className}`}
+    >
+      {/* Stodio Signature Red Cross/Plus SVG Icon */}
+      <svg
+        className="w-3.5 h-3.5 flex-shrink-0"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M16.25 2.5H3.75C3.06 2.5 2.5 3.06 2.5 3.75V16.25C2.5 16.94 3.06 17.5 3.75 17.5H16.25C16.94 17.5 17.5 16.94 17.5 16.25V3.75C17.5 3.06 16.94 2.5 16.25 2.5ZM13.125 10.625H10.625V13.125C10.625 13.47 10.345 13.75 10 13.75C9.655 13.75 9.375 13.47 9.375 13.125V10.625H6.875C6.53 10.625 6.25 10.345 6.25 10C6.25 9.655 6.53 9.375 6.875 9.375H9.375V6.875C9.375 6.53 9.655 6.25 10 6.25C10.345 6.25 10.625 6.53 10.625 6.875V9.375H13.125C13.47 9.375 13.75 9.655 13.75 10C13.75 10.345 13.47 10.625 13.125 10.625Z"
+          fill="#DE322D"
+        />
+      </svg>
+      <span>{children}</span>
+    </div>
+  );
+}

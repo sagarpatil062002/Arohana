@@ -1,11 +1,12 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Compass, Shield, Flame } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Shield, Compass, Sparkles, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SectorBand } from '@/components/ui/SectorBand';
 import { LogoStrip } from '@/components/ui/LogoStrip';
+import { TagPill } from '@/components/ui/TagPill';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { HeroVideoPlayer } from '@/components/home/HeroVideoPlayer';
 import { CASE_STUDIES } from '@/data/case-studies';
@@ -20,46 +21,68 @@ export const metadata = {
 
 export default function HomePage() {
   return (
-    <div className="space-y-0">
+    <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pb-20 md:pb-28 pt-8 md:pt-16 border-b border-borderWarm bg-cream overflow-hidden">
-        {/* Subtle Warm Gradient & Grid */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-peach/60 via-cream to-cream-alt/40 pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#E5E0D840_1px,transparent_1px),linear-gradient(to_bottom,#E5E0D840_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      <section className="relative min-h-[90vh] flex flex-col justify-center pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden">
+        {/* Subtle Ambient Red Glow */}
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-10 right-0 w-[30rem] h-[30rem] bg-stodio-surface/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
-          <div className="max-w-4xl">
-            {/* Superhead Tag */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/90 border border-borderWarm rounded-full mb-8 shadow-subtle">
-              <span className="w-2 h-2 rounded-full bg-terracotta animate-pulse" />
-              <span className="text-[11px] font-mono tracking-widest uppercase text-charcoal font-medium">
-                Strategy · Production · Hospitality · Execution
+          <div className="max-w-4xl space-y-6">
+            {/* Stodio Tag Badges */}
+            <div className="flex flex-wrap items-center gap-3">
+              <TagPill variant="red">Next-Gen Creative Consultancy</TagPill>
+              <span className="text-xs font-mono text-stodio-muted uppercase">
+                + est. YR2020
+              </span>
+              <span className="text-xs font-mono text-stodio-subtle hidden sm:inline">
+                /
+              </span>
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+                + system: ĀROHANA
               </span>
             </div>
 
             {/* Master H1 Headline */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-charcoal leading-[1.08] mb-8 editorial-serif text-balance">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05] text-balance">
               We build brands, businesses & experiences.
             </h1>
 
             {/* Supporting Copy */}
-            <p className="text-lg sm:text-xl md:text-2xl text-neutralGrey font-light leading-relaxed mb-10 max-w-3xl">
-              Ārohana brings together business thinking, creative communication and execution — from digital brand growth and content to hospitality consulting and complex on-ground projects.
+            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              Ārohana brings together business thinking, creative communication, and disciplined execution — from digital brand growth and content systems to hospitality consulting and complex on-ground projects.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Button href="/contact" size="lg">
-                <span>Start a conversation</span>
+            {/* Stodio Action Buttons */}
+            <div className="flex flex-wrap items-center gap-4 pt-4">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Start a Conversation
               </Button>
-              <Button href="/work" variant="secondary" size="lg">
-                <span>See our work</span>
+              <Button href="/work" variant="dark" size="lg" icon="upRight">
+                View Selected Work
               </Button>
             </div>
           </div>
 
-          {/* Hero Media Showcase: Interactive Looping Montage Video with Mobile Fallback */}
-          <div className="mt-16 md:mt-24">
+          {/* Stodio Hero Tag Status Row */}
+          <div className="mt-14 pt-6 border-t border-stodio-dashed border-stodio-border flex flex-wrap items-center justify-between gap-6 text-xs font-mono text-stodio-subtle uppercase">
+            <div className="flex items-center gap-2">
+              <span className="text-stodio-red font-bold">+</span>
+              <span>Define · Design · Deploy</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-stodio-red font-bold">+</span>
+              <span>Hospitality · Industry · Defence · Travel</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-stodio-red font-bold">+</span>
+              <span>Goa · Kolhapur · Delhi · Ladakh</span>
+            </div>
+          </div>
+
+          {/* Hero Media Showcase: Interactive Montage Video */}
+          <div className="mt-12 md:mt-16">
             <HeroVideoPlayer
               poster="/images/home/hero-poster.jpg"
               videoSrc="/videos/hero-montage.mp4"
@@ -70,22 +93,23 @@ export default function HomePage() {
       </section>
 
       {/* 2. SECTION: A POINT OF VIEW */}
-      <section className="py-24 md:py-36 border-b border-borderWarm bg-cream-alt/40">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Editorial Point of View */}
+            {/* Left Column: Stodio Point of View */}
             <div className="lg:col-span-7 space-y-8">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-terracotta uppercase tracking-widest font-semibold">
-                <span>01</span>
-                <span className="text-borderWarm">/</span>
-                <span>Our Point of View</span>
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">
+                  [ 01 ]
+                </span>
+                <TagPill>Our Point of View</TagPill>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal leading-tight editorial-serif">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-stodio-white leading-tight">
                 “Some businesses need better marketing. Others need a better way of thinking about the business itself.”
               </h2>
 
-              <div className="space-y-5 text-base md:text-lg text-neutralGrey font-light leading-relaxed">
+              <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed">
                 <p>
                   Most creative agencies start and end with campaigns, posts, and aesthetic treatments. But when a restaurant is bleeding margins, an industrial group has confusing vertical messaging, or a high-altitude initiative requires sensitive local adoption, marketing templates fall apart.
                 </p>
@@ -95,15 +119,15 @@ export default function HomePage() {
               </div>
 
               <div className="pt-4">
-                <Button href="/about" variant="editorial" size="sm">
-                  <span>Read the founder story & philosophy</span>
+                <Button href="/about" variant="dark" size="md" icon="arrow">
+                  Read Founder Story & Philosophy
                 </Button>
               </div>
             </div>
 
-            {/* Right Column: Founder / Field Editorial Visual */}
+            {/* Right Column: Founder Editorial Portrait Card */}
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] rounded-sm overflow-hidden border border-borderWarm bg-white group shadow-subtle">
+              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
                 <Image
                   src="/images/home/madhura-editorial.jpg"
                   alt="Madhura Hawal directing on-ground in the field"
@@ -111,13 +135,11 @@ export default function HomePage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80" />
-                <div className="absolute bottom-5 left-5 right-5">
-                  <span className="text-[10px] font-mono text-terracotta uppercase tracking-widest block mb-1 font-semibold">
-                    Madhura Hawal · Founder
-                  </span>
-                  <p className="text-xs text-white italic font-light">
-                    On-ground direction and field execution across remote Himalayan and commercial environments.
+                <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-transparent to-transparent opacity-90" />
+                <div className="absolute bottom-6 left-6 right-6 space-y-1">
+                  <TagPill variant="red">Madhura Hawal · Founder</TagPill>
+                  <p className="text-xs text-stodio-white font-normal pt-2">
+                    On-ground direction and operational execution across remote Himalayan and commercial environments.
                   </p>
                 </div>
               </div>
@@ -127,23 +149,29 @@ export default function HomePage() {
       </section>
 
       {/* 3. SECTION: THREE WAYS WE WORK */}
-      <section className="py-24 md:py-36 border-b border-borderWarm bg-cream">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="02"
             tag="Core Offerings"
             title="Three ways we work with businesses."
             subtitle="Tailored specialist capability structured around the actual commercial requirement — from continuous brand growth to operational consulting and standalone film production."
+            align="split"
+            rightElement={
+              <Button href="/services" variant="dark" size="md" icon="upRight">
+                Explore All 6 Pillars
+              </Button>
+            }
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {SERVICE_PILLARS.map((pillar) => (
+            {SERVICE_PILLARS.slice(0, 3).map((pillar) => (
               <div
                 key={pillar.number}
-                className="group bg-white hover:bg-peach border border-borderWarm hover:border-terracotta/50 transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-subtle hover:shadow-hover"
+                className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-card"
               >
                 {/* Visual Thumbnail */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-charcoal">
+                <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
                   <Image
                     src={pillar.image}
                     alt={pillar.title}
@@ -151,46 +179,48 @@ export default function HomePage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <div className="absolute top-4 left-4 bg-white/95 px-3 py-1 border border-borderWarm text-xs font-mono text-terracotta font-semibold">
-                    {pillar.number}
+                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-card via-transparent to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <span className="w-8 h-8 rounded-full bg-stodio-card/80 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold">
+                      {pillar.number}
+                    </span>
                   </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-normal text-charcoal mb-3 group-hover:text-terracotta transition-colors editorial-serif">
+                {/* Content Details */}
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
+                  <div className="space-y-3">
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs text-neutralGrey font-light leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
                       {pillar.description}
                     </p>
+                  </div>
 
-                    {/* Snapshot Capabilities */}
-                    <div className="space-y-2 mb-6">
-                      <span className="text-[10px] font-mono text-terracotta uppercase tracking-widest block font-semibold">
-                        Key Capabilities:
-                      </span>
-                      <ul className="text-xs text-charcoal space-y-1">
-                        {pillar.capabilities.slice(0, 5).map((cap) => (
-                          <li key={cap} className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
-                            <span>{cap}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  {/* Capabilities List */}
+                  <div className="space-y-2 pt-4 border-t border-stodio-border">
+                    <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                      Key Inclusions
+                    </span>
+                    <ul className="space-y-1.5">
+                      {pillar.capabilities.slice(0, 4).map((cap, idx) => (
+                        <li key={idx} className="text-xs text-stodio-muted flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-stodio-red flex-shrink-0" />
+                          <span>{cap}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-stodio-border flex items-center justify-between">
+                    <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
+                      View Service Scope
+                    </span>
+                    <div className="w-7 h-7 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all">
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
-
-                  <div className="pt-4 border-t border-borderWarm">
-                    <Link
-                      href="/services"
-                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-charcoal group-hover:text-terracotta transition-colors"
-                    >
-                      <span>Explore Capabilities & Engagement</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-terracotta" />
-                    </Link>
-                  </div>
                 </div>
               </div>
             ))}
@@ -198,212 +228,220 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. SECTION: SELECTED WORK */}
-      <section className="py-24 md:py-36 border-b border-borderWarm bg-cream-alt/30">
+      {/* 4. SECTION: SELECTED WORK (6 PRIMARY CASE STUDIES) */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
-              <span className="text-xs font-mono text-terracotta uppercase tracking-widest mb-3 block font-semibold">
-                03 / Proven Outcomes
-              </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal editorial-serif">
-                A few businesses we’ve helped shape, communicate or build.
-              </h2>
-            </div>
-            <Button href="/work" variant="secondary" size="md">
-              <span>View all projects & directory</span>
-            </Button>
-          </div>
+          <SectionHeading
+            number="03"
+            tag="Selected Proof"
+            title="The work is the proof."
+            subtitle="Six primary case studies demonstrating how we solve root business, communication, and operational challenges across sectors."
+            align="split"
+            rightElement={
+              <Button href="/work" variant="red" size="md" icon="arrow">
+                View All Case Studies
+              </Button>
+            }
+          />
 
-          {/* 6 Case Study Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {CASE_STUDIES.map((cs, idx) => (
-              <CaseStudyCard key={cs.slug} caseStudy={cs} index={idx} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {CASE_STUDIES.slice(0, 6).map((study, index) => (
+              <CaseStudyCard key={study.slug} study={study} index={index} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. SECTION: WHERE OUR EXPERIENCE SITS (SECTOR BAND) */}
-      <SectorBand />
-
-      {/* 6. SECTION: BRANDS AND ORGANISATIONS WE'VE WORKED WITH */}
-      <LogoStrip />
-
-      {/* 7. SECTION: THE WORK THAT DOESN'T FIT A STANDARD AGENCY BOX */}
-      <section className="py-24 md:py-36 border-b border-borderWarm bg-cream-alt/50 relative overflow-hidden">
+      {/* 5. SECTION: WHERE OUR EXPERIENCE SITS */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl mb-16">
-            <span className="text-xs font-mono text-terracotta uppercase tracking-widest mb-3 block font-semibold">
-              Specialist Frontiers
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal leading-tight editorial-serif mb-6">
-              The work that doesn’t fit a standard agency box.
-            </h2>
-            <p className="text-base sm:text-lg text-neutralGrey font-light leading-relaxed">
-              From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, where environment, audience and responsibility required fundamentally different preparation, confidentiality, and on-ground discipline.
-            </p>
-          </div>
+          <SectionHeading
+            number="04"
+            tag="Sector Depth"
+            title="Where our experience sits."
+            subtitle="Cross-disciplinary capability deployed across 7 distinct commercial and institutional sectors."
+          />
+          <SectorBand />
+        </div>
+      </section>
 
-          {/* 3-Image Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div className="group bg-white hover:bg-peach border border-borderWarm overflow-hidden shadow-subtle transition-all">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src="/images/home/strip-she.jpg"
-                  alt="SHE Community Initiative Ladakh"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
+      {/* 6. SECTION: SELECTED BRANDS MARQUEE */}
+      <section className="py-12 bg-stodio-bg">
+        <LogoStrip />
+      </section>
+
+      {/* 7. SECTION: WORK THAT DOESN'T FIT A STANDARD AGENCY BOX (INDIAN ARMY & COMMUNITY) */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
+            {/* Ambient Background Badge */}
+            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-7 space-y-6">
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-mono text-stodio-red font-semibold">
+                    [ 05 ]
+                  </span>
+                  <TagPill variant="red">Defence & Community</TagPill>
+                </div>
+
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
+                  Work that doesn’t fit a standard agency box.
+                </h2>
+
+                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+                  From ceremonial investiture video shoots for Western Command and 14 Corps institutional films, to commemorative books for the battle of Rezang La and rural women’s hygiene outreach across remote Himalayan settlements — Ārohana works in rigorous, high-stakes environments where generic marketing templates cannot survive.
+                </p>
+
+                <div className="pt-4 flex flex-wrap items-center gap-4">
+                  <Button href="/army-projects" variant="red" size="md" icon="arrow">
+                    Explore Indian Army Projects
+                  </Button>
+                  <span className="text-xs font-mono text-stodio-subtle uppercase">
+                    Western Command · 14 Corps · Fire & Fury
+                  </span>
+                </div>
               </div>
-              <div className="p-4 border-t border-borderWarm">
-                <span className="text-[10px] font-mono text-terracotta uppercase block mb-1 font-semibold">
-                  Community Health & Naming
-                </span>
-                <p className="text-sm font-medium text-charcoal">SHE Initiative — 8 Remote Villages</p>
+
+              <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border">
+                  <Image
+                    src="/images/army/western-command-1.jpg"
+                    alt="Western Command Investiture Ceremony"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg/80 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-stodio-white uppercase bg-stodio-bg/80 px-2 py-0.5 rounded-full">
+                    Ceremonial
+                  </span>
+                </div>
+
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border mt-6">
+                  <Image
+                    src="/images/army/rezang-la-1.jpg"
+                    alt="Rezang La War Memorial Book"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg/80 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-stodio-white uppercase bg-stodio-bg/80 px-2 py-0.5 rounded-full">
+                    Rezang La
+                  </span>
+                </div>
               </div>
             </div>
-
-            <div className="group bg-white hover:bg-peach border border-borderWarm overflow-hidden shadow-subtle transition-all">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src="/images/home/strip-sampark.jpg"
-                  alt="Operation Sampark Border Homestays"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-              <div className="p-4 border-t border-borderWarm">
-                <span className="text-[10px] font-mono text-terracotta uppercase block mb-1 font-semibold">
-                  Hospitality Capacity Building
-                </span>
-                <p className="text-sm font-medium text-charcoal">Operation Sampark — Homestay Training</p>
-              </div>
-            </div>
-
-            <div className="group bg-white hover:bg-peach border border-borderWarm overflow-hidden shadow-subtle transition-all">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src="/images/home/strip-army.jpg"
-                  alt="Indian Army Publication & Shoot"
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                />
-              </div>
-              <div className="p-4 border-t border-borderWarm">
-                <span className="text-[10px] font-mono text-terracotta uppercase block mb-1 font-semibold">
-                  Ceremony Shoot & Publications
-                </span>
-                <p className="text-sm font-medium text-charcoal">Western Command & Regimental Books</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <Button href="/indian-army-projects" variant="primary" size="md">
-              <span>Explore selected Indian Army projects</span>
-            </Button>
           </div>
         </div>
       </section>
 
-      {/* 8. SECTION: TOURIN PREVIEW */}
-      <section className="py-24 md:py-36 border-b border-borderWarm bg-cream relative overflow-hidden">
+      {/* 8. SECTION: TOURIN TEASER (EXPERIENTIAL TRAVEL BRAND) */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Visual Column */}
+            <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
+              <Image
+                src="/images/tourin/tourin-1.jpg"
+                alt="Tourin Experiential Ladakh Travel"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-transparent to-transparent opacity-80" />
+              <div className="absolute top-6 left-6">
+                <TagPill variant="red">Ārohana-Built Brand</TagPill>
+              </div>
+              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
+                <div>
+                  <span className="text-xs font-mono text-stodio-red font-semibold uppercase block">
+                    Tourin · Ladakh Journeys
+                  </span>
+                  <p className="text-xs text-stodio-white">
+                    15+ verified journeys conducted to date
+                  </p>
+                </div>
+                <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card/80 px-3 py-1 rounded-full border border-stodio-border">
+                  High-Altitude Travel
+                </span>
+              </div>
+            </div>
+
+            {/* Content Column */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-peach border border-terracotta/30 text-[11px] font-mono text-terracotta uppercase tracking-widest font-semibold rounded-full">
-                <Compass className="w-3.5 h-3.5" />
-                <span>Owned Brand</span>
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">
+                  [ 06 ]
+                </span>
+                <TagPill>Owned Brand Venture</TagPill>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal leading-tight editorial-serif">
-                And then there is Tourin.
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
+                {TOURIN_PHILOSOPHY.heroHeadline}
               </h2>
 
-              <p className="text-base sm:text-lg text-neutralGrey font-light leading-relaxed">
-                Tourin creates thoughtful, experiential journeys for travellers who want more than a checklist of sights — beginning with Ladakh. Built from lived experience, cultural familiarity, and unhurried pacing rather than generic tourist circuits.
+              <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+                {TOURIN_PHILOSOPHY.heroSubheadline}
               </p>
 
-              <div className="p-4 bg-white border border-borderWarm text-xs text-neutralGrey font-light leading-relaxed shadow-subtle">
-                <span className="text-terracotta font-mono font-semibold block mb-1">
-                  Verified Track Record:
+              <div className="p-6 rounded-2xl bg-stodio-card border border-stodio-border space-y-3">
+                <span className="text-xs font-mono text-stodio-red uppercase tracking-wider font-semibold block">
+                  The Tourin Difference
                 </span>
-                {TOURIN_PHILOSOPHY.proofText}
+                <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
+                  {TOURIN_PHILOSOPHY.whatWeBelieve}
+                </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-4">
-                <Button href="/tourin" variant="primary">
-                  <span>Explore Tourin</span>
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <Button href="/tourin" variant="red" size="md" icon="arrow">
+                  Explore Tourin Journeys
                 </Button>
-                <Button href="/contact?interest=tourin" variant="secondary">
-                  <span>Talk to us about a journey</span>
+                <Button href="/contact" variant="dark" size="md" icon="upRight">
+                  Plan a Ladakh Journey
                 </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-borderWarm shadow-subtle">
-                  <Image
-                    src="/images/tourin/tourin-hero.jpg"
-                    alt="Tourin Ladakh human landscape"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                </div>
-                <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-borderWarm mt-8 shadow-subtle">
-                  <Image
-                    src="/images/tourin/tourin-1.jpg"
-                    alt="Tourin Ladakh mountain culture"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. FINAL CTA SECTION */}
-      <section className="py-24 md:py-36 bg-peach/50 border-t border-borderWarm relative">
-        <div className="max-w-5xl mx-auto px-6 md:px-12 text-center space-y-8">
-          <span className="text-xs font-mono text-terracotta uppercase tracking-widest block font-semibold">
-            Let’s Build Together
-          </span>
+      {/* 9. FINAL CTA SECTION: START A CONVERSATION */}
+      <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
+          <TagPill variant="red">Let’s Start With Context</TagPill>
 
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal text-charcoal leading-editorial editorial-serif max-w-3xl mx-auto text-balance">
-            If you’re building something serious, let’s talk about what it actually needs.
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.05]">
+            Have a brand, hospitality or production challenge?
           </h2>
 
-          <p className="text-base sm:text-lg text-neutralGrey font-light max-w-2xl mx-auto leading-relaxed">
-            Whether you need ongoing digital brand direction, hospitality menu and operational turnaround, high-impact film production, or a hybrid partnership.
+          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
+            Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
           </p>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button href="/contact" size="lg">
-              <span>Start a conversation</span>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <Button href="/contact" variant="red" size="lg" icon="arrow">
+              Start a Conversation
             </Button>
-            <Button href={`mailto:${SITE_METADATA.contact.email}`} variant="secondary" size="lg">
-              <span>Email the founder directly</span>
+            <Button
+              href={`tel:${SITE_METADATA.contact.phone}`}
+              variant="dark"
+              size="lg"
+              icon="upRight"
+            >
+              Call: {SITE_METADATA.contact.displayPhone}
             </Button>
           </div>
 
-          <div className="pt-8 text-xs font-mono text-neutralGrey">
-            <span>Direct Inquiries: </span>
-            <a href={`mailto:${SITE_METADATA.contact.email}`} className="text-terracotta hover:underline font-medium">
-              {SITE_METADATA.contact.email}
-            </a>
-            <span className="mx-2">·</span>
-            <a href={`tel:${SITE_METADATA.contact.phone}`} className="text-charcoal hover:text-terracotta font-medium">
-              {SITE_METADATA.contact.displayPhone}
-            </a>
+          <div className="pt-8 flex items-center justify-center gap-6 text-xs font-mono text-stodio-subtle uppercase">
+            <span>Direct Founder Access</span>
+            <span>·</span>
+            <span>No Generic Jargon</span>
+            <span>·</span>
+            <span>Proof Over Claims</span>
           </div>
         </div>
       </section>

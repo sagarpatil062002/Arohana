@@ -9,68 +9,59 @@ interface ProjectDirectoryCardProps {
 }
 
 export function ProjectDirectoryCard({ project }: ProjectDirectoryCardProps) {
-  return (
-    <div className="group bg-white hover:bg-peach border border-borderWarm hover:border-terracotta/50 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-subtle">
-      {/* Thumbnail */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-charcoal">
+  const cardContent = (
+    <div className="group relative rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-300 overflow-hidden flex flex-col justify-between h-full shadow-sm">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-stodio-surface">
         <Image
           src={project.image}
           alt={project.name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
+          sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <div className="absolute top-3 left-3 bg-white/95 px-2.5 py-0.5 border border-borderWarm text-[10px] font-mono text-terracotta uppercase tracking-wider font-semibold">
-          {project.sector}
+        <div className="absolute top-3 right-3">
+          <span className="text-[9px] font-mono text-stodio-white uppercase px-2 py-0.5 rounded-full bg-stodio-bg/80 backdrop-blur-md border border-stodio-border">
+            {project.sector}
+          </span>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-5 flex flex-col flex-grow justify-between">
+      <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
         <div>
-          <div className="flex items-start justify-between gap-2 mb-2">
-            <h4 className="text-base font-medium text-charcoal group-hover:text-terracotta transition-colors editorial-serif">
-              {project.name}
-            </h4>
-            {project.caseStudySlug && (
-              <Link
-                href={`/work/${project.caseStudySlug}`}
-                className="text-neutralGrey group-hover:text-terracotta transition-colors p-1"
-                title="View Full Case Study"
-              >
-                <ArrowUpRight className="w-4 h-4 text-terracotta" />
-              </Link>
-            )}
+          <div className="flex flex-wrap gap-1 mb-2">
+            {project.tags.map((tag, idx) => (
+              <span key={idx} className="text-[9px] font-mono text-stodio-muted uppercase">
+                #{tag}
+              </span>
+            ))}
           </div>
-
-          <p className="text-xs text-neutralGrey line-clamp-3 leading-relaxed mb-4 font-light">
+          <h4 className="text-lg font-medium text-stodio-white tracking-tight group-hover:text-stodio-red transition-colors">
+            {project.name}
+          </h4>
+          <p className="text-xs text-stodio-muted font-normal leading-relaxed mt-1.5 line-clamp-3">
             {project.description}
           </p>
         </div>
 
-        <div>
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-borderWarm">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[10px] text-neutralGrey tracking-wide uppercase px-2 py-0.5 bg-cream border border-borderWarm"
-              >
-                {tag}
-              </span>
-            ))}
+        <div className="pt-3 border-t border-stodio-border flex items-center justify-between text-[11px] font-mono text-stodio-subtle">
+          <span className="group-hover:text-stodio-white transition-colors">
+            {project.caseStudySlug ? 'Read Full Story' : 'Project Details'}
+          </span>
+          <div className="w-6 h-6 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center group-hover:bg-stodio-red group-hover:text-white transition-all">
+            <ArrowUpRight className="w-3 h-3" />
           </div>
-
-          {project.caseStudySlug && (
-            <Link
-              href={`/work/${project.caseStudySlug}`}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-terracotta uppercase tracking-wider mt-3 hover:underline"
-            >
-              <span>Featured Case Study</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </Link>
-          )}
         </div>
       </div>
     </div>
   );
+
+  if (project.caseStudySlug) {
+    return (
+      <Link href={`/work/${project.caseStudySlug}`} className="block h-full">
+        {cardContent}
+      </Link>
+    );
+  }
+
+  return <div className="h-full">{cardContent}</div>;
 }

@@ -70,6 +70,13 @@ export interface ServicePillar {
   capabilityNotice?: string;
 }
 
+export interface RetainerComparisonRow {
+  capability: string;
+  category: string;
+  inRetainer: boolean;
+  notes: string;
+}
+
 export interface EngagementModel {
   name: string;
   bestFor: string;

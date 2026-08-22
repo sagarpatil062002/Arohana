@@ -3,13 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, ArrowRight } from 'lucide-react';
+import { Menu, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { MAIN_NAVIGATION } from '@/data/navigation';
+import { Button } from '@/components/ui/Button';
 import { MobileNav } from '@/components/layout/MobileNav';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pagesDropdownOpen, setPagesDropdownOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -28,62 +30,150 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-cream/90 backdrop-blur-md border-b border-borderWarm py-4 shadow-subtle'
-            : 'bg-transparent py-6 md:py-8'
+            ? 'py-3.5 bg-stodio-bg/85 backdrop-blur-xl border-b border-stodio-border shadow-card'
+            : 'py-5 md:py-7 bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Brand Logo */}
-          <Link href="/" className="group flex flex-col items-start focus:outline-none">
-            <span className="text-xl sm:text-2xl font-normal tracking-wide text-charcoal group-hover:text-terracotta transition-colors editorial-serif">
-              ĀROHANA
-            </span>
-            <span className="text-[9px] tracking-widest uppercase text-neutralGrey group-hover:text-terracotta transition-colors font-mono">
-              CONSULTANCY
-            </span>
+          {/* Stodio Brand Logo */}
+          <Link href="/" className="group flex items-center gap-3 focus:outline-none select-none">
+            <div className="w-8 h-8 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center group-hover:border-stodio-red transition-colors">
+              <span className="w-2.5 h-2.5 rounded-full bg-stodio-red group-hover:scale-125 transition-transform" />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-lg md:text-xl font-bold tracking-tighter text-stodio-white group-hover:text-stodio-red transition-colors leading-none">
+                ĀROHANA
+              </span>
+              <span className="text-[9px] tracking-widest uppercase text-stodio-muted group-hover:text-stodio-white transition-colors font-mono mt-0.5">
+                CONSULTANCY
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-1 border border-stodio-border/80 bg-stodio-card/80 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
             {MAIN_NAVIGATION.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-xs uppercase tracking-widest transition-colors font-medium flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-all duration-300 flex items-center gap-1.5 select-none ${
                     isActive
-                      ? 'text-terracotta border-b border-terracotta pb-0.5 font-semibold'
-                      : 'text-neutralGrey hover:text-charcoal'
+                      ? 'bg-stodio-surface text-stodio-white font-semibold border border-stodio-border'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/50'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="btn-stodio-text-slide">
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">{item.label}</span>
+                  </span>
+
+                  {item.number && (
+                    <span className="text-[10px] font-mono text-stodio-red font-semibold">
+                      [{item.number}]
+                    </span>
+                  )}
                   {item.badge && (
-                    <span className="text-[9px] px-1.5 py-0.2 bg-peach text-terracotta border border-terracotta/30 uppercase tracking-tighter font-semibold">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-stodio-red/10 text-stodio-red border border-stodio-red/30 uppercase tracking-tighter font-mono font-medium">
                       {item.badge}
                     </span>
                   )}
                 </Link>
               );
             })}
+
+            {/* Quick Explore Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setPagesDropdownOpen(!pagesDropdownOpen)}
+                onMouseEnter={() => setPagesDropdownOpen(true)}
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-stodio-muted hover:text-stodio-white transition-colors flex items-center gap-1 cursor-pointer focus:outline-none"
+              >
+                <span>Directory</span>
+                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${pagesDropdownOpen ? 'rotate-180 text-stodio-red' : ''}`} />
+              </button>
+
+              {pagesDropdownOpen && (
+                <div
+                  onMouseLeave={() => setPagesDropdownOpen(false)}
+                  className="absolute top-full right-0 mt-3 w-80 p-3 rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn"
+                >
+                  <div className="text-[10px] font-mono text-stodio-subtle uppercase px-3 py-1.5 mb-1">
+                    Direct Navigation
+                  </div>
+                  <div className="space-y-1">
+                    <Link
+                      href="/army-projects"
+                      onClick={() => setPagesDropdownOpen(false)}
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
+                        <span>Indian Army Projects</span>
+                      </div>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                    </Link>
+
+                    <Link
+                      href="/tourin"
+                      onClick={() => setPagesDropdownOpen(false)}
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
+                        <span>Tourin Experiential Travel</span>
+                      </div>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                    </Link>
+
+                    <Link
+                      href="/work"
+                      onClick={() => setPagesDropdownOpen(false)}
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
+                        <span>6 Primary Case Studies</span>
+                      </div>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                    </Link>
+
+                    <Link
+                      href="/services"
+                      onClick={() => setPagesDropdownOpen(false)}
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
+                        <span>Capabilities vs Retainer</span>
+                      </div>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
           </nav>
 
-          {/* CTA & Mobile Toggle */}
-          <div className="flex items-center space-x-4">
-            <Link
+          {/* Stodio Right CTA Button & Mobile Toggle */}
+          <div className="flex items-center gap-3">
+            <Button
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 text-xs font-medium uppercase tracking-wider bg-charcoal-button text-white hover:bg-terracotta hover:text-white rounded-full transition-all duration-300 shadow-subtle group"
+              variant="red"
+              size="sm"
+              icon="arrow"
+              className="hidden sm:inline-flex"
             >
-              <span>Start a conversation</span>
-              <ArrowRight className="w-3.5 h-3.5 text-terracotta group-hover:text-white transition-colors" />
-            </Link>
+              Start a Conversation
+            </Button>
 
             <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2.5 rounded-sm border border-borderWarm bg-white text-charcoal hover:text-terracotta hover:border-terracotta transition-colors"
+              className="lg:hidden p-2.5 rounded-full border border-stodio-border bg-stodio-card text-stodio-white hover:border-stodio-red transition-colors focus:outline-none"
             >
               <Menu className="w-5 h-5" />
             </button>

@@ -2,8 +2,10 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { X, ArrowRight, Phone, Mail, Compass } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { X, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 import { MAIN_NAVIGATION, SITE_METADATA } from '@/data/navigation';
+import { Button } from '@/components/ui/Button';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -11,93 +13,118 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
+  const pathname = usePathname();
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-cream/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-10 animate-fadeIn overflow-y-auto">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-borderWarm pb-6">
-        <Link href="/" onClick={onClose} className="flex flex-col">
-          <span className="text-xl font-normal tracking-wide text-charcoal editorial-serif">
+    <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-stodio-bg/95 backdrop-blur-2xl animate-fadeIn">
+      {/* Header Bar */}
+      <div className="p-6 flex items-center justify-between border-b border-stodio-border">
+        <Link href="/" onClick={onClose} className="flex items-center gap-3">
+          <div className="w-7 h-7 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center">
+            <span className="w-2 h-2 rounded-full bg-stodio-red" />
+          </div>
+          <span className="text-lg font-bold tracking-tighter text-stodio-white">
             ĀROHANA
-          </span>
-          <span className="text-[9px] tracking-widest uppercase text-terracotta font-mono">
-            CONSULTANCY
           </span>
         </Link>
 
         <button
           onClick={onClose}
           aria-label="Close navigation"
-          className="p-2.5 rounded-full border border-borderWarm bg-white text-charcoal hover:text-terracotta hover:border-terracotta transition-colors"
+          className="p-2 rounded-full border border-stodio-border bg-stodio-card text-stodio-white hover:border-stodio-red transition-colors"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Navigation Links */}
-      <nav className="py-8 space-y-5">
-        {MAIN_NAVIGATION.map((item, index) => (
-          <div key={item.href} className="border-b border-borderWarm/60 pb-4">
+      {/* Nav List */}
+      <div className="flex-1 overflow-y-auto px-6 py-8 space-y-3">
+        <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest mb-4">
+          Navigation Index
+        </div>
+
+        {MAIN_NAVIGATION.map((item, index) => {
+          const isActive = pathname === item.href;
+          return (
             <Link
+              key={item.href}
               href={item.href}
               onClick={onClose}
-              className="group flex items-center justify-between text-2xl sm:text-3xl font-normal text-charcoal hover:text-terracotta transition-colors editorial-serif"
+              className={`p-4 rounded-2xl flex items-center justify-between transition-all ${
+                isActive
+                  ? 'bg-stodio-card border border-stodio-red text-stodio-white'
+                  : 'bg-stodio-card/40 border border-stodio-border/60 text-stodio-muted hover:text-white hover:bg-stodio-card'
+              }`}
             >
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-terracotta font-medium">
-                  {(index + 1).toString().padStart(2, '0')}
+                <span className="text-xs font-mono text-stodio-red">
+                  0{index + 1}
                 </span>
-                <span>{item.label}</span>
+                <span className="text-lg font-medium tracking-tight">
+                  {item.label}
+                </span>
               </div>
-              <ArrowRight className="w-5 h-5 text-neutralGrey group-hover:text-terracotta group-hover:translate-x-1 transition-all" />
+
+              {item.number && (
+                <span className="text-xs font-mono text-stodio-red">
+                  [{item.number}]
+                </span>
+              )}
+              {item.badge && (
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-stodio-red/10 text-stodio-red border border-stodio-red/30 font-mono">
+                  {item.badge}
+                </span>
+              )}
             </Link>
-          </div>
-        ))}
+          );
+        })}
 
-        {/* Specialized Link: Indian Army Projects */}
-        <div className="border-b border-borderWarm/60 pb-4">
-          <Link
-            href="/indian-army-projects"
-            onClick={onClose}
-            className="group flex items-center justify-between text-lg sm:text-xl font-normal text-neutralGrey hover:text-terracotta transition-colors editorial-serif"
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-terracotta">07</span>
-              <span>Selected Indian Army Projects</span>
-            </div>
-            <ArrowRight className="w-4 h-4 text-neutralGrey group-hover:text-terracotta" />
-          </Link>
-        </div>
-      </nav>
-
-      {/* Bottom Contact Details & CTA */}
-      <div className="pt-6 border-t border-borderWarm space-y-4">
+        {/* Direct Link to Army Projects */}
         <Link
-          href="/contact"
+          href="/army-projects"
           onClick={onClose}
-          className="w-full flex items-center justify-center gap-2 py-4 bg-charcoal-button text-white font-medium text-xs uppercase tracking-widest hover:bg-terracotta hover:text-white rounded-full transition-colors shadow-subtle"
+          className="p-4 rounded-2xl flex items-center justify-between bg-stodio-card/40 border border-stodio-border/60 text-stodio-muted hover:text-white hover:bg-stodio-card transition-all"
         >
-          <span>Start a Conversation</span>
-          <ArrowRight className="w-4 h-4 text-terracotta" />
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono text-stodio-red">08</span>
+            <span className="text-lg font-medium tracking-tight">Indian Army Projects</span>
+          </div>
+          <ArrowRight className="w-4 h-4 text-stodio-muted" />
         </Link>
+      </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-neutralGrey gap-2 pt-2">
-          <a
-            href={`mailto:${SITE_METADATA.contact.email}`}
-            className="hover:text-terracotta flex items-center gap-2 font-mono"
-          >
-            <Mail className="w-3.5 h-3.5 text-terracotta" />
-            <span>{SITE_METADATA.contact.email}</span>
-          </a>
-          <a
-            href={`tel:${SITE_METADATA.contact.phone}`}
-            className="hover:text-terracotta flex items-center gap-2 font-mono"
-          >
-            <Phone className="w-3.5 h-3.5 text-terracotta" />
-            <span>{SITE_METADATA.contact.displayPhone}</span>
-          </a>
+      {/* Footer Info */}
+      <div className="p-6 border-t border-stodio-border bg-stodio-card/40 space-y-4">
+        <div className="space-y-2 text-xs text-stodio-muted">
+          <div className="flex items-center gap-2">
+            <Mail className="w-3.5 h-3.5 text-stodio-red" />
+            <a href={`mailto:${SITE_METADATA.contact.email}`} className="hover:text-white">
+              {SITE_METADATA.contact.email}
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <Phone className="w-3.5 h-3.5 text-stodio-red" />
+            <a href={`tel:${SITE_METADATA.contact.phone}`} className="hover:text-white">
+              {SITE_METADATA.contact.displayPhone}
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="w-3.5 h-3.5 text-stodio-red" />
+            <span>{SITE_METADATA.contact.presence}</span>
+          </div>
         </div>
+
+        <Button
+          href="/contact"
+          variant="red"
+          size="md"
+          className="w-full"
+          onClick={onClose}
+        >
+          Start a Conversation
+        </Button>
       </div>
     </div>
   );

@@ -53,9 +53,8 @@ export function ContactForm() {
 
     setStatus('loading');
 
-    // Simulate reliable static client submission
     try {
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      await new Promise((resolve) => setTimeout(resolve, 800));
       setStatus('success');
       setFormData(INITIAL_FORM);
     } catch {
@@ -64,29 +63,29 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-white border border-borderWarm p-6 sm:p-10 md:p-12 relative overflow-hidden shadow-subtle">
+    <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-6 sm:p-10 md:p-12 relative overflow-hidden shadow-2xl">
       {status === 'success' ? (
         <div className="py-12 text-center max-w-lg mx-auto space-y-6 animate-fadeIn">
-          <div className="w-16 h-16 bg-peach border border-terracotta/30 rounded-full flex items-center justify-center mx-auto text-terracotta">
+          <div className="w-16 h-16 bg-stodio-surface border border-stodio-red/50 rounded-full flex items-center justify-center mx-auto text-stodio-red shadow-glow">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-normal text-charcoal editorial-serif">
-            Message received.
+          <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight">
+            Inquiry received.
           </h3>
 
-          <p className="text-sm text-neutralGrey leading-relaxed font-light">
-            Thank you for reaching out. We treat every inquiry with direct strategic attention and will respond to schedule a focused initial discussion.
+          <p className="text-sm text-stodio-muted leading-relaxed font-normal">
+            Thank you for reaching out. We review every inquiry directly with founder-level strategic attention and will respond within 24 hours to schedule a focused initial discussion.
           </p>
 
-          <div className="pt-6 border-t border-borderWarm text-xs text-neutralGrey space-y-1">
+          <div className="pt-6 border-t border-stodio-border text-xs text-stodio-muted space-y-1">
             <p>Direct founder contact:</p>
-            <p className="text-terracotta font-mono font-medium">founder@byarohana.com · +91 8380092241</p>
+            <p className="text-stodio-red font-mono font-medium">founder@byarohana.com · +91 8380092241</p>
           </div>
 
           <button
             onClick={() => setStatus('idle')}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-terracotta hover:underline pt-4"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stodio-red hover:underline pt-4"
           >
             <span>Send another inquiry</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -99,20 +98,20 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="name"
-                className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2 font-mono"
+                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
               >
-                Your Name <span className="text-terracotta">*</span>
+                Your Name <span className="text-stodio-red">*</span>
               </label>
               <input
                 id="name"
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="e.g. Anand Sharma"
-                className="w-full bg-cream border border-borderWarm px-4 py-3.5 text-sm text-charcoal placeholder:text-neutralGrey focus:outline-none focus:border-terracotta transition-colors"
+                placeholder="e.g. Sagar Patil"
+                className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.name && (
-                <p className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1">
+                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
                   <AlertCircle className="w-3 h-3" /> {errors.name}
                 </p>
               )}
@@ -122,20 +121,20 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2 font-mono"
+                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
               >
-                Email Address <span className="text-terracotta">*</span>
+                Email Address <span className="text-stodio-red">*</span>
               </label>
               <input
                 id="email"
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="anand@company.com"
-                className="w-full bg-cream border border-borderWarm px-4 py-3.5 text-sm text-charcoal placeholder:text-neutralGrey focus:outline-none focus:border-terracotta transition-colors"
+                placeholder="sagar@company.com"
+                className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.email && (
-                <p className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1">
+                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
                   <AlertCircle className="w-3 h-3" /> {errors.email}
                 </p>
               )}
@@ -147,20 +146,20 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="phone"
-                className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2 font-mono"
+                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
               >
-                Phone Number <span className="text-terracotta">*</span>
+                Phone Number <span className="text-stodio-red">*</span>
               </label>
               <input
                 id="phone"
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                placeholder="+91 98765 43210"
-                className="w-full bg-cream border border-borderWarm px-4 py-3.5 text-sm text-charcoal placeholder:text-neutralGrey focus:outline-none focus:border-terracotta transition-colors"
+                placeholder="+91 83800 92241"
+                className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.phone && (
-                <p className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1">
+                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
                   <AlertCircle className="w-3 h-3" /> {errors.phone}
                 </p>
               )}
@@ -170,7 +169,7 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="company"
-                className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2 font-mono"
+                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
               >
                 Company / Project
               </label>
@@ -180,7 +179,7 @@ export function ContactForm() {
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 placeholder="Company or venture name"
-                className="w-full bg-cream border border-borderWarm px-4 py-3.5 text-sm text-charcoal placeholder:text-neutralGrey focus:outline-none focus:border-terracotta transition-colors"
+                className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
             </div>
           </div>
@@ -189,7 +188,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="service"
-              className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2 font-mono"
+              className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
             >
               Primary Area of Engagement
             </label>
@@ -197,13 +196,15 @@ export function ContactForm() {
               id="service"
               value={formData.service}
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-              className="w-full bg-cream border border-borderWarm px-4 py-3.5 text-sm text-charcoal focus:outline-none focus:border-terracotta transition-colors"
+              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white focus:outline-none focus:border-stodio-red transition-colors cursor-pointer"
             >
-              <option value="Digital Brand Growth">01 — Digital Brand Growth & Strategy</option>
-              <option value="Hospitality Consulting">02 — Hospitality Operations & Consulting</option>
-              <option value="Content & Brand Production">03 — Content, Documentary & Film Production</option>
-              <option value="Tourin Experiential Journey">Tourin Experiential Travel Journey</option>
-              <option value="Hybrid / Complex Brief">Hybrid Engagement / Complex Business Challenge</option>
+              <option value="Digital Brand Growth" className="bg-stodio-card text-white">01 — Digital Brand Growth & Strategy</option>
+              <option value="Hospitality Consulting" className="bg-stodio-card text-white">02 — Hospitality Operations & Consulting</option>
+              <option value="Content & Brand Production" className="bg-stodio-card text-white">03 — Content, Documentary & Film Production</option>
+              <option value="Strategy & Advisory" className="bg-stodio-card text-white">04 — Brand Architecture & GTM Strategy</option>
+              <option value="Design & Communication" className="bg-stodio-card text-white">05 — Publications & Visual Identity</option>
+              <option value="On-ground Execution" className="bg-stodio-card text-white">06 — On-ground Training & Field Campaigns</option>
+              <option value="Tourin Experiential Journey" className="bg-stodio-card text-white">Tourin Experiential Travel Journey</option>
             </select>
           </div>
 
@@ -211,9 +212,9 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="message"
-              className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2 font-mono"
+              className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
             >
-              What are you looking to build, fix or change? <span className="text-terracotta">*</span>
+              Tell us about your project <span className="text-stodio-red">*</span>
             </label>
             <textarea
               id="message"
@@ -221,19 +222,19 @@ export function ContactForm() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               placeholder="Tell us about the current state of the business, the commercial context, or the specific project you have in mind..."
-              className="w-full bg-cream border border-borderWarm px-4 py-3.5 text-sm text-charcoal placeholder:text-neutralGrey focus:outline-none focus:border-terracotta transition-colors resize-y"
+              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors resize-y"
             />
             {errors.message && (
-              <p className="text-[11px] text-red-600 mt-1.5 flex items-center gap-1">
+              <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
                 <AlertCircle className="w-3 h-3" /> {errors.message}
               </p>
             )}
           </div>
 
           {status === 'error' && (
-            <div className="p-4 bg-red-50 border border-red-200 text-xs text-red-700">
+            <div className="p-4 rounded-2xl bg-stodio-red/10 border border-stodio-red/40 text-xs text-stodio-red font-mono">
               There was an issue sending your message. Please reach us directly at{' '}
-              <a href="mailto:founder@byarohana.com" className="underline font-semibold text-terracotta">
+              <a href="mailto:founder@byarohana.com" className="underline font-semibold text-white">
                 founder@byarohana.com
               </a>{' '}
               or +91 8380092241.
@@ -244,7 +245,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-charcoal-button text-white font-medium text-sm tracking-wider uppercase hover:bg-terracotta hover:text-white transition-all duration-300 disabled:opacity-50 shadow-subtle"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-stodio-red text-white font-medium text-sm tracking-tight hover:bg-stodio-redHover hover:rounded-2xl transition-all duration-300 disabled:opacity-50 shadow-glow select-none cursor-pointer"
             >
               {status === 'loading' ? (
                 <>
@@ -252,15 +253,16 @@ export function ContactForm() {
                   <span>Submitting Inquiry...</span>
                 </>
               ) : (
-                <>
+                <span className="btn-stodio-text-slide">
                   <span>Start a Conversation</span>
-                  <Send className="w-4 h-4 text-terracotta" />
-                </>
+                  <span aria-hidden="true">Start a Conversation</span>
+                </span>
               )}
+              <Send className="w-4 h-4 ml-1" />
             </button>
 
-            <span className="text-xs text-neutralGrey font-light">
-              Direct review by founder · No generic automated sales queues
+            <span className="text-xs text-stodio-subtle font-mono uppercase">
+              Direct founder review · No generic automated sales queues
             </span>
           </div>
         </form>

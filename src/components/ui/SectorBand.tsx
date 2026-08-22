@@ -1,49 +1,88 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { SECTORS } from '@/data/projects';
+
+const SECTORS = [
+  {
+    id: 'hospitality',
+    title: 'Hospitality & F&B',
+    count: '06 Projects',
+    description: 'Restaurants, cafés, menu margin engineering, resort distribution & pass SOPs.',
+  },
+  {
+    id: 'real-estate',
+    title: 'Real Estate & Built Environment',
+    count: '04 Projects',
+    description: 'Architectural documentation, luxury prefab outdoor systems & investor narrative.',
+  },
+  {
+    id: 'healthcare',
+    title: 'Healthcare & Clinical',
+    count: '03 Projects',
+    description: 'Dermatology clinics, doctor-led patient education & institutional trust.',
+  },
+  {
+    id: 'lifestyle',
+    title: 'Lifestyle & Consumer',
+    count: '05 Projects',
+    description: 'Craft breweries, gourmet retail, packaging identity & omnichannel digital growth.',
+  },
+  {
+    id: 'entertainment',
+    title: 'Entertainment & Cultural Media',
+    count: '03 Projects',
+    description: 'Mobile high-altitude digital cinemas, film festivals & regional storytelling.',
+  },
+  {
+    id: 'travel',
+    title: 'Travel & Tourism',
+    count: '02 Brands',
+    description: 'Bespoke Himalayan journeys, heritage homestay circuits & border tourism.',
+  },
+  {
+    id: 'institutional',
+    title: 'Institutional & Community',
+    count: '08 Projects',
+    description: 'Indian Army Corps publications, women’s health initiatives & remote village training.',
+  },
+];
 
 export function SectorBand() {
   return (
-    <section className="py-20 md:py-28 border-y border-borderWarm bg-cream-alt/40 relative">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      {SECTORS.map((sector, index) => (
+        <Link
+          key={sector.id}
+          href={`/work#${sector.id}`}
+          className="group relative p-6 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-300 flex flex-col justify-between"
+        >
           <div>
-            <span className="text-xs font-semibold tracking-widest uppercase text-terracotta mb-3 block">
-              Experience Focus
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal editorial-serif">
-              Where our experience sits.
-            </h2>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <span className="text-[11px] font-mono text-stodio-red font-semibold uppercase tracking-wider">
+                0{index + 1}
+              </span>
+              <span className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border">
+                {sector.count}
+              </span>
+            </div>
+            <h3 className="text-lg font-medium text-stodio-white tracking-tight mb-2 group-hover:text-stodio-red transition-colors">
+              {sector.title}
+            </h3>
+            <p className="text-xs text-stodio-muted font-normal leading-relaxed">
+              {sector.description}
+            </p>
           </div>
-          <p className="text-sm text-neutralGrey max-w-md">
-            Deep context across distinct sectors — allowing us to apply tailored operational, strategic, and creative frameworks without forcing generic templates.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-borderWarm border border-borderWarm">
-          {SECTORS.map((sector, index) => (
-            <Link
-              key={sector}
-              href={`/work?sector=${encodeURIComponent(sector)}`}
-              className="group relative bg-white p-8 sm:p-10 transition-all duration-300 hover:bg-peach flex flex-col justify-between min-h-[160px]"
-            >
-              <div className="flex items-start justify-between">
-                <span className="text-xs font-mono text-terracotta font-medium">
-                  {(index + 1).toString().padStart(2, '0')}
-                </span>
-                <ArrowUpRight className="w-4 h-4 text-neutralGrey group-hover:text-terracotta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
-              </div>
-
-              <div>
-                <h3 className="text-lg md:text-xl font-normal text-charcoal group-hover:text-terracotta transition-colors editorial-serif">
-                  {sector}
-                </h3>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+          <div className="mt-6 flex items-center justify-between pt-4 border-t border-stodio-border">
+            <span className="text-[11px] font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
+              Explore Sector
+            </span>
+            <div className="w-7 h-7 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all">
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
   );
 }

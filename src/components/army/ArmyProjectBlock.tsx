@@ -14,16 +14,16 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
   return (
     <article
       id={project.id}
-      className="p-8 sm:p-10 md:p-12 bg-white hover:bg-peach border border-borderWarm hover:border-terracotta/40 transition-all duration-300 relative shadow-subtle"
+      className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-300 relative shadow-card space-y-8"
     >
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-borderWarm mb-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-mono text-terracotta font-semibold px-2.5 py-1 bg-cream border border-borderWarm">
+          <span className="text-xs font-mono text-stodio-red font-semibold px-2.5 py-1 bg-stodio-surface rounded-full border border-stodio-border">
             {(index + 1).toString().padStart(2, '0')}
           </span>
           {project.unitOrContext && (
-            <span className="text-xs font-medium uppercase tracking-wider text-charcoal font-mono">
+            <span className="text-xs font-medium uppercase tracking-wider text-stodio-white font-mono">
               {project.unitOrContext}
             </span>
           )}
@@ -33,7 +33,7 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5 bg-cream text-neutralGrey border border-borderWarm"
+              className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-stodio-surface text-stodio-muted border border-stodio-border"
             >
               {tag}
             </span>
@@ -44,18 +44,18 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className={project.textOnly ? 'lg:col-span-12' : 'lg:col-span-6'}>
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-normal text-charcoal leading-snug mb-4 editorial-serif">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-stodio-white tracking-tight leading-snug mb-4">
             {project.title}
           </h3>
 
-          <p className="text-sm md:text-base text-neutralGrey leading-relaxed mb-6 font-light">
+          <p className="text-sm md:text-base text-stodio-muted leading-relaxed mb-6 font-normal">
             {project.description}
           </p>
 
           {project.textOnly && project.confidentialNotice && (
-            <div className="p-4 bg-cream border border-terracotta/40 rounded-sm flex items-start gap-3 mt-4">
-              <Lock className="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-charcoal leading-relaxed">
+            <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-dashed border-stodio-border flex items-start gap-3 mt-4">
+              <Lock className="w-4 h-4 text-stodio-red flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-stodio-muted leading-relaxed">
                 {project.confidentialNotice}
               </p>
             </div>
@@ -63,8 +63,8 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
 
           {project.linkToCaseStudy && (
             <div className="mt-6">
-              <Button href={project.linkToCaseStudy} variant="editorial" size="sm">
-                <span>View Full Case Study & Narrative</span>
+              <Button href={project.linkToCaseStudy} variant="red" size="sm" icon="arrow">
+                View Full Case Study & Narrative
               </Button>
             </div>
           )}
@@ -75,8 +75,8 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
           <div className="lg:col-span-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {project.images.map((img, idx) => (
-                <div key={idx} className="group/img flex flex-col">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal border border-borderWarm">
+                <div key={idx} className="group/img flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <Image
                       src={img.image}
                       alt={img.caption}
@@ -85,7 +85,7 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
                       sizes="(max-width: 768px) 100vw, 25vw"
                     />
                   </div>
-                  <p className="text-[11px] text-neutralGrey mt-2 leading-tight italic">
+                  <p className="p-3 text-[11px] text-stodio-muted leading-tight">
                     {img.caption}
                   </p>
                 </div>

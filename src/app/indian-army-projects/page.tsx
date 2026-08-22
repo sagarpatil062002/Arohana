@@ -1,10 +1,11 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Shield, Lock, ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Shield, Award, BookOpen, Video, Users, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { ArmyProjectBlock } from '@/components/army/ArmyProjectBlock';
-import { ARMY_PROJECTS_INTRO, ARMY_PROJECTS } from '@/data/army-projects';
+import { TagPill } from '@/components/ui/TagPill';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ARMY_PROJECTS, ARMY_PROJECTS_INTRO } from '@/data/army-projects';
 import { SITE_METADATA } from '@/data/navigation';
 
 export const metadata = {
@@ -14,109 +15,191 @@ export const metadata = {
 
 export default function IndianArmyProjectsPage() {
   return (
-    <div className="pb-28 bg-cream">
+    <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
-      <section className="pt-8 md:pt-16 pb-20 md:pb-28 border-b border-borderWarm bg-cream relative">
+      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          {/* Back Navigation */}
-          <div className="mb-8">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutralGrey hover:text-terracotta transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4 text-terracotta" />
-              <span>Back to all work</span>
-            </Link>
-          </div>
-
-          <div className="max-w-4xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-terracotta/40 text-[11px] font-mono text-terracotta uppercase tracking-widest mb-6 font-semibold shadow-subtle">
-              <Shield className="w-3.5 h-3.5" />
-              <span>Specialised Frontier & Institutional Portfolio</span>
+          <div className="max-w-4xl space-y-6">
+            <div className="flex items-center gap-3">
+              <TagPill variant="red">Institutional & Defence Practice</TagPill>
+              <span className="text-xs font-mono text-stodio-muted uppercase">
+                Western Command · 14 Corps · Fire & Fury
+              </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal text-charcoal leading-[1.1] mb-6 editorial-serif text-balance">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
               {ARMY_PROJECTS_INTRO.headline}
             </h1>
 
-            <p className="text-xl sm:text-2xl text-neutralGrey font-light leading-relaxed mb-8 editorial-serif">
-              {ARMY_PROJECTS_INTRO.subheadline}
-            </p>
-
-            <p className="text-base sm:text-lg text-neutralGrey font-light max-w-3xl leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
               {ARMY_PROJECTS_INTRO.editorialLead}
             </p>
-          </div>
 
-          {/* Hero Visual */}
-          <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-sm border border-borderWarm overflow-hidden bg-charcoal shadow-2xl">
-            <Image
-              src="/images/army/army-hero.jpg"
-              alt="Selected Indian Army Projects: High-altitude communication and production"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 1200px"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <p className="text-xs sm:text-sm text-white italic font-light max-w-lg">
-                High-altitude filming, publication design, and ceremonial video production.
-              </p>
-              <span className="text-[10px] font-mono text-terracotta uppercase tracking-wider bg-charcoal/90 px-3 py-1 border border-charcoal-muted">
-                Approved Portfolio Documentation
-              </span>
+            <div className="flex flex-wrap items-center gap-4 pt-4">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Discuss an Institutional Brief
+              </Button>
+              <Button href="#army-showcase" variant="dark" size="lg" icon="upRight">
+                Explore Selected Projects
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. CONSOLIDATED CAPABILITY STATEMENT */}
-      <section className="py-12 border-b border-borderWarm bg-cream-alt/40">
+      {/* 2. CONSOLIDATED CAPABILITY SUMMARY */}
+      <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="p-6 sm:p-8 bg-white border border-borderWarm rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-subtle">
-            <div className="space-y-2 max-w-4xl">
-              <span className="text-[10px] font-mono text-terracotta uppercase tracking-widest block font-semibold">
-                Consolidated Capability Overview
-              </span>
-              <p className="text-sm text-neutralGrey font-light leading-relaxed">
-                {ARMY_PROJECTS_INTRO.consolidatedCapability}
-              </p>
+          <div className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-card">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+              <TagPill>Capability Scope</TagPill>
             </div>
-
-            <Button href="/contact" variant="secondary" size="sm" className="whitespace-nowrap">
-              <span>Start an inquiry</span>
-            </Button>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white">
+              Communication with precision, dignity & operational respect.
+            </h2>
+            <p className="text-base text-stodio-muted leading-relaxed max-w-4xl">
+              {ARMY_PROJECTS_INTRO.consolidatedCapability}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-stodio-border">
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
+                <span className="text-xs font-mono text-stodio-red block">01</span>
+                <span className="text-sm font-medium text-stodio-white">Investitures & Ceremonials</span>
+              </div>
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
+                <span className="text-xs font-mono text-stodio-red block">02</span>
+                <span className="text-sm font-medium text-stodio-white">Archival Book Design</span>
+              </div>
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
+                <span className="text-xs font-mono text-stodio-red block">03</span>
+                <span className="text-sm font-medium text-stodio-white">Corps Documentaries</span>
+              </div>
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
+                <span className="text-xs font-mono text-stodio-red block">04</span>
+                <span className="text-sm font-medium text-stodio-white">Border Community Outreach</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. THE 9 DETAILED PROJECT SECTIONS */}
-      <section className="py-24 md:py-36 border-b border-borderWarm bg-cream">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-          {ARMY_PROJECTS.map((project, idx) => (
-            <ArmyProjectBlock key={project.id} project={project} index={idx} />
-          ))}
+      {/* 3. PROJECT SECTIONS (ALL ENGAGEMENTS) */}
+      <section id="army-showcase" className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
+          <SectionHeading
+            number="02"
+            tag="Selected Engagements"
+            title="Projects delivered across commands & corps."
+            subtitle="Explore ceremonial films, publications, and border community initiatives across the Western and Northern theatres."
+          />
+
+          <div className="space-y-12">
+            {ARMY_PROJECTS.map((project, index) => (
+              <div
+                key={project.id}
+                className="p-8 md:p-12 rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-300 shadow-card space-y-8"
+              >
+                {/* Project Header */}
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-stodio-border">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-mono text-stodio-red font-semibold">
+                        0{index + 1}
+                      </span>
+                      {project.unitOrContext && (
+                        <span className="text-[11px] font-mono text-stodio-muted uppercase px-3 py-1 rounded-full border border-stodio-border bg-stodio-surface">
+                          {project.unitOrContext}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag, idx) => (
+                      <span
+                        key={idx}
+                        className="text-[10px] font-mono text-stodio-subtle uppercase px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Project Description */}
+                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed max-w-4xl">
+                  {project.description}
+                </p>
+
+                {/* Project Media Grid (if images exist) */}
+                {project.images && project.images.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    {project.images.map((img, iIdx) => (
+                      <div
+                        key={iIdx}
+                        className="group rounded-2xl overflow-hidden border border-stodio-border bg-stodio-surface space-y-3"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden">
+                          <Image
+                            src={img.image}
+                            alt={img.caption}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                          />
+                        </div>
+                        <div className="p-4 pt-0">
+                          <p className="text-xs text-stodio-muted">
+                            {img.caption}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Confidential Project Notice */}
+                {project.confidentialNotice && (
+                  <div className="p-5 rounded-2xl bg-stodio-surface border border-stodio-dashed border-stodio-border text-xs font-mono text-stodio-subtle flex items-center gap-3">
+                    <Shield className="w-5 h-5 text-stodio-red flex-shrink-0" />
+                    <span>{project.confidentialNotice}</span>
+                  </div>
+                )}
+
+                {/* Case Study Link if available */}
+                {project.linkToCaseStudy && (
+                  <div className="pt-2">
+                    <Button href={project.linkToCaseStudy} variant="red" size="sm" icon="arrow">
+                      Read In-Depth Case Study
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 4. CLOSING STATEMENT & CTA */}
-      <section className="py-24 md:py-36 bg-peach/50 text-center">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-8">
-          <div className="p-8 sm:p-12 bg-white border border-borderWarm rounded-sm space-y-6 shadow-subtle">
-            <span className="text-xs font-mono text-terracotta uppercase tracking-widest block font-semibold">
-              The Standard
-            </span>
-
-            <p className="text-2xl sm:text-4xl font-normal text-charcoal leading-snug editorial-serif">
-              “{ARMY_PROJECTS_INTRO.closingQuote}”
-            </p>
-
-            <div className="pt-4">
-              <Button href="/contact" size="lg">
-                <span>Start a conversation</span>
-              </Button>
-            </div>
+      <section className="py-24 md:py-36 bg-stodio-bg text-center">
+        <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
+          <TagPill variant="red">Rigorous Standards</TagPill>
+          <blockquote className="text-2xl sm:text-4xl font-normal tracking-tight text-stodio-white leading-snug">
+            “{ARMY_PROJECTS_INTRO.closingQuote}”
+          </blockquote>
+          <p className="text-base text-stodio-muted">
+            Ārohana brings the same discipline, confidentiality, and high-standard craft to all institutional engagements.
+          </p>
+          <div className="pt-4 flex items-center justify-center gap-4">
+            <Button href="/contact" variant="red" size="lg" icon="arrow">
+              Start a Conversation
+            </Button>
+            <Button href="/work" variant="dark" size="lg" icon="upRight">
+              View All Work
+            </Button>
           </div>
         </div>
       </section>

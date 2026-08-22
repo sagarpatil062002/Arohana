@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     '/work',
     '/tourin',
+    '/army-projects',
     '/indian-army-projects',
     '/contact',
   ].map((route) => ({

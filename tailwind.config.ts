@@ -10,60 +10,67 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Main Warm Palette from Specification
-        cream: {
-          DEFAULT: "#F6F4EE", // Main Background
-          soft: "#FBF9F5",
-          alt: "#F0ECE3",     // Slightly deeper neutral for alternate sections
-          dark: "#E8E3D8",
+        // Stodio Design System Palette
+        stodio: {
+          bg: "#0A0A0A",          // Pitch Obsidian canvas
+          card: "#141414",        // Dark Card Background
+          cardHover: "#1C1C1C",   // Card Hover State
+          surface: "#181818",     // Elevated Surface
+          border: "#232323",      // Dark Borders & Dashed dividers
+          borderSubtle: "#1C1C1C",// Subtle borders
+          red: "#DE322D",         // Stodio Signature Crimson Red
+          redHover: "#E8443F",    // Hover Red
+          light: "#F3F3F3",       // Light Contrast Background
+          lightCard: "#FFFFFF",   // High-contrast Light Card
+          muted: "#9D9D9D",       // Secondary/Muted Text
+          subtle: "#5D5D5D",      // Dim text
+          white: "#FFFFFF",       // Crisp Pure White
         },
-        peach: {
-          DEFAULT: "#F8EBE6", // Active / Hover Card Background
-          light: "#FDF5F2",
-          dark: "#F0D7CF",
-        },
-        charcoal: {
-          DEFAULT: "#111111", // Primary Text & Headings
+        // Semantic aliases
+        brand: {
+          red: "#DE322D",
           dark: "#0A0A0A",
-          button: "#171717",   // CTA Button (Header)
-          muted: "#2C2A29",
-        },
-        terracotta: {
-          DEFAULT: "#E06338", // Accent Orange (Lines, numbers, arrows)
-          light: "#E97A53",
-          dark: "#C34E27",
-          subtle: "rgba(224, 99, 56, 0.12)",
-        },
-        neutralGrey: {
-          DEFAULT: "#7A7875", // Muted Grey (Sub-labels & lines)
-          light: "#9A9895",
-          dark: "#5A5855",
-        },
-        borderWarm: {
-          DEFAULT: "#E5E0D8", // Card Borders / Dividers
-          light: "#EEEAE3",
-          dark: "#D6D0C5",
+          card: "#141414",
+          border: "#232323",
+          muted: "#9D9D9D",
+          light: "#F3F3F3",
         },
       },
       fontFamily: {
-        serif: ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
+        display: ["var(--font-sans)", "Inter", "sans-serif"],
       },
       letterSpacing: {
-        tighter: "-0.04em",
-        tight: "-0.02em",
+        tighter: "-0.045em",
+        tight: "-0.033em",
+        normal: "0em",
         wide: "0.04em",
         wider: "0.08em",
         widest: "0.15em",
-        editorial: "0.2em",
+        mono: "0.06em",
       },
-      lineHeight: {
-        editorial: "1.12",
+      borderRadius: {
+        "4xl": "2rem",
+        "5xl": "2.5rem",
+        "pill": "2.75rem", // 44px
       },
       boxShadow: {
-        subtle: "0 1px 3px 0 rgba(17, 17, 17, 0.04)",
-        card: "0 10px 30px -10px rgba(17, 17, 17, 0.06)",
-        hover: "0 14px 34px -8px rgba(224, 99, 56, 0.12)",
+        stodio: "0 20px 40px -15px rgba(0, 0, 0, 0.7)",
+        glow: "0 0 30px -5px rgba(222, 50, 45, 0.25)",
+        card: "0 10px 30px -10px rgba(0, 0, 0, 0.5)",
+      },
+      animation: {
+        marquee: "marquee 35s linear infinite",
+        "marquee-fast": "marquee 20s linear infinite",
+        spinSlow: "spin 12s linear infinite",
+        pulseSubtle: "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+      },
+      keyframes: {
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
       },
     },
   },
