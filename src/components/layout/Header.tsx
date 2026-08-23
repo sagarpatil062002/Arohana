@@ -32,8 +32,8 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'py-3.5 bg-stodio-bg/85 backdrop-blur-xl border-b border-stodio-border shadow-card'
-            : 'py-5 md:py-7 bg-transparent'
+            ? 'py-3.5 bg-stodio-bg/90 backdrop-blur-xl border-b border-stodio-border shadow-card'
+            : 'py-5 md:py-6 bg-stodio-bg/50 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -53,7 +53,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1 border border-stodio-border/80 bg-stodio-card/80 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
+          <nav className="hidden lg:flex items-center space-x-1 border border-stodio-border bg-stodio-card/90 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
             {MAIN_NAVIGATION.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -66,10 +66,7 @@ export function Header() {
                       : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/50'
                   }`}
                 >
-                  <span className="btn-stodio-text-slide">
-                    <span>{item.label}</span>
-                    <span aria-hidden="true">{item.label}</span>
-                  </span>
+                  <span>{item.label}</span>
 
                   {item.number && (
                     <span className="text-[10px] font-mono text-stodio-red font-semibold">

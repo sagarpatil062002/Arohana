@@ -8,7 +8,7 @@ import { SectorBand } from '@/components/ui/SectorBand';
 import { LogoStrip } from '@/components/ui/LogoStrip';
 import { TagPill } from '@/components/ui/TagPill';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
-import { HeroVideoPlayer } from '@/components/home/HeroVideoPlayer';
+import { HeroSection } from '@/components/home/HeroSection';
 import { CASE_STUDIES } from '@/data/case-studies';
 import { SERVICE_PILLARS } from '@/data/services';
 import { TOURIN_PHILOSOPHY } from '@/data/tourin';
@@ -22,75 +22,11 @@ export const metadata = {
 export default function HomePage() {
   return (
     <div className="space-y-0 text-stodio-white">
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex flex-col justify-center pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden">
-        {/* Subtle Ambient Red Glow */}
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-10 right-0 w-[30rem] h-[30rem] bg-stodio-surface/40 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
-          <div className="max-w-4xl space-y-6">
-            {/* Stodio Tag Badges */}
-            <div className="flex flex-wrap items-center gap-3">
-              <TagPill variant="red">Next-Gen Creative Consultancy</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase">
-                + est. YR2020
-              </span>
-              <span className="text-xs font-mono text-stodio-subtle hidden sm:inline">
-                /
-              </span>
-              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
-                + system: ĀROHANA
-              </span>
-            </div>
-
-            {/* Master H1 Headline */}
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05] text-balance">
-              We build brands, businesses & experiences.
-            </h1>
-
-            {/* Supporting Copy */}
-            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
-              Ārohana brings together business thinking, creative communication, and disciplined execution — from digital brand growth and content systems to hospitality consulting and complex on-ground projects.
-            </p>
-
-            {/* Stodio Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <Button href="/contact" variant="red" size="lg" icon="arrow">
-                Start a Conversation
-              </Button>
-              <Button href="/work" variant="dark" size="lg" icon="upRight">
-                View Selected Work
-              </Button>
-            </div>
-          </div>
-
-          {/* Stodio Hero Tag Status Row */}
-          <div className="mt-14 pt-6 border-t border-stodio-dashed border-stodio-border flex flex-wrap items-center justify-between gap-6 text-xs font-mono text-stodio-subtle uppercase">
-            <div className="flex items-center gap-2">
-              <span className="text-stodio-red font-bold">+</span>
-              <span>Define · Design · Deploy</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-stodio-red font-bold">+</span>
-              <span>Hospitality · Industry · Defence · Travel</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-stodio-red font-bold">+</span>
-              <span>Goa · Kolhapur · Delhi · Ladakh</span>
-            </div>
-          </div>
-
-          {/* Hero Media Showcase: Interactive Montage Video */}
-          <div className="mt-12 md:mt-16">
-            <HeroVideoPlayer
-              poster="/images/home/hero-poster.jpg"
-              videoSrc="/videos/hero-montage.mp4"
-              caption="Documentary filmmaking in Ladakh · Industrial casting facilities · Pan-Asian dining operations · Regimental publications · Experiential tourism."
-            />
-          </div>
-        </div>
-      </section>
+      {/* 1. MERGED HERO & VIDEO SECTION */}
+      <HeroSection
+        poster="/images/home/hero-poster.jpg"
+        videoSrc="/videos/hero-montage.mp4"
+      />
 
       {/* 2. SECTION: A POINT OF VIEW */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">

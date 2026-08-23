@@ -1,100 +1,15 @@
 {
   "pages": {
-    "/_not-found/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/app/_not-found/page-ada405ccd5b1a6bb.js"
+    "/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/page.js"
     ],
     "/layout": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/css/3a80bcc9d5d15ed9.css",
-      "static/css/a04396aba19fbd80.css",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/app/layout-b2629c301a5e25a0.js"
-    ],
-    "/army-projects/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/army-projects/page-c8661058b3f6fd0b.js"
-    ],
-    "/services/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/services/page-d87a715d4a3663e7.js"
-    ],
-    "/work/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/work/page-7311d243cb81c750.js"
-    ],
-    "/about/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/about/page-9b0a138a415c4010.js"
-    ],
-    "/contact/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/app/contact/page-bb875d59295de231.js"
-    ],
-    "/indian-army-projects/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/indian-army-projects/page-a39abe3c16d25a81.js"
-    ],
-    "/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/page-dd9b01060aae22bc.js"
-    ],
-    "/tourin/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/tourin/page-eb5fe7f26c29cf52.js"
-    ],
-    "/work/[slug]/page": [
-      "static/chunks/webpack-1cca7befef04c10a.js",
-      "static/chunks/fd9d1056-c96c49782430d626.js",
-      "static/chunks/117-ee3cf2893d2ceff7.js",
-      "static/chunks/main-app-1764aa70f73727bb.js",
-      "static/chunks/758-ad167141def2ea21.js",
-      "static/chunks/878-2aba3107b5e3df59.js",
-      "static/chunks/app/work/[slug]/page-65edcef82a1aa11b.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/css/app/layout.css",
+      "static/chunks/app/layout.js"
     ]
   }
 }

@@ -49,40 +49,9 @@
 
   /* Glass backdrop */
   .bg-stodio-glass {
-    background: rgba(10, 10, 10, 0.75);
+    background: rgba(10, 10, 10, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-  }
-
-  /* Stodio Button Sliding Micro-interaction */
-  .btn-stodio-text-slide {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .btn-stodio-text-slide span {
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    display: inline-block;
-  }
-
-  .btn-stodio-text-slide span:last-child {
-    position: absolute;
-    top: 100%;
-    left: 0;
-  }
-
-  .group:hover .btn-stodio-text-slide span:first-child,
-  button:hover .btn-stodio-text-slide span:first-child,
-  a:hover .btn-stodio-text-slide span:first-child {
-    transform: translateY(-100%);
-  }
-
-  .group:hover .btn-stodio-text-slide span:last-child,
-  button:hover .btn-stodio-text-slide span:last-child,
-  a:hover .btn-stodio-text-slide span:last-child {
-    transform: translateY(-100%);
   }
 }
 

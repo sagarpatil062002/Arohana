@@ -31,13 +31,12 @@ export function Button({
   external = false,
   avatarImg,
 }: ButtonProps) {
-  // Stodio Pill Variant Styles
   const variantStyles = {
-    red: 'bg-stodio-red text-stodio-white hover:bg-stodio-redHover shadow-glow',
-    white: 'bg-stodio-white text-stodio-bg hover:bg-stodio-light',
-    dark: 'bg-stodio-card border border-stodio-border text-stodio-white hover:border-stodio-red hover:bg-stodio-surface',
-    ghost: 'bg-transparent border border-stodio-border text-stodio-white hover:bg-stodio-card hover:border-stodio-red',
-    nav: 'bg-stodio-card border border-stodio-border text-stodio-white hover:border-stodio-red hover:bg-stodio-surface',
+    red: 'bg-stodio-red text-white hover:bg-stodio-redHover shadow-glow border border-stodio-red/30',
+    white: 'bg-white text-stodio-bg hover:bg-white/90 border border-white/20 font-semibold',
+    dark: 'bg-stodio-card border border-stodio-border text-white hover:border-stodio-red hover:bg-stodio-surface',
+    ghost: 'bg-transparent border border-stodio-border text-white hover:bg-stodio-card hover:border-stodio-red',
+    nav: 'bg-stodio-card border border-stodio-border text-white hover:border-stodio-red hover:bg-stodio-surface',
   };
 
   const sizeStyles = {
@@ -58,10 +57,8 @@ export function Button({
         <span className="w-2 h-2 rounded-full bg-stodio-red animate-pulse flex-shrink-0" />
       )}
 
-      {/* Stodio Sliding Dual-Text Container */}
-      <span className="btn-stodio-text-slide font-medium tracking-tight">
-        <span>{children}</span>
-        <span aria-hidden="true">{children}</span>
+      <span className="font-medium tracking-tight whitespace-nowrap">
+        {children}
       </span>
 
       {icon === 'arrow' && (
@@ -73,7 +70,7 @@ export function Button({
     </span>
   );
 
-  const baseClasses = `group relative inline-flex items-center justify-center rounded-pill hover:rounded-2xl transition-all duration-300 font-sans cursor-pointer select-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const baseClasses = `group relative inline-flex items-center justify-center rounded-full hover:rounded-2xl transition-all duration-300 font-sans cursor-pointer select-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   if (href) {
     if (external) {
