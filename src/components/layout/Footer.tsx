@@ -203,6 +203,14 @@ export function Footer() {
             <Link href="/tourin" className="hover:text-stodio-white transition-colors">
               Tourin
             </Link>
+            <span>/</span>
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('arohana:open_admin'))}
+              className="text-stodio-red hover:underline transition-colors flex items-center gap-1 font-mono cursor-pointer"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Admin / CRM</span>
+            </button>
           </div>
         </div>
       </div>

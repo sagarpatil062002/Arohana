@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,15 +7,14 @@ import { ArrowUpRight, ArrowRight, Shield, Award, BookOpen, Video, Users, CheckC
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ARMY_PROJECTS, ARMY_PROJECTS_INTRO } from '@/data/army-projects';
-import { SITE_METADATA } from '@/data/navigation';
-
-export const metadata = {
-  title: SITE_METADATA.seo.army.title,
-  description: SITE_METADATA.seo.army.description,
-};
+import { useCmsStore } from '@/lib/cmsStore';
+import { SEED_ARMY_PROJECTS } from '@/data/seed-cms';
 
 export default function IndianArmyProjectsPage() {
+  const { armyProjects } = useCmsStore();
+
+  const list = Array.isArray(armyProjects) && armyProjects.length > 0 ? armyProjects : SEED_ARMY_PROJECTS;
+
   return (
     <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
@@ -28,11 +29,11 @@ export default function IndianArmyProjectsPage() {
             </div>
 
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
-              {ARMY_PROJECTS_INTRO.headline}
+              Selected Indian Army Projects
             </h1>
 
             <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
-              {ARMY_PROJECTS_INTRO.editorialLead}
+              From high-altitude corps headquarters and historical regimental commemorations to sensitive border community outreach and ceremonial documentation, Ārohana has delivered specialised communication, publication design, and documentary production tailored to rigorous operational environments.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -59,7 +60,7 @@ export default function IndianArmyProjectsPage() {
               Communication with precision, dignity & operational respect.
             </h2>
             <p className="text-base text-stodio-muted leading-relaxed max-w-4xl">
-              {ARMY_PROJECTS_INTRO.consolidatedCapability}
+              Across these diverse engagements, Ārohana has contributed across strategic communication, publication design, coffee-table book curation, documentary and video production, scripting, voice-over direction, sound engineering, editing, and disciplined on-ground execution.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-stodio-border">
               <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
@@ -94,9 +95,9 @@ export default function IndianArmyProjectsPage() {
           />
 
           <div className="space-y-12">
-            {ARMY_PROJECTS.map((project, index) => (
+            {list.map((project, index) => (
               <div
-                key={project.id}
+                key={project.id || index}
                 className="p-8 md:p-12 rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-300 shadow-card space-y-8"
               >
                 {/* Project Header */}
@@ -118,7 +119,7 @@ export default function IndianArmyProjectsPage() {
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, idx) => (
+                    {(project.tags || []).map((tag, idx) => (
                       <span
                         key={idx}
                         className="text-[10px] font-mono text-stodio-subtle uppercase px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border"
@@ -129,53 +130,44 @@ export default function IndianArmyProjectsPage() {
                   </div>
                 </div>
 
-                {/* Project Description */}
+                {/* Project Narrative */}
                 <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed max-w-4xl">
-                  {project.description}
+                  {project.narrative}
                 </p>
 
-                {/* Project Media Grid (if images exist) */}
-                {project.images && project.images.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-                    {project.images.map((img, iIdx) => (
-                      <div
-                        key={iIdx}
-                        className="group rounded-2xl overflow-hidden border border-stodio-border bg-stodio-surface space-y-3"
-                      >
-                        <div className="relative aspect-[16/10] w-full overflow-hidden">
-                          <Image
-                            src={img.image}
-                            alt={img.caption}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                          />
+                {/* Confidential Project Notice (When isTextOnly is TRUE) */}
+                {project.isTextOnly ? (
+                  <div className="p-5 rounded-2xl bg-stodio-surface border border-stodio-dashed border-stodio-border text-xs font-mono text-amber-400 flex items-center gap-3">
+                    <Shield className="w-5 h-5 text-amber-400 flex-shrink-0" />
+                    <span>Confidential Engagement — Visual documentation protected under operational privacy guidelines.</span>
+                  </div>
+                ) : (
+                  /* Project Media Grid (When isTextOnly is FALSE) */
+                  project.gallery && project.gallery.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                      {project.gallery.map((img, iIdx) => (
+                        <div
+                          key={iIdx}
+                          className="group rounded-2xl overflow-hidden border border-stodio-border bg-stodio-surface space-y-3"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden">
+                            <Image
+                              src={img.image || '/images/army/western-command-1.jpg'}
+                              alt={img.alt || img.caption || project.title}
+                              fill
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              sizes="(max-width: 768px) 100vw, 50vw"
+                            />
+                          </div>
+                          <div className="p-4 pt-0">
+                            <p className="text-xs text-stodio-muted">
+                              {img.caption}
+                            </p>
+                          </div>
                         </div>
-                        <div className="p-4 pt-0">
-                          <p className="text-xs text-stodio-muted">
-                            {img.caption}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Confidential Project Notice */}
-                {project.confidentialNotice && (
-                  <div className="p-5 rounded-2xl bg-stodio-surface border border-stodio-dashed border-stodio-border text-xs font-mono text-stodio-subtle flex items-center gap-3">
-                    <Shield className="w-5 h-5 text-stodio-red flex-shrink-0" />
-                    <span>{project.confidentialNotice}</span>
-                  </div>
-                )}
-
-                {/* Case Study Link if available */}
-                {project.linkToCaseStudy && (
-                  <div className="pt-2">
-                    <Button href={project.linkToCaseStudy} variant="red" size="sm" icon="arrow">
-                      Read In-Depth Case Study
-                    </Button>
-                  </div>
+                      ))}
+                    </div>
+                  )
                 )}
               </div>
             ))}
@@ -188,7 +180,7 @@ export default function IndianArmyProjectsPage() {
         <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
           <TagPill variant="red">Rigorous Standards</TagPill>
           <blockquote className="text-2xl sm:text-4xl font-normal tracking-tight text-stodio-white leading-snug">
-            “{ARMY_PROJECTS_INTRO.closingQuote}”
+            “Different environments. Different audiences. Different briefs. The work changes with the context. The standard of thinking and execution does not.”
           </blockquote>
           <p className="text-base text-stodio-muted">
             Ārohana brings the same discipline, confidentiality, and high-standard craft to all institutional engagements.

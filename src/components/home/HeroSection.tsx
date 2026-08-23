@@ -3,6 +3,8 @@
 import React from 'react';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
+import { useCmsStore } from '@/lib/cmsStore';
+import { SEED_HOME_PAGE } from '@/data/seed-cms';
 
 interface HeroSectionProps {
   poster?: string;
@@ -10,16 +12,23 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({
-  poster = '/images/home/hero-poster.jpg',
-  videoSrc = '/videos/hero-montage.mp4',
-}: HeroSectionProps) {
+  poster,
+  videoSrc,
+}: HeroSectionProps = {}) {
+  const { home } = useCmsStore();
+
+  const currentHome = home || SEED_HOME_PAGE;
+  const activeVideoSrc = videoSrc || currentHome.heroVideoUrl || '/videos/hero-montage.mp4';
+  const activePoster = poster || currentHome.heroFallbackImage || '/images/home/hero-poster.jpg';
+
   return (
     <section className="relative w-full min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
       {/* 1. Full-Screen Edge-to-Edge Background Video Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
-          src={videoSrc}
-          poster={poster}
+          key={activeVideoSrc}
+          src={activeVideoSrc}
+          poster={activePoster}
           autoPlay
           loop
           muted
@@ -28,18 +37,18 @@ export function HeroSection({
           style={{ filter: 'brightness(0.95) contrast(1.05)' }}
         />
 
-        {/* Light Overlay Tint (rgba(0, 0, 0, 0.18)) for Vivid Video Visibility */}
+        {/* Light Overlay Tint for Video Visibility */}
         <div className="absolute inset-0 bg-black/[0.18]" />
 
-        {/* Gentle Bottom Fade for Smooth Transition into the Next Section */}
+        {/* Gentle Bottom Fade */}
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-stodio-bg via-stodio-bg/40 to-transparent pointer-events-none" />
       </div>
 
-      {/* 2. Foreground Content Layer (Text, Badges, CTAs) */}
+      {/* 2. Foreground Content Layer */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex-1 flex flex-col justify-between py-12 md:py-16 lg:py-20">
-        {/* Top Row: System Tag Badges */}
+        {/* Top Row */}
         <div className="flex flex-wrap items-center gap-3">
-          <TagPill variant="red">Next-Gen Creative Consultancy</TagPill>
+          <TagPill variant="red">{currentHome.heroTagline || 'Next-Gen Creative Consultancy'}</TagPill>
           <span className="text-xs font-mono text-stodio-white/90 uppercase px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 shadow-sm">
             + est. YR2020
           </span>
@@ -48,7 +57,7 @@ export function HeroSection({
           </span>
         </div>
 
-        {/* Main Center Content: Headline & Supporting Copy */}
+        {/* Center Content */}
         <div className="max-w-4xl space-y-6 my-auto py-8 sm:py-12 md:py-16">
           <h1
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.05] text-balance"
@@ -56,7 +65,7 @@ export function HeroSection({
               textShadow: '0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.85)',
             }}
           >
-            We build brands, businesses & experiences.
+            {currentHome.heroHeadline || SEED_HOME_PAGE.heroHeadline}
           </h1>
 
           <p
@@ -65,20 +74,30 @@ export function HeroSection({
               textShadow: '0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.85)',
             }}
           >
-            Ārohana brings together business thinking, creative communication, and disciplined execution — from digital brand growth and content systems to hospitality consulting and complex on-ground projects.
+            {currentHome.heroDescription || SEED_HOME_PAGE.heroDescription}
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start a Conversation
+            <Button
+              href={currentHome.heroPrimaryCtaLink || '/contact'}
+              variant="red"
+              size="lg"
+              icon="arrow"
+            >
+              {currentHome.heroPrimaryCtaText || 'Start a Conversation'}
             </Button>
-            <Button href="/work" variant="white" size="lg" icon="upRight">
-              View Selected Work
+            <Button
+              href={currentHome.heroSecondaryCtaLink || '/work'}
+              variant="white"
+              size="lg"
+              icon="upRight"
+            >
+              {currentHome.heroSecondaryCtaText || 'View Selected Work'}
             </Button>
           </div>
         </div>
 
-        {/* Bottom Row: Status Tags & Footage Context */}
+        {/* Bottom Row */}
         <div className="pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-stodio-white/90 uppercase">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <div className="flex items-center gap-2">
@@ -91,12 +110,6 @@ export function HeroSection({
               <span className="text-stodio-red font-bold">+</span>
               <span style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
                 Hospitality · Industry · Defence · Travel
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-stodio-red font-bold">+</span>
-              <span style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
-                Goa · Kolhapur · Delhi · Ladakh
               </span>
             </div>
           </div>

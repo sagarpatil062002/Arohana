@@ -7,18 +7,19 @@ import { ArrowRight, ArrowUpRight, Check, X, ChevronDown, Sparkles } from 'lucid
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { SERVICE_PILLARS, CAPABILITIES_VS_RETAINER, ENGAGEMENT_MODELS } from '@/data/services';
-import { SITE_METADATA } from '@/data/navigation';
+import { SERVICE_PILLARS, CAPABILITIES_VS_RETAINER } from '@/data/services';
+import { useCmsStore } from '@/lib/cmsStore';
+import { SEED_SERVICES_PAGE } from '@/data/seed-cms';
 
 export default function ServicesPage() {
+  const { services } = useCmsStore();
   const [activeService, setActiveService] = useState<string>('01');
   const [filterCategory, setFilterCategory] = useState<string>('all');
 
-  const filteredRetainerRows = filterCategory === 'all'
-    ? CAPABILITIES_VS_RETAINER
-    : CAPABILITIES_VS_RETAINER.filter((row) => row.category === filterCategory);
-
-  const categories = ['all', 'Digital Brand Growth', 'Hospitality Consulting', 'Content Production', 'Strategy & Advisory', 'Design & Communication', 'On-ground Execution'];
+  const currentServices = services || SEED_SERVICES_PAGE;
+  const engagementModels = Array.isArray(currentServices?.engagementModels)
+    ? currentServices.engagementModels
+    : SEED_SERVICES_PAGE.engagementModels;
 
   return (
     <div className="space-y-0 text-stodio-white">
@@ -34,7 +35,7 @@ export default function ServicesPage() {
             </div>
 
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
-              {SITE_METADATA.seo.services.h1}
+              Commercial Capabilities & Engagement Models
             </h1>
 
             <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
@@ -53,7 +54,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 2. THE 6 COMMERCIAL SERVICE PILLARS (STODIO INTERACTIVE ACCORDION & CARDS) */}
+      {/* 2. THE 6 COMMERCIAL SERVICE PILLARS */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
@@ -66,6 +67,17 @@ export default function ServicesPage() {
           <div className="space-y-6">
             {SERVICE_PILLARS.map((pillar) => {
               const isOpen = activeService === pillar.number;
+
+              // Override capabilities with dynamic CMS items if pillar 01, 02, or 03
+              let dynamicCapabilities = pillar.capabilities;
+              if (pillar.number === '01' && currentServices?.digitalBrandGrowthItems?.length > 0) {
+                dynamicCapabilities = currentServices.digitalBrandGrowthItems;
+              } else if (pillar.number === '02' && currentServices?.hospitalityConsultingItems?.length > 0) {
+                dynamicCapabilities = currentServices.hospitalityConsultingItems;
+              } else if (pillar.number === '03' && currentServices?.contentProductionItems?.length > 0) {
+                dynamicCapabilities = currentServices.contentProductionItems;
+              }
+
               return (
                 <div
                   key={pillar.number}
@@ -99,83 +111,38 @@ export default function ServicesPage() {
                       <span className="text-xs font-mono text-stodio-subtle uppercase hidden sm:inline">
                         {isOpen ? 'Collapse Details' : 'Expand Scope'}
                       </span>
-                      <div
-                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 ${
-                          isOpen
-                            ? 'bg-stodio-red text-white rotate-180'
-                            : 'bg-stodio-surface border border-stodio-border text-stodio-muted'
-                        }`}
-                      >
-                        <ChevronDown className="w-5 h-5" />
+                      <div className={`w-8 h-8 rounded-full border border-stodio-border flex items-center justify-center transition-transform duration-300 ${isOpen ? 'rotate-180 bg-stodio-red text-white' : 'text-stodio-muted'}`}>
+                        <ChevronDown className="w-4 h-4" />
                       </div>
                     </div>
                   </button>
 
-                  {/* Expanded Content Drawer */}
+                  {/* Expanded Body */}
                   {isOpen && (
-                    <div className="px-6 md:px-10 pb-10 pt-2 border-t border-stodio-border/50 animate-fadeIn">
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-6">
-                        {/* Description & Capabilities */}
-                        <div className="lg:col-span-7 space-y-6">
-                          <p className="text-base text-stodio-muted leading-relaxed">
-                            {pillar.description}
-                          </p>
-
-                          <div className="space-y-3">
-                            <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold">
-                              Comprehensive Capabilities List
-                            </span>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                              {pillar.capabilities.map((cap, idx) => (
-                                <div
-                                  key={idx}
-                                  className="p-3 rounded-2xl bg-stodio-surface border border-stodio-border flex items-start gap-2.5"
-                                >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-stodio-red mt-1.5 flex-shrink-0" />
-                                  <span className="text-xs text-stodio-white font-medium">
-                                    {cap}
-                                  </span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-
-                          {pillar.capabilityNotice && (
-                            <div className="p-4 rounded-2xl bg-stodio-surface/50 border border-stodio-dashed border-stodio-border text-xs text-stodio-muted leading-relaxed">
-                              {pillar.capabilityNotice}
-                            </div>
-                          )}
+                    <div className="px-6 pb-8 md:px-10 md:pb-10 pt-2 border-t border-stodio-border/60 grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fadeIn">
+                      <div className="lg:col-span-6 space-y-4">
+                        <p className="text-sm md:text-base text-stodio-muted leading-relaxed">
+                          {pillar.description}
+                        </p>
+                        <div className="pt-2">
+                          <Button href="/contact" variant="red" size="sm" icon="arrow">
+                            Commission This Pillar
+                          </Button>
                         </div>
+                      </div>
 
-                        {/* Visual & Verified Proof References */}
-                        <div className="lg:col-span-5 space-y-6">
-                          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-stodio-border bg-stodio-surface">
-                            <Image
-                              src={pillar.image}
-                              alt={pillar.title}
-                              fill
-                              className="object-cover"
-                              sizes="(max-width: 1024px) 100vw, 40vw"
-                            />
-                          </div>
-
-                          <div className="p-5 rounded-2xl bg-stodio-surface border border-stodio-border space-y-3">
-                            <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold">
-                              Verified Proof References
-                            </span>
-                            <ul className="space-y-2">
-                              {pillar.proofReferences.map((ref, idx) => (
-                                <li
-                                  key={idx}
-                                  className="text-xs text-stodio-muted flex items-center justify-between"
-                                >
-                                  <span>{ref}</span>
-                                  <ArrowUpRight className="w-3.5 h-3.5 text-stodio-subtle flex-shrink-0" />
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
+                      <div className="lg:col-span-6 space-y-3">
+                        <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+                          Detailed Capability Inclusions
+                        </span>
+                        <ul className="space-y-2">
+                          {(dynamicCapabilities || []).map((cap, idx) => (
+                            <li key={idx} className="text-xs sm:text-sm text-stodio-white flex items-start gap-2.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-stodio-red mt-2 flex-shrink-0" />
+                              <span>{cap}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   )}
@@ -186,119 +153,43 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 3. CAPABILITIES VS RETAINER COMPARISON TABLE */}
-      <section id="retainer-matrix" className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SectionHeading
-            number="02"
-            tag="Clarity & Scoping"
-            title="Capabilities vs. Retainer Scope"
-            subtitle="Transparent distinction between ongoing monthly retainer inclusions and specialized milestone-based engagements."
-          />
-
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setFilterCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all ${
-                  filterCategory === cat
-                    ? 'bg-stodio-red text-white'
-                    : 'bg-stodio-card border border-stodio-border text-stodio-muted hover:text-white'
-                }`}
-              >
-                {cat === 'all' ? 'All Capabilities' : cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Stodio Dark Table Matrix */}
-          <div className="rounded-3xl border border-stodio-border bg-stodio-card overflow-hidden shadow-2xl">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-stodio-border bg-stodio-surface text-xs font-mono uppercase text-stodio-muted">
-                    <th className="p-5 md:p-6">Capability / Workstream</th>
-                    <th className="p-5 md:p-6">Category</th>
-                    <th className="p-5 md:p-6 text-center">In Monthly Retainer</th>
-                    <th className="p-5 md:p-6">Scoping & Delivery Notes</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stodio-border text-xs sm:text-sm">
-                  {filteredRetainerRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-stodio-cardHover transition-colors">
-                      <td className="p-5 md:p-6 font-medium text-stodio-white">
-                        {row.capability}
-                      </td>
-                      <td className="p-5 md:p-6">
-                        <span className="text-[10px] font-mono text-stodio-muted uppercase px-2.5 py-1 rounded-full border border-stodio-border bg-stodio-surface">
-                          {row.category}
-                        </span>
-                      </td>
-                      <td className="p-5 md:p-6 text-center">
-                        {row.inRetainer ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-medium">
-                            <Check className="w-3.5 h-3.5" /> Included
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stodio-surface text-stodio-muted border border-stodio-border text-xs font-mono">
-                            Scoped Project
-                          </span>
-                        )}
-                      </td>
-                      <td className="p-5 md:p-6 text-stodio-muted">
-                        {row.notes}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. ENGAGEMENT MODELS */}
+      {/* 3. ENGAGEMENT MODELS (Dynamic from CMS services.engagementModels) */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
-            number="03"
-            tag="Collaboration Structures"
-            title="Four ways we engage with clients."
-            subtitle="Flexible models tailored to ongoing growth, operational interventions, and defined milestone deliveries."
+            number="02"
+            tag="How We Partner"
+            title="Engagement Models"
+            subtitle="Structure our collaboration around your operational stage and commercial timeline."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ENGAGEMENT_MODELS.map((model, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {engagementModels.map((model, idx) => (
               <div
                 key={idx}
                 className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-300 flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
                   <span className="text-xs font-mono text-stodio-red font-semibold">
-                    0{idx + 1}
+                    Model 0{idx + 1}
                   </span>
-                  <h3 className="text-xl font-medium text-stodio-white tracking-tight">
-                    {model.name}
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white">
+                    {model.modelName}
                   </h3>
-                  <div className="p-3 rounded-2xl bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-muted">
-                    <span className="text-stodio-red font-bold">Best For: </span>
-                    {model.bestFor}
-                  </div>
-                  <p className="text-xs text-stodio-muted leading-relaxed">
-                    {model.description}
+                  <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                    {model.bestForDescription}
                   </p>
+                  {model.scopeSummary && (
+                    <span className="text-[10px] font-mono text-stodio-subtle uppercase block pt-2">
+                      {model.scopeSummary}
+                    </span>
+                  )}
                 </div>
 
                 <div className="pt-4 border-t border-stodio-border">
-                  <Link
-                    href="/contact"
-                    className="text-xs font-mono text-stodio-white hover:text-stodio-red flex items-center justify-between group"
-                  >
-                    <span>Discuss Engagement</span>
-                    <ArrowUpRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red transition-colors" />
-                  </Link>
+                  <Button href="/contact" variant="dark" size="sm" icon="upRight">
+                    Discuss Model Fit
+                  </Button>
                 </div>
               </div>
             ))}
@@ -306,22 +197,22 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 5. CLOSING CTA */}
+      {/* 4. CLOSING CTA */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center">
         <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
-          <TagPill variant="red">Tailored Solutions</TagPill>
+          <TagPill variant="red">Get in Touch</TagPill>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-tight">
-            Ready to structure your brand or consulting requirement?
+            Have a project or retainer requirement?
           </h2>
           <p className="text-base sm:text-lg text-stodio-muted">
-            Let’s start with a diagnostic conversation to determine the right scope, team structure, and timeline.
+            Let’s review what you’re trying to build and determine the best commercial fit.
           </p>
           <div className="pt-4 flex items-center justify-center gap-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">
               Start a Conversation
             </Button>
             <Button href="/work" variant="dark" size="lg" icon="upRight">
-              See Case Studies
+              View Verified Work
             </Button>
           </div>
         </div>

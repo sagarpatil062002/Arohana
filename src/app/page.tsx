@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,49 +11,71 @@ import { LogoStrip } from '@/components/ui/LogoStrip';
 import { TagPill } from '@/components/ui/TagPill';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { HeroSection } from '@/components/home/HeroSection';
-import { CASE_STUDIES } from '@/data/case-studies';
 import { SERVICE_PILLARS } from '@/data/services';
 import { TOURIN_PHILOSOPHY } from '@/data/tourin';
-import { SITE_METADATA } from '@/data/navigation';
-
-export const metadata = {
-  title: SITE_METADATA.seo.home.title,
-  description: SITE_METADATA.seo.home.description,
-};
+import { useCmsStore } from '@/lib/cmsStore';
 
 export default function HomePage() {
+  const { home, caseStudies } = useCmsStore();
+
+  const caseStudiesList = Array.isArray(caseStudies) ? caseStudies : [];
+  const featuredSlugs = Array.isArray(home?.featuredCaseStudySlugs) ? home.featuredCaseStudySlugs : [];
+
+  // Get featured case studies based on selection order
+  const featuredStudies = featuredSlugs
+    .map((slug) => caseStudiesList.find((c) => c.slug === slug))
+    .filter(Boolean) as typeof caseStudiesList;
+
+  const displayStudies = featuredStudies.length > 0 ? featuredStudies : caseStudiesList.slice(0, 6);
+
+  const pov = home?.povSection || {
+    tag: 'Our Point of View',
+    headline: 'Most agencies build what looks good in a pitch deck. We build what works in the commercial reality of your business.',
+    bodyNarrative1: 'Founded by Madhura Hawal, Ārohana grew out of hotel operations, restaurant turnarounds, multi-city production and strategic execution for institutional defence bodies.',
+    bodyNarrative2: 'We don’t separate strategy from craft. The same team that shapes your market positioning directs your video production, designs your publications, and oversees your rollout.',
+    portraitImage: '/images/home/madhura-editorial.jpg',
+    portraitAlt: 'Madhura Hawal directing on-ground in the field',
+    portraitCaption: 'Directing on-ground production · Ladakh & Northern Sector',
+    founderBadge: 'Madhura Hawal · Founder',
+  };
+
+  const contact = home?.contactDetails || {
+    email: 'founder@byarohana.com',
+    phone: '+918380092241',
+    displayPhone: '+91 8380092241',
+    address: 'Goa & New Delhi, India',
+    officeHours: 'Mon - Fri: 09:00 - 18:00 IST',
+  };
+
+  const armyTeaser1 = home?.armyTeaserImages?.[0] || '/images/army/western-command-1.jpg';
+  const armyTeaser2 = home?.armyTeaserImages?.[1] || '/images/army/rezang-la-1.jpg';
+  const tourinTeaser = home?.tourinTeaserImages?.[0] || '/images/tourin/tourin-1.jpg';
+
   return (
     <div className="space-y-0 text-stodio-white">
-      {/* 1. MERGED HERO & VIDEO SECTION */}
-      <HeroSection
-        poster="/images/home/hero-poster.jpg"
-        videoSrc="/videos/hero-montage.mp4"
-      />
+      {/* 1. HERO SECTION (Dynamic Live CMS) */}
+      <HeroSection />
 
-      {/* 2. SECTION: A POINT OF VIEW */}
+      {/* 2. SECTION: A POINT OF VIEW (Dynamic Live CMS) */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column: Stodio Point of View */}
+            {/* Left Column */}
             <div className="lg:col-span-7 space-y-8">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">
                   [ 01 ]
                 </span>
-                <TagPill>Our Point of View</TagPill>
+                <TagPill>{pov.tag || 'Our Point of View'}</TagPill>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-stodio-white leading-tight">
-                “Some businesses need better marketing. Others need a better way of thinking about the business itself.”
+                {pov.headline}
               </h2>
 
               <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed">
-                <p>
-                  Most creative agencies start and end with campaigns, posts, and aesthetic treatments. But when a restaurant is bleeding margins, an industrial group has confusing vertical messaging, or a high-altitude initiative requires sensitive local adoption, marketing templates fall apart.
-                </p>
-                <p>
-                  Ārohana works at the intersection where commercial reality and creative execution meet. We combine business-side hospitality experience, sector-specific insight, and disciplined on-ground production to solve root challenges — making businesses clearer, more credible, and commercially resilient.
-                </p>
+                <p>{pov.bodyNarrative1}</p>
+                <p>{pov.bodyNarrative2}</p>
               </div>
 
               <div className="pt-4">
@@ -61,21 +85,21 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Founder Editorial Portrait Card */}
+            {/* Right Column */}
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
                 <Image
-                  src="/images/home/madhura-editorial.jpg"
-                  alt="Madhura Hawal directing on-ground in the field"
+                  src={pov.portraitImage || '/images/home/madhura-editorial.jpg'}
+                  alt={pov.portraitAlt || 'Madhura Hawal directing on-ground in the field'}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-transparent to-transparent opacity-90" />
                 <div className="absolute bottom-6 left-6 right-6 space-y-1">
-                  <TagPill variant="red">Madhura Hawal · Founder</TagPill>
+                  <TagPill variant="red">{pov.founderBadge || 'Madhura Hawal · Founder'}</TagPill>
                   <p className="text-xs text-stodio-white font-normal pt-2">
-                    On-ground direction and operational execution across remote Himalayan and commercial environments.
+                    {pov.portraitCaption}
                   </p>
                 </div>
               </div>
@@ -106,7 +130,6 @@ export default function HomePage() {
                 key={pillar.number}
                 className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-card"
               >
-                {/* Visual Thumbnail */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
                   <Image
                     src={pillar.image}
@@ -123,7 +146,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Content Details */}
                 <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                   <div className="space-y-3">
                     <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors">
@@ -134,7 +156,6 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  {/* Capabilities List */}
                   <div className="space-y-2 pt-4 border-t border-stodio-border">
                     <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
                       Key Inclusions
@@ -164,14 +185,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. SECTION: SELECTED WORK (6 PRIMARY CASE STUDIES) */}
+      {/* 4. SECTION: SELECTED WORK (Dynamic from CMS Case Studies) */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="03"
             tag="Selected Proof"
             title="The work is the proof."
-            subtitle="Six primary case studies demonstrating how we solve root business, communication, and operational challenges across sectors."
+            subtitle="Primary case studies demonstrating how we solve root business, communication, and operational challenges across sectors."
             align="split"
             rightElement={
               <Button href="/work" variant="red" size="md" icon="arrow">
@@ -181,8 +202,12 @@ export default function HomePage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CASE_STUDIES.slice(0, 6).map((study, index) => (
-              <CaseStudyCard key={study.slug} study={study} index={index} />
+            {displayStudies.map((study, index) => (
+              <CaseStudyCard
+                key={study.slug}
+                study={study}
+                index={index}
+              />
             ))}
           </div>
         </div>
@@ -201,16 +226,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. SECTION: SELECTED BRANDS MARQUEE */}
+      {/* 6. SECTION: SELECTED BRANDS MARQUEE (Dynamic Filtered by Approval) */}
       <section className="py-12 bg-stodio-bg">
         <LogoStrip />
       </section>
 
-      {/* 7. SECTION: WORK THAT DOESN'T FIT A STANDARD AGENCY BOX (INDIAN ARMY & COMMUNITY) */}
+      {/* 7. SECTION: DEFENCE & COMMUNITY */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
-            {/* Ambient Background Badge */}
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -243,7 +267,7 @@ export default function HomePage() {
               <div className="lg:col-span-5 grid grid-cols-2 gap-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border">
                   <Image
-                    src="/images/army/western-command-1.jpg"
+                    src={armyTeaser1}
                     alt="Western Command Investiture Ceremony"
                     fill
                     className="object-cover"
@@ -257,7 +281,7 @@ export default function HomePage() {
 
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border mt-6">
                   <Image
-                    src="/images/army/rezang-la-1.jpg"
+                    src={armyTeaser2}
                     alt="Rezang La War Memorial Book"
                     fill
                     className="object-cover"
@@ -274,14 +298,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. SECTION: TOURIN TEASER (EXPERIENTIAL TRAVEL BRAND) */}
+      {/* 8. SECTION: TOURIN TEASER */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Visual Column */}
             <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
               <Image
-                src="/images/tourin/tourin-1.jpg"
+                src={tourinTeaser}
                 alt="Tourin Experiential Ladakh Travel"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -306,7 +329,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Content Column */}
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">
@@ -345,7 +367,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. FINAL CTA SECTION: START A CONVERSATION */}
+      {/* 9. FINAL CTA SECTION (Connected to dynamic contact details) */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
           <TagPill variant="red">Let’s Start With Context</TagPill>
@@ -363,12 +385,12 @@ export default function HomePage() {
               Start a Conversation
             </Button>
             <Button
-              href={`tel:${SITE_METADATA.contact.phone}`}
+              href={`tel:${contact.phone || '+918380092241'}`}
               variant="dark"
               size="lg"
               icon="upRight"
             >
-              Call: {SITE_METADATA.contact.displayPhone}
+              Call: {contact.displayPhone || '+91 8380092241'}
             </Button>
           </div>
 

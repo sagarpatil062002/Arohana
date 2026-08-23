@@ -9,10 +9,9 @@ import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { ProjectDirectoryCard } from '@/components/work/ProjectDirectoryCard';
-import { CASE_STUDIES } from '@/data/case-studies';
-import { PROJECT_DIRECTORY } from '@/data/projects';
-import { SITE_METADATA } from '@/data/navigation';
-import { SectorType } from '@/types';
+import { useCmsStore } from '@/lib/cmsStore';
+import { SectorType } from '@/types/cms';
+import { SEED_CASE_STUDIES, SEED_WORK_DIRECTORY } from '@/data/seed-cms';
 
 const SECTOR_FILTERS: { label: string; value: 'all' | SectorType }[] = [
   { label: 'All Projects', value: 'all' },
@@ -26,11 +25,15 @@ const SECTOR_FILTERS: { label: string; value: 'all' | SectorType }[] = [
 ];
 
 export default function WorkPage() {
+  const { caseStudies, workDirectory } = useCmsStore();
   const [activeFilter, setActiveFilter] = useState<'all' | SectorType>('all');
 
+  const listStudies = Array.isArray(caseStudies) && caseStudies.length > 0 ? caseStudies : SEED_CASE_STUDIES;
+  const listDirectory = Array.isArray(workDirectory) && workDirectory.length > 0 ? workDirectory : SEED_WORK_DIRECTORY;
+
   const filteredProjects = activeFilter === 'all'
-    ? PROJECT_DIRECTORY
-    : PROJECT_DIRECTORY.filter((p) => p.sector === activeFilter);
+    ? listDirectory
+    : listDirectory.filter((p) => p.sector === activeFilter);
 
   return (
     <div className="space-y-0 text-stodio-white">
@@ -41,12 +44,12 @@ export default function WorkPage() {
             <div className="flex items-center gap-3">
               <TagPill variant="red">Portfolio & Verified Work</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
-                06 Primary Case Studies · 50+ Projects
+                {listStudies.length} Primary Case Studies · {listDirectory.length}+ Projects
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
-              {SITE_METADATA.seo.work.h1}
+              The work is the proof.
             </h1>
 
             <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
@@ -65,7 +68,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* 2. FEATURED CASE STUDIES (6 PRIMARY CASE STUDIES) */}
+      {/* 2. FEATURED CASE STUDIES */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
@@ -76,8 +79,12 @@ export default function WorkPage() {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CASE_STUDIES.map((study, index) => (
-              <CaseStudyCard key={study.slug} study={study} index={index} />
+            {listStudies.map((study, index) => (
+              <CaseStudyCard
+                key={study.slug}
+                study={study}
+                index={index}
+              />
             ))}
           </div>
         </div>
@@ -113,7 +120,18 @@ export default function WorkPage() {
           {/* Projects Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project) => (
-              <ProjectDirectoryCard key={project.id} project={project} />
+              <ProjectDirectoryCard
+                key={project.id}
+                project={{
+                  id: project.id,
+                  name: project.projectTitle,
+                  sector: project.sector,
+                  tags: project.tags,
+                  description: project.shortDescription,
+                  image: project.thumbnail,
+                  caseStudySlug: project.caseStudyLink ? project.caseStudyLink.replace('/work/', '') : undefined,
+                }}
+              />
             ))}
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { AdminFloatingTrigger } from '@/components/admin/AdminFloatingTrigger';
 import { SITE_METADATA } from '@/data/navigation';
 
 const inter = Inter({
@@ -51,6 +52,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-grow pt-24 md:pt-28">{children}</main>
         <Footer />
+        <AdminFloatingTrigger />
       </body>
     </html>
   );

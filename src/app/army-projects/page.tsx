@@ -1,4 +1,5 @@
-import IndianArmyProjectsPage, { metadata } from '@/app/indian-army-projects/page';
+'use client';
 
-export { metadata };
+import IndianArmyProjectsPage from '@/app/indian-army-projects/page';
+
 export default IndianArmyProjectsPage;

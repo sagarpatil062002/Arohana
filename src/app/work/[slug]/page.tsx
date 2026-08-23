@@ -1,12 +1,14 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, MapPin, Calendar, Layers, ShieldCheck } from 'lucide-react';
-import { CASE_STUDIES, getCaseStudyBySlug } from '@/data/case-studies';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useCmsStore } from '@/lib/cmsStore';
+import { SEED_CASE_STUDIES } from '@/data/seed-cms';
 
 interface CaseStudyPageProps {
   params: {
@@ -14,36 +16,43 @@ interface CaseStudyPageProps {
   };
 }
 
-export function generateStaticParams() {
-  return CASE_STUDIES.map((cs) => ({
-    slug: cs.slug,
-  }));
-}
-
-export function generateMetadata({ params }: CaseStudyPageProps) {
-  const caseStudy = getCaseStudyBySlug(params.slug);
-  if (!caseStudy) {
-    return {
-      title: 'Case Study Not Found | Ārohana Consultancy',
-    };
-  }
-
-  return {
-    title: `${caseStudy.title} | Case Study | Ārohana Consultancy`,
-    description: `${caseStudy.subtitle} — Explore how Ārohana approached strategy, creative, and execution for ${caseStudy.title}.`,
-  };
-}
-
 export default function CaseStudyPage({ params }: CaseStudyPageProps) {
-  const caseStudy = getCaseStudyBySlug(params.slug);
+  const { caseStudies } = useCmsStore();
+
+  const list = Array.isArray(caseStudies) && caseStudies.length > 0 ? caseStudies : SEED_CASE_STUDIES;
+  const caseStudy = list.find((c) => c.slug === params.slug) || list[0] || SEED_CASE_STUDIES[0];
 
   if (!caseStudy) {
-    notFound();
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center text-center p-6">
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold text-white">Case Study Not Found</h2>
+          <Button href="/work" variant="red">
+            Back to Case Studies
+          </Button>
+        </div>
+      </div>
+    );
   }
 
-  const currentIndex = CASE_STUDIES.findIndex((cs) => cs.slug === params.slug);
-  const prevCaseStudy = currentIndex > 0 ? CASE_STUDIES[currentIndex - 1] : CASE_STUDIES[CASE_STUDIES.length - 1];
-  const nextCaseStudy = currentIndex < CASE_STUDIES.length - 1 ? CASE_STUDIES[currentIndex + 1] : CASE_STUDIES[0];
+  const currentIndex = list.findIndex((cs) => cs.slug === params.slug);
+  const nextCaseStudy =
+    currentIndex >= 0 && currentIndex < list.length - 1
+      ? list[currentIndex + 1]
+      : list[0];
+
+  const situation = Array.isArray(caseStudy.theSituation) ? caseStudy.theSituation : [];
+  const challenge = Array.isArray(caseStudy.theRealChallenge) ? caseStudy.theRealChallenge : [];
+  const thinking = Array.isArray(caseStudy.theThinking) ? caseStudy.theThinking : [];
+  const work = Array.isArray(caseStudy.theWork) ? caseStudy.theWork : [];
+  const proof = Array.isArray(caseStudy.proofOutcomes) ? caseStudy.proofOutcomes : [];
+  const gallery = Array.isArray(caseStudy.gallery) ? caseStudy.gallery : [];
+  const snapshot = caseStudy.snapshot || {
+    sector: 'Hospitality & F&B',
+    location: 'India',
+    engagementType: 'Consulting',
+    duration: 'Multi-year',
+  };
 
   return (
     <article className="pb-28 bg-stodio-bg text-stodio-white">
@@ -63,19 +72,19 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
           <div className="max-w-4xl space-y-6">
             <div className="flex flex-wrap items-center gap-3">
-              <TagPill variant="red">{caseStudy.title}</TagPill>
+              <TagPill variant="red">{caseStudy.clientName}</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
-                {caseStudy.sector}
+                {snapshot.sector}
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08]">
-              {caseStudy.subtitle}
+              {caseStudy.heroBusinessStatement}
             </h1>
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2 pt-2">
-              {caseStudy.tags.map((tag) => (
+              {(caseStudy.tags || ['Brand Strategy', 'Execution']).map((tag) => (
                 <span
                   key={tag}
                   className="text-[11px] font-mono tracking-wider uppercase px-3 py-1 rounded-full bg-stodio-card text-stodio-muted border border-stodio-border"
@@ -89,8 +98,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           {/* Master Hero Visual */}
           <div className="mt-12 md:mt-16 relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
             <Image
-              src={caseStudy.heroImage}
-              alt={caseStudy.title}
+              src={caseStudy.heroMedia || '/images/case-studies/raysons-hero.jpg'}
+              alt={caseStudy.clientName}
               fill
               priority
               className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -103,7 +112,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   Field Documentation & Production
                 </span>
                 <p className="text-xs sm:text-sm text-stodio-white font-normal">
-                  {caseStudy.heroImageCaption}
+                  {caseStudy.heroMediaCaption || `${caseStudy.clientName} on-ground operations.`}
                 </p>
               </div>
               <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card/80 px-3 py-1 rounded-full border border-stodio-border backdrop-blur-md">
@@ -124,7 +133,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   Sector Vertical
                 </span>
                 <p className="text-sm font-medium text-stodio-white">
-                  {caseStudy.snapshot.sector}
+                  {snapshot.sector}
                 </p>
               </div>
 
@@ -133,7 +142,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   Location / Terrain
                 </span>
                 <p className="text-sm font-medium text-stodio-white">
-                  {caseStudy.snapshot.location}
+                  {snapshot.location}
                 </p>
               </div>
 
@@ -142,7 +151,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   Engagement Model
                 </span>
                 <p className="text-sm font-medium text-stodio-white">
-                  {caseStudy.snapshot.engagementType}
+                  {snapshot.engagementType}
                 </p>
               </div>
 
@@ -151,24 +160,26 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   Duration
                 </span>
                 <p className="text-sm font-medium text-stodio-white">
-                  {caseStudy.snapshot.duration}
+                  {snapshot.duration}
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-stodio-border flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono text-stodio-subtle uppercase mr-2">
-                Core Capabilities:
-              </span>
-              {caseStudy.snapshot.coreCapabilities.map((cap, idx) => (
-                <span
-                  key={idx}
-                  className="text-xs font-mono text-stodio-white bg-stodio-surface px-3 py-1 rounded-full border border-stodio-border"
-                >
-                  {cap}
+            {snapshot.coreCapabilities && snapshot.coreCapabilities.length > 0 && (
+              <div className="mt-8 pt-6 border-t border-stodio-border flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono text-stodio-subtle uppercase mr-2">
+                  Core Capabilities:
                 </span>
-              ))}
-            </div>
+                {snapshot.coreCapabilities.map((cap, idx) => (
+                  <span
+                    key={idx}
+                    className="text-xs font-mono text-stodio-white bg-stodio-surface px-3 py-1 rounded-full border border-stodio-border"
+                  >
+                    {cap}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -186,7 +197,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               What the business was dealing with.
             </h2>
             <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-              {caseStudy.situation.map((para, idx) => (
+              {situation.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
@@ -202,7 +213,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               What actually needed to change and why.
             </h2>
             <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed">
-              {caseStudy.realChallenge.map((para, idx) => (
+              {challenge.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
@@ -218,7 +229,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               Key strategic decisions & intellectual value.
             </h2>
             <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-              {caseStudy.thinking.map((para, idx) => (
+              {thinking.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
@@ -237,7 +248,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {caseStudy.work.map((stream, idx) => (
+            {work.map((stream, idx) => (
               <div
                 key={idx}
                 className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-300 flex flex-col justify-between space-y-6"
@@ -247,14 +258,14 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                     0{idx + 1}
                   </span>
                   <h3 className="text-xl font-medium text-stodio-white tracking-tight">
-                    {stream.title}
+                    {stream.workstreamTitle}
                   </h3>
                   <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
-                    {stream.description}
+                    {stream.workstreamDetails}
                   </p>
                 </div>
 
-                {stream.bullets && (
+                {stream.bullets && stream.bullets.length > 0 && (
                   <ul className="space-y-2 pt-4 border-t border-stodio-border">
                     {stream.bullets.map((b, bIdx) => (
                       <li key={bIdx} className="text-xs text-stodio-muted flex items-start gap-2">
@@ -281,14 +292,17 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white">
               Verified results and commercial changes.
             </h2>
-            <p className="text-base sm:text-lg text-stodio-white leading-relaxed font-normal">
-              {caseStudy.proof.verifiedText}
-            </p>
-            {caseStudy.proof.metricsNote && (
-              <p className="text-xs font-mono text-stodio-subtle uppercase pt-4 border-t border-stodio-border">
-                {caseStudy.proof.metricsNote}
-              </p>
-            )}
+            <div className="space-y-4">
+              {proof.map((outcome, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold text-white text-base">{outcome.metricOrChange}: </span>
+                    <span className="text-stodio-muted text-base">{outcome.description}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -304,15 +318,15 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {caseStudy.gallery.map((item, idx) => (
+            {gallery.map((item, idx) => (
               <div
                 key={idx}
                 className="group rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 transition-all duration-300"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                   <Image
-                    src={item.image}
-                    alt={item.alt}
+                    src={item.src || '/images/case-studies/raysons-1.jpg'}
+                    alt={item.alt || caseStudy.clientName}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -332,16 +346,6 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       {/* 9. CLOSING & NEXT CASE STUDY */}
       <section className="py-24 md:py-36 bg-stodio-bg">
         <div className="max-w-4xl mx-auto px-6 md:px-12 text-center space-y-12">
-          <div className="space-y-6">
-            <TagPill variant="red">What This Demonstrates</TagPill>
-            <blockquote className="text-2xl sm:text-3xl font-normal tracking-tight text-stodio-white leading-snug">
-              “{caseStudy.closingQuote}”
-            </blockquote>
-            <p className="text-sm sm:text-base text-stodio-muted leading-relaxed">
-              {caseStudy.closingText}
-            </p>
-          </div>
-
           <div className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6">
             <h3 className="text-xl sm:text-2xl font-bold text-stodio-white">
               Have a similar business challenge?
@@ -353,9 +357,11 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a Conversation
               </Button>
-              <Button href={`/work/${nextCaseStudy.slug}`} variant="dark" size="lg" icon="upRight">
-                Next: {nextCaseStudy.title}
-              </Button>
+              {nextCaseStudy && (
+                <Button href={`/work/${nextCaseStudy.slug}`} variant="dark" size="lg" icon="upRight">
+                  Next: {nextCaseStudy.clientName}
+                </Button>
+              )}
             </div>
           </div>
         </div>

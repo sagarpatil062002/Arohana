@@ -2,11 +2,19 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { CaseStudy } from '@/types';
 import { TagPill } from '@/components/ui/TagPill';
 
+export interface CaseStudyCardItem {
+  slug: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  sector: string;
+  tags: string[];
+}
+
 interface CaseStudyCardProps {
-  study: CaseStudy;
+  study: CaseStudyCardItem | any;
   index?: number;
   featured?: boolean;
 }
@@ -22,8 +30,8 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
       {/* Top Media Container */}
       <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden bg-stodio-surface">
         <Image
-          src={study.heroImage}
-          alt={study.title}
+          src={study.heroImage || study.heroMedia || '/images/case-studies/raysons-hero.jpg'}
+          alt={study.title || study.clientName || 'Case study'}
           fill
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 50vw"
@@ -32,7 +40,7 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
 
         {/* Top Badges */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-          <TagPill variant="dark">{study.sector}</TagPill>
+          <TagPill variant="dark">{study.sector || (study.snapshot && study.snapshot.sector) || 'Consulting'}</TagPill>
           {index !== undefined && (
             <span className="w-8 h-8 rounded-full bg-stodio-card/80 backdrop-blur-md border border-stodio-border text-[11px] font-mono text-stodio-white flex items-center justify-center font-semibold">
               0{index + 1}
@@ -45,7 +53,7 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
       <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5">
-            {study.tags.slice(0, 3).map((tag, idx) => (
+            {(study.tags || []).slice(0, 3).map((tag: string, idx: number) => (
               <span
                 key={idx}
                 className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface"
@@ -56,11 +64,11 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
           </div>
 
           <h3 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
-            {study.title}
+            {study.title || study.clientName}
           </h3>
 
           <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed line-clamp-2">
-            {study.subtitle}
+            {study.subtitle || study.heroBusinessStatement}
           </p>
         </div>
 

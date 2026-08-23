@@ -93,6 +93,21 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           </div>
           <ArrowRight className="w-4 h-4 text-stodio-muted" />
         </Link>
+
+        {/* Direct Link to Admin & CRM */}
+        <button
+          onClick={() => {
+            onClose();
+            window.dispatchEvent(new CustomEvent('arohana:open_admin'));
+          }}
+          className="w-full p-4 rounded-2xl flex items-center justify-between bg-stodio-card/40 border border-stodio-red/40 text-stodio-white hover:bg-stodio-card transition-all cursor-pointer"
+        >
+          <div className="flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-lg font-medium tracking-tight font-mono text-stodio-red">Admin & CRM Hub</span>
+          </div>
+          <ArrowRight className="w-4 h-4 text-stodio-red" />
+        </button>
       </div>
 
       {/* Footer Info */}

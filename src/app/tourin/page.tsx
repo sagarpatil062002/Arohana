@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,15 +7,15 @@ import { ArrowUpRight, ArrowRight, Compass, Shield, Heart, MapPin, CheckCircle2,
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { TOURIN_PHILOSOPHY, TOURIN_EXPERIENCES } from '@/data/tourin';
-import { SITE_METADATA } from '@/data/navigation';
-
-export const metadata = {
-  title: SITE_METADATA.seo.tourin.title,
-  description: SITE_METADATA.seo.tourin.description,
-};
+import { TOURIN_PHILOSOPHY } from '@/data/tourin';
+import { useCmsStore } from '@/lib/cmsStore';
+import { SEED_TOURIN_PACKAGES } from '@/data/seed-cms';
 
 export default function TourinPage() {
+  const { tourinPackages } = useCmsStore();
+
+  const list = Array.isArray(tourinPackages) && tourinPackages.length > 0 ? tourinPackages : SEED_TOURIN_PACKAGES;
+
   return (
     <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
@@ -104,154 +106,76 @@ export default function TourinPage() {
         </div>
       </section>
 
-      {/* 3. WHO IS TOURIN FOR */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* 3. SAMPLE CURATED JOURNEYS (Dynamic from CMS tourinPackages) */}
+      <section id="experiences" className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
           <SectionHeading
             number="03"
-            tag="Traveller Profile"
-            title="Who is Tourin for?"
-            subtitle="Designed for curious travellers who value immersion, safety, regional gastronomy, and unhurried pacing."
+            tag="Curated Packages"
+            title="Sample Experiential Journeys"
+            subtitle="Thoughtful itineraries designed around culture, landscapes, and slow acclimatisation."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TOURIN_PHILOSOPHY.whoItIsFor.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {list.map((pkg, idx) => (
               <div
-                key={idx}
-                className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all flex flex-col justify-between space-y-6"
+                key={pkg.id || idx}
+                className="rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 transition-all duration-300 shadow-card flex flex-col justify-between"
               >
-                <span className="text-xs font-mono text-stodio-red font-semibold">
-                  0{idx + 1}
-                </span>
-                <p className="text-sm text-stodio-white font-normal leading-relaxed">
-                  {item}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. THE EXPERIENCE PILLARS */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SectionHeading
-            number="04"
-            tag="The Anatomy"
-            title="How a Tourin journey is constructed."
-            subtitle="Four core commitments embedded into every bespoke route."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TOURIN_PHILOSOPHY.theExperience.map((exp, idx) => (
-              <div
-                key={idx}
-                className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all space-y-4"
-              >
-                <span className="text-xs font-mono text-stodio-red font-semibold">
-                  0{idx + 1}
-                </span>
-                <h3 className="text-lg font-medium text-stodio-white tracking-tight">
-                  {exp.title}
-                </h3>
-                <p className="text-xs text-stodio-muted font-normal leading-relaxed">
-                  {exp.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. PROOF THAT THE IDEA WORKS (15+ BOOKINGS) */}
-      <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
-                <TagPill variant="red">Proof of Concept</TagPill>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white">
-                Proof that the idea works.
-              </h3>
-              <p className="text-sm sm:text-base text-stodio-muted leading-relaxed">
-                {TOURIN_PHILOSOPHY.proofText}
-              </p>
-            </div>
-
-            <div className="flex-shrink-0 p-6 rounded-2xl bg-stodio-surface border border-stodio-border text-center space-y-1">
-              <span className="text-4xl font-bold text-stodio-red font-mono">15+</span>
-              <span className="text-xs font-mono text-stodio-muted uppercase block">
-                Bespoke Journeys Completed
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. SAMPLE JOURNEYS (LOWER ON PAGE AS REQUESTED IN DIAGRAM) */}
-      <section id="experiences" className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SectionHeading
-            number="06"
-            tag="Curated Routes"
-            title="Sample Ladakh journey frameworks."
-            subtitle="Every Tourin itinerary is individually customized for your dates, elevation tolerance, and travel group size."
-          />
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {TOURIN_EXPERIENCES.map((exp) => (
-              <div
-                key={exp.id}
-                className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-300 overflow-hidden flex flex-col justify-between shadow-card"
-              >
+                {/* Visual Header */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-stodio-surface">
                   <Image
-                    src={exp.image}
-                    alt={exp.title}
+                    src={pkg.gallery?.[0] || '/images/tourin/tourin-1.jpg'}
+                    alt={pkg.title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-card via-transparent to-transparent" />
                   <div className="absolute top-4 left-4">
-                    <TagPill variant="dark">{exp.region}</TagPill>
+                    <span className="text-xs font-mono text-stodio-red bg-stodio-card/90 px-3 py-1 rounded-full border border-stodio-border font-bold">
+                      {pkg.pacingStyle}
+                    </span>
                   </div>
                 </div>
 
+                {/* Body Content */}
                 <div className="p-8 space-y-6 flex-1 flex flex-col justify-between">
                   <div className="space-y-3">
-                    <span className="text-xs font-mono text-stodio-red font-semibold uppercase">
-                      {exp.subtitle}
-                    </span>
-                    <h3 className="text-2xl font-medium text-stodio-white tracking-tight">
-                      {exp.title}
+                    <h3 className="text-2xl font-bold tracking-tight text-stodio-white">
+                      {pkg.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
-                      {exp.description}
+                    {pkg.subtitle && (
+                      <p className="text-xs font-mono text-stodio-red">{pkg.subtitle}</p>
+                    )}
+                    <p className="text-sm text-stodio-muted font-normal leading-relaxed">
+                      {pkg.overview}
                     </p>
                   </div>
 
-                  <div className="space-y-2 pt-4 border-t border-stodio-border">
-                    <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                      Route Highlights:
-                    </span>
-                    <ul className="space-y-1.5">
-                      {exp.highlights.map((h, hIdx) => (
-                        <li key={hIdx} className="text-xs text-stodio-muted flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-stodio-red mt-1.5 flex-shrink-0" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {/* Itinerary Highlights */}
+                  {pkg.itinerary && pkg.itinerary.length > 0 && (
+                    <div className="space-y-2 pt-4 border-t border-stodio-border">
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                        Itinerary Phases
+                      </span>
+                      <ul className="space-y-1.5">
+                        {pkg.itinerary.map((step, sIdx) => (
+                          <li key={sIdx} className="text-xs text-stodio-white flex items-start gap-2">
+                            <span className="text-stodio-red font-mono font-bold text-[10px]">{step.dayOrPhase}:</span>
+                            <span>{step.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
                   <div className="pt-4 border-t border-stodio-border flex items-center justify-between">
                     <Button href="/contact" variant="red" size="sm" icon="arrow">
-                      Inquire About This Route
+                      Request Itinerary & Dates
                     </Button>
-                    <span className="text-xs font-mono text-stodio-subtle uppercase">
-                      {exp.pacing}
+                    <span className="text-xs font-mono text-stodio-subtle">
+                      Bespoke Departure
                     </span>
                   </div>
                 </div>
@@ -261,48 +185,22 @@ export default function TourinPage() {
         </div>
       </section>
 
-      {/* 7. FROM ĀROHANA TO TOURIN & THE NEXT CHAPTER */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-12">
-          <div className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 07 ]</span>
-              <TagPill>From Ārohana to Tourin</TagPill>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white">
-              The exact same instinct: depth over templates.
-            </h3>
-            <p className="text-sm sm:text-base text-stodio-muted leading-relaxed">
-              {TOURIN_PHILOSOPHY.fromArohanaToTourin}
-            </p>
-            <div className="pt-4 border-t border-stodio-border">
-              <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold mb-1">
-                The Next Chapter
-              </span>
-              <p className="text-xs sm:text-sm text-stodio-muted">
-                {TOURIN_PHILOSOPHY.theNextChapter}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. CLOSING CTA */}
+      {/* 4. CLOSING CTA */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center">
         <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
-          <TagPill variant="red">Travel Slower</TagPill>
+          <TagPill variant="red">Plan Your Journey</TagPill>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-tight">
-            Ready to experience Ladakh beyond the standard itinerary?
+            Ready to experience the real Ladakh?
           </h2>
           <p className="text-base sm:text-lg text-stodio-muted">
-            Tell us your travel window, group dynamics, and preferred pacing. We’ll design an unhurried route tailored specifically for you.
+            Tell us who you are travelling with, how much time you have, and what kind of journey you are hoping for.
           </p>
           <div className="pt-4 flex items-center justify-center gap-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Talk to Us About Tourin
+              Start a Conversation
             </Button>
-            <Button href={`tel:${SITE_METADATA.contact.phone}`} variant="dark" size="lg" icon="upRight">
-              Call: {SITE_METADATA.contact.displayPhone}
+            <Button href="/work" variant="dark" size="lg" icon="upRight">
+              View Ārohana Work
             </Button>
           </div>
         </div>

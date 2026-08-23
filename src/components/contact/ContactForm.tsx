@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { cmsStore } from '@/lib/cmsStore';
 
 interface FormData {
   name: string;
@@ -54,10 +55,22 @@ export function ContactForm() {
     setStatus('loading');
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      // Direct Write-Through persistence to local In-Memory CRM Store
+      cmsStore.addInquiry({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company || 'Direct Web Inquiry',
+        service: formData.service,
+        message: formData.message,
+        status: 'new',
+      });
+
+      await new Promise((resolve) => setTimeout(resolve, 500));
       setStatus('success');
       setFormData(INITIAL_FORM);
-    } catch {
+    } catch (err) {
+      console.error('[ContactForm] Submission error:', err);
       setStatus('error');
     }
   };

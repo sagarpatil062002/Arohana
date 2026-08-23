@@ -1,20 +1,16 @@
-import React from 'react';
+'use client';
 
-const BRANDS = [
-  { name: 'Raysons Group', sector: 'Real Estate & Manufacturing' },
-  { name: 'Loom Crafts', sector: 'Luxury Built Environment' },
-  { name: 'PictureTime', sector: 'Himalayan Mobile Digital Cinema' },
-  { name: 'Misu Pan-Asian', sector: 'Hospitality & Dining' },
-  { name: 'RR Skins Dermatology', sector: 'Clinical Healthcare' },
-  { name: 'Passcode Hospitality', sector: 'Hospitality Operations' },
-  { name: 'Spice Goa', sector: 'Culinary Heritage' },
-  { name: 'Latambarcem Brewers', sector: 'Craft Brewing & Retail' },
-  { name: 'Indian Army 14 Corps', sector: 'Strategic Communication' },
-  { name: 'Rezang La Memorial', sector: 'Archival Publishing' },
-  { name: 'SHE Initiative', sector: 'High-Altitude Healthcare' },
-];
+import React from 'react';
+import { useCmsStore } from '@/lib/cmsStore';
+import { SEED_CLIENT_LOGOS } from '@/data/seed-cms';
 
 export function LogoStrip() {
+  const { clientLogos } = useCmsStore();
+
+  const list = Array.isArray(clientLogos) && clientLogos.length > 0 ? clientLogos : SEED_CLIENT_LOGOS;
+  const approvedLogos = list.filter((l) => l.isPublicApproved);
+  const displayList = approvedLogos.length > 0 ? approvedLogos : list;
+
   return (
     <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
@@ -41,14 +37,16 @@ export function LogoStrip() {
         {/* Scrolling Ticker Stream */}
         <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="flex items-center gap-12 animate-marquee whitespace-nowrap w-max">
-            {[...BRANDS, ...BRANDS].map((brand, idx) => (
+            {[...displayList, ...displayList, ...displayList].map((brand, idx) => (
               <div key={idx} className="flex items-center gap-4 group">
                 <span className="text-sm font-medium tracking-tight text-stodio-muted group-hover:text-stodio-white transition-colors duration-300">
-                  {brand.name}
+                  {brand.brandName}
                 </span>
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase px-2 py-0.5 rounded-full border border-stodio-border">
-                  {brand.sector}
-                </span>
+                {brand.sector && (
+                  <span className="text-[10px] font-mono text-stodio-subtle uppercase px-2 py-0.5 rounded-full border border-stodio-border">
+                    {brand.sector}
+                  </span>
+                )}
                 <span className="text-stodio-red font-mono text-xs">/</span>
               </div>
             ))}
