@@ -149,20 +149,6 @@ export function Header() {
                       </div>
                       <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
                     </Link>
-
-                    <button
-                      onClick={() => {
-                        setPagesDropdownOpen(false);
-                        window.dispatchEvent(new CustomEvent('arohana:open_admin'));
-                      }}
-                      className="w-full p-2.5 rounded-2xl bg-stodio-surface/40 hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group border border-stodio-red/30 cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="font-mono text-stodio-red">Admin & CRM Portal</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
-                    </button>
                   </div>
                 </div>
               )}

@@ -32,6 +32,20 @@ import {
   Check,
   Building,
   Edit3,
+  MessageSquare,
+  Phone,
+  Calendar,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  ExternalLink,
+  Clock,
+  User,
+  Building2,
+  Filter,
+  Link2,
+  ArrowLeft,
+  ListPlus,
 } from 'lucide-react';
 import { useAdminAuth } from '@/lib/auth';
 import { useCmsStore } from '@/lib/cmsStore';
@@ -71,6 +85,85 @@ const STATUS_CONFIG: Record<
   archived: { label: 'Archived', bg: 'bg-zinc-500/10', text: 'text-zinc-400', border: 'border-zinc-500/30' },
 };
 
+// Blank Templates
+const BLANK_CASE_STUDY: CaseStudyItem = {
+  clientName: '',
+  slug: '',
+  heroBusinessStatement: '',
+  heroMedia: '/images/case-studies/raysons-hero.jpg',
+  heroMediaCaption: '',
+  snapshot: {
+    sector: 'Hospitality & F&B',
+    location: 'India',
+    engagementType: 'Brand Strategy & Retainer Advisory',
+    duration: 'Active Client Engagement',
+    coreCapabilities: ['Brand Strategy', 'Culinary & Operations Consulting'],
+  },
+  theSituation: ['Describe the business background, operational context, and initial conditions...'],
+  theRealChallenge: ['Identify the core strategic bottleneck that needed to be addressed...'],
+  theThinking: ['Detail the strategic philosophy, intellectual decisions, and roadmap...'],
+  theWork: [
+    {
+      workstreamTitle: 'Primary Brand Deliverable',
+      workstreamDetails: 'Comprehensive execution deliverables and rollouts...',
+    },
+  ],
+  proofOutcomes: [
+    {
+      metricOrChange: 'Commercial Metric',
+      description: 'Verified operational or financial outcome achieved.',
+    },
+  ],
+  gallery: [
+    {
+      src: '/images/case-studies/raysons-1.jpg',
+      caption: 'Initial deployment photo.',
+      alt: 'Deployment',
+    },
+  ],
+  seo: {
+    metaTitle: 'Case Study | Ārohana',
+    metaDescription: 'Verified commercial case study from Ārohana Consultancy.',
+    ogImage: '/images/case-studies/raysons-hero.jpg',
+  },
+  tags: ['Brand Strategy', 'Execution'],
+};
+
+const BLANK_WORK_PROJECT: WorkDirectoryItem = {
+  id: '',
+  projectTitle: '',
+  client: '',
+  sector: 'Hospitality & F&B',
+  shortDescription: '',
+  thumbnail: '/images/work/misu-thumb.jpg',
+  tags: ['Brand Strategy', 'Execution'],
+  caseStudyLink: '',
+};
+
+const BLANK_TOURIN_PACKAGE: TourinPackageItem = {
+  id: '',
+  title: '',
+  subtitle: 'Ladakh & High Himalayas',
+  pacingStyle: 'Cultural / 07 Nights',
+  overview: 'A bespoke Himalayan journey curated through deep local relationships and slow acclimatisation.',
+  itinerary: [
+    { dayOrPhase: 'Day 01-02', title: 'Arrival & Slow Acclimatisation', description: 'Rest and hydration in Leh.' },
+    { dayOrPhase: 'Day 03-05', title: 'Monasteries & High Passes', description: 'Cultural exploration of Indus Valley.' },
+  ],
+  gallery: ['/images/tourin/tourin-1.jpg'],
+  displayOrder: 1,
+};
+
+const BLANK_ARMY_PROJECT: ArmyProjectItem = {
+  id: '',
+  title: '',
+  unitOrContext: 'HQ Northern Theatre',
+  tags: ['Publication Design', 'Documentary Film'],
+  narrative: 'High-security communication and publication documentation tailored to military standards and operational dignity.',
+  gallery: [{ image: '/images/army/western-command-1.jpg', caption: 'Ceremonial documentation.' }],
+  isTextOnly: false,
+};
+
 interface AdminModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -87,24 +180,26 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
   const [authError, setAuthError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Case Studies Edit State
-  const [selectedCaseStudySlug, setSelectedCaseStudySlug] = useState<string>(
-    cms.caseStudies[0]?.slug || 'raysons-group'
-  );
-  const [caseStudyDraft, setCaseStudyDraft] = useState<CaseStudyItem | null>(null);
+  // Section Mode: 'list' (shows all items) or 'edit' (shows the edit/create form)
+  const [caseStudyMode, setCaseStudyMode] = useState<'list' | 'edit'>('list');
+  const [caseStudyDraft, setCaseStudyDraft] = useState<CaseStudyItem>(BLANK_CASE_STUDY);
+  const [caseStudySearch, setCaseStudySearch] = useState('');
 
-  // Work Directory Edit State
-  const [editingWorkItem, setEditingWorkItem] = useState<WorkDirectoryItem | null>(null);
+  const [workMode, setWorkMode] = useState<'list' | 'edit'>('list');
+  const [workDraft, setWorkDraft] = useState<WorkDirectoryItem>(BLANK_WORK_PROJECT);
+  const [workSearch, setWorkSearch] = useState('');
+  const [workSectorFilter, setWorkSectorFilter] = useState('all');
 
-  // Tourin Package Edit State
-  const [editingTourinPkg, setEditingTourinPkg] = useState<TourinPackageItem | null>(null);
+  const [tourinMode, setTourinMode] = useState<'list' | 'edit'>('list');
+  const [tourinDraft, setTourinDraft] = useState<TourinPackageItem>(BLANK_TOURIN_PACKAGE);
 
-  // Army Project Edit State
-  const [editingArmyProject, setEditingArmyProject] = useState<ArmyProjectItem | null>(null);
+  const [armyMode, setArmyMode] = useState<'list' | 'edit'>('list');
+  const [armyDraft, setArmyDraft] = useState<ArmyProjectItem>(BLANK_ARMY_PROJECT);
 
-  // Client Logo Edit State
+  // Client Logos Add state
   const [newLogoName, setNewLogoName] = useState('');
-  const [newLogoSector, setNewLogoSector] = useState('Hospitality & F&B');
+  const [newLogoFile, setNewLogoFile] = useState('');
+  const [newLogoSector, setNewLogoSector] = useState<SectorType>('Hospitality & F&B');
 
   // Singletons Drafts
   const [homeDraft, setHomeDraft] = useState<HomePageSingleton>(cms.home);
@@ -112,26 +207,24 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
   const [servicesDraft, setServicesDraft] = useState<ServicesPageSingleton>(cms.services);
   const [seoDraft, setSeoDraft] = useState<SeoMetadataCollection>(cms.seo);
 
-  // CRM state
+  // CRM Pipeline State
+  const [expandedInquiryId, setExpandedInquiryId] = useState<string | null>(null);
+  const [inquiryNotesDraft, setInquiryNotesDraft] = useState<Record<string, string>>({});
   const [crmSearch, setCrmSearch] = useState('');
   const [crmStatusFilter, setCrmStatusFilter] = useState('all');
 
-  // Sync draft when selected case study changes or modal opens
   useEffect(() => {
     if (isOpen) {
-      const current = cms.caseStudies.find((c) => c.slug === selectedCaseStudySlug);
-      if (current) {
-        setCaseStudyDraft(JSON.parse(JSON.stringify(current)));
-      } else if (cms.caseStudies[0]) {
-        setSelectedCaseStudySlug(cms.caseStudies[0].slug);
-        setCaseStudyDraft(JSON.parse(JSON.stringify(cms.caseStudies[0])));
-      }
       setHomeDraft(JSON.parse(JSON.stringify(cms.home)));
       setAboutDraft(JSON.parse(JSON.stringify(cms.about)));
       setServicesDraft(JSON.parse(JSON.stringify(cms.services)));
       setSeoDraft(JSON.parse(JSON.stringify(cms.seo)));
+
+      if (!expandedInquiryId && cms.inquiries.length > 0) {
+        setExpandedInquiryId(cms.inquiries[0].id);
+      }
     }
-  }, [isOpen, selectedCaseStudySlug]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -151,8 +244,44 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
     }
   };
 
+  const formatInquiryDate = (dateStr: string) => {
+    try {
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return dateStr;
+    }
+  };
+
+  const copyInquiryDetails = (inq: CrmInquiry) => {
+    const text = `Ārohana Client Inquiry\n----------------------\nName: ${inq.name}\nCompany: ${inq.company}\nEmail: ${inq.email}\nPhone: ${inq.phone}\nService: ${inq.service}\nStatus: ${inq.status}\nDate: ${formatInquiryDate(inq.createdAt)}\n\nMessage:\n${inq.message}\n\nNotes:\n${inq.notes || 'None'}`;
+    navigator.clipboard.writeText(text);
+    showToast(`Copied ${inq.name}'s inquiry details to clipboard.`);
+  };
+
+  const filteredInquiries = (cms.inquiries || []).filter((inq) => {
+    const matchesStatus = crmStatusFilter === 'all' || inq.status === crmStatusFilter;
+    const q = crmSearch.toLowerCase().trim();
+    const matchesSearch =
+      !q ||
+      inq.name.toLowerCase().includes(q) ||
+      inq.email.toLowerCase().includes(q) ||
+      inq.phone.toLowerCase().includes(q) ||
+      (inq.company && inq.company.toLowerCase().includes(q)) ||
+      (inq.service && inq.service.toLowerCase().includes(q)) ||
+      (inq.message && inq.message.toLowerCase().includes(q)) ||
+      (inq.notes && inq.notes.toLowerCase().includes(q));
+    return matchesStatus && matchesSearch;
+  });
+
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-5 bg-black/85 backdrop-blur-md animate-fadeIn">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-6 right-6 z-[110] animate-bounce">
@@ -164,7 +293,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
       )}
 
       {/* Main Studio Card */}
-      <div className="w-full max-w-6xl rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <div className="w-full max-w-6xl rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl overflow-hidden flex flex-col max-h-[96vh]">
         {/* Top Header */}
         <div className="p-4 sm:p-5 border-b border-stodio-border flex items-center justify-between bg-stodio-surface/50">
           <div className="flex items-center gap-3">
@@ -177,11 +306,11 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                   Ārohana Content Management Studio
                 </span>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full hidden sm:inline">
-                  Dynamic Real-Time Data Layer
+                  Real-Time CRUD Layer
                 </span>
               </div>
               <p className="text-[11px] text-stodio-muted font-mono">
-                {isAuthenticated ? `Signed in as ${user?.email}` : 'Secure Administrator Authentication'}
+                {isAuthenticated ? 'Secure Studio Session' : 'Secure Administrator Authentication'}
               </p>
             </div>
           </div>
@@ -218,7 +347,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 </div>
                 <h3 className="text-2xl font-bold text-stodio-white">Administrator Access</h3>
                 <p className="text-xs text-stodio-muted">
-                  Enter your credentials to modify case studies, packages, copy, and client leads.
+                  Enter your administrative credentials to manage content and leads.
                 </p>
               </div>
 
@@ -232,7 +361,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
               <form onSubmit={handleLoginSubmit} className="space-y-4">
                 <div>
                   <label className="block text-[10px] font-mono uppercase tracking-wider text-stodio-muted mb-1">
-                    Email / ID
+                    Administrator ID
                   </label>
                   <div className="relative">
                     <input
@@ -240,7 +369,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       required
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      placeholder="admin@arohana.com"
+                      placeholder="Enter administrator email"
                       className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3 text-xs sm:text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
                     />
                     <Mail className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3.5" />
@@ -249,7 +378,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
 
                 <div>
                   <label className="block text-[10px] font-mono uppercase tracking-wider text-stodio-muted mb-1">
-                    Password
+                    Security Password
                   </label>
                   <div className="relative">
                     <input
@@ -274,7 +403,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
             </div>
           </div>
         ) : (
-          /* 2. AUTHENTICATED: FULL CMS STUDIO */
+          /* 2. AUTHENTICATED: FULL TEMPLATE-DRIVEN CMS STUDIO */
           <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
             {/* Sidebar Navigation */}
             <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-stodio-border bg-stodio-surface/40 p-3 space-y-1 overflow-y-auto flex-shrink-0">
@@ -287,14 +416,20 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 { id: 'workDirectory', label: 'Work Directory Grid (/work)', icon: Grid, count: cms.workDirectory.length },
                 { id: 'tourinPackages', label: 'Tourin Itineraries (/tourin)', icon: Compass, count: cms.tourinPackages.length },
                 { id: 'armyProjects', label: 'Army Projects (/army)', icon: Shield, count: cms.armyProjects.length },
-                { id: 'clientLogos', label: 'Client Logos Marquee', icon: ImageIcon, count: cms.clientLogos.length },
+                { id: 'clientLogos', label: 'Client Logos & Marquee', icon: ImageIcon, count: cms.clientLogos.length },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      setCaseStudyMode('list');
+                      setWorkMode('list');
+                      setTourinMode('list');
+                      setArmyMode('list');
+                    }}
                     className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
                       isActive
                         ? 'bg-stodio-red text-white shadow-glow'
@@ -313,6 +448,27 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
               })}
 
               <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-3 pt-3 pb-1.5">
+                CRM & Pipeline
+              </div>
+
+              <button
+                onClick={() => setActiveTab('crmPipeline')}
+                className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
+                  activeTab === 'crmPipeline'
+                    ? 'bg-stodio-red text-white shadow-glow'
+                    : 'text-stodio-muted hover:text-white hover:bg-stodio-card'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 truncate">
+                  <Briefcase className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span className="truncate">Leads CRM Pipeline</span>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
+                  {cms.inquiries.length}
+                </span>
+              </button>
+
+              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-3 pt-3 pb-1.5">
                 Page-Level Singletons
               </div>
 
@@ -321,7 +477,6 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 { id: 'aboutSingleton', label: 'About Page & Story (/about)', icon: FileText },
                 { id: 'servicesSingleton', label: 'Services & Pillars (/services)', icon: Layers },
                 { id: 'seoSettings', label: 'Global SEO & Metadata', icon: Globe },
-                { id: 'crmPipeline', label: 'Leads CRM Pipeline', icon: Briefcase, count: cms.inquiries.length },
                 { id: 'factoryReset', label: 'Reset & Diagnostics', icon: RotateCcw },
               ].map((tab) => {
                 const Icon = tab.icon;
@@ -340,209 +495,1302 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
                       <span className="truncate">{tab.label}</span>
                     </div>
-                    {tab.count !== undefined && (
-                      <span className="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px] font-mono">
-                        {tab.count}
-                      </span>
-                    )}
                   </button>
                 );
               })}
             </div>
 
             {/* Workspace Content */}
-            <div className="flex-1 p-6 overflow-y-auto bg-stodio-bg">
-              {/* TAB 1: CASE STUDIES */}
-              {activeTab === 'caseStudies' && caseStudyDraft && (
+            <div className="flex-1 p-5 sm:p-6 overflow-y-auto bg-stodio-bg">
+              {/* ======================================================= */}
+              {/* SECTION A: CASE STUDIES (LIST VIEW ↔ EDIT VIEW)         */}
+              {/* ======================================================= */}
+              {activeTab === 'caseStudies' && (
                 <div className="space-y-6 animate-fadeIn">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stodio-border pb-4">
-                    <div>
-                      <h4 className="text-base font-bold text-stodio-white">Case Studies Collection</h4>
-                      <p className="text-xs text-stodio-muted">Manage full narrative case studies rendered on `/work/[slug]`.</p>
-                    </div>
+                  {/* Mode 1: List View */}
+                  {caseStudyMode === 'list' ? (
+                    <div className="space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stodio-border pb-4">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-base font-bold text-stodio-white">Case Studies Collection</h4>
+                            <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                              {cms.caseStudies.length} Total Case Studies
+                            </span>
+                          </div>
+                          <p className="text-xs text-stodio-muted">
+                            Manage full case studies shown on `/work/[slug]`. Click any card to edit.
+                          </p>
+                        </div>
 
-                    <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCaseStudyDraft(JSON.parse(JSON.stringify(BLANK_CASE_STUDY)));
+                            setCaseStudyMode('edit');
+                            showToast('Loaded new case study template.');
+                          }}
+                          className="px-4 py-2 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer self-start sm:self-auto"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>+ Add Case Study</span>
+                        </button>
+                      </div>
+
+                      {/* Search Bar */}
+                      <div className="relative">
+                        <input
+                          type="text"
+                          value={caseStudySearch}
+                          onChange={(e) => setCaseStudySearch(e.target.value)}
+                          placeholder="Search case studies by client name, sector, or slug..."
+                          className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                        />
+                        <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
+                      </div>
+
+                      {/* Case Studies List Cards */}
+                      <div className="grid grid-cols-1 gap-3">
+                        {cms.caseStudies
+                          .filter((c) => {
+                            const q = caseStudySearch.toLowerCase();
+                            return (
+                              !q ||
+                              c.clientName.toLowerCase().includes(q) ||
+                              c.slug.toLowerCase().includes(q) ||
+                              (c.snapshot?.sector && c.snapshot.sector.toLowerCase().includes(q))
+                            );
+                          })
+                          .map((study) => (
+                            <div
+                              key={study.slug}
+                              className="p-4 sm:p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-surface transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                            >
+                              <div className="space-y-1.5 flex-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                    {study.clientName}
+                                  </h5>
+                                  <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
+                                    /work/{study.slug}
+                                  </span>
+                                  {study.snapshot?.sector && (
+                                    <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card px-2 py-0.5 rounded-full border border-stodio-border">
+                                      {study.snapshot.sector}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs text-stodio-muted line-clamp-2 leading-relaxed">
+                                  {study.heroBusinessStatement}
+                                </p>
+                                <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-stodio-subtle pt-1">
+                                  <span>📍 {study.snapshot?.location || 'India'}</span>
+                                  <span>·</span>
+                                  <span>⏳ {study.snapshot?.duration || 'Active'}</span>
+                                  <span>·</span>
+                                  <span>📂 {study.theWork?.length || 0} Workstreams</span>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-2 self-end sm:self-auto">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCaseStudyDraft(JSON.parse(JSON.stringify(study)));
+                                    setCaseStudyMode('edit');
+                                  }}
+                                  className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                >
+                                  <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
+                                  <span>Edit Case Study</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (confirm(`Permanently delete case study "${study.clientName}"?`)) {
+                                      cms.deleteCaseStudy(study.slug);
+                                      showToast(`Deleted "${study.clientName}".`);
+                                    }
+                                  }}
+                                  className="p-2 text-stodio-subtle hover:text-stodio-red hover:bg-stodio-red/10 rounded-full transition-colors cursor-pointer"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  ) : (
+                    /* Mode 2: Full Edit / Create Form */
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                        <button
+                          type="button"
+                          onClick={() => setCaseStudyMode('list')}
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                        >
+                          <ArrowLeft className="w-4 h-4" />
+                          <span>Back to All Case Studies</span>
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setCaseStudyMode('list')}
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!caseStudyDraft.clientName.trim()) {
+                                alert('Please provide a Client Name.');
+                                return;
+                              }
+                              const finalSlug = (caseStudyDraft.slug || caseStudyDraft.clientName)
+                                .toLowerCase()
+                                .replace(/[^a-z0-9]+/g, '-')
+                                .replace(/(^-|-$)/g, '');
+                              
+                              const finalStudy = { ...caseStudyDraft, slug: finalSlug };
+                              cms.saveCaseStudy(finalStudy);
+                              setCaseStudyMode('list');
+                              showToast(`Published "${finalStudy.clientName}" case study.`);
+                            }}
+                            className="px-4 py-1.5 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer"
+                          >
+                            <Save className="w-3.5 h-3.5" />
+                            <span>Publish Case Study</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">
+                              Client Name <span className="text-stodio-red">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={caseStudyDraft.clientName}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, clientName: e.target.value })}
+                              placeholder="e.g. Raysons Group"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white focus:outline-none focus:border-stodio-red"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">
+                              URL Slug <span className="text-stodio-red">*</span> (e.g. `raysons-group`)
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={caseStudyDraft.slug}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, slug: e.target.value })}
+                              placeholder="raysons-group"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white focus:outline-none focus:border-stodio-red font-mono"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Hero Headline / Business Statement</label>
+                          <textarea
+                            rows={2}
+                            value={caseStudyDraft.heroBusinessStatement}
+                            onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, heroBusinessStatement: e.target.value })}
+                            placeholder="Core commercial transformation statement..."
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-stodio-red"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">
+                              Hero Image URL (Local `/images/...` or Web URL `https://...`)
+                            </label>
+                            <input
+                              type="text"
+                              value={caseStudyDraft.heroMedia}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, heroMedia: e.target.value })}
+                              placeholder="https://... or /images/case-studies/..."
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Sector Vertical</label>
+                            <select
+                              value={caseStudyDraft.snapshot?.sector || 'Hospitality & F&B'}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, sector: e.target.value } })}
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white cursor-pointer"
+                            >
+                              {SECTORS_LIST.map((s) => (
+                                <option key={s} value={s} className="bg-stodio-card">{s}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Location / Terrain</label>
+                            <input
+                              type="text"
+                              value={caseStudyDraft.snapshot?.location || ''}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, location: e.target.value } })}
+                              placeholder="Kolhapur, Maharashtra"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Engagement Model</label>
+                            <input
+                              type="text"
+                              value={caseStudyDraft.snapshot?.engagementType || ''}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, engagementType: e.target.value } })}
+                              placeholder="Brand Strategy & Retainer"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Duration</label>
+                            <input
+                              type="text"
+                              value={caseStudyDraft.snapshot?.duration || ''}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, duration: e.target.value } })}
+                              placeholder="Active Client Engagement"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Situation, Challenge, Thinking */}
+                        <div className="space-y-3 pt-2">
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">01. The Situation (Paragraphs)</label>
+                            <textarea
+                              rows={3}
+                              value={(caseStudyDraft.theSituation || []).join('\n\n')}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theSituation: e.target.value.split('\n\n') })}
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">02. The Real Challenge (Paragraphs)</label>
+                            <textarea
+                              rows={3}
+                              value={(caseStudyDraft.theRealChallenge || []).join('\n\n')}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theRealChallenge: e.target.value.split('\n\n') })}
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">03. The Thinking (Paragraphs)</label>
+                            <textarea
+                              rows={3}
+                              value={(caseStudyDraft.theThinking || []).join('\n\n')}
+                              onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theThinking: e.target.value.split('\n\n') })}
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                            />
+                          </div>
+                        </div>
+
+                        {/* 04. The Workstreams */}
+                        <div className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-mono uppercase text-stodio-red font-bold flex items-center gap-1.5">
+                              <ListPlus className="w-3.5 h-3.5" />
+                              <span>04. Workstreams (Deliverables)</span>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const current = caseStudyDraft.theWork || [];
+                                setCaseStudyDraft({
+                                  ...caseStudyDraft,
+                                  theWork: [...current, { workstreamTitle: 'New Workstream', workstreamDetails: 'Details...' }],
+                                });
+                              }}
+                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" />
+                              <span>Add Workstream</span>
+                            </button>
+                          </div>
+
+                          {(caseStudyDraft.theWork || []).map((w, idx) => (
+                            <div key={idx} className="p-3 rounded-xl bg-stodio-surface border border-stodio-border space-y-2">
+                              <div className="flex items-center justify-between">
+                                <input
+                                  type="text"
+                                  value={w.workstreamTitle}
+                                  onChange={(e) => {
+                                    const copy = [...caseStudyDraft.theWork];
+                                    copy[idx].workstreamTitle = e.target.value;
+                                    setCaseStudyDraft({ ...caseStudyDraft, theWork: copy });
+                                  }}
+                                  placeholder="Workstream Title"
+                                  className="font-bold text-xs text-white bg-transparent border-b border-stodio-border/60 pb-1 w-full max-w-sm"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const copy = caseStudyDraft.theWork.filter((_, i) => i !== idx);
+                                    setCaseStudyDraft({ ...caseStudyDraft, theWork: copy });
+                                  }}
+                                  className="p-1 text-stodio-subtle hover:text-stodio-red"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                              <textarea
+                                rows={2}
+                                value={w.workstreamDetails}
+                                onChange={(e) => {
+                                  const copy = [...caseStudyDraft.theWork];
+                                  copy[idx].workstreamDetails = e.target.value;
+                                  setCaseStudyDraft({ ...caseStudyDraft, theWork: copy });
+                                }}
+                                className="w-full text-xs text-stodio-muted bg-transparent border border-stodio-border/40 rounded-lg p-2"
+                              />
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* 05. Verified Proof / Outcomes */}
+                        <div className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-mono uppercase text-stodio-red font-bold">05. Verified Proof & Outcomes</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const current = caseStudyDraft.proofOutcomes || [];
+                                setCaseStudyDraft({
+                                  ...caseStudyDraft,
+                                  proofOutcomes: [...current, { metricOrChange: 'Metric Metric', description: 'Outcome...' }],
+                                });
+                              }}
+                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" />
+                              <span>Add Outcome</span>
+                            </button>
+                          </div>
+
+                          {(caseStudyDraft.proofOutcomes || []).map((o, idx) => (
+                            <div key={idx} className="p-3 rounded-xl bg-stodio-surface border border-stodio-border flex items-center gap-3">
+                              <input
+                                type="text"
+                                value={o.metricOrChange}
+                                onChange={(e) => {
+                                  const copy = [...caseStudyDraft.proofOutcomes];
+                                  copy[idx].metricOrChange = e.target.value;
+                                  setCaseStudyDraft({ ...caseStudyDraft, proofOutcomes: copy });
+                                }}
+                                placeholder="Metric / Value"
+                                className="text-xs font-bold text-white bg-transparent border-b border-stodio-border/60 pb-1 w-1/3"
+                              />
+                              <input
+                                type="text"
+                                value={o.description}
+                                onChange={(e) => {
+                                  const copy = [...caseStudyDraft.proofOutcomes];
+                                  copy[idx].description = e.target.value;
+                                  setCaseStudyDraft({ ...caseStudyDraft, proofOutcomes: copy });
+                                }}
+                                placeholder="Description"
+                                className="text-xs text-stodio-muted bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const copy = caseStudyDraft.proofOutcomes.filter((_, i) => i !== idx);
+                                  setCaseStudyDraft({ ...caseStudyDraft, proofOutcomes: copy });
+                                }}
+                                className="p-1 text-stodio-subtle hover:text-stodio-red"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ======================================================= */}
+              {/* SECTION B: WORK DIRECTORY (LIST VIEW ↔ EDIT VIEW)       */}
+              {/* ======================================================= */}
+              {activeTab === 'workDirectory' && (
+                <div className="space-y-6 animate-fadeIn">
+                  {workMode === 'list' ? (
+                    <div className="space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stodio-border pb-4">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-base font-bold text-stodio-white">Work Directory Grid (`/work`)</h4>
+                            <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                              {cms.workDirectory.length} Projects
+                            </span>
+                          </div>
+                          <p className="text-xs text-stodio-muted">
+                            Manage portfolio cards displayed on `/work`.
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setWorkDraft({ ...BLANK_WORK_PROJECT, id: `proj-${Date.now()}` });
+                            setWorkMode('edit');
+                            showToast('Loaded blank project template.');
+                          }}
+                          className="px-4 py-2 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer self-start sm:self-auto"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>+ Add Project</span>
+                        </button>
+                      </div>
+
+                      {/* Search & Sector Filters */}
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div className="sm:col-span-7 relative">
+                          <input
+                            type="text"
+                            value={workSearch}
+                            onChange={(e) => setWorkSearch(e.target.value)}
+                            placeholder="Search projects by title, client, or tags..."
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                          />
+                          <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
+                        </div>
+
+                        <div className="sm:col-span-5 flex items-center gap-1 overflow-x-auto pb-1">
+                          <button
+                            onClick={() => setWorkSectorFilter('all')}
+                            className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${
+                              workSectorFilter === 'all'
+                                ? 'bg-stodio-red text-white font-semibold'
+                                : 'bg-stodio-surface text-stodio-muted hover:text-white border border-stodio-border'
+                            }`}
+                          >
+                            All Sectors
+                          </button>
+                          {SECTORS_LIST.map((s) => (
+                            <button
+                              key={s}
+                              onClick={() => setWorkSectorFilter(s)}
+                              className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${
+                                workSectorFilter === s
+                                  ? 'bg-stodio-red text-white font-semibold'
+                                  : 'bg-stodio-surface text-stodio-muted hover:text-white border border-stodio-border'
+                              }`}
+                            >
+                              {s}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Projects List Cards */}
+                      <div className="grid grid-cols-1 gap-3">
+                        {cms.workDirectory
+                          .filter((w) => {
+                            const matchesSector = workSectorFilter === 'all' || w.sector === workSectorFilter;
+                            const q = workSearch.toLowerCase();
+                            const matchesSearch =
+                              !q ||
+                              w.projectTitle.toLowerCase().includes(q) ||
+                              w.shortDescription.toLowerCase().includes(q) ||
+                              w.sector.toLowerCase().includes(q);
+                            return matchesSector && matchesSearch;
+                          })
+                          .map((item) => (
+                            <div
+                              key={item.id}
+                              className="p-4 sm:p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-surface transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                            >
+                              <div className="space-y-1.5 flex-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                    {item.projectTitle}
+                                  </h5>
+                                  <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
+                                    {item.sector}
+                                  </span>
+                                  {item.caseStudyLink && (
+                                    <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card px-2 py-0.5 rounded-full border border-stodio-border">
+                                      🔗 {item.caseStudyLink}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs text-stodio-muted line-clamp-2 leading-relaxed">
+                                  {item.shortDescription}
+                                </p>
+                              </div>
+
+                              <div className="flex items-center gap-2 self-end sm:self-auto">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setWorkDraft(JSON.parse(JSON.stringify(item)));
+                                    setWorkMode('edit');
+                                  }}
+                                  className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                >
+                                  <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
+                                  <span>Edit Project</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (confirm(`Permanently delete project "${item.projectTitle}"?`)) {
+                                      cms.deleteWorkDirectoryItem(item.id);
+                                      showToast(`Deleted "${item.projectTitle}".`);
+                                    }
+                                  }}
+                                  className="p-2 text-stodio-subtle hover:text-stodio-red hover:bg-stodio-red/10 rounded-full transition-colors cursor-pointer"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  ) : (
+                    /* Edit Project Form */
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                        <button
+                          type="button"
+                          onClick={() => setWorkMode('list')}
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                        >
+                          <ArrowLeft className="w-4 h-4" />
+                          <span>Back to All Work Projects</span>
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setWorkMode('list')}
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!workDraft.projectTitle.trim()) {
+                                alert('Please provide a Project Title.');
+                                return;
+                              }
+                              const toSave = { ...workDraft, id: workDraft.id || `proj-${Date.now()}` };
+                              cms.saveWorkDirectoryItem(toSave);
+                              setWorkMode('list');
+                              showToast(`Saved "${toSave.projectTitle}".`);
+                            }}
+                            className="px-4 py-1.5 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer"
+                          >
+                            <Save className="w-3.5 h-3.5" />
+                            <span>Publish Project</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Project Title <span className="text-stodio-red">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={workDraft.projectTitle}
+                              onChange={(e) => setWorkDraft({ ...workDraft, projectTitle: e.target.value })}
+                              placeholder="e.g. Misu Contemporary Dining"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">Sector Vertical</label>
+                            <select
+                              value={workDraft.sector}
+                              onChange={(e) => setWorkDraft({ ...workDraft, sector: e.target.value as SectorType })}
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white cursor-pointer"
+                            >
+                              {SECTORS_LIST.map((s) => (
+                                <option key={s} value={s} className="bg-stodio-card">{s}</option>
+                              ))}
+                            </select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">Short Description (Max 3 lines)</label>
+                          <textarea
+                            rows={3}
+                            value={workDraft.shortDescription}
+                            onChange={(e) => setWorkDraft({ ...workDraft, shortDescription: e.target.value })}
+                            placeholder="Comprehensive operational turnaround, menu engineering, and brand overhaul..."
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Thumbnail URL (Local `/images/...` or Web URL `https://...`)
+                            </label>
+                            <input
+                              type="text"
+                              value={workDraft.thumbnail}
+                              onChange={(e) => setWorkDraft({ ...workDraft, thumbnail: e.target.value })}
+                              placeholder="https://... or /images/work/..."
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Case Study Detail Link (Optional e.g. `/work/misu`)
+                            </label>
+                            <input
+                              type="text"
+                              value={workDraft.caseStudyLink || ''}
+                              onChange={(e) => setWorkDraft({ ...workDraft, caseStudyLink: e.target.value })}
+                              placeholder="/work/misu"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ======================================================= */}
+              {/* SECTION C: TOURIN ITINERARIES (LIST VIEW ↔ EDIT VIEW)   */}
+              {/* ======================================================= */}
+              {activeTab === 'tourinPackages' && (
+                <div className="space-y-6 animate-fadeIn">
+                  {tourinMode === 'list' ? (
+                    <div className="space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stodio-border pb-4">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-base font-bold text-stodio-white">Tourin Himalayan Journeys (`/tourin`)</h4>
+                            <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                              {cms.tourinPackages.length} Expeditions
+                            </span>
+                          </div>
+                          <p className="text-xs text-stodio-muted">
+                            Manage curated Ladakh travel itineraries and multi-day expedition routes.
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTourinDraft({ ...BLANK_TOURIN_PACKAGE, id: `pkg-${Date.now()}` });
+                            setTourinMode('edit');
+                            showToast('Loaded blank expedition template.');
+                          }}
+                          className="px-4 py-2 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer self-start sm:self-auto"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>+ Add Package</span>
+                        </button>
+                      </div>
+
+                      {/* List View */}
+                      <div className="grid grid-cols-1 gap-3">
+                        {cms.tourinPackages.map((pkg) => (
+                          <div
+                            key={pkg.id}
+                            className="p-4 sm:p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-surface transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          >
+                            <div className="space-y-1.5 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                  {pkg.title}
+                                </h5>
+                                <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
+                                  {pkg.pacingStyle}
+                                </span>
+                                <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card px-2 py-0.5 rounded-full border border-stodio-border">
+                                  {pkg.itinerary?.length || 0} Phases
+                                </span>
+                              </div>
+                              <p className="text-xs text-stodio-muted line-clamp-2 leading-relaxed">
+                                {pkg.overview}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2 self-end sm:self-auto">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setTourinDraft(JSON.parse(JSON.stringify(pkg)));
+                                  setTourinMode('edit');
+                                }}
+                                className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                              >
+                                <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
+                                <span>Edit Itinerary</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (confirm(`Permanently delete expedition "${pkg.title}"?`)) {
+                                    cms.deleteTourinPackage(pkg.id);
+                                    showToast(`Deleted "${pkg.title}".`);
+                                  }
+                                }}
+                                className="p-2 text-stodio-subtle hover:text-stodio-red hover:bg-stodio-red/10 rounded-full transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    /* Edit Tourin Form */
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                        <button
+                          type="button"
+                          onClick={() => setTourinMode('list')}
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                        >
+                          <ArrowLeft className="w-4 h-4" />
+                          <span>Back to All Expeditions</span>
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setTourinMode('list')}
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!tourinDraft.title.trim()) {
+                                alert('Please provide a Package Title.');
+                                return;
+                              }
+                              const toSave = { ...tourinDraft, id: tourinDraft.id || `pkg-${Date.now()}` };
+                              cms.saveTourinPackage(toSave);
+                              setTourinMode('list');
+                              showToast(`Published "${toSave.title}".`);
+                            }}
+                            className="px-4 py-1.5 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer"
+                          >
+                            <Save className="w-3.5 h-3.5" />
+                            <span>Publish Package</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Package Title <span className="text-stodio-red">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={tourinDraft.title}
+                              onChange={(e) => setTourinDraft({ ...tourinDraft, title: e.target.value })}
+                              placeholder="e.g. In Search of Solitude — Changthang & High Lakes"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Pacing Style (e.g. `Cultural / 07 Nights`)
+                            </label>
+                            <input
+                              type="text"
+                              value={tourinDraft.pacingStyle}
+                              onChange={(e) => setTourinDraft({ ...tourinDraft, pacingStyle: e.target.value })}
+                              placeholder="High Himalayan / 09 Days"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">Overview Narrative</label>
+                          <textarea
+                            rows={3}
+                            value={tourinDraft.overview}
+                            onChange={(e) => setTourinDraft({ ...tourinDraft, overview: e.target.value })}
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                            Hero Image URL (Local `/images/...` or Web URL `https://...`)
+                          </label>
+                          <input
+                            type="text"
+                            value={tourinDraft.gallery?.[0] || ''}
+                            onChange={(e) => setTourinDraft({ ...tourinDraft, gallery: [e.target.value] })}
+                            placeholder="https://... or /images/tourin/..."
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                          />
+                        </div>
+
+                        {/* Day-by-Day Itinerary Array */}
+                        <div className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-mono uppercase text-stodio-red font-bold">Itinerary Phases / Days</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const current = tourinDraft.itinerary || [];
+                                setTourinDraft({
+                                  ...tourinDraft,
+                                  itinerary: [...current, { dayOrPhase: `Day 0${current.length + 1}`, title: 'Phase Title', description: 'Details...' }],
+                                });
+                              }}
+                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                            >
+                              <Plus className="w-3 h-3" />
+                              <span>Add Phase</span>
+                            </button>
+                          </div>
+
+                          {(tourinDraft.itinerary || []).map((step, idx) => (
+                            <div key={idx} className="p-3 rounded-xl bg-stodio-surface border border-stodio-border space-y-2">
+                              <div className="flex items-center justify-between gap-3">
+                                <input
+                                  type="text"
+                                  value={step.dayOrPhase}
+                                  onChange={(e) => {
+                                    const copy = [...tourinDraft.itinerary];
+                                    copy[idx].dayOrPhase = e.target.value;
+                                    setTourinDraft({ ...tourinDraft, itinerary: copy });
+                                  }}
+                                  placeholder="Day 01"
+                                  className="font-mono text-xs text-stodio-red font-bold bg-transparent border-b border-stodio-border/60 pb-1 w-24"
+                                />
+                                <input
+                                  type="text"
+                                  value={step.title}
+                                  onChange={(e) => {
+                                    const copy = [...tourinDraft.itinerary];
+                                    copy[idx].title = e.target.value;
+                                    setTourinDraft({ ...tourinDraft, itinerary: copy });
+                                  }}
+                                  placeholder="Title"
+                                  className="font-bold text-xs text-white bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const copy = tourinDraft.itinerary.filter((_, i) => i !== idx);
+                                    setTourinDraft({ ...tourinDraft, itinerary: copy });
+                                  }}
+                                  className="p-1 text-stodio-subtle hover:text-stodio-red"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                              <textarea
+                                rows={2}
+                                value={step.description}
+                                onChange={(e) => {
+                                  const copy = [...tourinDraft.itinerary];
+                                  copy[idx].description = e.target.value;
+                                  setTourinDraft({ ...tourinDraft, itinerary: copy });
+                                }}
+                                placeholder="Phase details..."
+                                className="w-full text-xs text-stodio-muted bg-transparent border border-stodio-border/40 rounded-lg p-2"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ======================================================= */}
+              {/* SECTION D: INDIAN ARMY PROJECTS (LIST VIEW ↔ EDIT VIEW) */}
+              {/* ======================================================= */}
+              {activeTab === 'armyProjects' && (
+                <div className="space-y-6 animate-fadeIn">
+                  {armyMode === 'list' ? (
+                    <div className="space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stodio-border pb-4">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-base font-bold text-stodio-white">Indian Army Projects Collection</h4>
+                            <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                              {cms.armyProjects.length} Engagements
+                            </span>
+                          </div>
+                          <p className="text-xs text-stodio-muted">
+                            Manage defence institutional initiatives shown on `/army`.
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setArmyDraft({ ...BLANK_ARMY_PROJECT, id: `army-${Date.now()}` });
+                            setArmyMode('edit');
+                            showToast('Loaded blank defence brief template.');
+                          }}
+                          className="px-4 py-2 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer self-start sm:self-auto"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>+ Add Project</span>
+                        </button>
+                      </div>
+
+                      {/* List View */}
+                      <div className="grid grid-cols-1 gap-3">
+                        {cms.armyProjects.map((p) => (
+                          <div
+                            key={p.id}
+                            className="p-4 sm:p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-surface transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          >
+                            <div className="space-y-1.5 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                  {p.title}
+                                </h5>
+                                {p.unitOrContext && (
+                                  <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card px-2 py-0.5 rounded-full border border-stodio-border">
+                                    {p.unitOrContext}
+                                  </span>
+                                )}
+                                {p.isTextOnly && (
+                                  <span className="text-[10px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                                    🔒 Confidential
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-xs text-stodio-muted line-clamp-2 leading-relaxed">
+                                {p.narrative}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2 self-end sm:self-auto">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setArmyDraft(JSON.parse(JSON.stringify(p)));
+                                  setArmyMode('edit');
+                                }}
+                                className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                              >
+                                <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
+                                <span>Edit Brief</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (confirm(`Permanently delete defence project "${p.title}"?`)) {
+                                    cms.deleteArmyProject(p.id);
+                                    showToast(`Deleted "${p.title}".`);
+                                  }
+                                }}
+                                className="p-2 text-stodio-subtle hover:text-stodio-red hover:bg-stodio-red/10 rounded-full transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    /* Edit Army Form */
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                        <button
+                          type="button"
+                          onClick={() => setArmyMode('list')}
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                        >
+                          <ArrowLeft className="w-4 h-4" />
+                          <span>Back to All Defence Briefs</span>
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setArmyMode('list')}
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!armyDraft.title.trim()) {
+                                alert('Please provide a Project Title.');
+                                return;
+                              }
+                              const toSave = { ...armyDraft, id: armyDraft.id || `army-${Date.now()}` };
+                              cms.saveArmyProject(toSave);
+                              setArmyMode('list');
+                              showToast(`Published "${toSave.title}".`);
+                            }}
+                            className="px-4 py-1.5 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer"
+                          >
+                            <Save className="w-3.5 h-3.5" />
+                            <span>Publish Project</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Project Title <span className="text-stodio-red">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={armyDraft.title}
+                              onChange={(e) => setArmyDraft({ ...armyDraft, title: e.target.value })}
+                              placeholder="e.g. Western Command Investiture Ceremony Films"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">
+                              Formation / Unit Context
+                            </label>
+                            <input
+                              type="text"
+                              value={armyDraft.unitOrContext || ''}
+                              onChange={(e) => setArmyDraft({ ...armyDraft, unitOrContext: e.target.value })}
+                              placeholder="HQ Western Command"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[10px] font-mono text-stodio-muted uppercase mb-1">Description / Narrative</label>
+                          <textarea
+                            rows={3}
+                            value={armyDraft.narrative}
+                            onChange={(e) => setArmyDraft({ ...armyDraft, narrative: e.target.value })}
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                          />
+                        </div>
+
+                        {/* Confidentiality Toggle */}
+                        <div className="p-4 rounded-2xl bg-stodio-surface/50 border border-stodio-border flex items-center justify-between gap-4">
+                          <div className="space-y-0.5">
+                            <span className="text-xs font-bold text-white flex items-center gap-2">
+                              <Shield className="w-4 h-4 text-amber-400" />
+                              <span>Confidential Project (Text-Only Mode)</span>
+                            </span>
+                            <p className="text-xs text-stodio-muted">
+                              Protects operational privacy by disabling media uploads on the public page.
+                            </p>
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={armyDraft.isTextOnly}
+                            onChange={(e) => setArmyDraft({ ...armyDraft, isTextOnly: e.target.checked })}
+                            className="w-5 h-5 rounded border-stodio-border text-stodio-red cursor-pointer"
+                          />
+                        </div>
+
+                        {/* Images (when not confidential) */}
+                        {!armyDraft.isTextOnly && (
+                          <div className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs font-mono uppercase text-stodio-red font-bold">Image Assets</span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const current = armyDraft.gallery || [];
+                                  setArmyDraft({
+                                    ...armyDraft,
+                                    gallery: [...current, { image: '/images/army/western-command-1.jpg', caption: 'Ceremonial photo.' }],
+                                  });
+                                }}
+                                className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                              >
+                                <Plus className="w-3 h-3" />
+                                <span>Add Photo</span>
+                              </button>
+                            </div>
+
+                            {(armyDraft.gallery || []).map((img, idx) => (
+                              <div key={idx} className="p-3 rounded-xl bg-stodio-surface border border-stodio-border flex items-center gap-3">
+                                <input
+                                  type="text"
+                                  value={img.image}
+                                  onChange={(e) => {
+                                    const copy = [...armyDraft.gallery];
+                                    copy[idx].image = e.target.value;
+                                    setArmyDraft({ ...armyDraft, gallery: copy });
+                                  }}
+                                  placeholder="Image URL: https://... or /images/army/..."
+                                  className="text-xs font-mono text-white bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
+                                />
+                                <input
+                                  type="text"
+                                  value={img.caption}
+                                  onChange={(e) => {
+                                    const copy = [...armyDraft.gallery];
+                                    copy[idx].caption = e.target.value;
+                                    setArmyDraft({ ...armyDraft, gallery: copy });
+                                  }}
+                                  placeholder="Caption"
+                                  className="text-xs text-stodio-muted bg-transparent border-b border-stodio-border/60 pb-1 w-1/3"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const copy = armyDraft.gallery.filter((_, i) => i !== idx);
+                                    setArmyDraft({ ...armyDraft, gallery: copy });
+                                  }}
+                                  className="p-1 text-stodio-subtle hover:text-stodio-red"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ======================================================= */}
+              {/* SECTION E: CLIENT LOGOS & MARQUEE                       */}
+              {/* ======================================================= */}
+              {activeTab === 'clientLogos' && (
+                <div className="space-y-6 animate-fadeIn">
+                  <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-base font-bold text-stodio-white">Client Logos & Partners</h4>
+                        <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                          {cms.clientLogos.length} Partners
+                        </span>
+                      </div>
+                      <p className="text-xs text-stodio-muted">
+                        Add new logos and manage `✓ Approved` status for the homepage marquee.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Add Logo Direct Bar */}
+                  <div className="p-4 rounded-2xl bg-stodio-surface/60 border border-stodio-border space-y-3">
+                    <span className="text-xs font-mono uppercase text-stodio-red font-bold">Add New Brand / Partner</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                      <input
+                        type="text"
+                        placeholder="Brand Name (e.g. Taj Hotels)"
+                        value={newLogoName}
+                        onChange={(e) => setNewLogoName(e.target.value)}
+                        className="sm:col-span-4 rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Logo URL: https://... or /images/..."
+                        value={newLogoFile}
+                        onChange={(e) => setNewLogoFile(e.target.value)}
+                        className="sm:col-span-4 rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                      />
                       <select
-                        value={selectedCaseStudySlug}
-                        onChange={(e) => {
-                          const slug = e.target.value;
-                          setSelectedCaseStudySlug(slug);
-                          const found = cms.caseStudies.find((c) => c.slug === slug);
-                          if (found) setCaseStudyDraft(JSON.parse(JSON.stringify(found)));
-                        }}
-                        className="rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-1.5 text-xs text-white focus:outline-none focus:border-stodio-red cursor-pointer"
+                        value={newLogoSector}
+                        onChange={(e) => setNewLogoSector(e.target.value as SectorType)}
+                        className="sm:col-span-2 rounded-xl bg-stodio-surface border border-stodio-border px-2 py-2 text-xs text-white cursor-pointer"
                       >
-                        {cms.caseStudies.map((c) => (
-                          <option key={c.slug} value={c.slug} className="bg-stodio-card">
-                            {c.clientName} ({c.slug})
-                          </option>
+                        {SECTORS_LIST.map((s) => (
+                          <option key={s} value={s} className="bg-stodio-card">{s}</option>
                         ))}
                       </select>
-
                       <button
                         type="button"
                         onClick={() => {
-                          cms.saveCaseStudy(caseStudyDraft);
-                          showToast(`Saved "${caseStudyDraft.clientName}" case study.`);
+                          if (!newLogoName.trim()) {
+                            alert('Please provide a brand name.');
+                            return;
+                          }
+                          const newLogo: ClientLogoItem = {
+                            id: `logo-${Date.now()}`,
+                            brandName: newLogoName.trim(),
+                            logoFile: newLogoFile.trim() || newLogoName.toLowerCase().replace(/\s+/g, '-'),
+                            sector: newLogoSector,
+                            isPublicApproved: true,
+                          };
+                          cms.saveClientLogo(newLogo);
+                          setNewLogoName('');
+                          setNewLogoFile('');
+                          showToast(`Added "${newLogo.brandName}" to client list.`);
                         }}
-                        className="px-4 py-1.5 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold hover:bg-stodio-redHover flex items-center gap-1.5 shadow-glow cursor-pointer"
+                        className="sm:col-span-2 rounded-xl bg-stodio-red text-white text-xs font-mono font-medium hover:bg-stodio-redHover flex items-center justify-center gap-1 cursor-pointer shadow-glow"
                       >
-                        <Save className="w-3.5 h-3.5" />
-                        <span>Publish Case Study</span>
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add Logo</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Case Study Form Fields */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Client Name *</label>
-                      <input
-                        type="text"
-                        value={caseStudyDraft.clientName}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, clientName: e.target.value })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white focus:outline-none focus:border-stodio-red"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">URL Slug</label>
-                      <input
-                        type="text"
-                        value={caseStudyDraft.slug}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, slug: e.target.value })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white focus:outline-none focus:border-stodio-red font-mono"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Hero Headline / Business Statement</label>
-                    <textarea
-                      rows={2}
-                      value={caseStudyDraft.heroBusinessStatement}
-                      onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, heroBusinessStatement: e.target.value })}
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-stodio-red"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Hero Image Path</label>
-                      <input
-                        type="text"
-                        value={caseStudyDraft.heroMedia}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, heroMedia: e.target.value })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Sector</label>
-                      <input
-                        type="text"
-                        value={caseStudyDraft.snapshot.sector}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, sector: e.target.value } })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Situation, Challenge, Thinking */}
-                  <div className="space-y-3">
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">The Situation</label>
-                      <textarea
-                        rows={3}
-                        value={(caseStudyDraft.theSituation || []).join('\n\n')}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theSituation: e.target.value.split('\n\n') })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">The Real Challenge</label>
-                      <textarea
-                        rows={3}
-                        value={(caseStudyDraft.theRealChallenge || []).join('\n\n')}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theRealChallenge: e.target.value.split('\n\n') })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">The Thinking</label>
-                      <textarea
-                        rows={3}
-                        value={(caseStudyDraft.theThinking || []).join('\n\n')}
-                        onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theThinking: e.target.value.split('\n\n') })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 2: WORK DIRECTORY */}
-              {activeTab === 'workDirectory' && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-stodio-border pb-3">
-                    <div>
-                      <h4 className="text-base font-bold text-stodio-white">Work Directory Grid (`/work`)</h4>
-                      <p className="text-xs text-stodio-muted">Manage lighter portfolio project cards across 7 sectors.</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const newId = `proj-${Date.now()}`;
-                        cms.saveWorkDirectoryItem({
-                          id: newId,
-                          projectTitle: 'New Project Initiative',
-                          client: 'Client Name',
-                          sector: 'Hospitality & F&B',
-                          shortDescription: 'Operational turnaround and brand development.',
-                          thumbnail: '/images/work/misu-thumb.jpg',
-                          tags: ['Brand Strategy', 'Operations'],
-                        });
-                        showToast('Added new directory item.');
-                      }}
-                      className="px-3.5 py-1.5 rounded-full bg-stodio-red text-white text-xs font-mono font-medium hover:bg-stodio-redHover flex items-center gap-1 shadow-glow cursor-pointer"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Add Project</span>
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3">
-                    {cms.workDirectory.map((item) => (
-                      <div key={item.id} className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="space-y-1 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-white">{item.projectTitle}</span>
-                            <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
-                              {item.sector}
-                            </span>
-                          </div>
-                          <p className="text-xs text-stodio-muted">{item.shortDescription}</p>
+                  {/* Interactive Logos Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {cms.clientLogos.map((logo) => (
+                      <div key={logo.id} className="p-3.5 rounded-2xl bg-stodio-surface/40 border border-stodio-border flex items-center justify-between gap-3 hover:bg-stodio-surface/70 transition-colors">
+                        <div className="space-y-0.5">
+                          <span className="text-xs font-bold text-white block">{logo.brandName}</span>
+                          <span className="text-[10px] font-mono text-stodio-muted block truncate max-w-xs">{logo.logoFile} · {logo.sector || 'Partner'}</span>
                         </div>
-
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => {
-                              const newTitle = prompt('Edit Project Title:', item.projectTitle);
-                              if (newTitle) {
-                                cms.saveWorkDirectoryItem({ ...item, projectTitle: newTitle });
-                                showToast('Updated project title.');
-                              }
+                              cms.toggleLogoApproval(logo.id);
+                              showToast(`Toggled approval for ${logo.brandName}`);
                             }}
-                            className="px-3 py-1 rounded-full bg-stodio-surface text-xs font-mono text-stodio-muted hover:text-white"
+                            className={`px-3 py-1 rounded-full text-xs font-mono cursor-pointer transition-all ${
+                              logo.isPublicApproved
+                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                                : 'bg-zinc-800 text-zinc-500 border border-zinc-700'
+                            }`}
                           >
-                            Edit
+                            {logo.isPublicApproved ? '✓ Approved' : 'Hidden'}
                           </button>
                           <button
                             onClick={() => {
-                              if (confirm(`Delete ${item.projectTitle}?`)) {
-                                cms.deleteWorkDirectoryItem(item.id);
-                                showToast('Deleted project.');
+                              if (confirm(`Delete logo for ${logo.brandName}?`)) {
+                                cms.deleteClientLogo(logo.id);
+                                showToast('Deleted logo.');
                               }
                             }}
-                            className="p-1.5 text-stodio-subtle hover:text-stodio-red"
+                            className="p-1.5 text-stodio-subtle hover:text-stodio-red cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -553,116 +1801,9 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 </div>
               )}
 
-              {/* TAB 3: TOURIN PACKAGES */}
-              {activeTab === 'tourinPackages' && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-stodio-border pb-3">
-                    <div>
-                      <h4 className="text-base font-bold text-stodio-white">Tourin Travel Packages (`/tourin`)</h4>
-                      <p className="text-xs text-stodio-muted">Configure curated Ladakh journeys and day-by-day itineraries.</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    {cms.tourinPackages.map((pkg) => (
-                      <div key={pkg.id} className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-white">{pkg.title}</span>
-                            <span className="text-[10px] font-mono text-stodio-red">{pkg.pacingStyle}</span>
-                          </div>
-                          <span className="text-xs font-mono text-stodio-subtle">Order: #{pkg.displayOrder}</span>
-                        </div>
-                        <p className="text-xs text-stodio-muted leading-relaxed">{pkg.overview}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 4: ARMY PROJECTS */}
-              {activeTab === 'armyProjects' && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-stodio-border pb-3">
-                    <div>
-                      <h4 className="text-base font-bold text-stodio-white">Indian Army Projects Collection</h4>
-                      <p className="text-xs text-stodio-muted">Manage defence projects with confidential `isTextOnly` toggle.</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    {cms.armyProjects.map((proj) => (
-                      <div key={proj.id} className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                        <div className="space-y-1.5 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-white">{proj.title}</span>
-                            {proj.isTextOnly && (
-                              <span className="text-[10px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">
-                                🔒 Text Only (Confidential)
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-stodio-muted leading-relaxed">{proj.narrative}</p>
-                        </div>
-
-                        <div>
-                          <button
-                            onClick={() => {
-                              cms.saveArmyProject({ ...proj, isTextOnly: !proj.isTextOnly });
-                              showToast(`Toggled confidentiality for ${proj.title}`);
-                            }}
-                            className={`px-3 py-1 rounded-full text-xs font-mono border cursor-pointer ${
-                              proj.isTextOnly
-                                ? 'border-amber-500 text-amber-400 bg-amber-500/10'
-                                : 'border-stodio-border text-stodio-muted hover:text-white'
-                            }`}
-                          >
-                            {proj.isTextOnly ? 'Make Public Gallery' : 'Set Confidential'}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 5: CLIENT LOGOS */}
-              {activeTab === 'clientLogos' && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-stodio-border pb-3">
-                    <div>
-                      <h4 className="text-base font-bold text-stodio-white">Client Logos & Partners</h4>
-                      <p className="text-xs text-stodio-muted">Only logos with `isPublicApproved` enabled render in the public marquee.</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {cms.clientLogos.map((logo) => (
-                      <div key={logo.id} className="p-3.5 rounded-2xl bg-stodio-surface/40 border border-stodio-border flex items-center justify-between">
-                        <div>
-                          <span className="text-xs font-bold text-white">{logo.brandName}</span>
-                          <span className="text-[10px] font-mono text-stodio-muted block">{logo.logoFile}</span>
-                        </div>
-                        <button
-                          onClick={() => {
-                            cms.toggleLogoApproval(logo.id);
-                            showToast(`Toggled approval for ${logo.brandName}`);
-                          }}
-                          className={`px-3 py-1 rounded-full text-xs font-mono cursor-pointer ${
-                            logo.isPublicApproved
-                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                              : 'bg-zinc-800 text-zinc-500 border border-zinc-700'
-                          }`}
-                        >
-                          {logo.isPublicApproved ? '✓ Approved' : 'Hidden'}
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 6: HOME PAGE SINGLETON */}
+              {/* ======================================================= */}
+              {/* SECTION F: PAGE-LEVEL SINGLETONS (HOME, ABOUT, SERVICES)*/}
+              {/* ======================================================= */}
               {activeTab === 'homeSingleton' && (
                 <form
                   onSubmit={(e) => {
@@ -675,7 +1816,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                   <div className="flex items-center justify-between border-b border-stodio-border pb-3">
                     <div>
                       <h4 className="text-base font-bold text-stodio-white">Home Page Singleton Copy (/)</h4>
-                      <p className="text-xs text-stodio-muted">Hero video, Point of View narrative, and contact details.</p>
+                      <p className="text-xs text-stodio-muted">Hero video/image URLs, Point of View narrative, and contact details.</p>
                     </div>
                     <button
                       type="submit"
@@ -697,24 +1838,41 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Hero Video URL</label>
+                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">
+                        Hero Video URL (Local `/videos/...` or Web `https://...`)
+                      </label>
                       <input
                         type="text"
                         value={homeDraft.heroVideoUrl || ''}
                         onChange={(e) => setHomeDraft({ ...homeDraft, heroVideoUrl: e.target.value })}
+                        placeholder="https://.../video.mp4 or /videos/..."
                         className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Main H1 Headline</label>
-                    <textarea
-                      rows={2}
-                      value={homeDraft.heroHeadline || ''}
-                      onChange={(e) => setHomeDraft({ ...homeDraft, heroHeadline: e.target.value })}
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-bold"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">Main H1 Headline</label>
+                      <textarea
+                        rows={2}
+                        value={homeDraft.heroHeadline || ''}
+                        onChange={(e) => setHomeDraft({ ...homeDraft, heroHeadline: e.target.value })}
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-bold"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-mono uppercase text-stodio-muted mb-1">
+                        Mobile Fallback Poster URL (Local `/images/...` or Web `https://...`)
+                      </label>
+                      <input
+                        type="text"
+                        value={homeDraft.heroFallbackImage || ''}
+                        onChange={(e) => setHomeDraft({ ...homeDraft, heroFallbackImage: e.target.value })}
+                        placeholder="https://... or /images/..."
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -775,7 +1933,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 </form>
               )}
 
-              {/* TAB 7: ABOUT PAGE SINGLETON */}
+              {/* ABOUT SINGLETON */}
               {activeTab === 'aboutSingleton' && (
                 <form
                   onSubmit={(e) => {
@@ -830,7 +1988,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 </form>
               )}
 
-              {/* TAB 8: SERVICES PAGE SINGLETON */}
+              {/* SERVICES SINGLETON */}
               {activeTab === 'servicesSingleton' && (
                 <form
                   onSubmit={(e) => {
@@ -877,7 +2035,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 </form>
               )}
 
-              {/* TAB 9: GLOBAL SEO & METADATA */}
+              {/* SEO SETTINGS */}
               {activeTab === 'seoSettings' && (
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex items-center justify-between border-b border-stodio-border pb-3">
@@ -920,63 +2078,316 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 </div>
               )}
 
-              {/* TAB 10: LEADS CRM PIPELINE */}
+              {/* ======================================================= */}
+              {/* SECTION G: LEADS CRM PIPELINE                           */}
+              {/* ======================================================= */}
               {activeTab === 'crmPipeline' && (
-                <div className="space-y-4 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                <div className="space-y-6 animate-fadeIn">
+                  {/* Top CRM Toolbar */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stodio-border pb-4">
                     <div>
-                      <h4 className="text-base font-bold text-stodio-white">Customer Leads & Inquiries Pipeline</h4>
-                      <p className="text-xs text-stodio-muted">Track contact form submissions and update lead status.</p>
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-base font-bold text-stodio-white">Client Inquiry & CRM Pipeline</h4>
+                        <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                          {cms.inquiries.length} Total Submissions
+                        </span>
+                      </div>
+                      <p className="text-xs text-stodio-muted">
+                        Review full project scopes, client details, update lead progression, and manage follow-ups.
+                      </p>
                     </div>
-                    <button
-                      onClick={() => {
-                        const csv = cms.exportCsv();
-                        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url;
-                        a.download = `arohana_crm_${Date.now()}.csv`;
-                        a.click();
-                        showToast('CSV downloaded.');
-                      }}
-                      className="px-3.5 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Export CSV</span>
-                    </button>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          const csv = cms.exportCsv();
+                          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = `arohana_leads_${Date.now()}.csv`;
+                          a.click();
+                          showToast('CSV export downloaded successfully.');
+                        }}
+                        className="px-3.5 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer shadow-sm"
+                      >
+                        <Download className="w-3.5 h-3.5 text-stodio-red" />
+                        <span>Export CSV</span>
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="divide-y divide-stodio-border rounded-2xl border border-stodio-border overflow-hidden bg-stodio-surface/30">
-                    {(cms.inquiries || []).map((inq) => {
-                      const cfg = STATUS_CONFIG[inq.status] || STATUS_CONFIG.new;
-                      return (
-                        <div key={inq.id} className="p-3.5 flex items-center justify-between gap-3 hover:bg-stodio-surface/50">
-                          <div>
-                            <span className="text-xs font-bold text-white">{inq.name}</span>
-                            <span className="text-[11px] text-stodio-muted font-mono block">{inq.company} · {inq.email}</span>
-                          </div>
-                          <select
-                            value={inq.status}
-                            onChange={(e) => {
-                              cms.updateInquiry(inq.id, { status: e.target.value as InquiryStatus });
-                              showToast(`Status updated to ${e.target.value}`);
-                            }}
-                            className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border} cursor-pointer`}
-                          >
-                            <option value="new" className="bg-stodio-card text-emerald-400">New</option>
-                            <option value="contacted" className="bg-stodio-card text-amber-400">Contacted</option>
-                            <option value="proposal_sent" className="bg-stodio-card text-sky-400">Proposal</option>
-                            <option value="closed" className="bg-stodio-card text-purple-400">Closed</option>
-                            <option value="archived" className="bg-stodio-card text-zinc-400">Archived</option>
-                          </select>
-                        </div>
-                      );
-                    })}
+                  {/* Filter & Search Bar */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div className="sm:col-span-7 relative">
+                      <input
+                        type="text"
+                        value={crmSearch}
+                        onChange={(e) => setCrmSearch(e.target.value)}
+                        placeholder="Search by client name, company, email, phone, message content..."
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                      />
+                      <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
+                    </div>
+
+                    <div className="sm:col-span-5 flex items-center gap-1 overflow-x-auto pb-1">
+                      {['all', 'new', 'contacted', 'proposal_sent', 'closed', 'archived'].map((st) => (
+                        <button
+                          key={st}
+                          onClick={() => setCrmStatusFilter(st)}
+                          className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer ${
+                            crmStatusFilter === st
+                              ? 'bg-stodio-red text-white font-semibold'
+                              : 'bg-stodio-surface text-stodio-muted hover:text-white border border-stodio-border'
+                          }`}
+                        >
+                          {st === 'all' ? 'All' : STATUS_CONFIG[st as InquiryStatus]?.label || st}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
+                  {/* Inquiries List & Full Detail Inspector */}
+                  {filteredInquiries.length === 0 ? (
+                    <div className="p-12 text-center rounded-3xl bg-stodio-surface/30 border border-stodio-border space-y-3">
+                      <Briefcase className="w-8 h-8 text-stodio-subtle mx-auto" />
+                      <p className="text-sm text-stodio-muted">No client inquiries found matching your filters.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {filteredInquiries.map((inq) => {
+                        const isExpanded = expandedInquiryId === inq.id;
+                        const cfg = STATUS_CONFIG[inq.status] || STATUS_CONFIG.new;
+
+                        return (
+                          <div
+                            key={inq.id}
+                            className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
+                              isExpanded
+                                ? 'bg-stodio-card border-stodio-red shadow-2xl'
+                                : 'bg-stodio-card/60 border-stodio-border hover:border-stodio-border/90 hover:bg-stodio-card'
+                            }`}
+                          >
+                            {/* Summary Header Row */}
+                            <div
+                              onClick={() => setExpandedInquiryId(isExpanded ? null : inq.id)}
+                              className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer select-none"
+                            >
+                              <div className="flex items-start sm:items-center gap-3.5">
+                                <div className="w-10 h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red flex-shrink-0">
+                                  <User className="w-5 h-5" />
+                                </div>
+                                <div className="space-y-1">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                      {inq.name}
+                                    </h5>
+                                    {inq.company && (
+                                      <span className="text-xs font-medium text-stodio-muted">
+                                        · {inq.company}
+                                      </span>
+                                    )}
+                                    <span className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border} font-semibold`}>
+                                      {cfg.label}
+                                    </span>
+                                  </div>
+
+                                  <div className="flex flex-wrap items-center gap-3 text-xs text-stodio-muted font-mono">
+                                    <span>{inq.email}</span>
+                                    <span>·</span>
+                                    <span>{inq.phone}</span>
+                                    <span>·</span>
+                                    <span className="text-stodio-subtle flex items-center gap-1">
+                                      <Clock className="w-3 h-3" />
+                                      {formatInquiryDate(inq.createdAt)}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Right Controls */}
+                              <div className="flex items-center gap-3 self-end sm:self-auto">
+                                <span className="text-[11px] font-mono text-stodio-red font-medium">
+                                  {isExpanded ? 'Hide Full Brief' : 'View Full Inquiry'}
+                                </span>
+                                <div className={`w-8 h-8 rounded-full border border-stodio-border flex items-center justify-center transition-transform duration-300 ${isExpanded ? 'rotate-180 bg-stodio-red text-white' : 'text-stodio-muted'}`}>
+                                  <ChevronDown className="w-4 h-4" />
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* EXPANDED FULL INQUIRY DETAILS VIEW */}
+                            {isExpanded && (
+                              <div className="p-5 sm:p-8 border-t border-stodio-border/80 bg-stodio-surface/20 space-y-6 animate-fadeIn">
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stodio-red font-bold">
+                                      <MessageSquare className="w-4 h-4 text-stodio-red" />
+                                      <span>Full Project Inquiry Message</span>
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        copyInquiryDetails(inq);
+                                      }}
+                                      className="px-3 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-muted hover:text-white flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                      <Copy className="w-3 h-3" />
+                                      <span>Copy Lead Details</span>
+                                    </button>
+                                  </div>
+
+                                  <div className="p-5 rounded-2xl bg-stodio-surface/80 border border-stodio-border text-sm sm:text-base text-stodio-white leading-relaxed font-normal shadow-inner whitespace-pre-wrap">
+                                    {inq.message || 'No project description was provided.'}
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border">
+                                  <div className="space-y-1">
+                                    <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Contact Person</span>
+                                    <p className="text-sm font-semibold text-white">{inq.name}</p>
+                                  </div>
+
+                                  <div className="space-y-1">
+                                    <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Company / Venture</span>
+                                    <p className="text-sm font-semibold text-white">{inq.company || 'Direct Inquiry'}</p>
+                                  </div>
+
+                                  <div className="space-y-1">
+                                    <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Direct Email</span>
+                                    <a
+                                      href={`mailto:${inq.email}?subject=Re: Ārohana Consultation Brief — ${inq.company || inq.name}`}
+                                      className="text-xs font-mono text-stodio-red hover:underline block truncate"
+                                    >
+                                      {inq.email}
+                                    </a>
+                                  </div>
+
+                                  <div className="space-y-1">
+                                    <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Phone Number</span>
+                                    <a
+                                      href={`tel:${inq.phone}`}
+                                      className="text-xs font-mono text-stodio-red hover:underline block truncate"
+                                    >
+                                      {inq.phone}
+                                    </a>
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                  <div className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-2">
+                                    <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">
+                                      Primary Capability / Service Requested
+                                    </span>
+                                    <div className="flex items-center gap-2">
+                                      <span className="w-2 h-2 rounded-full bg-stodio-red" />
+                                      <span className="text-sm font-semibold text-white">
+                                        {inq.service || 'Digital Brand Growth & Strategy'}
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <div className="p-4 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-2">
+                                    <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">
+                                      Update Lead Status in Pipeline
+                                    </span>
+                                    <select
+                                      value={inq.status}
+                                      onChange={(e) => {
+                                        const newStatus = e.target.value as InquiryStatus;
+                                        cms.updateInquiry(inq.id, { status: newStatus });
+                                        showToast(`Updated ${inq.name}'s status to ${newStatus}`);
+                                      }}
+                                      className={`w-full text-xs font-mono uppercase px-3 py-2 rounded-xl border ${cfg.bg} ${cfg.text} ${cfg.border} cursor-pointer focus:outline-none`}
+                                    >
+                                      <option value="new" className="bg-stodio-card text-emerald-400">● 01. New Lead (Needs Review)</option>
+                                      <option value="contacted" className="bg-stodio-card text-amber-400">● 02. Contacted / In Discussion</option>
+                                      <option value="proposal_sent" className="bg-stodio-card text-sky-400">● 03. Proposal / Scope Sent</option>
+                                      <option value="closed" className="bg-stodio-card text-purple-400">● 04. Closed / Partnered</option>
+                                      <option value="archived" className="bg-stodio-card text-zinc-400">● 05. Archived</option>
+                                    </select>
+                                  </div>
+                                </div>
+
+                                <div className="p-5 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-3">
+                                  <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 text-xs font-mono uppercase text-stodio-muted font-bold">
+                                      <FileText className="w-3.5 h-3.5 text-stodio-red" />
+                                      <span>Internal Founder / Team Notes</span>
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const note = inquiryNotesDraft[inq.id] ?? inq.notes ?? '';
+                                        cms.updateInquiry(inq.id, { notes: note });
+                                        showToast('Saved internal note.');
+                                      }}
+                                      className="px-3 py-1 rounded-full bg-stodio-red text-white text-xs font-mono hover:bg-stodio-redHover flex items-center gap-1 cursor-pointer shadow-sm"
+                                    >
+                                      <Save className="w-3 h-3" />
+                                      <span>Save Notes</span>
+                                    </button>
+                                  </div>
+
+                                  <textarea
+                                    rows={2}
+                                    value={inquiryNotesDraft[inq.id] ?? (inq.notes || '')}
+                                    onChange={(e) =>
+                                      setInquiryNotesDraft({
+                                        ...inquiryNotesDraft,
+                                        [inq.id]: e.target.value,
+                                      })
+                                    }
+                                    placeholder="Add private notes on client background, agreed deliverables, or follow-up schedule..."
+                                    className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red resize-y"
+                                  />
+                                </div>
+
+                                <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-stodio-border/60">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <a
+                                      href={`mailto:${inq.email}?subject=Ārohana Consultation Brief — ${inq.company || inq.name}`}
+                                      className="px-4 py-2 rounded-full bg-stodio-red text-white text-xs font-mono font-medium hover:bg-stodio-redHover flex items-center gap-1.5 cursor-pointer shadow-glow"
+                                    >
+                                      <Mail className="w-3.5 h-3.5" />
+                                      <span>Email {inq.name.split(' ')[0]}</span>
+                                    </a>
+
+                                    <a
+                                      href={`tel:${inq.phone}`}
+                                      className="px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-white text-xs font-mono font-medium hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                      <Phone className="w-3.5 h-3.5 text-stodio-red" />
+                                      <span>Call {inq.phone}</span>
+                                    </a>
+                                  </div>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (confirm(`Delete inquiry from ${inq.name}?`)) {
+                                        cms.deleteInquiry(inq.id);
+                                        showToast('Inquiry removed from CRM.');
+                                      }
+                                    }}
+                                    className="px-3 py-1.5 rounded-full text-xs font-mono text-stodio-subtle hover:text-stodio-red hover:bg-stodio-red/10 transition-colors flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <span>Delete Inquiry</span>
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* TAB 11: RESET & DIAGNOSTICS */}
+              {/* FACTORY RESET */}
               {activeTab === 'factoryReset' && (
                 <div className="space-y-4 animate-fadeIn">
                   <div className="border-b border-stodio-border pb-3">
