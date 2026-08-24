@@ -1,5 +1,7 @@
 'use client';
 
-import IndianArmyProjectsPage from '@/app/indian-army-projects/page';
+import { ArmyProjectsView } from '@/components/army/ArmyProjectsView';
 
-export default IndianArmyProjectsPage;
+export default function ArmyProjectsPage() {
+  return <ArmyProjectsView />;
+}

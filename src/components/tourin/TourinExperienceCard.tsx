@@ -21,17 +21,17 @@ export function TourinExperienceCard({ experience }: TourinExperienceCardProps) 
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-stodio-card via-transparent to-transparent opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
 
         <div className="absolute top-4 left-4 flex flex-wrap gap-2">
           <TagPill variant="dark">{experience.region}</TagPill>
         </div>
 
         <div className="absolute bottom-4 left-4 right-4">
-          <span className="text-[11px] font-mono uppercase tracking-widest text-stodio-muted block mb-1">
+          <span className="text-[11px] font-mono uppercase tracking-widest text-white/80 block mb-1">
             {experience.pacing}
           </span>
-          <h3 className="text-xl font-medium text-stodio-white leading-snug">
+          <h3 className="text-xl font-medium text-white leading-snug">
             {experience.title}
           </h3>
         </div>
@@ -52,7 +52,7 @@ export function TourinExperienceCard({ experience }: TourinExperienceCardProps) 
             <span className="text-xs font-mono uppercase tracking-wider text-stodio-white block mb-3 font-semibold">
               Journey Highlights
             </span>
-            {experience.highlights.map((highlight, idx) => (
+            {experience.highlights.map((highlight: string, idx: number) => (
               <div key={idx} className="flex items-start gap-2.5 text-xs text-stodio-muted">
                 <Check className="w-3.5 h-3.5 text-stodio-red flex-shrink-0 mt-0.5" />
                 <span>{highlight}</span>

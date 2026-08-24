@@ -105,17 +105,17 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(max-width: 768px) 100vw, 1200px"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-stodio-bg/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
                   Field Documentation & Production
                 </span>
-                <p className="text-xs sm:text-sm text-stodio-white font-normal">
+                <p className="text-xs sm:text-sm text-white font-normal">
                   {caseStudy.heroMediaCaption || `${caseStudy.clientName} on-ground operations.`}
                 </p>
               </div>
-              <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card/80 px-3 py-1 rounded-full border border-stodio-border backdrop-blur-md">
+              <span className="text-[10px] font-mono text-white/90 bg-black/60 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
                 Verified Ārohana Project
               </span>
             </div>
@@ -297,7 +297,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <div key={idx} className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-semibold text-white text-base">{outcome.metricOrChange}: </span>
+                    <span className="font-semibold text-stodio-white text-base">{outcome.metricOrChange}: </span>
                     <span className="text-stodio-muted text-base">{outcome.description}</span>
                   </div>
                 </div>

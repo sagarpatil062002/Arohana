@@ -19,10 +19,10 @@ export function Footer() {
 
   return (
     <footer className="w-full px-3 md:px-6 pb-6 pt-12">
-      {/* Massive Stodio Curved Dark Container */}
-      <div className="max-w-7xl mx-auto rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
+      {/* Massive Stodio Curved Light Container */}
+      <div className="max-w-7xl mx-auto rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
         {/* Subtle Ambient Radial Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Top Block: Brand Intro & Quick Project Inquiry Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-stodio-dashed border-stodio-border">
@@ -38,7 +38,7 @@ export function Footer() {
               We build brands, businesses & experiences.
             </h3>
 
-            <p className="text-sm md:text-base text-stodio-muted font-light leading-relaxed max-w-lg">
+            <p className="text-sm md:text-base text-stodio-muted font-normal leading-relaxed max-w-lg">
               Combining commercial strategy, culinary operations, high-altitude production, and boots-on-the-ground execution across India and beyond.
             </p>
 
@@ -46,7 +46,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={`mailto:${SITE_METADATA.contact.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red transition-all group"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all group shadow-sm"
               >
                 <Mail className="w-3.5 h-3.5 text-stodio-red group-hover:text-white" />
                 <span>{SITE_METADATA.contact.email}</span>
@@ -55,7 +55,7 @@ export function Footer() {
 
               <a
                 href={`tel:${SITE_METADATA.contact.phone}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red transition-all group"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all group shadow-sm"
               >
                 <Phone className="w-3.5 h-3.5 text-stodio-red group-hover:text-white" />
                 <span>{SITE_METADATA.contact.displayPhone}</span>
@@ -76,13 +76,13 @@ export function Footer() {
             </div>
 
             {submitted ? (
-              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-red/50 flex items-center gap-3 text-sm text-stodio-white">
+              <div className="p-4 rounded-2xl bg-white border border-stodio-red/50 flex items-center gap-3 text-sm text-stodio-white shadow-sm">
                 <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0" />
                 <span>Thank you. We will reach out within 24 hours.</span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="relative">
-                <div className="flex items-center rounded-full border border-stodio-border bg-stodio-surface hover:border-stodio-red focus-within:border-stodio-red p-1.5 transition-all duration-300">
+                <div className="flex items-center rounded-full border border-stodio-border bg-white hover:border-stodio-red focus-within:border-stodio-red p-1.5 transition-all duration-300 shadow-sm">
                   <input
                     type="email"
                     required
@@ -173,7 +173,7 @@ export function Footer() {
 
         {/* Massive Stodio Bottom Branding Headline */}
         <div className="pt-12 pb-8 text-center select-none">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-bold tracking-tighter text-stodio-surface hover:text-stodio-border transition-colors duration-500 uppercase leading-none">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-bold tracking-tighter text-stodio-border hover:text-stodio-subtle transition-colors duration-500 uppercase leading-none">
             ĀROHANA
           </h2>
         </div>

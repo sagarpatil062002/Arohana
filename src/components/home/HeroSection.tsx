@@ -41,7 +41,7 @@ export function HeroSection({
         <div className="absolute inset-0 bg-black/[0.18]" />
 
         {/* Gentle Bottom Fade */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-stodio-bg via-stodio-bg/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
       </div>
 
       {/* 2. Foreground Content Layer */}

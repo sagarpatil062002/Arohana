@@ -6,7 +6,7 @@ import { ArmyProject } from '@/types';
 import { Button } from '@/components/ui/Button';
 
 interface ArmyProjectBlockProps {
-  project: ArmyProject;
+  project: ArmyProject | any;
   index: number;
 }
 
@@ -30,9 +30,9 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
+          {(project.tags || []).map((tag: string, idx: number) => (
             <span
-              key={tag}
+              key={idx}
               className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-stodio-surface text-stodio-muted border border-stodio-border"
             >
               {tag}
@@ -49,7 +49,7 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
           </h3>
 
           <p className="text-sm md:text-base text-stodio-muted leading-relaxed mb-6 font-normal">
-            {project.description}
+            {project.description || project.summary || ''}
           </p>
 
           {project.textOnly && project.confidentialNotice && (
@@ -74,12 +74,12 @@ export function ArmyProjectBlock({ project, index }: ArmyProjectBlockProps) {
         {!project.textOnly && project.images && project.images.length > 0 && (
           <div className="lg:col-span-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {project.images.map((img, idx) => (
-                <div key={idx} className="group/img flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border">
+              {project.images.map((img: any, idx: number) => (
+                <div key={idx} className="group/img flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border shadow-sm">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <Image
-                      src={img.image}
-                      alt={img.caption}
+                      src={img.image || img.src}
+                      alt={img.caption || project.title}
                       fill
                       className="object-cover transition-transform duration-500 group-hover/img:scale-105"
                       sizes="(max-width: 768px) 100vw, 25vw"

@@ -12,9 +12,9 @@ export function TagPill({
   className = '',
 }: TagPillProps) {
   const variantStyles = {
-    dark: 'bg-stodio-card border-stodio-border text-stodio-white hover:border-stodio-red/50',
-    light: 'bg-stodio-light border-stodio-border text-stodio-bg hover:border-stodio-red/50',
-    red: 'bg-stodio-red/10 border-stodio-red/30 text-stodio-red',
+    dark: 'bg-white border-stodio-border text-stodio-white hover:border-stodio-red/50 shadow-sm',
+    light: 'bg-stodio-surface border-stodio-border text-stodio-white hover:border-stodio-red/50',
+    red: 'bg-stodio-red/10 border-stodio-red/30 text-stodio-red font-medium',
     subtle: 'bg-stodio-surface border-stodio-borderSubtle text-stodio-muted',
   };
 

@@ -18,11 +18,11 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-stodio-bg/95 backdrop-blur-2xl animate-fadeIn">
+    <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white/98 backdrop-blur-2xl animate-fadeIn">
       {/* Header Bar */}
       <div className="p-6 flex items-center justify-between border-b border-stodio-border">
         <Link href="/" onClick={onClose} className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center">
+          <div className="w-7 h-7 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center">
             <span className="w-2 h-2 rounded-full bg-stodio-red" />
           </div>
           <span className="text-lg font-bold tracking-tighter text-stodio-white">
@@ -33,7 +33,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <button
           onClick={onClose}
           aria-label="Close navigation"
-          className="p-2 rounded-full border border-stodio-border bg-stodio-card text-stodio-white hover:border-stodio-red transition-colors"
+          className="p-2 rounded-full border border-stodio-border bg-white text-stodio-white hover:border-stodio-red transition-colors shadow-sm"
         >
           <X className="w-5 h-5" />
         </button>
@@ -54,8 +54,8 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               onClick={onClose}
               className={`p-4 rounded-2xl flex items-center justify-between transition-all ${
                 isActive
-                  ? 'bg-stodio-card border border-stodio-red text-stodio-white'
-                  : 'bg-stodio-card/40 border border-stodio-border/60 text-stodio-muted hover:text-white hover:bg-stodio-card'
+                  ? 'bg-stodio-surface border border-stodio-red text-stodio-white font-semibold shadow-sm'
+                  : 'bg-stodio-surface/50 border border-stodio-border text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -85,7 +85,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <Link
           href="/army-projects"
           onClick={onClose}
-          className="p-4 rounded-2xl flex items-center justify-between bg-stodio-card/40 border border-stodio-border/60 text-stodio-muted hover:text-white hover:bg-stodio-card transition-all"
+          className="p-4 rounded-2xl flex items-center justify-between bg-stodio-surface/50 border border-stodio-border text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface transition-all"
         >
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-stodio-red">08</span>
@@ -96,17 +96,17 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
       </div>
 
       {/* Footer Info */}
-      <div className="p-6 border-t border-stodio-border bg-stodio-card/40 space-y-4">
+      <div className="p-6 border-t border-stodio-border bg-stodio-surface/40 space-y-4">
         <div className="space-y-2 text-xs text-stodio-muted">
           <div className="flex items-center gap-2">
             <Mail className="w-3.5 h-3.5 text-stodio-red" />
-            <a href={`mailto:${SITE_METADATA.contact.email}`} className="hover:text-white">
+            <a href={`mailto:${SITE_METADATA.contact.email}`} className="hover:text-stodio-red transition-colors">
               {SITE_METADATA.contact.email}
             </a>
           </div>
           <div className="flex items-center gap-2">
             <Phone className="w-3.5 h-3.5 text-stodio-red" />
-            <a href={`tel:${SITE_METADATA.contact.phone}`} className="hover:text-white">
+            <a href={`tel:${SITE_METADATA.contact.phone}`} className="hover:text-stodio-red transition-colors">
               {SITE_METADATA.contact.displayPhone}
             </a>
           </div>

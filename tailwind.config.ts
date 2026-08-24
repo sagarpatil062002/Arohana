@@ -10,36 +10,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Stodio Design System Palette
+        // Stodio Design System Palette (Swiss Minimalist Light System)
         stodio: {
-          bg: "#0A0A0A",          // Pitch Obsidian canvas
-          card: "#141414",        // Dark Card Background
-          cardHover: "#1C1C1C",   // Card Hover State
-          surface: "#181818",     // Elevated Surface
-          border: "#232323",      // Dark Borders & Dashed dividers
-          borderSubtle: "#1C1C1C",// Subtle borders
+          bg: "#FFFFFF",          // Crisp Pure White canvas
+          card: "#FFFFFF",        // Pure White Card Background
+          cardHover: "#F8F8FA",   // Soft Crisp Card Hover State
+          surface: "#F4F4F6",     // Elevated Surface / subtle pill backgrounds
+          border: "#E5E5E8",      // Light Borders & Dashed dividers
+          borderSubtle: "#EFEFEF",// Subtle borders
           red: "#DE322D",         // Stodio Signature Crimson Red
-          redHover: "#E8443F",    // Hover Red
-          light: "#F3F3F3",       // Light Contrast Background
+          redHover: "#C5221E",    // Hover Red
+          light: "#F7F7F8",       // Light Contrast Background
           lightCard: "#FFFFFF",   // High-contrast Light Card
-          muted: "#9D9D9D",       // Secondary/Muted Text
-          subtle: "#5D5D5D",      // Dim text
-          white: "#FFFFFF",       // Crisp Pure White
+          muted: "#5C5C64",       // Secondary/Muted Text (Refined high-contrast dark grey)
+          subtle: "#8E8E96",      // Dim/Meta text
+          white: "#0A0A0A",       // Primary Typography (Obsidian / High Contrast text on white background)
+          black: "#0A0A0A",       // Deep Obsidian
+          dark: "#0A0A0A",        // Deep Black
         },
         // Semantic aliases
         brand: {
           red: "#DE322D",
           dark: "#0A0A0A",
-          card: "#141414",
-          border: "#232323",
-          muted: "#9D9D9D",
-          light: "#F3F3F3",
+          card: "#FFFFFF",
+          border: "#E5E5E8",
+          muted: "#5C5C64",
+          light: "#F7F7F8",
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        sans: ["'Suisse Intl'", "'Suisse International'", "var(--font-sans)", "Inter", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
-        display: ["var(--font-sans)", "Inter", "sans-serif"],
+        display: ["'Suisse Intl'", "'Suisse International'", "var(--font-sans)", "Inter", "sans-serif"],
       },
       letterSpacing: {
         tighter: "-0.045em",
@@ -56,9 +58,9 @@ const config: Config = {
         "pill": "2.75rem", // 44px
       },
       boxShadow: {
-        stodio: "0 20px 40px -15px rgba(0, 0, 0, 0.7)",
-        glow: "0 0 30px -5px rgba(222, 50, 45, 0.25)",
-        card: "0 10px 30px -10px rgba(0, 0, 0, 0.5)",
+        stodio: "0 20px 40px -15px rgba(0, 0, 0, 0.07)",
+        glow: "0 0 30px -5px rgba(222, 50, 45, 0.2)",
+        card: "0 4px 20px -4px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02)",
       },
       animation: {
         marquee: "marquee 35s linear infinite",

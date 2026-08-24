@@ -211,13 +211,13 @@ export function ContactForm() {
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
               className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white focus:outline-none focus:border-stodio-red transition-colors cursor-pointer"
             >
-              <option value="Digital Brand Growth" className="bg-stodio-card text-white">01 — Digital Brand Growth & Strategy</option>
-              <option value="Hospitality Consulting" className="bg-stodio-card text-white">02 — Hospitality Operations & Consulting</option>
-              <option value="Content & Brand Production" className="bg-stodio-card text-white">03 — Content, Documentary & Film Production</option>
-              <option value="Strategy & Advisory" className="bg-stodio-card text-white">04 — Brand Architecture & GTM Strategy</option>
-              <option value="Design & Communication" className="bg-stodio-card text-white">05 — Publications & Visual Identity</option>
-              <option value="On-ground Execution" className="bg-stodio-card text-white">06 — On-ground Training & Field Campaigns</option>
-              <option value="Tourin Experiential Journey" className="bg-stodio-card text-white">Tourin Experiential Travel Journey</option>
+              <option value="Digital Brand Growth" className="bg-white text-stodio-white">01 — Digital Brand Growth & Strategy</option>
+              <option value="Hospitality Consulting" className="bg-white text-stodio-white">02 — Hospitality Operations & Consulting</option>
+              <option value="Content & Brand Production" className="bg-white text-stodio-white">03 — Content, Documentary & Film Production</option>
+              <option value="Strategy & Advisory" className="bg-white text-stodio-white">04 — Brand Architecture & GTM Strategy</option>
+              <option value="Design & Communication" className="bg-white text-stodio-white">05 — Publications & Visual Identity</option>
+              <option value="On-ground Execution" className="bg-white text-stodio-white">06 — On-ground Training & Field Campaigns</option>
+              <option value="Tourin Experiential Journey" className="bg-white text-stodio-white">Tourin Experiential Travel Journey</option>
             </select>
           </div>
 
@@ -247,7 +247,7 @@ export function ContactForm() {
           {status === 'error' && (
             <div className="p-4 rounded-2xl bg-stodio-red/10 border border-stodio-red/40 text-xs text-stodio-red font-mono">
               There was an issue sending your message. Please reach us directly at{' '}
-              <a href="mailto:founder@byarohana.com" className="underline font-semibold text-white">
+              <a href="mailto:founder@byarohana.com" className="underline font-semibold text-stodio-red">
                 founder@byarohana.com
               </a>{' '}
               or +91 8380092241.

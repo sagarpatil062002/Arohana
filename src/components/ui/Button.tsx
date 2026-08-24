@@ -33,10 +33,10 @@ export function Button({
 }: ButtonProps) {
   const variantStyles = {
     red: 'bg-stodio-red text-white hover:bg-stodio-redHover shadow-glow border border-stodio-red/30',
-    white: 'bg-white text-stodio-bg hover:bg-white/90 border border-white/20 font-semibold',
-    dark: 'bg-stodio-card border border-stodio-border text-white hover:border-stodio-red hover:bg-stodio-surface',
-    ghost: 'bg-transparent border border-stodio-border text-white hover:bg-stodio-card hover:border-stodio-red',
-    nav: 'bg-stodio-card border border-stodio-border text-white hover:border-stodio-red hover:bg-stodio-surface',
+    white: 'bg-white text-stodio-white hover:bg-stodio-surface border border-stodio-border font-semibold shadow-sm',
+    dark: 'bg-[#0A0A0A] border border-[#0A0A0A] text-white hover:border-stodio-red hover:bg-[#1C1C1C] shadow-sm',
+    ghost: 'bg-transparent border border-stodio-border text-stodio-white hover:bg-stodio-surface hover:border-stodio-red',
+    nav: 'bg-white border border-stodio-border text-stodio-white hover:border-stodio-red hover:bg-stodio-surface shadow-sm',
   };
 
   const sizeStyles = {

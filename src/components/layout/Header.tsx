@@ -32,14 +32,14 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'py-3.5 bg-stodio-bg/90 backdrop-blur-xl border-b border-stodio-border shadow-card'
-            : 'py-5 md:py-6 bg-stodio-bg/50 backdrop-blur-md'
+            ? 'py-3.5 bg-white/90 backdrop-blur-xl border-b border-stodio-border shadow-sm'
+            : 'py-5 md:py-6 bg-white/70 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Stodio Brand Logo */}
           <Link href="/" className="group flex items-center gap-3 focus:outline-none select-none">
-            <div className="w-8 h-8 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center group-hover:border-stodio-red transition-colors">
+            <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center group-hover:border-stodio-red transition-colors">
               <span className="w-2.5 h-2.5 rounded-full bg-stodio-red group-hover:scale-125 transition-transform" />
             </div>
             <div className="flex flex-col">
@@ -53,7 +53,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1 border border-stodio-border bg-stodio-card/90 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
+          <nav className="hidden lg:flex items-center space-x-1 border border-stodio-border bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
             {MAIN_NAVIGATION.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -62,8 +62,8 @@ export function Header() {
                   href={item.href}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-all duration-300 flex items-center gap-1.5 select-none ${
                     isActive
-                      ? 'bg-stodio-surface text-stodio-white font-semibold border border-stodio-border'
-                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/50'
+                      ? 'bg-stodio-surface text-stodio-white font-semibold border border-stodio-border shadow-sm'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/70'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -96,7 +96,7 @@ export function Header() {
               {pagesDropdownOpen && (
                 <div
                   onMouseLeave={() => setPagesDropdownOpen(false)}
-                  className="absolute top-full right-0 mt-3 w-80 p-3 rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn"
+                  className="absolute top-full right-0 mt-3 w-80 p-3 rounded-3xl bg-white border border-stodio-border shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn"
                 >
                   <div className="text-[10px] font-mono text-stodio-subtle uppercase px-3 py-1.5 mb-1">
                     Direct Navigation
@@ -170,7 +170,7 @@ export function Header() {
             <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2.5 rounded-full border border-stodio-border bg-stodio-card text-stodio-white hover:border-stodio-red transition-colors focus:outline-none"
+              className="lg:hidden p-2.5 rounded-full border border-stodio-border bg-white text-stodio-white hover:border-stodio-red transition-colors focus:outline-none shadow-sm"
             >
               <Menu className="w-5 h-5" />
             </button>

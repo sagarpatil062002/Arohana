@@ -36,13 +36,13 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-stodio-card via-stodio-card/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
         {/* Top Badges */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
           <TagPill variant="dark">{study.sector || (study.snapshot && study.snapshot.sector) || 'Consulting'}</TagPill>
           {index !== undefined && (
-            <span className="w-8 h-8 rounded-full bg-stodio-card/80 backdrop-blur-md border border-stodio-border text-[11px] font-mono text-stodio-white flex items-center justify-center font-semibold">
+            <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-[11px] font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
               0{index + 1}
             </span>
           )}

@@ -20,7 +20,7 @@ export function ProjectDirectoryCard({ project }: ProjectDirectoryCardProps) {
           sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute top-3 right-3">
-          <span className="text-[9px] font-mono text-stodio-white uppercase px-2 py-0.5 rounded-full bg-stodio-bg/80 backdrop-blur-md border border-stodio-border">
+          <span className="text-[9px] font-mono text-stodio-white uppercase px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border shadow-sm">
             {project.sector}
           </span>
         </div>

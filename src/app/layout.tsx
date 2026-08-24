@@ -47,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-stodio-bg text-stodio-white flex flex-col justify-between selection:bg-stodio-red selection:text-white">
         <Header />
         <main className="flex-grow pt-24 md:pt-28">{children}</main>

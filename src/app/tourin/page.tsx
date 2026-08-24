@@ -57,15 +57,15 @@ export default function TourinPage() {
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(max-width: 768px) 100vw, 1200px"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-stodio-bg/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <TagPill variant="red">Tourin</TagPill>
-                <p className="text-sm text-stodio-white font-medium mt-2">
+                <p className="text-sm text-white font-medium mt-2">
                   Experiential Ladakh journeys curated by Ārohana
                 </p>
               </div>
-              <span className="text-xs font-mono text-stodio-muted bg-stodio-card/80 px-4 py-1.5 rounded-full border border-stodio-border backdrop-blur-md">
+              <span className="text-xs font-mono text-white/90 bg-black/60 px-4 py-1.5 rounded-full border border-white/20 backdrop-blur-md">
                 15+ Bespoke Expeditions Conducted
               </span>
             </div>

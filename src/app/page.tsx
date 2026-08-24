@@ -95,10 +95,10 @@ export default function HomePage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-transparent to-transparent opacity-90" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
                 <div className="absolute bottom-6 left-6 right-6 space-y-1">
                   <TagPill variant="red">{pov.founderBadge || 'Madhura Hawal · Founder'}</TagPill>
-                  <p className="text-xs text-stodio-white font-normal pt-2">
+                  <p className="text-xs text-white font-normal pt-2">
                     {pov.portraitCaption}
                   </p>
                 </div>
@@ -138,9 +138,9 @@ export default function HomePage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-card via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute top-4 left-4">
-                    <span className="w-8 h-8 rounded-full bg-stodio-card/80 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold">
+                    <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
                       {pillar.number}
                     </span>
                   </div>
@@ -158,24 +158,17 @@ export default function HomePage() {
 
                   <div className="space-y-2 pt-4 border-t border-stodio-border">
                     <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                      Key Inclusions
+                      Core Workstreams
                     </span>
-                    <ul className="space-y-1.5">
-                      {pillar.capabilities.slice(0, 4).map((cap, idx) => (
-                        <li key={idx} className="text-xs text-stodio-muted flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-stodio-red flex-shrink-0" />
-                          <span>{cap}</span>
-                        </li>
+                    <div className="flex flex-wrap gap-1.5">
+                      {pillar.capabilities.slice(0, 3).map((cap: any, idx: number) => (
+                        <span
+                          key={idx}
+                          className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface"
+                        >
+                          {cap.name || cap}
+                        </span>
                       ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-4 border-t border-stodio-border flex items-center justify-between">
-                    <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
-                      View Service Scope
-                    </span>
-                    <div className="w-7 h-7 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all">
-                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
                 </div>
@@ -185,17 +178,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. SECTION: SELECTED WORK (Dynamic from CMS Case Studies) */}
+      {/* 4. SECTION: SELECTED CASE STUDIES */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="03"
             tag="Selected Proof"
-            title="The work is the proof."
-            subtitle="Primary case studies demonstrating how we solve root business, communication, and operational challenges across sectors."
+            title="Work that created verified commercial outcome."
+            subtitle="Explore how Ārohana solves complex operational, brand positioning, and production challenges across hospitality, real estate, lifestyle and high-altitude projects."
             align="split"
             rightElement={
-              <Button href="/work" variant="red" size="md" icon="arrow">
+              <Button href="/work" variant="dark" size="md" icon="upRight">
                 View All Case Studies
               </Button>
             }
@@ -234,8 +227,8 @@ export default function HomePage() {
       {/* 7. SECTION: DEFENCE & COMMUNITY */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
+            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
@@ -265,7 +258,7 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm">
                   <Image
                     src={armyTeaser1}
                     alt="Western Command Investiture Ceremony"
@@ -273,13 +266,13 @@ export default function HomePage() {
                     className="object-cover"
                     sizes="(max-width: 768px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg/80 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-stodio-white uppercase bg-stodio-bg/80 px-2 py-0.5 rounded-full">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md">
                     Ceremonial
                   </span>
                 </div>
 
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border mt-6">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border mt-6 shadow-sm">
                   <Image
                     src={armyTeaser2}
                     alt="Rezang La War Memorial Book"
@@ -287,8 +280,8 @@ export default function HomePage() {
                     className="object-cover"
                     sizes="(max-width: 768px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg/80 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-stodio-white uppercase bg-stodio-bg/80 px-2 py-0.5 rounded-full">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md">
                     Rezang La
                   </span>
                 </div>
@@ -302,7 +295,7 @@ export default function HomePage() {
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
+            <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
               <Image
                 src={tourinTeaser}
                 alt="Tourin Experiential Ladakh Travel"
@@ -310,20 +303,20 @@ export default function HomePage() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
               <div className="absolute top-6 left-6">
                 <TagPill variant="red">Ārohana-Built Brand</TagPill>
               </div>
               <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-mono text-stodio-red font-semibold uppercase block">
+                  <span className="text-xs font-mono text-white font-semibold uppercase block">
                     Tourin · Ladakh Journeys
                   </span>
-                  <p className="text-xs text-stodio-white">
+                  <p className="text-xs text-white/90">
                     15+ verified journeys conducted to date
                   </p>
                 </div>
-                <span className="text-[10px] font-mono text-stodio-muted bg-stodio-card/80 px-3 py-1 rounded-full border border-stodio-border">
+                <span className="text-[10px] font-mono text-white/90 bg-black/60 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
                   High-Altitude Travel
                 </span>
               </div>
@@ -345,7 +338,7 @@ export default function HomePage() {
                 {TOURIN_PHILOSOPHY.heroSubheadline}
               </p>
 
-              <div className="p-6 rounded-2xl bg-stodio-card border border-stodio-border space-y-3">
+              <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-3">
                 <span className="text-xs font-mono text-stodio-red uppercase tracking-wider font-semibold block">
                   The Tourin Difference
                 </span>
