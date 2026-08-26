@@ -788,12 +788,12 @@ export const SEED_ARMY_PROJECTS: ArmyProjectItem[] = [
     id: 'western-command',
     title: 'Western Command — Investiture Ceremony',
     unitOrContext: 'Ceremonial Documentation & Post-Production',
-    tags: ['Shoot Direction', 'Video Production', 'Post-Production', 'Ceremonial Film'],
+    tags: ['Shoot', 'Production', 'Post-production'],
     narrative:
-      'Ārohana handled the comprehensive video shoot and post-production for the prestigious Western Command Investiture Ceremony in February 2026. The engagement demanded military-precision camera choreography, multi-angle coverage of honors and awards presentation, and rapid turnaround of ceremonial highlight films.',
+      'Ārohana handled the shoot and post-production for the Western Command Investiture Ceremony in February 2026.',
     gallery: [
-      { image: '/images/army/western-command-1.jpg', caption: 'Ceremonial documentation: Multi-camera coverage of honors presentation at Western Command.', alt: 'Western Command Investiture honors' },
-      { image: '/images/army/western-command-2.jpg', caption: 'Post-production: Master editing, ceremonial sound choreography, and archive curation.', alt: 'Western Command ceremonial film editing' },
+      { image: '/images/army/western-command-1.jpg', caption: 'Ceremony still: Honors and awards presentation documentation at Western Command.', alt: 'Western Command Investiture Ceremony honors' },
+      { image: '/images/army/western-command-2.jpg', caption: 'Production still: Post-production editing, ceremonial sound choreography and master film.', alt: 'Western Command ceremonial film editing' },
     ],
     isTextOnly: false,
   },
@@ -801,34 +801,84 @@ export const SEED_ARMY_PROJECTS: ArmyProjectItem[] = [
     id: '14-corps-hq',
     title: '14 Corps Headquarters — Communication & Production',
     unitOrContext: 'HQ 14 Corps, Ladakh',
-    tags: ['Institutional Films', 'Scripting & Voice-over', 'Visual Design', 'Audio-Visual Production'],
+    tags: ['Visual Communication', 'Video Production', 'Scripting & Sound'],
     narrative:
-      'High-level communication, graphic design, and video-production engagements for 14 Corps Headquarters. Projects included institutional visual communication, documentary films, and strategic briefing assets developed through meticulous scripting, professional voice-over direction, editing, and sound design.',
+      'Ārohana has undertaken communication, design and video-production work for 14 Corps Headquarters, including visual communication and films developed through scripting, voice-over, editing and sound.',
     gallery: [
-      { image: '/images/army/14corps-1.jpg', caption: 'Institutional communication: Visual storytelling and video production for Corps Headquarters.', alt: '14 Corps headquarters communication' },
-      { image: '/images/army/14corps-2.jpg', caption: 'Production execution: High-altitude filming, professional narration, and sound engineering.', alt: '14 Corps production in Ladakh' },
+      { image: '/images/army/14corps-1.jpg', caption: 'Visual communication: Institutional storytelling and graphic asset design.', alt: '14 Corps Headquarters visual communication' },
+      { image: '/images/army/14corps-2.jpg', caption: 'Video still: High-altitude filming, professional narration, and master audio-visual editing.', alt: '14 Corps production in Ladakh' },
     ],
     isTextOnly: false,
   },
   {
     id: 'rezang-la',
-    title: 'Rezang La War Memorial — Commemorative Book',
-    unitOrContext: 'Historical Commemoration & Publication Design',
-    tags: ['Publication Design', 'Coffee Table Book', 'Archival Research', 'Editorial Direction'],
+    title: 'Rezang La War Memorial — Coffee-Table Book',
+    unitOrContext: 'Fire & Fury Corps',
+    tags: ['Publication Design', 'Coffee-Table Book', 'Visual Communication'],
     narrative:
-      'A hardbound commemorative publication documenting the epic battle of Rezang La and the renovation of the War Memorial at 15,000 ft in Chushul, Ladakh. Ārohana directed the complete editorial layout, historical photograph curation, battle-map choreography, typography, and luxury print production.',
+      'Coffee-table book design and visual communication for the Rezang La War Memorial.',
     gallery: [
-      { image: '/images/army/rezang-la-1.jpg', caption: 'Editorial curation: Commemorative book design for the battle of Rezang La.', alt: 'Rezang La commemorative book' },
+      { image: '/images/army/rezang-la-1.jpg', caption: 'Cover: Hardbound commemorative publication for Rezang La War Memorial.', alt: 'Rezang La commemorative book cover' },
+      { image: '/images/army/rezang-la-2.jpg', caption: 'Interior spread: Archival curation, historical records, and battlefield chronicle layout.', alt: 'Rezang La book interior layout' },
+    ],
+    isTextOnly: false,
+  },
+  {
+    id: '69-armoured',
+    title: '69 Armoured Regiment — Coffee-Table Book',
+    unitOrContext: 'Fire & Fury Corps',
+    tags: ['Publication Design', 'Regimental History', 'Visual Communication'],
+    narrative:
+      'Coffee-table book design and visual communication for 69 Armoured Regiment.',
+    gallery: [
+      { image: '/images/army/69armoured-1.jpg', caption: 'Cover: Heritage coffee-table volume for 69 Armoured Regiment.', alt: '69 Armoured Regiment volume cover' },
+      { image: '/images/army/69armoured-2.jpg', caption: 'Interior spread: Regimental heritage, chronicles, and armored vehicle photography.', alt: '69 Armoured Regiment interior spread' },
+    ],
+    isTextOnly: false,
+  },
+  {
+    id: 'she-sadbhavana',
+    title: 'SHE — Sustainable Health Empowerment',
+    unitOrContext: 'Operation Sadbhavana / Fire & Fury Corps',
+    tags: ['Operation Sadbhavana', 'Brand Identity', 'Documentary Film'],
+    narrative:
+      'A health and hygiene initiative developed in alignment with the objectives of Operation Sadbhavana and implemented across eight remote villages. Ārohana developed the initiative’s name and identity and worked across its communication and documentary content.',
+    gallery: [
+      { image: '/images/case-studies/she-hero.jpg', caption: 'SHE initiative: On-ground health workshops and hygiene education modules in remote Ladakh villages.', alt: 'SHE workshop in Ladakh' },
+    ],
+    isTextOnly: false,
+  },
+  {
+    id: 'operation-sampark',
+    title: 'Operation Sampark',
+    unitOrContext: 'Fire & Fury Corps',
+    tags: ['Hospitality Training', 'Border Communities', 'Social Video'],
+    narrative:
+      'Ārohana worked with homestay owners in border communities on practical hospitality, hygiene and guest relations. The engagement also included training material and a supporting video produced for Fire & Fury’s social media.',
+    gallery: [
+      { image: '/images/army/sampark-1.jpg', caption: 'On-ground training: Practical hospitality and guest relations workshop with border homestay hosts.', alt: 'Operation Sampark training workshop' },
+    ],
+    isTextOnly: false,
+  },
+  {
+    id: 'vibrant-villages',
+    title: 'Vibrant Villages Programme & Border Tourism',
+    unitOrContext: 'Government of India Scheme / Ladakh Tourism',
+    tags: ['Border Tourism', 'Scripting & Voice-over', 'Video Production'],
+    narrative:
+      'Ārohana contributed communication and video work connected with the Vibrant Villages Programme and border-tourism initiatives in Ladakh, including scripting, voice-over and production.',
+    gallery: [
+      { image: '/images/army/vibrant-villages-1.jpg', caption: 'Border tourism storytelling: Showcasing village community life, cultural landscapes, and sustainable local enterprise.', alt: 'Vibrant Villages border tourism' },
     ],
     isTextOnly: false,
   },
   {
     id: '12-rr-confidential',
-    title: '12 Rashtriya Rifles — Operational Outreach & Welfare',
-    unitOrContext: 'Confidential Operational Documentation',
-    tags: ['Operational Welfare', 'Documentation', 'Community Relations'],
+    title: '12 Rashtriya Rifles / Delta Force — Selected Project Work',
+    unitOrContext: '12 Rashtriya Rifles / Delta Force',
+    tags: ['Operational Communication', 'Confidential Brief'],
     narrative:
-      'Internal documentation and welfare communication assets produced under strict confidentiality protocols. Imagery and operational parameters are protected under standard security classification.',
+      'Ārohana has also undertaken project work associated with 12 Rashtriya Rifles under Delta Force. No project details are to be published. Text-only mention under standard information security and clearance protocols.',
     gallery: [],
     isTextOnly: true,
   },
@@ -1023,16 +1073,16 @@ export const SEED_SEO_METADATA: SeoMetadataCollection = {
     ogImage: '/images/case-studies/loom-hero.jpg',
   },
   tourin: {
-    metaTitle: 'Tourin | Experiential Ladakh Journeys by Ārohana',
-    metaDescription: 'Thoughtful, experiential journeys into the high-altitude landscape of Ladakh conceived and run by Ārohana.',
+    metaTitle: 'Tourin | Experiential Ladakh Travel & Journeys',
+    metaDescription: 'Tourin creates thoughtful, experiential journeys beginning with Ladakh — for travellers who want to experience a place beyond the usual itinerary.',
     canonicalUrl: 'https://byarohana.com/tourin',
-    ogImage: '/images/tourin/tourin-1.jpg',
+    ogImage: '/images/tourin/tourin-hero.jpg',
   },
   armyProjects: {
     metaTitle: 'Indian Army Projects | Ārohana Consultancy',
-    metaDescription: 'Specialised communication, publication design, and documentary production for Western Command, 14 Corps, and Fire & Fury.',
-    canonicalUrl: 'https://byarohana.com/army-projects',
-    ogImage: '/images/army/western-command-1.jpg',
+    metaDescription: 'Selected Indian Army projects by Ārohana across communication, design, publications, storytelling, video production and community-focused initiatives.',
+    canonicalUrl: 'https://byarohana.com/indian-army-projects',
+    ogImage: '/images/army/army-hero.jpg',
   },
   contact: {
     metaTitle: 'Contact Ārohana | Start a Conversation',

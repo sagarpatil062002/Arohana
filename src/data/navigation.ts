@@ -83,8 +83,8 @@ export const SITE_METADATA = {
     army: {
       title: 'Indian Army Projects | Ārohana Consultancy',
       description:
-        'Selected Indian Army projects by Ārohana across Western Command, 14 Corps, Fire & Fury Corps, Rezang La, and community initiatives.',
-      h1: 'Selected Indian Army Projects.',
+        'Selected Indian Army projects by Ārohana across communication, design, publications, storytelling, video production and community-focused initiatives.',
+      h1: 'Selected Indian Army Projects',
     },
     tourin: {
       title: 'Tourin | Experiential Ladakh Travel & Journeys',

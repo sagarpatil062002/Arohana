@@ -41,22 +41,26 @@ export default function ContactPage() {
       {/* 1. HERO SECTION */}
       <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal variant="slide-up" duration={750} className="max-w-4xl space-y-6">
-            <div className="flex items-center gap-3">
+          <div className="max-w-4xl space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <TagPill variant="red">Direct Inquiries & Briefs</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
                 Direct Founder Access
               </span>
-            </div>
+            </ScrollReveal>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
-              {SITE_METADATA.seo.contact.h1}
-            </h1>
+            <ScrollReveal variant="slide-up" delay={50} duration={750}>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
+                {SITE_METADATA.seo.contact.h1}
+              </h1>
+            </ScrollReveal>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
-              Every conversation starts with understanding your business, your commercial reality, and what actually needs to be created, fixed, or scaled.
-            </p>
-          </ScrollReveal>
+            <ScrollReveal variant="slide-up" delay={100} duration={700}>
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+                Every conversation starts with understanding your business, your commercial reality, and what actually needs to be created, fixed, or scaled.
+              </p>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -187,7 +191,7 @@ export default function ContactPage() {
 
       {/* 3. FREQUENTLY ASKED QUESTIONS (STODIO ACCORDION) */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-12">
           <SectionHeading
             number="03"
             tag="FAQ"
@@ -195,7 +199,9 @@ export default function ContactPage() {
             subtitle="Everything you need to know about working with Ārohana Consultancy."
           />
 
-          <FaqAccordion items={CONTACT_FAQS} />
+          <ScrollReveal variant="slide-up" duration={750}>
+            <FaqAccordion items={CONTACT_FAQS} />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -209,6 +215,15 @@ export default function ContactPage() {
           <p className="text-base text-stodio-muted">
             We look forward to understanding what you are building.
           </p>
+          <div className="pt-4">
+            <a
+              href={`mailto:${SITE_METADATA.contact.email}`}
+              className="inline-flex items-center gap-2 text-sm font-mono text-stodio-red hover:underline"
+            >
+              <span>{SITE_METADATA.contact.email}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </ScrollReveal>
       </section>
     </div>

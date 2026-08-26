@@ -47,7 +47,7 @@ export function Header() {
                 width={130}
                 height={24}
                 priority
-                className="h-5 md:h-5.5 w-auto object-contain"
+                className="h-5 md:h-6 w-auto object-contain"
               />
             </div>
           </Link>

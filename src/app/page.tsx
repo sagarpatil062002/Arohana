@@ -81,25 +81,32 @@ export default function HomePage() {
                 <span className="text-xs font-mono text-stodio-red font-semibold">
                   [ 01 ]
                 </span>
-                <TagPill>{pov.tag || 'A Point of View'}</TagPill>
+                <TagPill>Positioning & Philosophy</TagPill>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-stodio-white leading-tight">
-                {pov.headline || 'Some businesses need better marketing. Others need a better way of thinking about the business itself.'}
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance">
+                Some businesses need better marketing. Others need a better way of thinking about the business itself.
               </h2>
 
               <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed">
-                <p>
-                  {pov.bodyNarrative1 || 'Ārohana works where those two things meet. We bring the commercial context, sector understanding and creative execution needed to move from an idea to something people can actually see, understand and act on.'}
-                </p>
-                {pov.bodyNarrative2 && (
-                  <p>{pov.bodyNarrative2}</p>
-                )}
+                <ScrollReveal variant="slide-up" duration={650}>
+                  <p className="text-stodio-white/90 font-medium">
+                    Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.
+                  </p>
+                </ScrollReveal>
+                <ScrollReveal variant="slide-up" delay={50} duration={650}>
+                  <p>
+                    Depending on the brief, that can mean building a digital brand, running an ongoing social ecosystem, creating a film, fixing a restaurant&apos;s menu and operating systems, or taking a project from an idea to on-ground execution.
+                  </p>
+                </ScrollReveal>
               </div>
 
-              <div className="pt-4">
+              <div className="pt-4 flex flex-wrap items-center gap-4">
                 <Button href="/about" variant="dark" size="md" icon="arrow">
                   Read Founder Story & Philosophy
+                </Button>
+                <Button href="/services" variant="white" size="md" icon="upRight">
+                  Explore Three Ways We Work
                 </Button>
               </div>
             </ScrollReveal>
@@ -127,11 +134,78 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2B. SECTION 2B — WHAT SETS US APART (SIX CORE BELIEFS) */}
+      <section className="py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+          <SectionHeading
+            number="02"
+            tag="The Standard"
+            title="What we bring to every engagement."
+            subtitle="The rare combination of business-side hospitality experience, digital creative capability, sector-specific execution, and boots-on-the-ground delivery."
+          />
+
+          <StaggerContainer staggerDelay={80} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                number: '01',
+                title: 'Thinking Beyond Posts',
+                description: 'We do not view marketing as a calendar of social posts. Every communication initiative is tied to positioning, commercial clarity and real business outcomes.',
+              },
+              {
+                number: '02',
+                title: 'Sector Depth Over Templates',
+                description: 'We understand the distinct operational and margin realities of hospitality, real estate, healthcare, and consumer businesses rather than applying a single formula to everything.',
+              },
+              {
+                number: '03',
+                title: 'Owning Ground Execution',
+                description: 'We bridge strategy and physical execution — directing factory shoots, structuring kitchen pass SOPs, and managing multi-channel rollouts directly.',
+              },
+              {
+                number: '04',
+                title: 'Complex & Long-Term Partnerships',
+                description: 'Equipped for multi-year corporate retainers, fast-paced commercial launches, and cross-functional leadership advisory.',
+              },
+              {
+                number: '05',
+                title: 'Real, Hard-to-Replicate Proof',
+                description: 'From high-altitude Himalayan documentary productions and defence projects to luxury architectural spaces and fine dining turnarounds.',
+              },
+              {
+                number: '06',
+                title: 'Direct Decision-Maker Access',
+                description: 'Serious enough for established group businesses, nimble enough to work directly with founders, owners, and leadership teams.',
+              },
+            ].map((belief, bIdx) => (
+              <StaggerItem key={bIdx} index={bIdx}>
+                <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-300 ease-editorial shadow-card h-full flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <span className="text-xs font-mono text-stodio-red font-bold px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border inline-block">
+                      {belief.number}
+                    </span>
+                    <h3 className="text-xl font-bold text-stodio-white tracking-tight">
+                      {belief.title}
+                    </h3>
+                    <p className="text-sm text-stodio-muted font-normal leading-relaxed">
+                      {belief.description}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-stodio-border flex items-center gap-2 text-[11px] font-mono text-stodio-subtle">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red" />
+                    <span>Ārohana Principle</span>
+                  </div>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
       {/* 3. SECTION 3 — THREE WAYS WE WORK */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
-            number="02"
+            number="03"
             tag="Three Ways We Work"
             title="Three ways we work."
             subtitle="Tailored specialist capability structured around the actual commercial requirement — from digital brand growth and hospitality consulting to high-grade brand production."
@@ -295,7 +369,7 @@ export default function HomePage() {
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
-            number="03"
+            number="04"
             tag="Selected Work"
             title="A few businesses we’ve helped shape, communicate or build."
             subtitle="Explore how Ārohana solves complex operational, brand positioning, and production challenges across hospitality, real estate, healthcare, and high-altitude projects."
@@ -324,7 +398,7 @@ export default function HomePage() {
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
-            number="04"
+            number="05"
             tag="Sector Depth"
             title="Where our experience sits."
             subtitle="Cross-disciplinary capability deployed across 6 core commercial and institutional sectors."
@@ -348,27 +422,29 @@ export default function HomePage() {
               <div className="lg:col-span-6 space-y-6">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-stodio-red font-semibold">
-                    [ 05 ]
+                    [ 06 ]
                   </span>
-                  <TagPill variant="red">High-Stakes Projects</TagPill>
+                  <TagPill variant="red">Special Project Experience</TagPill>
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
                   Work that doesn’t fit a standard agency box.
                 </h2>
 
-                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-                  From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
-                </p>
+                <ScrollReveal variant="slide-up" delay={50} duration={650}>
+                  <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+                    From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
+                  </p>
+                </ScrollReveal>
 
-                <div className="pt-4 flex flex-wrap items-center gap-4">
+                <ScrollReveal variant="slide-up" delay={100} duration={650} className="pt-4 flex flex-wrap items-center gap-4">
                   <Button href="/army-projects" variant="red" size="md" icon="arrow">
                     Explore selected projects
                   </Button>
                   <span className="text-xs font-mono text-stodio-subtle uppercase">
                     Western Command · 14 Corps · Ladakh
                   </span>
-                </div>
+                </ScrollReveal>
               </div>
 
               {/* 3-Image Strip: SHE, Operation Sampark, Approved Army Film Still */}
@@ -469,23 +545,27 @@ export default function HomePage() {
             </ScrollReveal>
 
             {/* Content */}
-            <ScrollReveal variant="slide-up" delay={150} duration={750} className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3">
+            <div className="lg:col-span-6 space-y-6">
+              <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">
-                  [ 06 ]
+                  [ 07 ]
                 </span>
                 <TagPill>Experiential Travel</TagPill>
-              </div>
+              </ScrollReveal>
 
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
-                And then there is Tourin.
-              </h2>
+              <ScrollReveal variant="slide-up" delay={50} duration={750}>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
+                  And then there is Tourin.
+                </h2>
+              </ScrollReveal>
 
-              <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-                An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue.
-              </p>
+              <ScrollReveal variant="slide-up" delay={100} duration={650}>
+                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+                  An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue.
+                </p>
+              </ScrollReveal>
 
-              <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2">
+              <ScrollReveal variant="slide-up" delay={150} duration={650} className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
                   <span className="text-xs font-mono text-stodio-white uppercase font-semibold">
@@ -495,17 +575,17 @@ export default function HomePage() {
                 <p className="text-xs text-stodio-muted leading-relaxed pl-6">
                   Curated Himalayan routes, community homestays, and high-altitude logistics planned directly by people who know the mountain terrain intimately.
                 </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <ScrollReveal variant="slide-up" delay={200} duration={650} className="pt-2 flex flex-wrap items-center gap-4">
                 <Button href="/tourin" variant="red" size="md" icon="arrow">
                   Explore Tourin Journeys
                 </Button>
                 <Button href="/contact" variant="dark" size="md" icon="upRight">
                   Plan a Journey
                 </Button>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>
@@ -519,9 +599,11 @@ export default function HomePage() {
             If you’re building something serious, let’s talk about what it actually needs.
           </h2>
 
-          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
-            Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
-          </p>
+          <ScrollReveal variant="slide-up" duration={650}>
+            <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
+              Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
+            </p>
+          </ScrollReveal>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">

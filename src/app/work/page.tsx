@@ -63,32 +63,36 @@ export default function WorkPage() {
       {/* 1. HERO SECTION */}
       <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal variant="slide-up" duration={750} className="max-w-4xl space-y-6">
-            <div className="flex items-center gap-3">
+          <div className="max-w-4xl space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
               <TagPill variant="red">Selected Proof & Case Studies</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
                 06 Primary Cases · {listDirectory.length}+ Directory Projects
               </span>
-            </div>
+            </ScrollReveal>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance">
-              The work is the proof.
-            </h1>
+            <ScrollReveal variant="slide-up" delay={50} duration={750}>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance">
+                The work is the proof.
+              </h1>
+            </ScrollReveal>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
-              A selection of businesses and projects that show how Ārohana thinks, creates and executes across very different environments.
-            </p>
+            <ScrollReveal variant="slide-up" delay={100} duration={700}>
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+                A selection of businesses and projects that show how Ārohana thinks, creates and executes across very different environments.
+              </p>
+            </ScrollReveal>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4">
+            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap items-center gap-4 pt-4">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a conversation
               </Button>
               <Button href="#project-directory" variant="dark" size="lg" icon="upRight">
                 Explore Project Directory
               </Button>
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -149,14 +153,15 @@ export default function WorkPage() {
           </div>
 
           {/* Directory Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <StaggerContainer staggerDelay={50} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredProjects.map((project, idx) => (
-              <ProjectDirectoryCard
-                key={project.id || idx}
-                item={project}
-              />
+              <StaggerItem key={project.id || idx} index={idx}>
+                <ProjectDirectoryCard
+                  item={project}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -174,9 +179,11 @@ export default function WorkPage() {
             Want to see what this could look like for your business?
           </h2>
 
-          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
-            Tell us what you are building, fixing or scaling.
-          </p>
+          <ScrollReveal variant="slide-up" duration={650}>
+            <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
+              Tell us what you are building, fixing or scaling.
+            </p>
+          </ScrollReveal>
 
           <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">

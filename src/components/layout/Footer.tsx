@@ -36,7 +36,7 @@ export function Footer() {
                   alt="Ārohana Consultancy"
                   width={130}
                   height={24}
-                  className="h-5 sm:h-5.5 w-auto object-contain"
+                  className="h-5 sm:h-6 w-auto object-contain"
                 />
               </div>
               <span className="text-[11px] font-mono text-stodio-muted uppercase">

@@ -77,20 +77,22 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </Link>
           </div>
 
-          <ScrollReveal variant="slide-up" duration={750} className="max-w-4xl space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="max-w-4xl space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center gap-3">
               <TagPill variant="red">{caseStudy.clientName}</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
                 {snapshot.sector}
               </span>
-            </div>
+            </ScrollReveal>
 
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08]">
-              {caseStudy.heroBusinessStatement}
-            </h1>
+            <ScrollReveal variant="slide-up" delay={50} duration={750}>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08]">
+                {caseStudy.heroBusinessStatement}
+              </h1>
+            </ScrollReveal>
 
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 pt-2">
+            <ScrollReveal variant="slide-up" delay={100} duration={700} className="flex flex-wrap gap-2 pt-2">
               {(caseStudy.tags || ['Brand Strategy', 'Execution']).map((tag) => (
                 <span
                   key={tag}
@@ -99,8 +101,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   {tag}
                 </span>
               ))}
-            </div>
-          </ScrollReveal>
+            </ScrollReveal>
+          </div>
 
           {/* Master Hero Visual */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
@@ -199,20 +201,24 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-20 md:space-y-28">
           {/* The Situation */}
-          <ScrollReveal variant="slide-up" duration={700} className="space-y-6">
-            <div className="flex items-center gap-3">
+          <div className="space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
               <TagPill>The Situation</TagPill>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white">
-              What the business was dealing with.
-            </h2>
+            </ScrollReveal>
+            <ScrollReveal variant="slide-up" delay={50} duration={750}>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white">
+                What the business was dealing with.
+              </h2>
+            </ScrollReveal>
             <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
               {situation.map((para, idx) => (
-                <p key={idx}>{para}</p>
+                <ScrollReveal key={idx} variant="slide-up" duration={650}>
+                  <p>{para}</p>
+                </ScrollReveal>
               ))}
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* The Real Challenge */}
           <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-6">
@@ -225,26 +231,32 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </h2>
             <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed">
               {challenge.map((para, idx) => (
-                <p key={idx}>{para}</p>
+                <ScrollReveal key={idx} variant="slide-up" duration={650}>
+                  <p>{para}</p>
+                </ScrollReveal>
               ))}
             </div>
           </ScrollReveal>
 
           {/* The Thinking */}
-          <ScrollReveal variant="slide-up" duration={700} className="space-y-6">
-            <div className="flex items-center gap-3">
+          <div className="space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
               <TagPill>The Thinking</TagPill>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white">
-              Key strategic decisions & intellectual value.
-            </h2>
+            </ScrollReveal>
+            <ScrollReveal variant="slide-up" delay={50} duration={750}>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white">
+                Key strategic decisions & intellectual value.
+              </h2>
+            </ScrollReveal>
             <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
               {thinking.map((para, idx) => (
-                <p key={idx}>{para}</p>
+                <ScrollReveal key={idx} variant="slide-up" duration={650}>
+                  <p>{para}</p>
+                </ScrollReveal>
               ))}
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -363,9 +375,11 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             <h3 className="text-xl sm:text-2xl font-bold text-stodio-white">
               Have a similar business challenge?
             </h3>
-            <p className="text-sm text-stodio-muted">
-              Let’s start with the context, not a template.
-            </p>
+            <ScrollReveal variant="slide-up" duration={650}>
+              <p className="text-sm text-stodio-muted">
+                Let’s start with the context, not a template.
+              </p>
+            </ScrollReveal>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a Conversation

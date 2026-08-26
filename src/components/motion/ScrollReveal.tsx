@@ -17,6 +17,7 @@ interface ScrollRevealProps {
   className?: string;
   as?: keyof JSX.IntrinsicElements;
   style?: React.CSSProperties;
+  id?: string;
 }
 
 export function ScrollReveal({
@@ -30,6 +31,7 @@ export function ScrollReveal({
   className = '',
   as: Component = 'div',
   style = {},
+  id,
 }: ScrollRevealProps) {
   const [ref, inView] = useInView<HTMLDivElement>({
     threshold,
@@ -41,7 +43,7 @@ export function ScrollReveal({
   if (prefersReduced) {
     return React.createElement(
       Component,
-      { className, style },
+      { className, style, id },
       children
     );
   }
@@ -79,6 +81,7 @@ export function ScrollReveal({
       ref,
       className,
       style: dynamicStyle,
+      id,
     },
     children
   );
