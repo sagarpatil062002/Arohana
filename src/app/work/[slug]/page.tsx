@@ -13,6 +13,7 @@ import { ScrollProgressBar } from '@/components/motion/ScrollProgressBar';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
 import { StaggerContainer, StaggerItem } from '@/components/motion/StaggerContainer';
 import { ParallaxImage } from '@/components/motion/ParallaxImage';
+import { RaysonsCaseStudy } from '@/components/work/RaysonsCaseStudy';
 
 interface CaseStudyPageProps {
   params: {
@@ -45,18 +46,79 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       ? list[currentIndex + 1]
       : list[0];
 
-  const situation = Array.isArray(caseStudy.theSituation) ? caseStudy.theSituation : [];
-  const challenge = Array.isArray(caseStudy.theRealChallenge) ? caseStudy.theRealChallenge : [];
-  const thinking = Array.isArray(caseStudy.theThinking) ? caseStudy.theThinking : [];
-  const work = Array.isArray(caseStudy.theWork) ? caseStudy.theWork : [];
-  const proof = Array.isArray(caseStudy.proofOutcomes) ? caseStudy.proofOutcomes : [];
-  const gallery = Array.isArray(caseStudy.gallery) ? caseStudy.gallery : [];
+  if (params.slug === 'raysons-group') {
+    return <RaysonsCaseStudy caseStudy={caseStudy} nextCaseStudy={nextCaseStudy} />;
+  }
+
+  const clientName = caseStudy.clientName || (caseStudy as any).title || 'Case Study';
+  const heroStatement = caseStudy.heroBusinessStatement || (caseStudy as any).subtitle || '';
+  const heroImage = caseStudy.heroMedia || (caseStudy as any).heroImage || '/images/case-studies/raysons-hero.jpg';
+  const heroCaption = caseStudy.heroMediaCaption || (caseStudy as any).heroImageCaption || `${clientName} on-ground operations.`;
+
+  const situation = Array.isArray(caseStudy.theSituation)
+    ? caseStudy.theSituation
+    : Array.isArray((caseStudy as any).situation)
+    ? (caseStudy as any).situation
+    : [];
+  const challenge = Array.isArray(caseStudy.theRealChallenge)
+    ? caseStudy.theRealChallenge
+    : Array.isArray((caseStudy as any).realChallenge)
+    ? (caseStudy as any).realChallenge
+    : [];
+  const thinking = Array.isArray(caseStudy.theThinking)
+    ? caseStudy.theThinking
+    : Array.isArray((caseStudy as any).thinking)
+    ? (caseStudy as any).thinking
+    : [];
+  const work = Array.isArray(caseStudy.theWork)
+    ? caseStudy.theWork
+    : Array.isArray((caseStudy as any).work)
+    ? (caseStudy as any).work.map((w: any) => ({
+        workstreamTitle: w.title || w.workstreamTitle,
+        workstreamDetails: w.description || w.workstreamDetails,
+        bullets: w.bullets || [],
+      }))
+    : [];
+  const proof = Array.isArray(caseStudy.proofOutcomes) && caseStudy.proofOutcomes.length > 0
+    ? caseStudy.proofOutcomes
+    : (caseStudy as any).proof
+    ? [
+        {
+          metricOrChange: 'Strategic Change & Proof',
+          description: (caseStudy as any).proof.verifiedText || '',
+        },
+        ...((caseStudy as any).proof.metricsNote
+          ? [
+              {
+                metricOrChange: 'Verification Note',
+                description: (caseStudy as any).proof.metricsNote,
+              },
+            ]
+          : []),
+      ]
+    : [];
+  const gallery = Array.isArray(caseStudy.gallery)
+    ? caseStudy.gallery.map((g: any) => ({
+        src: g.src || g.image || '',
+        caption: g.caption || '',
+        alt: g.alt || clientName,
+      }))
+    : [];
   const snapshot = caseStudy.snapshot || {
-    sector: 'Hospitality & F&B',
-    location: 'India',
-    engagementType: 'Consulting',
-    duration: 'Multi-year',
+    sector: (caseStudy as any).sector || 'Consulting',
+    location: 'Pan-India',
+    engagementType: 'Strategic Partnership',
+    duration: 'Ongoing',
+    coreCapabilities: [],
   };
+
+  React.useEffect(() => {
+    if (caseStudy.seo?.metaTitle) {
+      document.title = caseStudy.seo.metaTitle;
+    } else if (clientName) {
+      document.title = `${clientName} Case Study | Ārohana Consultancy`;
+    }
+  }, [caseStudy, clientName]);
 
   return (
     <article className="pb-28 bg-stodio-bg text-stodio-white">
@@ -79,7 +141,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
           <div className="max-w-4xl space-y-6">
             <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center gap-3">
-              <TagPill variant="red">{caseStudy.clientName}</TagPill>
+              <TagPill variant="red">{clientName}</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
                 {snapshot.sector}
               </span>
@@ -87,7 +149,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
               <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08]">
-                {caseStudy.heroBusinessStatement}
+                {heroStatement}
               </h1>
             </ScrollReveal>
 
@@ -109,8 +171,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl md:rounded-[2.5rem]">
               <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
                 <Image
-                  src={caseStudy.heroMedia || '/images/case-studies/raysons-hero.jpg'}
-                  alt={caseStudy.clientName}
+                  src={heroImage}
+                  alt={clientName}
                   fill
                   priority
                   className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
@@ -123,7 +185,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                       Field Documentation & Production
                     </span>
                     <p className="text-xs sm:text-sm text-white font-normal">
-                      {caseStudy.heroMediaCaption || `${caseStudy.clientName} on-ground operations.`}
+                      {heroCaption}
                     </p>
                   </div>
                   <span className="text-[10px] font-mono text-white/90 bg-black/60 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
@@ -212,7 +274,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               </h2>
             </ScrollReveal>
             <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-              {situation.map((para, idx) => (
+              {situation.map((para: string, idx: number) => (
                 <ScrollReveal key={idx} variant="slide-up" duration={650}>
                   <p>{para}</p>
                 </ScrollReveal>
@@ -230,7 +292,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               What actually needed to change and why.
             </h2>
             <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed">
-              {challenge.map((para, idx) => (
+              {challenge.map((para: string, idx: number) => (
                 <ScrollReveal key={idx} variant="slide-up" duration={650}>
                   <p>{para}</p>
                 </ScrollReveal>
@@ -250,7 +312,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               </h2>
             </ScrollReveal>
             <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-              {thinking.map((para, idx) => (
+              {thinking.map((para: string, idx: number) => (
                 <ScrollReveal key={idx} variant="slide-up" duration={650}>
                   <p>{para}</p>
                 </ScrollReveal>
@@ -270,8 +332,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             subtitle="How strategy translated into concrete brand, production, and operational deliverables."
           />
 
-          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {work.map((stream, idx) => (
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {work.map((stream: any, idx: number) => (
               <StaggerItem key={idx} index={idx}>
                 <div
                   className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover hover:-translate-y-2 transition-all duration-400 ease-editorial flex flex-col justify-between space-y-6 h-full shadow-sm hover:shadow-card"
@@ -290,7 +352,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
                   {stream.bullets && stream.bullets.length > 0 && (
                     <ul className="space-y-2 pt-4 border-t border-stodio-border">
-                      {stream.bullets.map((b, bIdx) => (
+                      {stream.bullets.map((b: string, bIdx: number) => (
                         <li key={bIdx} className="text-xs text-stodio-muted flex items-start gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-stodio-red mt-1.5 flex-shrink-0" />
                           <span>{b}</span>
@@ -317,7 +379,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               Verified results and commercial changes.
             </h2>
             <div className="space-y-4">
-              {proof.map((outcome, idx) => (
+              {proof.map((outcome: any, idx: number) => (
                 <div key={idx} className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0 mt-0.5" />
                   <div>
@@ -342,7 +404,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           />
 
           <StaggerContainer staggerDelay={100} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {gallery.map((item, idx) => (
+            {gallery.map((item: any, idx: number) => (
               <StaggerItem key={idx} index={idx}>
                 <div
                   className="group rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 hover:-translate-y-2 transition-all duration-400 ease-editorial shadow-sm hover:shadow-card h-full"
@@ -350,7 +412,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                     <Image
                       src={item.src || '/images/case-studies/raysons-1.jpg'}
-                      alt={item.alt || caseStudy.clientName}
+                      alt={item.alt || clientName}
                       fill
                       className="object-cover transition-transform duration-600 ease-editorial group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
@@ -386,7 +448,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
               </Button>
               {nextCaseStudy && (
                 <Button href={`/work/${nextCaseStudy.slug}`} variant="dark" size="lg" icon="upRight">
-                  Next: {nextCaseStudy.clientName}
+                  Next: {nextCaseStudy.clientName || (nextCaseStudy as any).title}
                 </Button>
               )}
             </div>

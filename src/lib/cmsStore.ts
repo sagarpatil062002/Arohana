@@ -28,7 +28,7 @@ import {
   SEED_INQUIRIES,
 } from '@/data/seed-cms';
 
-const CMS_STORAGE_KEY = 'arohana_cms_master_v3';
+const CMS_STORAGE_KEY = 'arohana_cms_master_v5';
 const CMS_CHANGE_EVENT = 'arohana:cms_change';
 
 const SERVER_SNAPSHOT: FullCmsState = {

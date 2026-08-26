@@ -15,469 +15,749 @@ export const SEED_CASE_STUDIES: CaseStudyItem[] = [
   {
     clientName: 'Raysons Group',
     slug: 'raysons-group',
-    heroBusinessStatement: 'One group. Multiple businesses. Different communication needs.',
-    heroMedia: '/images/case-studies/raysons-hero.jpg',
-    heroMediaCaption: 'Raysons industrial manufacturing and development operations on-ground.',
+    heroBusinessStatement: 'One relationship. Three very different businesses.',
+    heroMedia: '/images/case-studies/raysons/neora-1.jpg',
+    heroMediaCaption: 'Neora Deck rooftop hospitality & on-ground execution — the origin of Ārohana’s partnership with Raysons Group.',
     snapshot: {
-      sector: 'Real Estate, Hospitality & Industrial Manufacturing',
+      sector: 'Multi-Entity Group (Hospitality, Real Estate & Casting)',
       location: 'Kolhapur & Western Maharashtra',
-      engagementType: 'Long-term Strategic & Production Partnership',
-      duration: 'Multi-year engagement',
+      engagementType: 'Relationship-Led Multi-Entity Partnership',
+      duration: 'Ongoing Retainers + Specialised Production Project',
       coreCapabilities: [
-        'Corporate Brand Architecture',
-        'Industrial & Casting Film Production',
-        'Hospitality Real Estate Marketing',
-        'Digital Ecosystem Management',
+        'Content Strategy & Planning',
+        'Full-Scope Social Media Management',
+        'Architectural & Lifestyle Shoots',
+        'Technical Scripting & Video Direction',
+        'Corporate Presentation Film',
       ],
     },
     theSituation: [
-      'Raysons Group operates across very different business horizons — high-precision industrial engineering and casting, premium hospitality properties, and residential and commercial real estate.',
-      'Historically, each entity communicated in silos. The industrial casting division needed international engineering credibility, while the hospitality and real estate projects required consumer trust, lifestyle aspiration, and local market authority.',
+      'Ārohana’s relationship with Raysons Group began with Neora Deck, the group’s hospitality business.',
+      'What started there grew into a broader engagement with the group’s real-estate business, where we manage the complete social-media presence — from strategy and content planning to shoots, scripting, design, editing and publishing.',
+      'The third assignment was different again: a corporate film for the group’s casting business, created for prospective clients.',
     ],
     theRealChallenge: [
-      'How do you build a coherent group identity that commands respect from institutional partners and international buyers without creating a generic corporate shell that weakens the distinct positioning of individual businesses?',
-      'The challenge was not to design a cosmetic logo overhaul, but to establish tailored communication languages for fundamentally different commercial audiences while anchoring them in common values of engineering precision and regional leadership.',
+      'The value of the relationship is not a single campaign. It is the confidence to bring the same strategic and creative partner into businesses with completely different audiences and communication needs.',
+      'The story is not ‘one client, one brief’. It is a relationship that expanded across three very different businesses within the Raysons Group, demonstrating trust, range and long-term execution without making unsupported claims.',
     ],
     theThinking: [
-      'We separated the group narrative into two clear layers: the overarching institutional trust layer (precision, heritage, execution) and the vertical-specific commercial layers.',
-      'For industrial casting, we eliminated generic corporate jargon and produced an authentic documentary-grade industrial film focused on foundry operations, metallurgical precision, and export-grade capabilities.',
-      'For real estate and hospitality, we structured dedicated content calendars, on-site photography, and investor communication that reflected tangible ground reality.',
+      'Lead with the relationship story, not a generic service list.',
+      'Different businesses require different communication approaches: Neora Deck demanded vibrant experiential lifestyle content, Raysons Real Estate required credibility, architecture and development quality, while the Casting vertical required a focused corporate industrial film.',
+      'Maintain strategy-led execution across all touchpoints rather than forcing every business into the same generic social-media template.',
     ],
     theWork: [
       {
-        workstreamTitle: 'Group Brand Architecture & Positioning',
+        workstreamTitle: 'Neora Deck (Hospitality)',
         workstreamDetails:
-          'Structured the clear distinction between group governance and independent operational verticals, establishing brand guidelines for industrial, real estate, and hospitality arms.',
+          'For Neora Deck, Ārohana handles the complete social-media function — content calendar, concepts, creative direction, shoots, scripting, graphic design, video editing, posting and ongoing communication.',
         bullets: [
-          'Unified group tone of voice',
-          'Vertical-specific messaging hierarchy',
-          'Editorial asset library',
+          'Content calendar & monthly concepts',
+          'Creative direction & live shoots',
+          'Scripting & graphic design',
+          'Video editing & community publishing',
         ],
       },
       {
-        workstreamTitle: 'Industrial & Casting Film Production',
+        workstreamTitle: 'Raysons Real Estate',
         workstreamDetails:
-          'End-to-end production of an authentic, high-impact industrial film highlighting manufacturing capacity, furnace operations, and engineering compliance for global buyers.',
+          'The real-estate brief required a different communication language built around projects, credibility, architecture, development and business quality. Ārohana manages the complete social-media process: strategy, calendars, concepts, shoots, scripts, design, editing and publishing.',
         bullets: [
-          'Factory floor shoot direction',
-          'Metallurgical narrative & technical scripting',
-          'Cinematic sound design and color grading',
+          'Complete social-media process & strategy',
+          'Architectural & development site shoots',
+          'Professional representation for target property buyers',
+          'Consistent digital presence across milestones',
         ],
       },
       {
-        workstreamTitle: 'Digital Ecosystem & Ongoing Execution',
+        workstreamTitle: 'Casting / Industrial Film',
         workstreamDetails:
-          'Full digital management across social channels, web touchpoints, and investor presentations with continuous multi-vertical content creation.',
+          'A focused corporate film for presentations to prospective clients in the casting industry. Ārohana handled the concept, scripting and production direction through to final post-production.',
         bullets: [
-          'Monthly production cycles in Kolhapur',
-          'Recruitment and corporate employer branding',
-          'Real-estate launch campaign assets',
+          'Focused B2B client presentation film',
+          'Concept, technical scripting & narrative',
+          'Factory floor & molten casting shoot direction',
+          'End-to-end post-production & sound design',
         ],
       },
     ],
     proofOutcomes: [
       {
-        metricOrChange: 'Unified Corporate Identity',
-        description: 'Successfully unified 3 major regional verticals under one clear institutional brand architecture.',
+        metricOrChange: 'Long-Term Relationship Growth',
+        description: 'Expanded organically from hospitality into group real estate and specialized industrial production.',
       },
       {
-        metricOrChange: 'International Buyer Engagement',
-        description: 'Industrial casting film deployed directly in global automotive and engineering supply chain pitch decks.',
+        metricOrChange: 'Tailored Communication Systems',
+        description: 'Distinct digital languages built specifically around how each business’s target audience evaluates and buys.',
       },
       {
-        metricOrChange: 'Multi-Year Growth Partnership',
-        description: 'Continuous retainer partnership covering end-to-end creative direction, site shoots, and digital campaigns.',
+        metricOrChange: 'Agile Execution Capacity',
+        description: 'Seamless capability to manage ongoing social retainers as well as focused corporate film production.',
       },
     ],
     gallery: [
       {
-        src: '/images/case-studies/raysons-1.jpg',
-        caption: 'Factory floor production: Capturing molten metal casting and high-precision furnace operations.',
-        alt: 'Raysons foundry operations and casting process',
+        src: '/images/case-studies/raysons/neora-1.jpg',
+        caption: 'Neora Deck: Rooftop ambiance and experiential dining environment.',
+        alt: 'Neora Deck rooftop space and guest ambiance',
       },
       {
-        src: '/images/case-studies/raysons-2.jpg',
-        caption: 'Editorial brand guidelines and vertical-specific communication frameworks.',
-        alt: 'Raysons brand guidelines and messaging system',
+        src: '/images/case-studies/raysons/realestate-1.jpg',
+        caption: 'Raysons Real Estate: Architectural scale and project credibility.',
+        alt: 'Raysons Real Estate architectural development',
       },
       {
-        src: '/images/case-studies/raysons-3.jpg',
-        caption: 'On-site real estate development shoot documenting construction quality and lifestyle spaces.',
-        alt: 'Raysons real estate development project on-site',
+        src: '/images/case-studies/raysons/casting-hero.jpg',
+        caption: 'Casting Film: Molten casting and foundry floor cinematography.',
+        alt: 'Raysons casting facility and industrial production',
       },
     ],
     seo: {
-      metaTitle: 'Raysons Group Case Study | Multi-Entity Brand Architecture & Industrial Film',
+      metaTitle: 'Raysons Group Case Study | One Relationship. Three Very Different Businesses.',
       metaDescription:
-        'How Ārohana unified industrial casting, real estate, and hospitality under one coherent strategic identity for Raysons Group.',
-      ogImage: '/images/case-studies/raysons-hero.jpg',
+        'How Ārohana’s relationship with Raysons Group expanded across Neora Deck, real estate, and casting film production.',
+      ogImage: '/images/case-studies/raysons/neora-1.jpg',
     },
-    tags: ['Brand Strategy', 'Industrial Film', 'Multi-Entity Architecture', 'Digital Growth'],
+    tags: ['Relationship-Led Strategy', 'Hospitality Ecosystem', 'Real Estate Communication', 'Industrial Film Production'],
   },
   {
     clientName: 'Loom Crafts',
     slug: 'loom-crafts',
-    heroBusinessStatement: 'From outdoor luxury to high-altitude shelter innovation.',
-    heroMedia: '/images/case-studies/loom-hero.jpg',
-    heroMediaCaption: 'Loom Crafts high-performance outdoor and architectural shelter installations.',
+    heroBusinessStatement: 'One brand. Two businesses. A communication system built around how people actually buy.',
+    heroMedia: '/images/case-studies/loom/loom-hero.jpg',
+    heroMediaCaption: 'Loom Crafts dual ecosystem — outdoor luxury furniture & high-performance prefab modular architecture.',
     snapshot: {
-      sector: 'Architectural Products, Luxury Outdoor & Defence Infrastructure',
-      location: 'Delhi NCR, Ladakh & Pan-India',
-      engagementType: 'Product Positioning & High-Altitude Content Production',
-      duration: 'Ongoing Strategic Project Engagement',
+      sector: 'Luxury Outdoor Furniture & Modular Prefab Living',
+      location: 'Delhi NCR, Bangalore & Pan-India',
+      engagementType: 'Ongoing Digital Partnership',
+      duration: 'Multi-year engagement',
       coreCapabilities: [
-        'Product & Sector Positioning',
-        'High-Altitude Shoot Direction',
-        'B2B & Institutional Sales Enablement',
-        'Catalogue & Architectural Documentation',
+        'Content Strategy & Calendars',
+        'Creative Direction & Graphic Design',
+        'Reels & Video Production',
+        'Instagram, Facebook, LinkedIn & YouTube',
+        'Exhibition & Open-House Communication',
       ],
     },
     theSituation: [
-      'Loom Crafts is India’s premier luxury outdoor furniture and architectural pod manufacturer. While their consumer and hospitality positioning was well established, their high-performance all-weather structures possessed unmatched structural durability.',
-      'Their high-altitude insulated domes and pods were deployed in extreme sub-zero Himalayan locations including Ladakh and border bases.',
+      'Loom Crafts operates across premium furniture and prefab/modular homes. Both sit under one brand, but the customer questions are different.',
+      'Ārohana manages the digital communication across Instagram, Facebook, LinkedIn and YouTube, alongside content strategy, design, scripting, reels, posting and production coordination.',
     ],
     theRealChallenge: [
-      'Standard luxury furniture photography could not convey the engineering resilience of products enduring -30°C blizzard conditions.',
-      'Loom Crafts needed authentic high-altitude visual proof and institutional communication to pitch to extreme-climate hospitality developers and institutional defense buyers.',
+      'Furniture needs to create desire while communicating design, material, quality and how a piece lives in a space. Prefab needs to reduce uncertainty around a more technical purchase: what is possible, how it works, how long it takes and what the finished result looks like.',
+      'The common mistake would be to make both verticals product catalogues. The stronger opportunity was to make the content help people understand the category and imagine themselves buying into it.',
     ],
     theThinking: [
-      'We took the production directly to Ladakh — documenting Loom Crafts installations under real Himalayan conditions, sub-zero snowfall, and raw mountain light.',
-      'We positioned Loom Crafts not merely as a luxury brand, but as an advanced engineering manufacturer capable of delivering comfortable, architecturally stunning habitats in the world’s most hostile climates.',
+      'Furniture communication leans into spaces, lifestyle, design details, materials, product stories and the finished experience.',
+      'Prefab communication leans into projects, on-site construction, factory processes, installation, educational content and answers to practical buyer questions. Internal monthly reporting supports this direction: project walkthroughs, on-site construction videos and educational prefab content were identified as stronger content, while feature/specification-only posts were less effective.',
+      'Events as part of the system: D-ARC Bengaluru and the Raipur Open House are not the case study themselves. They are examples of how the ongoing system expands when the brand has an important physical moment.',
     ],
     theWork: [
       {
-        workstreamTitle: 'Ladakh High-Altitude Shoot Direction',
+        workstreamTitle: 'Furniture Desire & Lifestyle Narrative',
         workstreamDetails:
-          'Comprehensive photographic and video production across remote Ladakh locations documenting installed geodesic domes and glamping units in situ.',
-        bullets: ['Sub-zero filming logistics', 'Architectural lighting & drone cinematography', 'Guest experience narrative capture'],
+          'Space-led storytelling, material tactile close-ups, weather-testing proofs, and lifestyle designer showcases across Instagram & Facebook.',
+        bullets: [
+          'Spatial daylight and twilight staging',
+          'Material provenance & weave craftsmanship',
+          'Lifestyle and residential space integration',
+        ],
       },
       {
-        workstreamTitle: 'Institutional & Luxury B2B Enablement',
+        workstreamTitle: 'Prefab Technical & Educational Storytelling',
         workstreamDetails:
-          'Created specialized sales literature, technical specification booklets, and digital showcase presentations for high-end resort owners and institutional buyers.',
+          'On-site installation documentation, factory walkthroughs, construction timeline breakdowns, and buyer FAQ demystification.',
+        bullets: [
+          'On-site rapid assembly walkthroughs',
+          'Structural engineering & insulation clarity',
+          'Solution-led answers to practical buyer questions',
+        ],
+      },
+      {
+        workstreamTitle: 'Events as Part of the System (D-ARC & Raipur)',
+        workstreamDetails:
+          'End-to-end anticipation, photographer coordination, on-ground direction and post-event storytelling for D-ARC Bengaluru and Raipur Open House.',
+        bullets: [
+          'D-ARC Bengaluru furniture activation & designer capture',
+          'Raipur Open House prefab walkthrough & client engagement',
+          'Multi-channel post-event editorial distribution',
+        ],
+      },
+      {
+        workstreamTitle: 'Multi-Platform Communication Roles',
+        workstreamDetails:
+          'Tailored platform execution optimizing visual allure on Instagram, B2B architecture authority on LinkedIn, and deep project tours on YouTube.',
+        bullets: [
+          'B2B architect & developer outreach on LinkedIn',
+          'High-engagement reels on Instagram & Facebook',
+          'Long-form project walkthroughs on YouTube',
+        ],
       },
     ],
     proofOutcomes: [
       {
-        metricOrChange: 'High-Altitude Visual Proof',
-        description: 'Captured definitive asset library of sub-zero installations deployed across national marketing.',
+        metricOrChange: 'Differentiated Category Perception',
+        description: 'Successfully gave two distinct verticals room to speak differently while reinforcing brand quality and manufacturing capability.',
       },
       {
-        metricOrChange: 'New Sector Penetration',
-        description: 'Accelerated adoption across boutique high-altitude glamping resorts and remote hospitality ventures.',
+        metricOrChange: 'Solution-Led Content Pivot',
+        description: 'Shifted engagement from feature-heavy product specs to project stories, educational videos, and human process footage.',
+      },
+      {
+        metricOrChange: 'Integrated Event Expansion',
+        description: 'Expanded ongoing social architecture seamlessly across flagship physical activations at D-ARC Bengaluru and Raipur Open House.',
       },
     ],
     gallery: [
       {
-        src: '/images/case-studies/loom-1.jpg',
-        caption: 'High-altitude insulated geodesic dome installed in snowbound Ladakh landscape.',
-        alt: 'Loom Crafts geodesic dome in Ladakh winter',
+        src: '/images/case-studies/loom/loom-hero.jpg',
+        caption: 'Loom Crafts dual ecosystem: Luxury woven outdoor collection alongside modular prefab structures.',
+        alt: 'Loom Crafts furniture and prefab architecture',
       },
       {
-        src: '/images/case-studies/loom-2.jpg',
-        caption: 'Luxury interior finishing and thermal comfort documented in sub-zero ambient temperatures.',
-        alt: 'Loom Crafts dome interior in sub-zero conditions',
+        src: '/images/case-studies/loom/furniture-1.jpg',
+        caption: 'Spaces & lifestyle: Outdoor collection integrated into luxury residential architecture.',
+        alt: 'Loom Crafts luxury outdoor seating in living space',
+      },
+      {
+        src: '/images/case-studies/loom/furniture-2.jpg',
+        caption: 'Material & detail: Tactile weave craftsmanship and all-weather resilience.',
+        alt: 'Loom Crafts woven material close-up',
+      },
+      {
+        src: '/images/case-studies/loom/prefab-1.jpg',
+        caption: 'Prefab projects: On-site assembly, structural engineering, and finished living pods.',
+        alt: 'Loom Prefab modular living pod installation',
+      },
+      {
+        src: '/images/case-studies/loom/prefab-2.jpg',
+        caption: 'Factory & process: Precision manufacturing of high-performance architectural modules.',
+        alt: 'Loom Prefab factory manufacturing and assembly',
+      },
+      {
+        src: '/images/case-studies/loom/event-darc.jpg',
+        caption: 'D-ARC Bengaluru: On-ground event direction and architect community engagement.',
+        alt: 'Loom Crafts at D-ARC Bengaluru exhibition',
+      },
+      {
+        src: '/images/case-studies/loom/event-raipur.jpg',
+        caption: 'Raipur Open House: Physical walkthrough and client engagement for modular homes.',
+        alt: 'Loom Prefab Raipur open house walkthrough',
       },
     ],
     seo: {
-      metaTitle: 'Loom Crafts Case Study | High-Altitude Shelter & Luxury Positioning',
-      metaDescription: 'Documenting sub-zero architectural structures and extreme-climate hospitality in Ladakh for Loom Crafts.',
-      ogImage: '/images/case-studies/loom-hero.jpg',
+      metaTitle: 'Loom Crafts Case Study | Ārohana Consultancy',
+      metaDescription:
+        'How Ārohana built a differentiated digital communication system for Loom Crafts across premium furniture and prefab/modular homes.',
+      ogImage: '/images/case-studies/loom/loom-hero.jpg',
     },
-    tags: ['High-Altitude Production', 'Architectural Products', 'Luxury B2B', 'Content Systems'],
+    tags: ['Category Education', 'Dual-Journey Architecture', 'On-Site Projects', 'Event Expansion'],
   },
   {
-    clientName: 'Picture Time',
+    clientName: 'PictureTime',
     slug: 'picturetime',
-    heroBusinessStatement: 'Bringing cinema to the world’s most remote and high-altitude locations.',
-    heroMedia: '/images/case-studies/picturetime-hero.jpg',
-    heroMediaCaption: 'Picture Time inflatable digital theatre deployed at 11,562 ft in Leh, Ladakh.',
+    heroBusinessStatement: 'From promoting cinema to building a broader story around what PictureTime is building.',
+    heroMedia: '/images/case-studies/picturetime/picturetime-hero.jpg',
+    heroMediaCaption: 'PictureTime mobile digital cinema deployed at flagship film festivals and remote cultural hubs.',
     snapshot: {
-      sector: 'Entertainment, Mobile Infrastructure & High-Altitude Media',
-      location: 'Leh, Ladakh & Remote Indian Territorities',
-      engagementType: 'Documentary Production & Strategic Storytelling',
-      duration: 'Project-based Production & Launch Engagement',
+      sector: 'Mobile Cinema, Cultural Infrastructure & Media',
+      location: 'Ladakh, Goa (IFFI), Pan-India',
+      engagementType: 'Ongoing Digital Partnership + Project Work',
+      duration: '1+ Year Strategic Engagement',
       coreCapabilities: [
-        'Documentary Film Production',
-        'Remote Shoot Logistics',
-        'National Media & PR Content Assets',
-        'Cultural Impact Documentation',
+        'Digital Strategy & Social Management',
+        'Creative Direction & Campaign Systems',
+        'Festival & High-Altitude Filming',
+        'Filmmaker Interviews & PR Assets',
+        'Theatrical Film Promotion Assets',
       ],
     },
     theSituation: [
-      'Picture Time pioneered mobile, inflatable, climate-controlled digital cinema theatres capable of bringing DCI-compliant first-day first-show releases to underserved and remote geographies.',
-      'Their highest and most ambitious installation was in Leh, Ladakh — the highest-altitude cinema theatre in the world at 11,562 ft.',
+      'When Ārohana began working with PictureTime, the digital presence lacked consistency, creative direction and stronger storytelling.',
+      'The business itself had a larger story: PictureTime was not simply asking audiences to visit a theatre; it was building a distinctive cinema model and needed communication that could speak to both audiences and business stakeholders.',
     ],
     theRealChallenge: [
-      'Capturing the emotional and cultural resonance of a mountain community experiencing theatre cinema for the first time required sensitive, authentic human storytelling rather than corporate tech marketing.',
+      'The content needed to perform two jobs without confusing either audience: make the brand relevant to people who experience its theatres, while also communicating a larger business and investor-facing narrative.',
+      'That meant changing the design philosophy, strengthening the content system and making individual events and film moments serve the larger brand rather than becoming isolated posts.',
     ],
     theThinking: [
-      'We treated the story not as an equipment demonstration, but as a cultural event for the Ladakhi community — documenting the children, monks, local elders, and mountain landscapes.',
+      'Ārohana manages Instagram, Facebook and LinkedIn, covering strategy, calendars, creative direction, content, campaigns, promotional communication and platform execution.',
+      'The content direction increasingly combines consumer-facing cinema stories with founder-led and investment-oriented communication.',
+      'Cultural moments like IFFI and DIFF were treated as strategic narrative anchors rather than transient updates.',
     ],
     theWork: [
       {
-        workstreamTitle: 'World’s Highest Cinema Documentary Film',
+        workstreamTitle: 'Consumer & Investor Narrative System',
         workstreamDetails:
-          'Complete shoot direction, community interviews, cinematic drone sweeps, and emotional narrative editing capturing the historic Leh theatre launch.',
+          'Structured design philosophy pairing consumer-facing movie enthusiasm with founder-led and investment-oriented communication on LinkedIn.',
+        bullets: [
+          'Unified design and editorial tone',
+          'Founder vision and business model storytelling',
+          'Regular audience engagement formats',
+        ],
+      },
+      {
+        workstreamTitle: 'IFFI (International Film Festival of India)',
+        workstreamDetails:
+          'Handled as a dedicated festival communication opportunity, planning communication before and after the festival to build anticipation and extend presence beyond the event.',
+        bullets: [
+          'Pre-festival anticipation builds',
+          'On-site screening infrastructure showcases',
+          'Post-festival recap and industry impact',
+        ],
+      },
+      {
+        workstreamTitle: 'DIFF (Dharamshala International Film Festival)',
+        workstreamDetails:
+          'Separate on-ground content assignment. Madhura worked with the team on location, creating content and interviewing filmmakers/directors including Kiran Rao, Jim Sarbh and Rohan Kanawade.',
+        bullets: [
+          'On-location film festival creative direction',
+          'High-profile filmmaker & director interviews',
+          'Placing PictureTime inside live cultural cinema dialogues',
+        ],
+      },
+      {
+        workstreamTitle: '120 Bahadur Film Promotion',
+        workstreamDetails:
+          'Separate promotional requirement delivering creatives, reels, announcements and theatre-related promotional assets connected with military history documentation.',
+        bullets: [
+          'Theatrical promotional reels and trailers',
+          'Announcement creative suite',
+          'Authentic historical grounding to Rezang La documentation',
+        ],
       },
     ],
     proofOutcomes: [
       {
-        metricOrChange: 'National Media Coverage',
-        description: 'Films and photos featured widely across national print, digital news portals, and film festival showcases.',
+        metricOrChange: 'Strategic Narrative Evolution',
+        description: 'Over 1+ year, transformed communication from isolated updates into a cohesive investor-conscious cultural infrastructure brand.',
       },
       {
-        metricOrChange: 'Cultural Landmark Asset',
-        description: 'Documentary serves as the definitive visual record of the highest inflatable cinema in the world.',
+        metricOrChange: 'High-Level Industry Credibility',
+        description: 'Generated authentic access to prominent filmmakers and actors across prestigious cultural platforms such as IFFI and DIFF.',
+      },
+      {
+        metricOrChange: 'Full-Scope Digital & Promotional Delivery',
+        description: 'Continuous retainer delivery combined with agile campaigns for theatrical releases and festival activations.',
       },
     ],
     gallery: [
       {
-        src: '/images/case-studies/picturetime-1.jpg',
-        caption: 'Inflatable cinema theatre illuminated under the starry Himalayan night sky in Leh.',
-        alt: 'Picture Time theatre under night sky in Leh Ladakh',
+        src: '/images/case-studies/picturetime/picturetime-hero.jpg',
+        caption: 'Festival & field deployment: PictureTime mobile theatre structure under Himalayan skies.',
+        alt: 'PictureTime mobile cinema theatre',
+      },
+      {
+        src: '/images/case-studies/picturetime/digital-1.jpg',
+        caption: 'Digital presence: Structured social creatives and founder-led communication.',
+        alt: 'PictureTime digital content and social creatives',
+      },
+      {
+        src: '/images/case-studies/picturetime/iffi-1.jpg',
+        caption: 'IFFI Goa: Mobile digital screening domes deployed for global film festival audiences.',
+        alt: 'PictureTime screening theatres at IFFI Goa',
+      },
+      {
+        src: '/images/case-studies/picturetime/diff-1.jpg',
+        caption: 'DIFF on-ground: Capturing live conversations and filmmaker interviews on location.',
+        alt: 'PictureTime at Dharamshala International Film Festival',
+      },
+      {
+        src: '/images/case-studies/picturetime/diff-2.jpg',
+        caption: 'Industry dialogues: In-depth interviews placing PictureTime in cultural cinema conversations.',
+        alt: 'Filmmaker interview series at DIFF',
+      },
+      {
+        src: '/images/case-studies/picturetime/bahadur-1.jpg',
+        caption: '120 Bahadur: Dedicated theatrical promotion assets and film announcement creatives.',
+        alt: '120 Bahadur theatrical campaign creative',
       },
     ],
     seo: {
-      metaTitle: 'Picture Time Case Study | World’s Highest Cinema in Ladakh',
-      metaDescription: 'Documenting the highest inflatable digital cinema theatre in the world at 11,562 ft in Leh, Ladakh.',
-      ogImage: '/images/case-studies/picturetime-hero.jpg',
+      metaTitle: 'PictureTime Case Study | Ārohana Consultancy',
+      metaDescription:
+        'How Ārohana helped PictureTime build a more structured digital story across consumer, film-festival and investor-facing communication.',
+      ogImage: '/images/case-studies/picturetime/picturetime-hero.jpg',
     },
-    tags: ['Documentary Production', 'High-Altitude Filming', 'Cultural Storytelling', 'Media Assets'],
+    tags: ['Brand Narrative', 'Festival Communication', 'On-Ground Direction', 'Investor Storytelling'],
   },
   {
-    clientName: 'Misu Pan-Asian',
-    slug: 'misu',
-    heroBusinessStatement: 'Kitchen operations, margin engineering & contemporary restaurant branding.',
-    heroMedia: '/images/case-studies/misu-hero.jpg',
-    heroMediaCaption: 'Misu dining ambience, craft cocktail programme, and culinary service design.',
-    snapshot: {
-      sector: 'Hospitality, F&B Operations & Culinary Branding',
-      location: 'Kolhapur & Goa',
-      engagementType: 'Full-Scope Hospitality Consulting & Creative Direction',
-      duration: 'Pre-opening through Ongoing Operations',
-      coreCapabilities: [
-        'F&B Concept Development',
-        'Kitchen Workflow & Menu Margin Engineering',
-        'Visual Identity & Interior Choreography',
-        'Social & Digital Guest Acquisition',
-      ],
-    },
-    theSituation: [
-      'Launching a high-energy, premium Pan-Asian restaurant brand in a Tier-2 market requires balancing adventurous gourmet dining with regional ingredient availability, kitchen cost controls, and welcoming hospitality.',
-    ],
-    theRealChallenge: [
-      'Many restaurant agencies only design menus and post food photos. When kitchen food costs spiral, dish preparation times stall, or service staff lack proper SOPs, branding cannot save the business.',
-    ],
-    theThinking: [
-      'Ārohana stepped in directly on the operations side — optimizing recipe portioning, standardizing kitchen prep workflows, engineering high-margin cocktail and dim-sum offerings, and aligning social marketing with real seat-filling demand.',
-    ],
-    theWork: [
-      {
-        workstreamTitle: 'Operational SOPs & Menu Engineering',
-        workstreamDetails:
-          'Complete recipe costing, vendor supply-chain stabilization, and kitchen line choreography reducing ticket times and food wastage.',
-      },
-      {
-        workstreamTitle: 'Visual Identity & Dynamic Content',
-        workstreamDetails:
-          'High-contrast food photography, neon-accented interior storytelling, and weekend buzz marketing.',
-      },
-    ],
-    proofOutcomes: [
-      {
-        metricOrChange: 'Sustained Full-House Weekends',
-        description: 'Became the top-rated Pan-Asian dining destination in the region within 60 days of launch.',
-      },
-      {
-        metricOrChange: 'Healthy Gross Margins',
-        description: 'Menu re-engineering achieved an optimal 28% food cost baseline across core menu categories.',
-      },
-    ],
-    gallery: [
-      {
-        src: '/images/case-studies/misu-1.jpg',
-        caption: 'Signature dim sum presentation and custom tableware curation.',
-        alt: 'Misu Pan-Asian signature dim sum and dining setup',
-      },
-    ],
-    seo: {
-      metaTitle: 'Misu Case Study | Hospitality Consulting & Menu Margin Engineering',
-      metaDescription: 'How Ārohana combined culinary operations, menu engineering, and brand direction for Misu Pan-Asian.',
-      ogImage: '/images/case-studies/misu-hero.jpg',
-    },
-    tags: ['Hospitality Consulting', 'Menu Engineering', 'Kitchen Operations', 'Digital Growth'],
-  },
-  {
-    clientName: 'Sorriso Gourmet',
-    slug: 'sorriso',
-    heroBusinessStatement: 'Authentic European dining & contemporary guest experience.',
-    heroMedia: '/images/case-studies/sorriso-hero.jpg',
-    heroMediaCaption: 'Sorriso artisan pizza, wood-fired kitchen, and dining atmosphere.',
-    snapshot: {
-      sector: 'Gourmet Dining & Lifestyle Hospitality',
-      location: 'Kolhapur',
-      engagementType: 'Brand Direction & Digital Content Production',
-      duration: 'Ongoing Creative Retainer',
-      coreCapabilities: [
-        'Brand Narrative & Voice',
-        'Food & Beverage Photography',
-        'Seasonal Menu Launches',
-        'Guest Relationship Management',
-      ],
-    },
-    theSituation: [
-      'Sorriso delivers authentic wood-fired Italian and European gourmet dining. The brand required sophisticated visual marketing that celebrated artisan cooking methods.',
-    ],
-    theRealChallenge: [
-      'Translating the tactile beauty of handcrafted pasta, slow-fermented pizza dough, and bespoke dining into high-engagement digital media.',
-    ],
-    theThinking: [
-      'We focused on cinematic kitchen close-ups, behind-the-scenes chef technique, and intimate dining mood captures.',
-    ],
-    theWork: [
-      {
-        workstreamTitle: 'Cinematic Culinary Production',
-        workstreamDetails:
-          'Regular high-production photography and short-form video capturing artisanal wood-fired baking and cocktail artistry.',
-      },
-    ],
-    proofOutcomes: [
-      {
-        metricOrChange: 'High Guest Recall',
-        description: 'Established the venue as the definitive destination for celebratory dining and European cuisine.',
-      },
-    ],
-    gallery: [
-      {
-        src: '/images/case-studies/sorriso-1.jpg',
-        caption: 'Artisan wood-fired sourdough pizza preparation.',
-        alt: 'Sorriso wood-fired pizza and ingredients',
-      },
-    ],
-    seo: {
-      metaTitle: 'Sorriso Gourmet Case Study | Culinary Branding & Visual Storytelling',
-      metaDescription: 'Visual storytelling, brand direction, and digital guest acquisition for Sorriso Gourmet.',
-      ogImage: '/images/case-studies/sorriso-hero.jpg',
-    },
-    tags: ['Gourmet Dining', 'Content Systems', 'Creative Direction', 'Social Growth'],
-  },
-  {
-    clientName: 'SHE',
+    clientName: 'SHE — Sustainable Health Empowerment',
     slug: 'she',
-    heroBusinessStatement: 'A community initiative built around health, dignity and sustainability.',
-    heroMedia: '/images/case-studies/she-hero.jpg',
-    heroMediaCaption: 'SHE community outreach and sustainable hygiene workshops in high-altitude Ladakh.',
+    heroBusinessStatement: 'Designing a sensitive health initiative for communities where communication had to begin with trust.',
+    heroMedia: '/images/case-studies/she/she-hero.jpg',
+    heroMediaCaption: 'SHE community workshops with local Ladakhi women across remote Himalayan villages.',
     snapshot: {
-      sector: 'Healthcare & Community Outreach',
+      sector: 'Community Healthcare & Women’s Hygiene',
       location: '8 Remote Border Villages, Ladakh',
-      engagementType: 'Identity, Communication & Documentary Production',
-      duration: 'Field-based initiative under Operation Sadbhavana',
+      engagementType: 'Indian Army-supported project under Operation Sadbhavana',
+      duration: 'Field-based initiative',
       coreCapabilities: [
-        'Naming & Visual Identity',
-        'Bilingual Educational Design',
-        'Field-Level Sensitivity & Workshops',
-        'Documentary Film Production',
+        'Concept & Naming',
+        'Campaign Identity & Mascot',
+        'Bilingual Illustrated Collateral',
+        'On-Ground Field Facilitation',
+        'Documentary Production & Voice-Over',
       ],
     },
     theSituation: [
-      'In remote high-altitude villages across Ladakh, women faced severe challenges regarding menstrual hygiene, access to sustainable sanitation products, and basic health awareness.',
-      'Aligned with the Indian Army’s Operation Sadbhavana, a comprehensive health empowerment program was initiated across eight remote villages.',
+      'SHE — Sustainable Health Empowerment was created as a health, hygiene and sustainability initiative for remote communities in Ladakh, aligned with the objectives of Operation Sadbhavana.',
+      'The Army had the programme; Ārohana was brought in for the identity, communication and execution. The name SHE was developed by Ārohana.',
     ],
     theRealChallenge: [
-      'Menstrual hygiene in traditional Himalayan communities is culturally sensitive and rarely discussed openly.',
-      'Generic corporate health campaigns, patronising language, or complex medical terminology would trigger resistance.',
+      'The project was not a conventional awareness campaign. The audience needed information from the ground up, and the subject required cultural sensitivity and trust.',
+      'Reusable sanitary pads and menstrual cups were introduced not only as products, but as part of a longer-term approach to menstrual health, dignity and reduction of waste.',
     ],
     theThinking: [
-      'We created the brand identity "SHE — Sustainable Health Empowerment", designing warm, dignified visual emblems that avoided clinical coldness.',
-      'We produced intuitive, illustrated educational guides translated into local context, focusing on hygiene, comfort, and sustainable reuse.',
+      'Because Madhura had lived in Ladakh and understood the local context, the communication was designed to be accessible and locally appropriate rather than imported from a generic urban campaign.',
+      'The identity, mascot and supporting material were developed to make the initiative approachable and recognisable across the communities involved.',
+      'The work ran from concept and naming through visual identity, mascot, brochures, standees, scripting, shooting, documentary production, voice-over, editing and social content.',
     ],
     theWork: [
       {
-        workstreamTitle: 'Identity & Dignified Visual System',
+        workstreamTitle: 'Concept, Naming & Mascot Identity',
         workstreamDetails:
-          'Created the name SHE and developed an empathetic visual language that celebrated local Ladakhi culture, mountain resilience, and personal wellbeing.',
+          'Developed the name SHE, designed warm approachable emblems and an empathetic cultural mascot removing medical taboo.',
+        bullets: [
+          'Sensitive naming and bilingual identity',
+          'Relatable mascot illustration',
+          'Kit packaging for reusable products',
+        ],
       },
       {
-        workstreamTitle: 'Bilingual Educational Collateral & Film',
+        workstreamTitle: 'Bilingual Educational Collateral',
         workstreamDetails:
-          'Designed simplified, illustrated health education materials and directed an on-ground documentary film chronicling the journey across eight high-altitude villages.',
+          'Designed simplified, illustrated health education materials, brochures and standees explaining hygiene clearly without language barriers.',
+        bullets: [
+          'Step-by-step illustrated care booklets',
+          'Local-context workshop standees',
+          'Menstrual cup usage and care guides',
+        ],
+      },
+      {
+        workstreamTitle: 'On-Ground Field Presence & Facilitation',
+        workstreamDetails:
+          'Madhura was personally present on ground across eight remote villages, interacting directly with village women and explaining the use of menstrual cups.',
+        bullets: [
+          'Eight remote villages reached',
+          'Direct personal facilitation with village elders & women',
+          'Safe, culturally respectful learning spaces',
+        ],
+      },
+      {
+        workstreamTitle: 'Documentary Production & Multi-Platform Delivery',
+        workstreamDetails:
+          'Created two complete documentary videos from shoot through voice-over, editing, and post-production, used by the Army across social platforms.',
+        bullets: [
+          'Two full-scope documentary films produced',
+          'Voice-over and local language subtitling',
+          'Broadcast across Indian Army Instagram, YouTube and X',
+        ],
       },
     ],
     proofOutcomes: [
       {
-        metricOrChange: '8 High-Altitude Villages Reached',
-        description: 'Initiative implemented across 8 remote villages in Ladakh under Operation Sadbhavana.',
+        metricOrChange: '8 Remote Border Villages Reached',
+        description: 'Successfully reached eight remote villages with active participation from local women and community leaders under Operation Sadbhavana.',
+      },
+      {
+        metricOrChange: 'Indian Army Institutional Feature',
+        description: 'Appreciated by the Indian Army leadership and featured extensively in official military magazines and verified digital channels.',
+      },
+      {
+        metricOrChange: 'Regional Community Demand',
+        description: 'Generated strong demand from neighboring Himalayan valleys for extended health empowerment and sustainability workshops.',
       },
     ],
     gallery: [
       {
-        src: '/images/case-studies/she-hero.jpg',
-        caption: 'On-ground engagement: Conducting health and hygiene sessions with village elders and young women.',
+        src: '/images/case-studies/she/she-hero.jpg',
+        caption: 'Field engagement: Madhura facilitating menstrual health sessions with Ladakhi village women.',
         alt: 'SHE community session in Ladakh',
       },
+      {
+        src: '/images/case-studies/she/identity-1.jpg',
+        caption: 'Visual system: SHE campaign identity, mascot, brochures and bilingual illustrated collateral.',
+        alt: 'SHE educational booklet and design collateral',
+      },
+      {
+        src: '/images/case-studies/she/field-1.jpg',
+        caption: 'Community dialogue: Interactive health and hygiene workshops in remote mountain settlements.',
+        alt: 'Community discussion during SHE workshop',
+      },
+      {
+        src: '/images/case-studies/she/field-2.jpg',
+        caption: 'Sustainable hygiene: Introducing reusable solutions with dignity and cultural respect.',
+        alt: 'Women participating in health awareness workshop',
+      },
+      {
+        src: '/images/case-studies/she/film-1.jpg',
+        caption: 'Documentary production: Respectful field cinematography chronicling community impact.',
+        alt: 'Filming on-ground for SHE documentary',
+      },
+      {
+        src: '/images/case-studies/she/film-2.jpg',
+        caption: 'Institutional release: Master documentary stills adopted by Indian Army digital channels.',
+        alt: 'Indian Army social platform adoption of SHE documentary',
+      },
     ],
     seo: {
-      metaTitle: 'SHE Case Study | Community Health Empowerment in Ladakh',
-      metaDescription: 'Empathetic healthcare communication and documentary storytelling in remote Himalayan settlements.',
-      ogImage: '/images/case-studies/she-hero.jpg',
+      metaTitle: 'SHE Sustainable Health Empowerment Case Study | Ārohana Consultancy',
+      metaDescription:
+        'How Ārohana developed the identity, communication and on-ground documentation for a menstrual-health and sustainability initiative in remote Ladakh.',
+      ogImage: '/images/case-studies/she/she-hero.jpg',
     },
-    tags: ['Naming & Identity', 'Community Communication', 'Documentary Film', 'Field Execution'],
+    tags: ['Concept & Naming', 'Community Sensitivity', 'Documentary Production', 'Field Execution'],
+  },
+  {
+    clientName: 'Misu',
+    slug: 'misu',
+    heroBusinessStatement: 'Turning a restaurant from a collection of moving parts into a more considered hospitality business.',
+    heroMedia: '/images/case-studies/misu/misu-hero.jpg',
+    heroMediaCaption: 'Misu Pan-Asian dining experience: interior ambiance, culinary craft, and service choreography.',
+    snapshot: {
+      sector: 'Contemporary Pan-Asian Restaurant & Bar',
+      location: 'Goa & Regional Expansion',
+      engagementType: 'Consulting + Ongoing Digital Communication',
+      duration: 'Nearly 2-Year Full-Scope Operational Engagement',
+      coreCapabilities: [
+        'Food-Cost Control & Pricing',
+        'Menu Engineering & Margin Optimisation',
+        'Kitchen SOPs & Staff Training',
+        'Revenue Optimisation & Floor Systems',
+        'Social Media & Culinary Content',
+      ],
+    },
+    theSituation: [
+      'Misu came to Ārohana with a business that needed more than marketing. The restaurant had issues around systems, standardisation, food control, staff capability and direction, alongside an inconsistent digital presence.',
+      'Ārohana therefore approached the engagement as a hospitality business problem rather than a social-media problem.',
+    ],
+    theRealChallenge: [
+      'The business was losing money and lacked consistent food-cost control and standardisation. Staff required training, operational systems needed structure, and the menu and beverage offering needed fresh thinking.',
+      'At the same time, the digital presence needed to communicate the restaurant more consistently.',
+    ],
+    theThinking: [
+      'Ārohana placed a dedicated person into the business to work across operations and supported the engagement over almost two years before handing the business back to the client.',
+      'Misu was not treated as ‘a restaurant client’ who needed posts. The work connected the guest-facing brand to the systems behind the guest experience.',
+      'That is the basis of Ārohana’s hospitality consulting: the menu, kitchen, people, cost structure, revenue and communication need to support the same business.',
+    ],
+    theWork: [
+      {
+        workstreamTitle: 'Operational Systems & On-Ground Placement',
+        workstreamDetails:
+          'Placed a dedicated person into the business for nearly two years to establish kitchen control, standard operating procedures, and staff training.',
+        bullets: [
+          'Embedded on-ground operational management',
+          'Standardised kitchen prep and line SOPs',
+          'Staff service and hygiene training',
+        ],
+      },
+      {
+        workstreamTitle: 'Food Cost Control & Menu Engineering',
+        workstreamDetails:
+          'Complete recipe costing, portioning standardization, and new food/beverage concept development to protect kitchen gross margins.',
+        bullets: [
+          'Recipe and ingredient yield standardization',
+          'High-margin beverage and cocktail program',
+          'Pricing restructuring and margin enhancement',
+        ],
+      },
+      {
+        workstreamTitle: 'Service Flow & Revenue Optimisation',
+        workstreamDetails:
+          'Refined front-of-house service choreography, table turn-time workflows, and guest interaction protocols.',
+        bullets: [
+          'Service choreography and floor communication',
+          'Weekday dining and lunch revenue optimization',
+          'Guest feedback and service quality control',
+        ],
+      },
+      {
+        workstreamTitle: 'Integrated Digital & Sensory Storytelling',
+        workstreamDetails:
+          'Executed monthly content, shoots, creative direction, video editing, posting, and ongoing social communication.',
+        bullets: [
+          'Monthly food and beverage shoots',
+          'Dynamic culinary reels and signature dish features',
+          'Ongoing digital guest communication',
+        ],
+      },
+    ],
+    proofOutcomes: [
+      {
+        metricOrChange: 'Operational Sustainability Handover',
+        description: 'Successfully handed back a profitable, structured business operating under standardized kitchen and floor SOPs after nearly two years.',
+      },
+      {
+        metricOrChange: 'Food-Cost & Gross Margin Control',
+        description: 'Stabilized kitchen food cost baseline and ingredient yields without compromising culinary excellence.',
+      },
+      {
+        metricOrChange: 'Revenue & Guest Visibility Growth',
+        description: 'Achieved improved market reputation, organic reservation demand, and consistent dining footfall.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/images/case-studies/misu/misu-hero.jpg',
+        caption: 'Interior atmosphere: Balancing bold contemporary lighting with energetic dining comfort.',
+        alt: 'Misu restaurant dining room interior',
+      },
+      {
+        src: '/images/case-studies/misu/kitchen-1.jpg',
+        caption: 'Kitchen operations: On-ground standardisation, prep systems, and line choreography.',
+        alt: 'Misu kitchen operations and chef line',
+      },
+      {
+        src: '/images/case-studies/misu/menu-1.jpg',
+        caption: 'Menu engineering: Signature dim sum and dishes engineered for optimal contribution margins.',
+        alt: 'Misu culinary plating and menu development',
+      },
+      {
+        src: '/images/case-studies/misu/bar-1.jpg',
+        caption: 'Beverage concepts: Curating craft cocktails designed for high margins and visual appeal.',
+        alt: 'Misu craft cocktail bar and beverage program',
+      },
+      {
+        src: '/images/case-studies/misu/digital-1.jpg',
+        caption: 'Digital communication: High-impact social media creatives and monthly culinary content.',
+        alt: 'Misu social media content and photography',
+      },
+      {
+        src: '/images/case-studies/misu/closing-1.jpg',
+        caption: 'Guest experience: A vibrant, profitable dining room backed by solid operational fundamentals.',
+        alt: 'Misu guests dining in restaurant',
+      },
+    ],
+    seo: {
+      metaTitle: 'Misu Restaurant Case Study | Ārohana Consultancy',
+      metaDescription:
+        'How Ārohana combined restaurant consulting, operational systems, menu engineering and digital communication to strengthen Misu as a hospitality business.',
+      ogImage: '/images/case-studies/misu/misu-hero.jpg',
+    },
+    tags: ['Hospitality Consulting', 'Food Cost Control', 'Kitchen SOPs', 'Revenue Optimisation'],
   },
   {
     clientName: 'RR Skins',
     slug: 'rr-skins',
-    heroBusinessStatement: 'Making a specialised healthcare offering easier to understand and trust.',
-    heroMedia: '/images/case-studies/rrskins-hero.jpg',
+    heroBusinessStatement: 'Making a specialised healthcare offering easier to understand — and easier to trust.',
+    heroMedia: '/images/case-studies/rrskins/rrskins-hero.jpg',
     heroMediaCaption: 'RR Skins clinical dermatology consultation: patient-first medical communication.',
     snapshot: {
-      sector: 'Healthcare & Clinical Dermatology',
-      location: 'Kolhapur & Regional Healthcare Hub',
-      engagementType: 'Strategic Brand & Patient Education Partnership',
-      duration: 'Ongoing Digital & Communication Retainer',
+      sector: 'Specialised Clinical Dermatology & Aesthetic Healthcare',
+      location: 'Leh, Ladakh & Regional Healthcare Hub',
+      engagementType: 'Ongoing Digital Partnership',
+      duration: 'Ongoing Strategic Retainer',
       coreCapabilities: [
-        'Healthcare Communication Strategy',
-        'Doctor-Led Video Education',
-        'Patient Journey Demystification',
-        'Ethical Clinical Positioning',
+        'Healthcare Content Strategy',
+        'Doctor-Led Video Series',
+        'Treatment & Skincare Explainers',
+        'Graphic Design & Reels Editing',
+        'Education-Led Storytelling',
       ],
     },
     theSituation: [
-      'RR Skins is a specialised clinical dermatology and advanced aesthetic healthcare practice providing treatments ranging from chronic conditions to cutting-edge laser aesthetics.',
+      'RR Skins is a distinctive clinic in Ladakh. When Ārohana began working with the brand, the social page had very little content or clear communication structure.',
+      'The opportunity was not simply to make the page look active. The audience needed to understand what the clinic offered and why it could be trusted.',
     ],
     theRealChallenge: [
-      'How do you build a healthcare brand that stands apart from aggressive commercial cosmetic noise without sounding intimidatingly technical or clinical?',
+      'Healthcare is a high-trust category. Skin and aesthetic concerns are personal, and people often need education before they are ready to enquire.',
+      'The communication therefore had to be informative and genuine rather than overly promotional or trend-led.',
     ],
     theThinking: [
-      'We completely rejected discount-driven cosmetic marketing in favor of doctor-led medical education and patient clarity.',
-      'We positioned the chief dermatologists as trusted educators, creating video explainers addressing common myths.',
+      'Ārohana built the page from the ground up: content strategy, calendar, shoot coordination, content writing, graphic design, editing and publishing.',
+      'The creative direction prioritised genuine stories and informative content. AI-generated content and artificial follower growth were deliberately avoided.',
+      'The objective was to make treatment and skincare information understandable while building confidence in the clinic and its people.',
     ],
     theWork: [
       {
-        workstreamTitle: 'Doctor-Led Educational Content System',
+        workstreamTitle: 'Education-Led Content Architecture',
         workstreamDetails:
-          'Produced bite-sized, accessible video explainers where dermatologists address patient questions regarding acne, pigmentation, lasers, and hair loss.',
+          'Developed recurring educational series covering skin concerns, treatment science, and FAQs to provide ongoing value.',
+        bullets: [
+          'Educational series on common skin concerns',
+          'Treatment breakdowns demystifying clinical procedures',
+          'Accessible FAQ graphics and video scripts',
+        ],
+      },
+      {
+        workstreamTitle: 'Doctor-Led Informative Storytelling',
+        workstreamDetails:
+          'Coordinated physician-led explainers addressing real patient concerns with medical integrity, removing procedural fear.',
+        bullets: [
+          'Doctor-led video explainers',
+          'Evidence-based skincare advice',
+          'Transparent consultation expectation setting',
+        ],
+      },
+      {
+        workstreamTitle: 'Clean, Reassuring Visual Identity',
+        workstreamDetails:
+          'Created a calm, clean, and reassuring visual system that prioritized clinical hygiene, scientific credibility, and patient comfort.',
+        bullets: [
+          'Standardised patient informational assets',
+          'Clean treatment walkthrough reels',
+          'Empathetic tone of voice across all touchpoints',
+        ],
+      },
+      {
+        workstreamTitle: 'Organic Trust & Patient Confidence',
+        workstreamDetails:
+          'Deliberately avoided AI-generated content and artificial growth hacks in favor of authentic, human clinic interactions.',
+        bullets: [
+          'Real clinic and team interactions',
+          'High non-follower organic educational reach',
+          'Long-term patient relationship nurturing',
+        ],
       },
     ],
     proofOutcomes: [
       {
-        metricOrChange: 'High Patient Trust & High-Intent Bookings',
-        description: 'Shifted patient acquisition to informed, high-intent consultation bookings.',
+        metricOrChange: 'High-Intent Patient Consultation Inflow',
+        description: 'Shifted perception from an inactive channel to a credible educational resource, generating increased enquiries and clinic visits.',
+      },
+      {
+        metricOrChange: 'Strong Organic Reach Among Non-Followers',
+        description: 'Series-based treatment content demonstrated high non-follower reach in monthly reporting through educational value.',
+      },
+      {
+        metricOrChange: 'Authentic Clinical Reputation',
+        description: 'Cultivated deep medical trust and patient loyalty without resorting to discount tactics or artificial growth hacks.',
       },
     ],
     gallery: [
       {
-        src: '/images/case-studies/rrskins-hero.jpg',
-        caption: 'Clinical consultation: Fostering doctor-patient trust through empathetic, evidence-based dialogue.',
-        alt: 'RR Skins clinical consultation',
+        src: '/images/case-studies/rrskins/rrskins-hero.jpg',
+        caption: 'Doctor consultation: Fostering doctor-patient trust through empathetic, evidence-based dialogue.',
+        alt: 'RR Skins clinical consultation with dermatologist',
+      },
+      {
+        src: '/images/case-studies/rrskins/education-1.jpg',
+        caption: 'Patient education: Demystifying skincare science, common conditions, and treatment timelines.',
+        alt: 'RR Skins patient educational content series',
+      },
+      {
+        src: '/images/case-studies/rrskins/education-2.jpg',
+        caption: 'Treatment transparency: Reassuring procedure walkthroughs removing fear of clinical lasers.',
+        alt: 'RR Skins laser treatment procedure walkthrough',
+      },
+      {
+        src: '/images/case-studies/rrskins/trust-1.jpg',
+        caption: 'Human trust: Doctor and clinic team interactions highlighting genuine patient care.',
+        alt: 'RR Skins clinic team and medical consultation',
+      },
+      {
+        src: '/images/case-studies/rrskins/trust-2.jpg',
+        caption: 'Clinical environment: Clean, sophisticated spaces designed for patient privacy and medical excellence.',
+        alt: 'RR Skins clinic interior and treatment rooms',
       },
     ],
     seo: {
-      metaTitle: 'RR Skins Case Study | Clinical Healthcare & Patient Education',
-      metaDescription: 'Building medical trust and demystifying specialized dermatology through doctor-led education.',
-      ogImage: '/images/case-studies/rrskins-hero.jpg',
+      metaTitle: 'RR Skins Case Study | Ārohana Consultancy',
+      metaDescription:
+        'How Ārohana built an education-led digital presence for RR Skins, helping a specialised healthcare brand communicate with greater clarity and trust.',
+      ogImage: '/images/case-studies/rrskins/rrskins-hero.jpg',
     },
-    tags: ['Medical Trust', 'Patient Education', 'Doctor Positioning', 'Digital Strategy'],
+    tags: ['Medical Trust', 'Patient Education', 'Doctor Positioning', 'Ethical Storytelling'],
   },
   {
     clientName: 'Western Command — Indian Army',
