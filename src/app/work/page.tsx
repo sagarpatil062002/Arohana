@@ -14,8 +14,9 @@ import { useCmsStore } from '@/lib/cmsStore';
 import { SectorType } from '@/types/cms';
 import { SEED_CASE_STUDIES, SEED_WORK_DIRECTORY } from '@/data/seed-cms';
 import { CASE_STUDIES } from '@/data/case-studies';
-import { ScrollReveal } from '@/components/motion/ScrollReveal';
-import { StaggerContainer, StaggerItem } from '@/components/motion/StaggerContainer';
+import { ScrollDrift } from '@/components/motion/ScrollDrift';
+import { StaggerDrift, StaggerDriftItem } from '@/components/motion/StaggerDrift';
+import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 
 const FEATURED_SLUGS_ORDER = [
   'raysons-group',
@@ -44,8 +45,6 @@ export default function WorkPage() {
   const allStudies = Array.isArray(caseStudies) && caseStudies.length > 0 ? caseStudies : SEED_CASE_STUDIES;
   const listDirectory = Array.isArray(workDirectory) && workDirectory.length > 0 ? workDirectory : SEED_WORK_DIRECTORY;
 
-  // Order featured case studies strictly according to the handover spec:
-  // 01 Raysons Group, 02 Loom Crafts, 03 PictureTime, 04 SHE, 05 Misu, 06 RR Skins
   const orderedStudies = FEATURED_SLUGS_ORDER.map((slug) => {
     return (
       allStudies.find((s) => s.slug === slug) ||
@@ -64,73 +63,77 @@ export default function WorkPage() {
       <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-4xl space-y-6">
-            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
               <TagPill variant="red">Selected Proof & Case Studies</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
                 06 Primary Cases · {listDirectory.length}+ Directory Projects
               </span>
-            </ScrollReveal>
+            </ScrollDrift>
 
-            <ScrollReveal variant="slide-up" delay={50} duration={750}>
+            <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.1}>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance">
                 The work is the proof.
               </h1>
-            </ScrollReveal>
+            </ScrollDrift>
 
-            <ScrollReveal variant="slide-up" delay={100} duration={700}>
+            <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
               <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
                 A selection of businesses and projects that show how Ārohana thinks, creates and executes across very different environments.
               </p>
-            </ScrollReveal>
+            </ScrollDrift>
 
-            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap items-center gap-4 pt-4">
+            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.3} className="flex flex-wrap items-center gap-4 pt-4">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a conversation
               </Button>
               <Button href="#project-directory" variant="dark" size="lg" icon="upRight">
                 Explore Project Directory
               </Button>
-            </ScrollReveal>
+            </ScrollDrift>
           </div>
         </div>
       </section>
 
-      {/* 2. FEATURED CASE STUDIES (6 Ordered In Exact Spec) */}
+      {/* 2. FEATURED CASE STUDIES */}
       <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-          <SectionHeading
-            number="02"
-            tag="Primary Case Studies"
-            title="A few businesses we’ve helped shape, communicate or build."
-            subtitle="Deep-dive examinations of the business shift, challenge, thinking, and verified execution."
-          />
+          <ScrollDrift direction="up" distance={50} duration={1.4}>
+            <SectionHeading
+              number="02"
+              tag="Primary Case Studies"
+              title="A few businesses we’ve helped shape, communicate or build."
+              subtitle="Deep-dive examinations of the business shift, challenge, thinking, and verified execution."
+            />
+          </ScrollDrift>
 
-          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {orderedStudies.map((study, index) => {
               if (!study) return null;
               return (
-                <StaggerItem key={study.slug} index={index}>
+                <StaggerDriftItem key={study.slug} index={index} distance={60} duration={1.4}>
                   <CaseStudyCard
                     study={study as any}
                     index={index}
                   />
-                </StaggerItem>
+                </StaggerDriftItem>
               );
             })}
-          </StaggerContainer>
+          </StaggerDrift>
         </div>
       </section>
 
-      {/* 3. CLIENT / PROJECT DIRECTORY (SECTOR FILTERING) */}
+      {/* 3. CLIENT / PROJECT DIRECTORY */}
       <section id="project-directory" className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
         <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-          <SectionHeading
-            number="03"
-            tag="Project Directory"
-            title="Complete Client & Project Directory"
-            subtitle="Additional projects across hospitality, built environment, healthcare, consumer, entertainment, travel, and defence."
-          />
+          <ScrollDrift direction="up" distance={50} duration={1.4}>
+            <SectionHeading
+              number="03"
+              tag="Project Directory"
+              title="Complete Client & Project Directory"
+              subtitle="Additional projects across hospitality, built environment, healthcare, consumer, entertainment, travel, and defence."
+            />
+          </ScrollDrift>
 
           {/* Sector Filter Bar */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -152,38 +155,38 @@ export default function WorkPage() {
             })}
           </div>
 
-          {/* Directory Grid */}
-          <StaggerContainer staggerDelay={50} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {/* Directory Grid with Staggered Floating Reveal */}
+          <StaggerDrift staggerInterval={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredProjects.map((project, idx) => (
-              <StaggerItem key={project.id || idx} index={idx}>
+              <StaggerDriftItem key={project.id || idx} index={idx} distance={40} duration={1.2}>
                 <ProjectDirectoryCard
                   item={project}
                 />
-              </StaggerItem>
+              </StaggerDriftItem>
             ))}
-          </StaggerContainer>
+          </StaggerDrift>
         </div>
       </section>
 
-      {/* 4. BRANDS & ORGANISATIONS LOGO STRIP */}
+      {/* 4. BRANDS & ORGANISATIONS LOGO STRIP (70s Slow Marquee) */}
       <section className="py-16 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden">
         <LogoStrip />
       </section>
 
       {/* 5. FINAL CTA */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
-        <ScrollReveal variant="slide-up" duration={800} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
-          <TagPill variant="red">Next Step</TagPill>
+        <ScrollDrift direction="up" distance={60} duration={1.4} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
+          <AntigravityFloat amplitude={4} duration={6}>
+            <TagPill variant="red">Next Step</TagPill>
+          </AntigravityFloat>
 
           <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.08]">
             Want to see what this could look like for your business?
           </h2>
 
-          <ScrollReveal variant="slide-up" duration={650}>
-            <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
-              Tell us what you are building, fixing or scaling.
-            </p>
-          </ScrollReveal>
+          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
+            Tell us what you are building, fixing or scaling.
+          </p>
 
           <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">
@@ -193,7 +196,7 @@ export default function WorkPage() {
               Explore capabilities
             </Button>
           </div>
-        </ScrollReveal>
+        </ScrollDrift>
       </section>
     </div>
   );

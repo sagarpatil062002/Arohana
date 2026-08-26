@@ -500,12 +500,12 @@ export function ArmyProjectsView() {
 
       {/* 7. CLOSING STATEMENT & CTA */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <ScrollReveal variant="slide-up" duration={800} className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
+        <ScrollReveal variant="slide-up" duration={800} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8">
           <div className="w-12 h-12 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center mx-auto text-stodio-red shadow-sm">
             <Shield className="w-6 h-6" />
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4 max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white leading-snug">
               {closing.line1}
             </h2>

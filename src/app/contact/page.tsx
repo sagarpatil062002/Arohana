@@ -37,11 +37,11 @@ const CONTACT_FAQS = [
 
 export default function ContactPage() {
   return (
-    <div className="space-y-0 text-stodio-white">
+    <div className="space-y-0 text-stodio-white text-left">
       {/* 1. HERO SECTION */}
-      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl space-y-6">
+      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          <div className="max-w-4xl space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <TagPill variant="red">Direct Inquiries & Briefs</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
@@ -50,13 +50,13 @@ export default function ContactPage() {
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05] text-left">
                 {SITE_METADATA.seo.contact.h1}
               </h1>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={100} duration={700}>
-              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl text-left">
                 Every conversation starts with understanding your business, your commercial reality, and what actually needs to be created, fixed, or scaled.
               </p>
             </ScrollReveal>
@@ -65,11 +65,11 @@ export default function ContactPage() {
       </section>
 
       {/* 2. CONTACT FORM & DIRECT CHANNELS GRID */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left">
             {/* Left Column: Interactive Stodio Contact Form */}
-            <ScrollReveal variant="slide-up" duration={700} className="lg:col-span-7 space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="lg:col-span-7 space-y-6 text-left">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
                 <TagPill>Structured Inquiry</TagPill>
@@ -78,37 +78,37 @@ export default function ContactPage() {
             </ScrollReveal>
 
             {/* Right Column: Direct Founder Contacts, Hours & Trust Indicators */}
-            <ScrollReveal variant="slide-up" delay={150} duration={750} className="lg:col-span-5 space-y-6">
+            <ScrollReveal variant="slide-up" delay={150} duration={750} className="lg:col-span-5 space-y-6 text-left">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
                 <TagPill>Direct Channels</TagPill>
               </div>
 
               {/* Direct Founder Card */}
-              <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-card">
-                <div>
+              <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-card text-left">
+                <div className="text-left">
                   <TagPill variant="red">Founder Contact</TagPill>
-                  <h3 className="text-2xl font-bold text-stodio-white mt-3">
+                  <h3 className="text-2xl font-bold text-stodio-white mt-3 text-left">
                     Madhura Hawal
                   </h3>
-                  <p className="text-xs text-stodio-muted font-mono uppercase mt-0.5">
+                  <p className="text-xs text-stodio-muted font-mono uppercase mt-0.5 text-left">
                     Founder & Principal Consultant
                   </p>
                 </div>
 
-                <div className="space-y-4 text-sm">
+                <div className="space-y-4 text-sm text-left">
                   {/* Email */}
                   <a
                     href={`mailto:${SITE_METADATA.contact.email}`}
-                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all duration-300 ease-editorial"
+                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all duration-300 ease-editorial text-left"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
                         <Mail className="w-4 h-4" />
                       </div>
-                      <div>
-                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Email Address</span>
-                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200">
+                      <div className="text-left">
+                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Email Address</span>
+                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200 text-left">
                           {SITE_METADATA.contact.email}
                         </span>
                       </div>
@@ -119,15 +119,15 @@ export default function ContactPage() {
                   {/* Phone */}
                   <a
                     href={`tel:${SITE_METADATA.contact.phone}`}
-                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all duration-300 ease-editorial"
+                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all duration-300 ease-editorial text-left"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
                         <Phone className="w-4 h-4" />
                       </div>
-                      <div>
-                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Telephone / WhatsApp</span>
-                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200">
+                      <div className="text-left">
+                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Telephone / WhatsApp</span>
+                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200 text-left">
                           {SITE_METADATA.contact.displayPhone}
                         </span>
                       </div>
@@ -136,26 +136,26 @@ export default function ContactPage() {
                   </a>
 
                   {/* Hours */}
-                  <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center gap-3">
+                  <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center gap-3 text-left">
                     <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
                       <Clock className="w-4 h-4" />
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Business Hours</span>
-                      <span className="text-xs text-stodio-white">
+                    <div className="text-left">
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Business Hours</span>
+                      <span className="text-xs text-stodio-white text-left">
                         {SITE_METADATA.contact.hours}
                       </span>
                     </div>
                   </div>
 
                   {/* Geographic Presence */}
-                  <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center gap-3">
+                  <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center gap-3 text-left">
                     <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
                       <MapPin className="w-4 h-4" />
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Geographic Reach</span>
-                      <span className="text-xs text-stodio-white">
+                    <div className="text-left">
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Geographic Reach</span>
+                      <span className="text-xs text-stodio-white text-left">
                         {SITE_METADATA.contact.presence}
                       </span>
                     </div>
@@ -164,21 +164,21 @@ export default function ContactPage() {
               </div>
 
               {/* Trust Indicators Card */}
-              <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-4 shadow-card">
+              <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-4 shadow-card text-left">
                 <div className="flex items-center gap-2 text-xs font-mono text-stodio-red uppercase font-semibold">
                   <ShieldCheck className="w-4 h-4" />
                   <span>How We Respond</span>
                 </div>
-                <ul className="space-y-2.5 text-xs text-stodio-muted leading-relaxed">
-                  <li className="flex items-start gap-2">
+                <ul className="space-y-2.5 text-xs text-stodio-muted leading-relaxed text-left">
+                  <li className="flex items-start gap-2 text-left">
                     <span className="text-stodio-red font-bold">·</span>
                     <span>Direct founder review within 24 business hours.</span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2 text-left">
                     <span className="text-stodio-red font-bold">·</span>
                     <span>No generic sales qualification calls — direct strategic discussion.</span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2 text-left">
                     <span className="text-stodio-red font-bold">·</span>
                     <span>Strict non-disclosure on sensitive institutional or private briefs.</span>
                   </li>
@@ -197,6 +197,7 @@ export default function ContactPage() {
             tag="FAQ"
             title="Frequently Asked Questions"
             subtitle="Everything you need to know about working with Ārohana Consultancy."
+            align="center"
           />
 
           <ScrollReveal variant="slide-up" duration={750}>
@@ -207,7 +208,7 @@ export default function ContactPage() {
 
       {/* 4. CLOSING STATEMENT */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <ScrollReveal variant="slide-up" duration={800} className="max-w-3xl mx-auto px-6 md:px-12 space-y-6">
+        <ScrollReveal variant="slide-up" duration={800} className="max-w-4xl mx-auto px-6 md:px-12 space-y-6">
           <TagPill variant="red">Quick Note</TagPill>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-stodio-white">
             “Tell us about your project.”

@@ -23,15 +23,15 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
   const nextTitle = nextCaseStudy?.clientName || 'Loom Crafts';
 
   return (
-    <article className="pb-28 bg-stodio-bg text-stodio-white">
+    <article className="pb-28 bg-stodio-bg text-stodio-white text-left">
       {/* Scroll Progress Bar at Top */}
       <ScrollProgressBar />
 
       {/* 1. HERO BLOCK */}
-      <section className="pt-8 pb-16 md:pb-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="pt-8 pb-16 md:pb-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
           {/* Back Navigation */}
-          <div className="mb-8">
+          <div className="mb-8 text-left">
             <Link
               href="/work"
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stodio-muted hover:text-stodio-red transition-colors duration-200"
@@ -41,7 +41,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </Link>
           </div>
 
-          <div className="max-w-4xl space-y-6">
+          <div className="max-w-4xl space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center gap-3">
               <TagPill variant="red">Raysons Group</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
@@ -50,19 +50,19 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-balance">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-balance text-left">
                 One relationship. Three very different businesses.
               </h1>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={100} duration={700}>
-              <p className="text-lg sm:text-xl md:text-2xl text-stodio-white/90 font-medium leading-relaxed max-w-3xl">
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-white/90 font-medium leading-relaxed max-w-3xl text-left">
                 Our work with Raysons Group began with Neora Deck, expanded into the group&apos;s real-estate business, and later extended into a specialised production project for its casting business.
               </p>
             </ScrollReveal>
 
             {/* Tags */}
-            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap gap-2 pt-2">
+            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap gap-2 pt-2 text-left">
               {[
                 'Relationship-Led Strategy',
                 'Hospitality Ecosystem',
@@ -82,7 +82,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
           {/* Master Hero Visual: Single strong project image (Neora Deck) */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
             <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
+              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
                 <Image
                   src="/images/case-studies/raysons/neora-1.jpg"
                   alt="Neora Deck rooftop space and guest ambiance"
@@ -92,12 +92,12 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                   sizes="(max-width: 768px) 100vw, 1200px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
+                  <div className="space-y-1 text-left">
+                    <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold text-left">
                       Hospitality & On-Ground Operations
                     </span>
-                    <p className="text-xs sm:text-sm text-white font-medium">
+                    <p className="text-xs sm:text-sm text-white font-medium text-left">
                       Neora Deck rooftop hospitality & on-ground execution — the origin of Ārohana&apos;s partnership with Raysons Group.
                     </p>
                   </div>
@@ -112,48 +112,48 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
       </section>
 
       {/* 2. SNAPSHOT SPECIFICATION CARD */}
-      <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-card">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+      <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-card text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Sector Verticals
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   Hospitality, Real Estate & Casting
                 </p>
               </div>
 
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Location / Terrain
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   Kolhapur & Western Maharashtra
                 </p>
               </div>
 
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Engagement Model
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   Relationship-Led Multi-Entity Partnership
                 </p>
               </div>
 
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Duration / Pacing
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   Ongoing Retainers + Project-Based Film
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-stodio-border flex flex-wrap items-center gap-2">
+            <div className="mt-8 pt-6 border-t border-stodio-border flex flex-wrap items-center gap-2 text-left">
               <span className="text-xs font-mono text-stodio-subtle uppercase mr-2">
                 Core Capabilities:
               </span>
@@ -177,60 +177,62 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
       </section>
 
       {/* 3. [ 01 ] THE RELATIONSHIP */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-16">
-          <div className="space-y-6">
-            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
-              <TagPill>The Relationship</TagPill>
-            </ScrollReveal>
-
-            <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
-                How one assignment expanded into a multi-entity partnership.
-              </h2>
-            </ScrollReveal>
-
-            <div className="space-y-6 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed">
-              <ScrollReveal variant="slide-up" duration={650}>
-                <p>
-                  Ārohana&apos;s relationship with Raysons Group began with <strong className="text-stodio-white font-semibold">Neora Deck</strong>, the group&apos;s hospitality business.
-                </p>
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          <div className="max-w-4xl space-y-16 text-left">
+            <div className="space-y-6 text-left">
+              <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+                <TagPill>The Relationship</TagPill>
               </ScrollReveal>
 
-              <ScrollReveal variant="slide-up" duration={650}>
-                <p>
-                  What started there grew into a broader engagement with the group&apos;s <strong className="text-stodio-white font-semibold">real-estate business</strong>, where we manage the complete social-media presence — from strategy and content planning to shoots, scripting, design, editing and publishing.
-                </p>
+              <ScrollReveal variant="slide-up" delay={50} duration={750}>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
+                  How one assignment expanded into a multi-entity partnership.
+                </h2>
               </ScrollReveal>
 
-              <ScrollReveal variant="slide-up" duration={650}>
-                <p>
-                  The third assignment was different again: a <strong className="text-stodio-white font-semibold">corporate film for the group&apos;s casting business</strong>, created for prospective clients.
-                </p>
-              </ScrollReveal>
+              <div className="space-y-6 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left">
+                <ScrollReveal variant="slide-up" duration={650}>
+                  <p className="text-left">
+                    Ārohana&apos;s relationship with Raysons Group began with <strong className="text-stodio-white font-semibold">Neora Deck</strong>, the group&apos;s hospitality business.
+                  </p>
+                </ScrollReveal>
+
+                <ScrollReveal variant="slide-up" duration={650}>
+                  <p className="text-left">
+                    What started there grew into a broader engagement with the group&apos;s <strong className="text-stodio-white font-semibold">real-estate business</strong>, where we manage the complete social-media presence — from strategy and content planning to shoots, scripting, design, editing and publishing.
+                  </p>
+                </ScrollReveal>
+
+                <ScrollReveal variant="slide-up" duration={650}>
+                  <p className="text-left">
+                    The third assignment was different again: a <strong className="text-stodio-white font-semibold">corporate film for the group&apos;s casting business</strong>, created for prospective clients.
+                  </p>
+                </ScrollReveal>
+              </div>
             </div>
+
+            {/* Highlighting the Core Value */}
+            <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-4 text-left">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-5 h-5 text-stodio-red" />
+                <span className="text-xs font-mono text-stodio-red font-semibold uppercase tracking-wider">
+                  The Partnership Principle
+                </span>
+              </div>
+              <blockquote className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-stodio-white leading-snug text-left">
+                &ldquo;The value of the relationship is not a single campaign. It is the confidence to bring the same strategic and creative partner into businesses with completely different audiences and communication needs.&rdquo;
+              </blockquote>
+            </ScrollReveal>
           </div>
-
-          {/* Highlighting the Core Value */}
-          <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-4">
-            <div className="flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-stodio-red" />
-              <span className="text-xs font-mono text-stodio-red font-semibold uppercase tracking-wider">
-                The Partnership Principle
-              </span>
-            </div>
-            <blockquote className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-stodio-white leading-snug">
-              &ldquo;The value of the relationship is not a single campaign. It is the confidence to bring the same strategic and creative partner into businesses with completely different audiences and communication needs.&rdquo;
-            </blockquote>
-          </ScrollReveal>
         </div>
       </section>
 
       {/* 4. [ 02 ] NEORA DECK (Hospitality Vertical) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
-          <div className="max-w-4xl space-y-6">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+          <div className="max-w-4xl space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
               <TagPill variant="red">Hospitality Vertical</TagPill>
@@ -241,19 +243,19 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
                 Neora Deck
               </h2>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={100} duration={700}>
-              <p className="text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed">
+              <p className="text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left">
                 For Neora Deck, Ārohana handles the complete social-media function — content calendar, concepts, creative direction, shoots, scripting, graphic design, video editing, posting and ongoing communication.
               </p>
             </ScrollReveal>
 
             {/* Execution Deliverables */}
-            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap gap-2 pt-2">
+            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap gap-2 pt-2 text-left">
               {[
                 'Content Calendar & Monthly Concepts',
                 'Creative Direction & Live Shoots',
@@ -272,8 +274,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ScrollReveal>
           </div>
 
-          {/* Visuals: 4 strong Neora images: space, food/experience and actual social content */}
-          <div className="space-y-4">
+          {/* Visuals: 4 strong Neora images */}
+          <div className="space-y-4 text-left">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
                 Visual Documentation · Space, Culinary Experience & Social Content
@@ -307,7 +309,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                 },
               ].map((item, idx) => (
                 <StaggerItem key={idx} index={idx}>
-                  <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-400 ease-editorial shadow-card h-full">
+                  <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-400 ease-editorial shadow-card h-full text-left">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                       <Image
                         src={item.src}
@@ -322,8 +324,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                         </span>
                       </div>
                     </div>
-                    <div className="p-5 flex-1 flex items-center">
-                      <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors">
+                    <div className="p-5 flex-1 flex items-center text-left">
+                      <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left">
                         {item.caption}
                       </p>
                     </div>
@@ -336,9 +338,9 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
       </section>
 
       {/* 5. [ 03 ] RAYSONS REAL ESTATE (Built Environment Vertical) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
-          <div className="max-w-4xl space-y-6">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+          <div className="max-w-4xl space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
               <TagPill variant="red">Built Environment Vertical</TagPill>
@@ -349,31 +351,31 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
                 Raysons Real Estate
               </h2>
             </ScrollReveal>
 
-            <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed">
+            <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left">
               <ScrollReveal variant="slide-up" duration={650}>
-                <p>
+                <p className="text-left">
                   The real-estate brief required a different communication language — one built around projects, credibility, architecture, development and the quality of the business behind them.
                 </p>
               </ScrollReveal>
               <ScrollReveal variant="slide-up" duration={650}>
-                <p>
+                <p className="text-left">
                   Ārohana manages the complete social-media process: strategy, calendars, concepts, shoots, scripts, design, editing and publishing, creating a consistent digital presence rather than treating individual posts as isolated pieces of content.
                 </p>
               </ScrollReveal>
               <ScrollReveal variant="slide-up" duration={650}>
-                <p className="text-stodio-muted">
+                <p className="text-stodio-muted text-left">
                   Over time, the page has evolved into a more professional and considered representation of the business, with communication designed around the audience the real-estate business wants to reach.
                 </p>
               </ScrollReveal>
             </div>
 
             {/* Execution Deliverables */}
-            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap gap-2 pt-2">
+            <ScrollReveal variant="slide-up" delay={150} duration={700} className="flex flex-wrap gap-2 pt-2 text-left">
               {[
                 'Full Social Media Management',
                 'Strategy & Editorial Calendars',
@@ -392,8 +394,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ScrollReveal>
           </div>
 
-          {/* Visuals: Strong current real-estate project photography + 2–3 examples of the social feed (Keep casting visuals out) */}
-          <div className="space-y-4">
+          {/* Visuals: 4 Real Estate Photography & Social Assets */}
+          <div className="space-y-4 text-left">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
                 Real Estate Photography & Social Feed Assets
@@ -427,7 +429,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                 },
               ].map((item, idx) => (
                 <StaggerItem key={idx} index={idx}>
-                  <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-400 ease-editorial shadow-card h-full">
+                  <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-400 ease-editorial shadow-card h-full text-left">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                       <Image
                         src={item.src}
@@ -442,8 +444,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                         </span>
                       </div>
                     </div>
-                    <div className="p-5 flex-1 flex items-center">
-                      <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors">
+                    <div className="p-5 flex-1 flex items-center text-left">
+                      <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left">
                         {item.caption}
                       </p>
                     </div>
@@ -456,9 +458,9 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
       </section>
 
       {/* 6. [ 04 ] CASTING / INDUSTRIAL FILM (Focused Production Assignment) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
-          <div className="max-w-4xl space-y-6">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+          <div className="max-w-4xl space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 04 ]</span>
               <TagPill variant="red">Specialised Production</TagPill>
@@ -469,39 +471,39 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
                 Casting / Industrial Film
               </h2>
             </ScrollReveal>
 
-            <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed">
+            <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left">
               <ScrollReveal variant="slide-up" duration={650}>
-                <p>
+                <p className="text-left">
                   The third brief came from a completely different part of the group: its <strong className="text-stodio-white font-semibold">casting business</strong>.
                 </p>
               </ScrollReveal>
               <ScrollReveal variant="slide-up" duration={650}>
-                <p>
+                <p className="text-left">
                   This was not a social-media retainer. The requirement was a focused film for presentations to prospective clients in the casting industry.
                 </p>
               </ScrollReveal>
               <ScrollReveal variant="slide-up" duration={650}>
-                <p>
+                <p className="text-left">
                   Ārohana handled the concept, scripting and production direction through to final post-production.
                 </p>
               </ScrollReveal>
               <ScrollReveal variant="slide-up" duration={650}>
-                <p className="text-stodio-muted">
+                <p className="text-stodio-muted text-left">
                   It was a different kind of brief — and a useful demonstration of how the team can move from ongoing brand communication to a focused corporate production assignment when the business requires it.
                 </p>
               </ScrollReveal>
             </div>
           </div>
 
-          {/* Master Section Hero Visual: One strong frame as section hero */}
+          {/* Master Section Hero Visual */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
             <ParallaxImage speed={0.06} maxOffset={20} className="rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
+              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
                 <Image
                   src="/images/case-studies/raysons/casting-hero.jpg"
                   alt="Raysons industrial casting foundry floor and molten metal"
@@ -510,12 +512,12 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                   sizes="(max-width: 768px) 100vw, 1200px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
+                  <div className="space-y-1 text-left">
+                    <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold text-left">
                       Section Hero Frame · Industrial Casting Facility
                     </span>
-                    <p className="text-xs sm:text-sm text-white font-medium">
+                    <p className="text-xs sm:text-sm text-white font-medium text-left">
                       High-heat foundry operations and molten metal casting — captured with authentic cinematic precision.
                     </p>
                   </div>
@@ -527,8 +529,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </ParallaxImage>
           </ScrollReveal>
 
-          {/* Stills Gallery: 4 additional stills from casting shoot/film */}
-          <div className="space-y-4">
+          {/* Stills Gallery */}
+          <div className="space-y-4 text-left">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
                 Production Stills · Foundry, Metallurgical Workflow & Facility Scale
@@ -562,7 +564,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                 },
               ].map((item, idx) => (
                 <StaggerItem key={idx} index={idx}>
-                  <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-400 ease-editorial shadow-card h-full">
+                  <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:-translate-y-1.5 transition-all duration-400 ease-editorial shadow-card h-full text-left">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                       <Image
                         src={item.src}
@@ -577,8 +579,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
                         </span>
                       </div>
                     </div>
-                    <div className="p-5 flex-1 flex items-center">
-                      <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors">
+                    <div className="p-5 flex-1 flex items-center text-left">
+                      <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left">
                         {item.caption}
                       </p>
                     </div>
@@ -591,23 +593,22 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
       </section>
 
       {/* 7. [ 05 ] WHAT THIS PROJECT SHOWS */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-5xl mx-auto px-6 md:px-12 space-y-16">
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <ScrollReveal variant="slide-up" duration={700} className="flex items-center justify-center gap-3">
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+          <div className="text-left max-w-3xl space-y-4">
+            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
               <TagPill variant="red">What This Project Shows</TagPill>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
                 Strategic takeaways from multi-entity execution.
               </h2>
             </ScrollReveal>
           </div>
 
-          {/* 4 Core Bullet Points */}
-          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
             {[
               {
                 num: '01',
@@ -616,65 +617,42 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
               },
               {
                 num: '02',
-                title: 'Different businesses require different communication approaches.',
-                desc: 'Hospitality lifestyle marketing is fundamentally distinct from real-estate credibility and industrial casting B2B pitching.',
+                title: 'Different businesses require different communication modes.',
+                desc: 'B2B engineering demands technical rigour and operational credibility; B2C hospitality requires emotional resonance and sensory storytelling.',
               },
               {
                 num: '03',
-                title: 'Ārohana can manage complete ongoing digital execution as well as focused production assignments.',
-                desc: 'Seamless agility to deliver full monthly content retainers alongside high-specification corporate film direction.',
+                title: 'Execution is as important as strategy.',
+                desc: 'Delivering across multiple distinct verticals builds operational muscle that pure-play strategy or creative boutiques cannot replicate.',
               },
               {
                 num: '04',
-                title: 'The work remains strategy-led rather than forcing every business into the same social-media template.',
-                desc: 'Every channel, shoot, and asset is structured around who the business actually needs to influence.',
+                title: 'A strong relationship creates deeper institutional context.',
+                desc: 'Understanding the leadership mindset and group dynamics enables faster alignment and sharper strategic clarity.',
               },
-            ].map((item, idx) => (
+            ].map((pt, idx) => (
               <StaggerItem key={idx} index={idx}>
-                <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-300 ease-editorial shadow-card h-full flex flex-col justify-between space-y-6">
-                  <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red font-mono text-sm font-bold">
-                      {item.num}
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-stodio-white tracking-tight leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
-                      {item.desc}
-                    </p>
+                <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-4 hover:border-stodio-red/50 transition-all duration-300 shadow-card h-full text-left">
+                  <div className="text-xs font-mono text-stodio-red font-bold text-left">
+                    [ {pt.num} ]
                   </div>
-
-                  <div className="pt-4 border-t border-stodio-border flex items-center gap-2 text-xs font-mono text-stodio-muted">
-                    <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
-                    <span>Verified Strategic Principle</span>
-                  </div>
+                  <h3 className="text-lg font-bold text-stodio-white leading-snug text-left">
+                    {pt.title}
+                  </h3>
+                  <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left">
+                    {pt.desc}
+                  </p>
                 </div>
               </StaggerItem>
             ))}
           </StaggerContainer>
-
-          {/* Context & Integrity Note */}
-          <ScrollReveal variant="slide-up" duration={700} className="p-8 rounded-3xl bg-stodio-surface border border-stodio-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-stodio-muted">
-            <div className="space-y-1">
-              <span className="text-stodio-white font-semibold block uppercase tracking-wider">
-                Engagement Pacing & Scope:
-              </span>
-              <p>
-                Neora Deck and Raysons real estate are ongoing relationships; the casting film was a separate project.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 text-stodio-subtle sm:text-right">
-              <ShieldCheck className="w-4 h-4 text-stodio-red flex-shrink-0" />
-              <span>Verified Case Record</span>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
       {/* 8. COMPACT CTA & NEXT CASE STUDY */}
-      <section className="py-24 md:py-36 bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center space-y-12">
-          <ScrollReveal variant="slide-up" duration={800} className="p-8 md:p-14 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-2xl">
+      <section className="py-24 md:py-36 bg-stodio-bg text-center">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-12">
+          <ScrollReveal variant="slide-up" duration={800} className="p-8 md:p-14 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-2xl text-center">
             <TagPill variant="red">Next Step</TagPill>
 
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">

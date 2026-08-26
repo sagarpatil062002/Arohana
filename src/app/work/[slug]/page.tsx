@@ -29,9 +29,9 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   if (!caseStudy) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-center p-6">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold text-stodio-white">Case Study Not Found</h2>
+      <div className="min-h-[60vh] flex items-center px-6 md:px-12 py-16 text-left">
+        <div className="space-y-4 text-left max-w-md">
+          <h2 className="text-2xl font-bold text-stodio-white text-left">Case Study Not Found</h2>
           <Button href="/work" variant="red">
             Back to Case Studies
           </Button>
@@ -121,15 +121,15 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
   }, [caseStudy, clientName]);
 
   return (
-    <article className="pb-28 bg-stodio-bg text-stodio-white">
+    <article className="pb-28 bg-stodio-bg text-stodio-white text-left">
       {/* Scroll Progress Bar at Top */}
       <ScrollProgressBar />
 
       {/* 1. HERO BLOCK */}
-      <section className="pt-8 pb-16 md:pb-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="pt-8 pb-16 md:pb-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
           {/* Back Navigation */}
-          <div className="mb-8">
+          <div className="mb-8 text-left">
             <Link
               href="/work"
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stodio-muted hover:text-stodio-red transition-colors duration-200"
@@ -139,7 +139,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </Link>
           </div>
 
-          <div className="max-w-4xl space-y-6">
+          <div className="max-w-4xl space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center gap-3">
               <TagPill variant="red">{clientName}</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
@@ -148,13 +148,13 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08]">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-left">
                 {heroStatement}
               </h1>
             </ScrollReveal>
 
             {/* Tags */}
-            <ScrollReveal variant="slide-up" delay={100} duration={700} className="flex flex-wrap gap-2 pt-2">
+            <ScrollReveal variant="slide-up" delay={100} duration={700} className="flex flex-wrap gap-2 pt-2 text-left">
               {(caseStudy.tags || ['Brand Strategy', 'Execution']).map((tag) => (
                 <span
                   key={tag}
@@ -169,7 +169,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
           {/* Master Hero Visual */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
             <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
+              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
                 <Image
                   src={heroImage}
                   alt={clientName}
@@ -179,12 +179,12 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   sizes="(max-width: 768px) 100vw, 1200px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
+                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
+                  <div className="space-y-1 text-left">
+                    <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold text-left">
                       Field Documentation & Production
                     </span>
-                    <p className="text-xs sm:text-sm text-white font-normal">
+                    <p className="text-xs sm:text-sm text-white font-normal text-left">
                       {heroCaption}
                     </p>
                   </div>
@@ -199,49 +199,49 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 2. SNAPSHOT SPECIFICATION CARD */}
-      <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-card">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+      <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-card text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Sector Vertical
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   {snapshot.sector}
                 </p>
               </div>
 
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Location / Terrain
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   {snapshot.location}
                 </p>
               </div>
 
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Engagement Model
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   {snapshot.engagementType}
                 </p>
               </div>
 
-              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4">
-                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block">
+              <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
+                <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-widest block text-left">
                   Duration
                 </span>
-                <p className="text-sm font-medium text-stodio-white">
+                <p className="text-sm font-medium text-stodio-white text-left">
                   {snapshot.duration}
                 </p>
               </div>
             </div>
 
             {snapshot.coreCapabilities && snapshot.coreCapabilities.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-stodio-border flex flex-wrap items-center gap-2">
+              <div className="mt-8 pt-6 border-t border-stodio-border flex flex-wrap items-center gap-2 text-left">
                 <span className="text-xs font-mono text-stodio-subtle uppercase mr-2">
                   Core Capabilities:
                 </span>
@@ -260,105 +260,110 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 3, 4, 5: THE SITUATION, THE REAL CHALLENGE & THE THINKING */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-20 md:space-y-28">
-          {/* The Situation */}
-          <div className="space-y-6">
-            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
-              <TagPill>The Situation</TagPill>
-            </ScrollReveal>
-            <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white">
-                What the business was dealing with.
-              </h2>
-            </ScrollReveal>
-            <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-              {situation.map((para: string, idx: number) => (
-                <ScrollReveal key={idx} variant="slide-up" duration={650}>
-                  <p>{para}</p>
-                </ScrollReveal>
-              ))}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+          <div className="max-w-4xl space-y-20 md:space-y-28 text-left">
+            {/* The Situation */}
+            <div className="space-y-6 text-left">
+              <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+                <TagPill>The Situation</TagPill>
+              </ScrollReveal>
+              <ScrollReveal variant="slide-up" delay={50} duration={750}>
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white text-left">
+                  What the business was dealing with.
+                </h2>
+              </ScrollReveal>
+              <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left">
+                {situation.map((para: string, idx: number) => (
+                  <ScrollReveal key={idx} variant="slide-up" duration={650}>
+                    <p className="text-left">{para}</p>
+                  </ScrollReveal>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* The Real Challenge */}
-          <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
-              <TagPill variant="red">The Real Challenge</TagPill>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white">
-              What actually needed to change and why.
-            </h2>
-            <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed">
-              {challenge.map((para: string, idx: number) => (
-                <ScrollReveal key={idx} variant="slide-up" duration={650}>
-                  <p>{para}</p>
-                </ScrollReveal>
-              ))}
-            </div>
-          </ScrollReveal>
-
-          {/* The Thinking */}
-          <div className="space-y-6">
-            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
-              <TagPill>The Thinking</TagPill>
-            </ScrollReveal>
-            <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white">
-                Key strategic decisions & intellectual value.
+            {/* The Real Challenge */}
+            <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-6 text-left">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
+                <TagPill variant="red">The Real Challenge</TagPill>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white text-left">
+                What actually needed to change and why.
               </h2>
+              <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed text-left">
+                {challenge.map((para: string, idx: number) => (
+                  <ScrollReveal key={idx} variant="slide-up" duration={650}>
+                    <p className="text-left">{para}</p>
+                  </ScrollReveal>
+                ))}
+              </div>
             </ScrollReveal>
-            <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-              {thinking.map((para: string, idx: number) => (
-                <ScrollReveal key={idx} variant="slide-up" duration={650}>
-                  <p>{para}</p>
-                </ScrollReveal>
-              ))}
+
+            {/* The Thinking */}
+            <div className="space-y-6 text-left">
+              <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
+                <TagPill>The Thinking</TagPill>
+              </ScrollReveal>
+              <ScrollReveal variant="slide-up" delay={50} duration={750}>
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white text-left">
+                  How Ārohana approached the brief.
+                </h2>
+              </ScrollReveal>
+              <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left">
+                {thinking.map((para: string, idx: number) => (
+                  <ScrollReveal key={idx} variant="slide-up" duration={650}>
+                    <p className="text-left">{para}</p>
+                  </ScrollReveal>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. THE WORK (GROUPED WORKSTREAMS) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* 6. THE WORK (SPECIFIC WORKSTREAMS) */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
           <SectionHeading
             number="04"
-            tag="Execution"
-            title="The Workstreams"
-            subtitle="How strategy translated into concrete brand, production, and operational deliverables."
+            tag="The Execution"
+            title="What was actually built and deployed."
+            subtitle="Specific workstreams, creative production, and strategic initiatives delivered."
           />
 
-          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {work.map((stream: any, idx: number) => (
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+            {work.map((w: any, idx: number) => (
               <StaggerItem key={idx} index={idx}>
-                <div
-                  className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover hover:-translate-y-2 transition-all duration-400 ease-editorial flex flex-col justify-between space-y-6 h-full shadow-sm hover:shadow-card"
-                >
-                  <div className="space-y-4">
-                    <span className="text-xs font-mono text-stodio-red font-semibold">
+                <div className="p-8 md:p-10 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 hover:border-stodio-red/50 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-card h-full flex flex-col justify-between text-left">
+                  <div className="space-y-4 text-left">
+                    <div className="w-10 h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red font-mono text-sm font-bold">
                       0{idx + 1}
-                    </span>
-                    <h3 className="text-xl font-medium text-stodio-white tracking-tight">
-                      {stream.workstreamTitle}
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-stodio-white leading-snug text-left">
+                      {w.workstreamTitle}
                     </h3>
-                    <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
-                      {stream.workstreamDetails}
+                    <p className="text-sm sm:text-base text-stodio-muted font-normal leading-relaxed text-left">
+                      {w.workstreamDetails}
                     </p>
                   </div>
 
-                  {stream.bullets && stream.bullets.length > 0 && (
-                    <ul className="space-y-2 pt-4 border-t border-stodio-border">
-                      {stream.bullets.map((b: string, bIdx: number) => (
-                        <li key={bIdx} className="text-xs text-stodio-muted flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-stodio-red mt-1.5 flex-shrink-0" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  {w.bullets && w.bullets.length > 0 && (
+                    <div className="pt-6 border-t border-stodio-border space-y-2 text-left">
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block font-bold text-left">
+                        Key Deliverables
+                      </span>
+                      <ul className="space-y-2 text-left">
+                        {w.bullets.map((b: string, bIdx: number) => (
+                          <li key={bIdx} className="text-xs text-stodio-white flex items-start gap-2 text-left">
+                            <span className="text-stodio-red mt-0.5">•</span>
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                 </div>
               </StaggerItem>
@@ -367,35 +372,40 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
         </div>
       </section>
 
-      {/* 7. PROOF (VERIFIED RESULTS) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <ScrollReveal variant="slide-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
-              <TagPill variant="red">The Proof</TagPill>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white">
-              Verified results and commercial changes.
-            </h2>
-            <div className="space-y-4">
-              {proof.map((outcome: any, idx: number) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold text-stodio-white text-base">{outcome.metricOrChange}: </span>
-                    <span className="text-stodio-muted text-base">{outcome.description}</span>
+      {/* 7. PROOF & MEASURABLE OUTCOMES */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+          <SectionHeading
+            number="05"
+            tag="The Outcomes"
+            title="Commercial clarity and verified results."
+            subtitle="How this engagement shifted positioning, operational clarity, and client relevance."
+          />
+
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+            {proof.map((o: any, idx: number) => (
+              <StaggerItem key={idx} index={idx}>
+                <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-4 hover:border-stodio-red/50 transition-all duration-300 shadow-sm h-full text-left">
+                  <div className="flex items-center gap-2 text-stodio-red text-xs font-mono font-semibold">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Verified Result</span>
                   </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-stodio-white tracking-tight leading-tight text-left">
+                    {o.metricOrChange}
+                  </h3>
+                  <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left">
+                    {o.description}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </ScrollReveal>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         </div>
       </section>
 
-      {/* 8. GALLERY (ACTUAL WORK IN CONTEXT) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* 8. VISUAL PROOF & CURATED PRODUCTION GALLERY */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
           <SectionHeading
             number="06"
             tag="Visual Proof"
@@ -403,11 +413,11 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             subtitle="Authentic photography and production deliverables deployed for the client."
           />
 
-          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
             {gallery.map((item: any, idx: number) => (
               <StaggerItem key={idx} index={idx}>
                 <div
-                  className="group rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 hover:-translate-y-2 transition-all duration-400 ease-editorial shadow-sm hover:shadow-card h-full"
+                  className="group rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 hover:-translate-y-2 transition-all duration-400 ease-editorial shadow-sm hover:shadow-card h-full text-left"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                     <Image
@@ -418,8 +428,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   </div>
-                  <div className="p-6">
-                    <p className="text-xs text-stodio-muted leading-relaxed">
+                  <div className="p-6 text-left">
+                    <p className="text-xs text-stodio-muted leading-relaxed text-left">
                       {item.caption}
                     </p>
                   </div>
@@ -431,9 +441,9 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 9. CLOSING & NEXT CASE STUDY */}
-      <section className="py-24 md:py-36 bg-stodio-bg">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center space-y-12">
-          <ScrollReveal variant="slide-up" duration={800} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6">
+      <section className="py-24 md:py-36 bg-stodio-bg text-center">
+        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-12">
+          <ScrollReveal variant="slide-up" duration={800} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 text-center">
             <h3 className="text-xl sm:text-2xl font-bold text-stodio-white">
               Have a similar business challenge?
             </h3>

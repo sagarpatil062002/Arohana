@@ -1,16 +1,24 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Poppins, Outfit, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AdminFloatingTrigger } from '@/components/admin/AdminFloatingTrigger';
+import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
 import { SITE_METADATA } from '@/data/navigation';
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-poppins',
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-outfit',
+  display: 'swap',
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -47,12 +55,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-stodio-bg text-stodio-white flex flex-col justify-between selection:bg-stodio-red selection:text-white">
-        <Header />
-        <main className="flex-grow pt-24 md:pt-28">{children}</main>
-        <Footer />
-        <AdminFloatingTrigger />
+    <html lang="en" className={`${poppins.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-stodio-bg text-stodio-white font-sans flex flex-col justify-between selection:bg-stodio-red selection:text-white">
+        <SmoothScrollProvider>
+          <Header />
+          <main className="flex-grow pt-24 md:pt-28">{children}</main>
+          <Footer />
+          <AdminFloatingTrigger />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

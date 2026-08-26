@@ -2,100 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Direct Embedded @font-face for Suisse Int'l */
+/* Typography Imports: Circular, Poppins, Outfit */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+@import url('https://fonts.cdnfonts.com/css/circular-std');
+
 @font-face {
-  font-family: 'Suisse Intl';
+  font-family: 'Circular';
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: local('Suisse Intl Light'), local('SuisseIntl-Light'), local('Suisse Int\'l Light'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Light.woff') format('woff');
+  src: local('Circular Std Light'), local('CircularStd-Light'), local('Circular-Light'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Light.woff') format('woff');
 }
 
 @font-face {
-  font-family: 'Suisse Intl';
+  font-family: 'Circular';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local('Suisse Intl Regular'), local('SuisseIntl-Regular'), local('Suisse Int\'l Regular'), local('Suisse Intl'), local('Suisse Int\'l'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Regular.woff') format('woff');
+  src: local('Circular Std Book'), local('CircularStd-Book'), local('Circular Std Regular'), local('CircularStd-Regular'), local('Circular'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Book.woff') format('woff');
 }
 
 @font-face {
-  font-family: 'Suisse Intl';
+  font-family: 'Circular';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: local('Suisse Intl Medium'), local('SuisseIntl-Medium'), local('Suisse Int\'l Medium'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Medium.woff') format('woff');
+  src: local('Circular Std Medium'), local('CircularStd-Medium'), local('Circular-Medium'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Medium.woff') format('woff');
 }
 
 @font-face {
-  font-family: 'Suisse Intl';
+  font-family: 'Circular';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: local('Suisse Intl SemiBold'), local('SuisseIntl-SemiBold'), local('Suisse Int\'l SemiBold'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-SemiBold.woff') format('woff');
+  src: local('Circular Std Bold'), local('CircularStd-Bold'), local('Circular Std Medium'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Bold.woff') format('woff');
 }
 
 @font-face {
-  font-family: 'Suisse Intl';
+  font-family: 'Circular';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local('Suisse Intl Bold'), local('SuisseIntl-Bold'), local('Suisse Int\'l Bold'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Bold.woff') format('woff');
-}
-
-/* Alias for Suisse Int'l with apostrophe */
-@font-face {
-  font-family: "Suisse Int'l";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: local('Suisse Int\'l Light'), local('SuisseIntl-Light'), local('Suisse Intl Light'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Light.woff') format('woff');
+  src: local('Circular Std Bold'), local('CircularStd-Bold'), local('Circular-Bold'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Bold.woff') format('woff');
 }
 
 @font-face {
-  font-family: "Suisse Int'l";
+  font-family: 'Circular';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 800;
   font-display: swap;
-  src: local('Suisse Int\'l Regular'), local('SuisseIntl-Regular'), local('Suisse Int\'l'), local('Suisse Intl'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Regular.woff') format('woff');
+  src: local('Circular Std Black'), local('CircularStd-Black'), local('Circular-Black'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Black.woff') format('woff');
 }
 
 @font-face {
-  font-family: "Suisse Int'l";
+  font-family: 'Circular';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 900;
   font-display: swap;
-  src: local('Suisse Int\'l Medium'), local('SuisseIntl-Medium'), local('Suisse Intl Medium'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Medium.woff') format('woff');
-}
-
-@font-face {
-  font-family: "Suisse Int'l";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: local('Suisse Int\'l SemiBold'), local('SuisseIntl-SemiBold'), local('Suisse Intl SemiBold'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-SemiBold.woff') format('woff');
-}
-
-@font-face {
-  font-family: "Suisse Int'l";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: local('Suisse Int\'l Bold'), local('SuisseIntl-Bold'), local('Suisse Intl Bold'),
-       url('https://fonts.cdnfonts.com/s/72224/SuisseIntl-Bold.woff') format('woff');
+  src: local('Circular Std Black'), local('CircularStd-Black'), local('Circular-Black'),
+       url('https://fonts.cdnfonts.com/s/15011/CircularStd-Black.woff') format('woff');
 }
 
 @layer base {
   :root {
+    --site-font-family: "Circular", "Poppins", "Outfit", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --primary-font: var(--site-font-family);
     --bg-primary: #FFFFFF;
     --bg-card: #FFFFFF;
     --bg-surface: #F4F4F6;
@@ -103,7 +80,7 @@
     --border-dark: #E5E5E8;
     --text-muted: #5C5C64;
     --text-subtle: #8E8E96;
-    --text-white: #0A0A0A;
+    --text-white: #000000;
     --bg-light: #F7F7F8;
 
     /* Arohana Editorial Motion Tokens */
@@ -126,13 +103,23 @@
 
   body {
     background-color: #FFFFFF;
-    color: #0A0A0A;
-    font-family: 'Suisse Intl', "Suisse Int'l", 'Suisse International', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #000000;
+    font-family: var(--site-font-family) !important;
+    font-weight: 400;
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
+  /* Global Typography Synchronization */
+  body, h1, h2, h3, h4, h5, h6, p, span, button, a, input, textarea, label, li, ul, ol, blockquote {
+    font-family: var(--site-font-family) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Selection Styling */
   ::selection {
     background-color: #DE322D;
     color: #FFFFFF;
@@ -140,39 +127,112 @@
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
   }
 
-  /* Stodio Dashed Borders */
   .border-stodio-dashed {
     border-style: dashed;
-    border-color: #E5E5E8;
+    border-width: 1px;
   }
 
-  /* Glass backdrop */
-  .bg-stodio-glass {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  .border-stodio-grid {
+    background-image: linear-gradient(to right, #E5E5E8 1px, transparent 1px),
+                      linear-gradient(to bottom, #E5E5E8 1px, transparent 1px);
+    background-size: 80px 80px;
   }
 
-  /* GPU Acceleration Utilities */
-  .gpu-accelerated {
-    transform: translate3d(0, 0, 0);
-    backface-visibility: hidden;
-    perspective: 1000px;
+  .text-stroke-light {
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.15);
+    color: transparent;
   }
 
-  .will-change-motion {
-    will-change: transform, opacity;
+  .text-glow {
+    text-shadow: 0 0 20px rgba(222, 50, 45, 0.35);
   }
 
-  /* Marquee Hover Pause */
+  .shadow-glow {
+    box-shadow: 0 0 30px -5px rgba(222, 50, 45, 0.2);
+  }
+
+  .shadow-card {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Marquee Animation Classes */
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+  }
+
+  .animate-marquee-fast {
+    animation: marquee 20s linear infinite;
+  }
+
+  .animate-marquee-slow {
+    animation: marquee 70s linear infinite;
+  }
+
   .pause-hover:hover .animate-marquee,
+  .pause-hover:hover .animate-marquee-slow,
   .pause-hover:hover .animate-marquee-fast {
     animation-play-state: paused;
   }
+
+  /* Zero-G Floating Shadow */
+  .shadow-zero-g {
+    box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.08), 0 12px 24px -6px rgba(0, 0, 0, 0.03);
+  }
+
+  /* Badge container styling for maximum legibility */
+  .badge-item,
+  .hero-badges .badge-item {
+    color: #FFFFFF !important;
+    font-family: var(--site-font-family) !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .hero-badges .badge-item.middle-badge {
+    color: #FFFFFF !important;
+  }
+
+  .badge-item.accent {
+    color: #FF5A43 !important;
+  }
+}
+
+/* Lenis Smooth Scroll Base Styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
 
 /* Stodio Custom Clean Scrollbar */

@@ -3,7 +3,7 @@
 import React from 'react';
 import { useCmsStore } from '@/lib/cmsStore';
 import { SEED_CLIENT_LOGOS } from '@/data/seed-cms';
-import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
+import { AmbientTicker } from '@/components/motion/AmbientTicker';
 
 export function LogoStrip() {
   const { clientLogos } = useCmsStore();
@@ -13,7 +13,7 @@ export function LogoStrip() {
   const displayList = approvedLogos.length > 0 ? approvedLogos : list;
 
   return (
-    <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden pause-hover">
+    <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
         {/* Intro Ticker Lead with Rotating Star Icon */}
         <div className="flex items-center gap-3.5 flex-shrink-0 z-10 bg-stodio-bg pr-4">
@@ -35,11 +35,11 @@ export function LogoStrip() {
           </span>
         </div>
 
-        {/* Scrolling Ticker Stream */}
+        {/* Scrolling Ticker Stream with 70s linear infinite duration and soft glide on hover */}
         <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex items-center gap-12 animate-marquee whitespace-nowrap w-max gpu-accelerated">
-            {[...displayList, ...displayList, ...displayList].map((brand, idx) => (
-              <div key={idx} className="flex items-center gap-4 group">
+          <AmbientTicker speed={70} pauseOnHover={true}>
+            {displayList.map((brand, idx) => (
+              <div key={idx} className="flex items-center gap-4 group cursor-pointer">
                 <span className="text-sm font-medium tracking-tight text-stodio-muted group-hover:text-stodio-white transition-colors duration-300">
                   {brand.brandName}
                 </span>
@@ -51,7 +51,7 @@ export function LogoStrip() {
                 <span className="text-stodio-red font-mono text-xs">/</span>
               </div>
             ))}
-          </div>
+          </AmbientTicker>
         </div>
       </div>
     </div>

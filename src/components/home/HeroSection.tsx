@@ -2,9 +2,11 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/Button';
-import { TagPill } from '@/components/ui/TagPill';
 import { useCmsStore } from '@/lib/cmsStore';
 import { SEED_HOME_PAGE } from '@/data/seed-cms';
+import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
+import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
+import { ScrollDrift } from '@/components/motion/ScrollDrift';
 
 interface HeroSectionProps {
   poster?: string;
@@ -27,139 +29,147 @@ export function HeroSection({
   const activePoster = poster || currentHome.heroFallbackImage || '/images/home/hero-poster.jpg';
 
   return (
-    <section className="relative w-full min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-      {/* 1. Full-Screen Edge-to-Edge Background Video Layer */}
-      <div
-        className="absolute inset-0 z-0 overflow-hidden pointer-events-none transition-opacity duration-1000 ease-editorial"
-        style={{
-          opacity: mounted ? 1 : 0,
-          transform: mounted ? 'scale(1)' : 'scale(1.06)',
-          transition: 'opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
-      >
-        <video
-          key={activeVideoSrc}
-          src={activeVideoSrc}
-          poster={activePoster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover object-center pointer-events-none opacity-100"
-          style={{ filter: 'brightness(0.95) contrast(1.05)' }}
-        />
-
-        {/* Light Overlay Tint for Video Visibility */}
-        <div className="absolute inset-0 bg-black/[0.18]" />
-
-        {/* Gentle Bottom Fade */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
-      </div>
-
-      {/* 2. Foreground Content Layer */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex-1 flex flex-col justify-between py-12 md:py-16 lg:py-20">
-        {/* Top Row: Tag & Badges */}
+    <section className="hero-section relative w-full min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+      {/* 1. Full-Screen Edge-to-Edge Background Video Layer with Parallax Depth */}
+      <ParallaxLayer speed={-0.12} className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
-          className="flex flex-wrap items-center gap-3 transition-all duration-700 ease-editorial"
+          className="w-full h-full transition-opacity duration-1000 ease-editorial"
           style={{
             opacity: mounted ? 1 : 0,
-            transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, 20px, 0)',
-            transitionDelay: '100ms',
+            transform: mounted ? 'scale(1.02)' : 'scale(1.08)',
+            transition: 'opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1), transform 1400ms cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         >
-          <TagPill variant="red">{currentHome.heroTagline || 'Next-Gen Creative Consultancy'}</TagPill>
-          <span className="text-xs font-mono text-stodio-white/90 uppercase px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 shadow-sm">
-            + est. YR2020
-          </span>
-          <span className="text-xs font-mono text-stodio-white/90 uppercase hidden sm:inline px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 shadow-sm">
-            + system: ĀROHANA
-          </span>
+          <video
+            key={activeVideoSrc}
+            src={activeVideoSrc}
+            poster={activePoster}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center pointer-events-none opacity-100"
+            style={{ filter: 'brightness(0.95) contrast(1.05)' }}
+          />
+
+          {/* Light Overlay Tint for Video Visibility */}
+          <div className="absolute inset-0 bg-black/[0.22]" />
+
+          {/* Gentle Bottom Fade */}
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
         </div>
+      </ParallaxLayer>
 
-        {/* Center Content: Heading, Description, CTA */}
-        <div className="max-w-4xl space-y-6 my-auto py-8 sm:py-12 md:py-16">
-          <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.05] text-balance transition-all duration-800 ease-editorial"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, 36px, 0)',
-              transitionDelay: '200ms',
-              textShadow: '0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.85)',
-            }}
-          >
-            {currentHome.heroHeadline || SEED_HOME_PAGE.heroHeadline}
-          </h1>
+      {/* 2. Foreground Content Layer */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex-1 flex flex-col justify-between py-12 md:py-16 lg:py-20 text-left">
+        {/* Top Row: Floating High-Contrast Badges */}
+        <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.1}>
+          <div className="hero-badges flex flex-wrap items-center gap-3">
+            <AntigravityFloat amplitude={4} duration={6} delay={0}>
+              <span className="badge-item">
+                <svg
+                  className="w-3.5 h-3.5 flex-shrink-0"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16.25 2.5H3.75C3.06 2.5 2.5 3.06 2.5 3.75V16.25C2.5 16.94 3.06 17.5 3.75 17.5H16.25C16.94 17.5 17.5 16.94 17.5 16.25V3.75C17.5 3.06 16.94 2.5 16.25 2.5ZM13.125 10.625H10.625V13.125C10.625 13.47 10.345 13.75 10 13.75C9.655 13.75 9.375 13.47 9.375 13.125V10.625H6.875C6.53 10.625 6.25 10.345 6.25 10C6.25 9.655 6.53 9.375 6.875 9.375H9.375V6.875C9.375 6.53 9.655 6.25 10 6.25C10.345 6.25 10.625 6.53 10.625 6.875V9.375H13.125C13.47 9.375 13.75 9.655 13.75 10C13.75 10.345 13.47 10.625 13.125 10.625Z"
+                    fill="#FF5A43"
+                  />
+                </svg>
+                <span>{currentHome.heroTagline || 'BRANDS, BUSINESSES & EXPERIENCES'}</span>
+              </span>
+            </AntigravityFloat>
 
-          <p
-            className="text-base sm:text-lg md:text-xl text-white font-normal leading-relaxed max-w-3xl transition-all duration-800 ease-editorial"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, 28px, 0)',
-              transitionDelay: '300ms',
-              textShadow: '0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.85)',
-            }}
-          >
-            {currentHome.heroDescription || SEED_HOME_PAGE.heroDescription}
-          </p>
+            <AntigravityFloat amplitude={5} duration={6.5} delay={0.4}>
+              <span className="badge-item middle-badge">
+                + est. YR2020
+              </span>
+            </AntigravityFloat>
 
-          <div
-            className="flex flex-wrap items-center gap-4 pt-2 transition-all duration-800 ease-editorial"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, 20px, 0)',
-              transitionDelay: '400ms',
-            }}
-          >
-            <Button
-              href={currentHome.heroPrimaryCtaLink || '/contact'}
-              variant="red"
-              size="lg"
-              icon="arrow"
-            >
-              {currentHome.heroPrimaryCtaText || 'Start a conversation'}
-            </Button>
-            <Button
-              href={currentHome.heroSecondaryCtaLink || '/work'}
-              variant="white"
-              size="lg"
-              icon="upRight"
-            >
-              {currentHome.heroSecondaryCtaText || 'See our work'}
-            </Button>
+            <AntigravityFloat amplitude={4} duration={7} delay={0.8}>
+              <span className="badge-item hidden sm:inline-flex">
+                + SYSTEM: ĀROHANA
+              </span>
+            </AntigravityFloat>
           </div>
+        </ScrollDrift>
+
+        {/* Center Content: Heading, Description, CTA with Extended Travel Drift */}
+        <div className="max-w-4xl space-y-6 my-auto py-8 sm:py-12 md:py-16 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.15}>
+            <h1
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.05] text-balance text-left"
+              style={{
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9)',
+              }}
+            >
+              {currentHome.heroHeadline || SEED_HOME_PAGE.heroHeadline}
+            </h1>
+          </ScrollDrift>
+
+          <ScrollDrift direction="up" distance={50} duration={1.4} delay={0.25}>
+            <p
+              className="text-base sm:text-lg md:text-xl text-white font-normal leading-relaxed max-w-3xl text-left"
+              style={{
+                textShadow: '0 2px 10px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9)',
+              }}
+            >
+              {currentHome.heroDescription || SEED_HOME_PAGE.heroDescription}
+            </p>
+          </ScrollDrift>
+
+          <ScrollDrift direction="up" distance={40} duration={1.4} delay={0.35}>
+            <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
+              <Button
+                href={currentHome.heroPrimaryCtaLink || '/contact'}
+                variant="red"
+                size="lg"
+                icon="arrow"
+              >
+                {currentHome.heroPrimaryCtaText || 'Start a conversation'}
+              </Button>
+              <Button
+                href={currentHome.heroSecondaryCtaLink || '/work'}
+                variant="white"
+                size="lg"
+                icon="upRight"
+              >
+                {currentHome.heroSecondaryCtaText || 'See our work'}
+              </Button>
+            </div>
+          </ScrollDrift>
         </div>
 
         {/* Bottom Row */}
-        <div
-          className="pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-stodio-white/90 uppercase transition-all duration-800 ease-editorial"
-          style={{
-            opacity: mounted ? 1 : 0,
-            transform: mounted ? 'translate3d(0, 0, 0)' : 'translate3d(0, 15px, 0)',
-            transitionDelay: '500ms',
-          }}
-        >
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <div className="flex items-center gap-2">
-              <span className="text-stodio-red font-bold">+</span>
-              <span className="text-white font-medium" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
-                Define · Design · Deploy
-              </span>
+        <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.4}>
+          <div className="pt-6 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-semibold text-white uppercase tracking-[0.05em] text-left">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+              <div className="flex items-center gap-2">
+                <span className="text-[#FF5A43] font-bold">+</span>
+                <span className="text-white font-semibold" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
+                  Define · Design · Deploy
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[#FF5A43] font-bold">+</span>
+                <span className="text-white font-semibold" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
+                  Hospitality · Industry · Defence · Travel
+                </span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-stodio-red font-bold">+</span>
-              <span style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
-                Hospitality · Industry · Defence · Travel
-              </span>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white w-fit shadow-md">
-            <span className="w-2 h-2 rounded-full bg-stodio-red animate-pulse flex-shrink-0" />
-            <span className="normal-case font-sans text-xs">
-              Montage: Ladakh, foundries, dining & publications.
-            </span>
+            <AntigravityFloat amplitude={3} duration={5.5}>
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white w-fit shadow-md">
+                <span className="w-2 h-2 rounded-full bg-[#FF5A43] animate-pulse flex-shrink-0" />
+                <span className="normal-case text-xs font-medium text-white">
+                  Montage: Ladakh, foundries, dining & publications.
+                </span>
+              </div>
+            </AntigravityFloat>
           </div>
-        </div>
+        </ScrollDrift>
       </div>
     </section>
   );

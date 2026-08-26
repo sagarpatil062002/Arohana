@@ -2157,9 +2157,9 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
 
                   {/* Inquiries List & Full Detail Inspector */}
                   {filteredInquiries.length === 0 ? (
-                    <div className="p-12 text-center rounded-3xl bg-stodio-surface/30 border border-stodio-border space-y-3">
-                      <Briefcase className="w-8 h-8 text-stodio-subtle mx-auto" />
-                      <p className="text-sm text-stodio-muted">No client inquiries found matching your filters.</p>
+                    <div className="p-12 text-left rounded-3xl bg-stodio-surface/30 border border-stodio-border space-y-3">
+                      <Briefcase className="w-8 h-8 text-stodio-subtle" />
+                      <p className="text-sm text-stodio-muted text-left">No client inquiries found matching your filters.</p>
                     </div>
                   ) : (
                     <div className="space-y-4">

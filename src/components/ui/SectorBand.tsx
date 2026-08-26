@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { StaggerContainer, StaggerItem } from '@/components/motion/StaggerContainer';
+import { StaggerDrift, StaggerDriftItem } from '@/components/motion/StaggerDrift';
+import { ZeroGHoverCard } from '@/components/motion/ZeroGHoverCard';
 
 const SECTORS = [
   {
@@ -46,42 +47,53 @@ const SECTORS = [
 
 export function SectorBand() {
   return (
-    <StaggerContainer staggerDelay={60} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    <StaggerDrift staggerInterval={0.1} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {SECTORS.map((sector, index) => (
-        <StaggerItem key={sector.id} index={index}>
-          <Link
-            href={`/work#${sector.id}`}
-            className="group relative p-6 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover hover:-translate-y-1.5 transition-all duration-300 ease-editorial flex flex-col justify-between h-full shadow-sm hover:shadow-card"
+        <StaggerDriftItem key={sector.id} index={index} distance={50} duration={1.3}>
+          <ZeroGHoverCard
+            enableMagneticTilt={true}
+            maxTilt={4}
+            hoverScale={1.03}
+            hoverY={-8}
+            idleFloat={true}
+            idleAmplitude={4}
+            idleDuration={5.5 + (index % 3) * 0.7}
+            idleDelay={(index % 4) * 0.25}
+            className="h-full"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="text-[11px] font-mono text-stodio-red font-semibold uppercase tracking-wider">
-                  0{index + 1}
-                </span>
-                <span className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border group-hover:border-stodio-red/30 transition-colors">
-                  {sector.count}
-                </span>
+            <Link
+              href={`/work#${sector.id}`}
+              className="group relative p-7 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-300 ease-editorial flex flex-col justify-between h-full shadow-card hover:shadow-zero-g block"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[11px] font-mono text-stodio-red font-semibold uppercase tracking-wider">
+                    0{index + 1}
+                  </span>
+                  <span className="text-[10px] font-mono text-stodio-muted uppercase px-2.5 py-0.5 rounded-full border border-stodio-border group-hover:border-stodio-red/30 transition-colors">
+                    {sector.count}
+                  </span>
+                </div>
+                <h3 className="text-xl font-medium text-stodio-white tracking-tight mb-2 group-hover:text-stodio-red transition-colors">
+                  {sector.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                  {sector.description}
+                </p>
               </div>
-              <h3 className="text-lg font-medium text-stodio-white tracking-tight mb-2 group-hover:text-stodio-red transition-colors">
-                {sector.title}
-              </h3>
-              <p className="text-xs text-stodio-muted font-normal leading-relaxed">
-                {sector.description}
-              </p>
-            </div>
 
-            <div className="mt-6 flex items-center justify-between pt-4 border-t border-stodio-border">
-              <span className="text-[11px] font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
-                Explore Sector
-              </span>
-              <div className="w-7 h-7 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all duration-300">
-                <ArrowUpRight className="w-3.5 h-3.5 transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <div className="mt-6 flex items-center justify-between pt-4 border-t border-stodio-border">
+                <span className="text-[11px] font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
+                  Explore Sector
+                </span>
+                <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all duration-300">
+                  <ArrowUpRight className="w-4 h-4 transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
               </div>
-            </div>
-          </Link>
-        </StaggerItem>
+            </Link>
+          </ZeroGHoverCard>
+        </StaggerDriftItem>
       ))}
-    </StaggerContainer>
+    </StaggerDrift>
   );
 }
-

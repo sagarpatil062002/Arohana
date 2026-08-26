@@ -58,7 +58,7 @@ export function SectionHeading({
       <ScrollReveal
         variant="slide-up"
         duration={650}
-        className={`text-center max-w-3xl mx-auto space-y-5 mb-16 md:mb-20 ${className}`}
+        className={`text-center space-y-4 max-w-3xl mx-auto mb-16 md:mb-20 ${className}`}
       >
         <div className="flex items-center justify-center gap-3">
           {number && (
@@ -72,7 +72,7 @@ export function SectionHeading({
           {title}
         </h2>
         {subtitle && (
-          <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed max-w-2xl mx-auto">
             {subtitle}
           </p>
         )}
@@ -105,4 +105,3 @@ export function SectionHeading({
     </ScrollReveal>
   );
 }
-

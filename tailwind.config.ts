@@ -39,9 +39,30 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["'Suisse Intl'", "'Suisse Int\\'l'", "'Suisse International'", "var(--font-sans)", "Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: [
+          '"Circular"',
+          '"Circular Std"',
+          '"Poppins"',
+          '"Outfit"',
+          "var(--font-poppins)",
+          "var(--font-outfit)",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
-        display: ["'Suisse Intl'", "'Suisse Int\\'l'", "'Suisse International'", "var(--font-sans)", "Inter", "sans-serif"],
+        display: [
+          '"Circular"',
+          '"Circular Std"',
+          '"Poppins"',
+          '"Outfit"',
+          "var(--font-poppins)",
+          "var(--font-outfit)",
+          "sans-serif",
+        ],
+        poppins: ["var(--font-poppins)", '"Poppins"', "sans-serif"],
+        outfit: ["var(--font-outfit)", '"Outfit"', "sans-serif"],
+        circular: ['"Circular"', '"Circular Std"', "sans-serif"],
       },
       letterSpacing: {
         tighter: "-0.045em",
@@ -63,17 +84,20 @@ const config: Config = {
         card: "0 4px 20px -4px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02)",
       },
       animation: {
-        marquee: "marquee 180s linear infinite",
-        "marquee-fast": "marquee 110s linear infinite",
+        marquee: "marquee 70s linear infinite",
+        "marquee-slow": "marquee 70s linear infinite",
+        "marquee-fast": "marquee 45s linear infinite",
         spinSlow: "spin 64s linear infinite",
         pulseSubtle: "pulse 12s cubic-bezier(0.4, 0, 0.6, 1) infinite",
         fadeIn: "fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-        slideUp: "slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        slideUp: "slideUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        float: "floatIdle 6s ease-in-out infinite",
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
         smooth: "cubic-bezier(0.25, 1, 0.5, 1)",
         outBack: "cubic-bezier(0.34, 1.3, 0.64, 1)",
+        antigravity: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       transitionDuration: {
         "400": "400ms",
@@ -82,6 +106,7 @@ const config: Config = {
         "900": "900ms",
         "1000": "1000ms",
         "1200": "1200ms",
+        "1400": "1400ms",
       },
       keyframes: {
         marquee: {
@@ -93,8 +118,12 @@ const config: Config = {
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         slideUp: {
-          "0%": { opacity: "0", transform: "translateY(30px)" },
+          "0%": { opacity: "0", transform: "translateY(60px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        floatIdle: {
+          "0%, 100%": { transform: "translateY(-6px)" },
+          "50%": { transform: "translateY(6px)" },
         },
       },
     },
