@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { X, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 import { MAIN_NAVIGATION, SITE_METADATA } from '@/data/navigation';
@@ -18,22 +19,25 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white/98 backdrop-blur-2xl animate-fadeIn">
+    <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white/98 backdrop-blur-2xl transition-opacity duration-300 ease-editorial animate-fadeIn">
       {/* Header Bar */}
       <div className="p-6 flex items-center justify-between border-b border-stodio-border">
-        <Link href="/" onClick={onClose} className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center">
-            <span className="w-2 h-2 rounded-full bg-stodio-red" />
+        <Link href="/" onClick={onClose} className="flex items-center">
+          <div className="bg-[#A51E23] px-3.5 py-2 rounded-full flex items-center justify-center shadow-sm">
+            <Image
+              src="/images/arohana-logo.png"
+              alt="Ārohana Consultancy"
+              width={120}
+              height={22}
+              className="h-5 w-auto object-contain"
+            />
           </div>
-          <span className="text-lg font-bold tracking-tighter text-stodio-white">
-            ĀROHANA
-          </span>
         </Link>
 
         <button
           onClick={onClose}
           aria-label="Close navigation"
-          className="p-2 rounded-full border border-stodio-border bg-white text-stodio-white hover:border-stodio-red transition-colors shadow-sm"
+          className="p-2 rounded-full border border-stodio-border bg-white text-stodio-white hover:border-stodio-red active:scale-95 transition-all shadow-sm"
         >
           <X className="w-5 h-5" />
         </button>
@@ -52,7 +56,10 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className={`p-4 rounded-2xl flex items-center justify-between transition-all ${
+              style={{
+                animationDelay: `${index * 50}ms`,
+              }}
+              className={`p-4 rounded-2xl flex items-center justify-between transition-all duration-300 ease-editorial active:scale-[0.99] ${
                 isActive
                   ? 'bg-stodio-surface border border-stodio-red text-stodio-white font-semibold shadow-sm'
                   : 'bg-stodio-surface/50 border border-stodio-border text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface'
@@ -85,7 +92,10 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <Link
           href="/army-projects"
           onClick={onClose}
-          className="p-4 rounded-2xl flex items-center justify-between bg-stodio-surface/50 border border-stodio-border text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface transition-all"
+          style={{
+            animationDelay: `${MAIN_NAVIGATION.length * 50}ms`,
+          }}
+          className="p-4 rounded-2xl flex items-center justify-between bg-stodio-surface/50 border border-stodio-border text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface transition-all duration-300 ease-editorial active:scale-[0.99]"
         >
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-stodio-red">08</span>

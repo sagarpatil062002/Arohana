@@ -3,6 +3,7 @@
 import React from 'react';
 import { useCmsStore } from '@/lib/cmsStore';
 import { SEED_CLIENT_LOGOS } from '@/data/seed-cms';
+import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
 
 export function LogoStrip() {
   const { clientLogos } = useCmsStore();
@@ -12,11 +13,11 @@ export function LogoStrip() {
   const displayList = approvedLogos.length > 0 ? approvedLogos : list;
 
   return (
-    <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
+    <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden pause-hover">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
         {/* Intro Ticker Lead with Rotating Star Icon */}
         <div className="flex items-center gap-3.5 flex-shrink-0 z-10 bg-stodio-bg pr-4">
-          <div className="w-8 h-8 rounded-full border border-stodio-border bg-stodio-card flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-full border border-stodio-border bg-stodio-card flex items-center justify-center flex-shrink-0 shadow-sm">
             <svg
               className="w-4 h-4 text-stodio-red animate-spinSlow"
               viewBox="0 0 48 48"
@@ -29,21 +30,21 @@ export function LogoStrip() {
               />
             </svg>
           </div>
-          <span className="text-[11px] font-mono uppercase tracking-wider text-stodio-muted font-medium whitespace-nowrap">
-            50+ Brands & Initiatives Partnered
+          <span className="text-xs font-mono uppercase tracking-wider text-stodio-white font-semibold whitespace-nowrap">
+            Brands and organisations we’ve worked with
           </span>
         </div>
 
         {/* Scrolling Ticker Stream */}
         <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div className="flex items-center gap-12 animate-marquee whitespace-nowrap w-max">
+          <div className="flex items-center gap-12 animate-marquee whitespace-nowrap w-max gpu-accelerated">
             {[...displayList, ...displayList, ...displayList].map((brand, idx) => (
               <div key={idx} className="flex items-center gap-4 group">
                 <span className="text-sm font-medium tracking-tight text-stodio-muted group-hover:text-stodio-white transition-colors duration-300">
                   {brand.brandName}
                 </span>
                 {brand.sector && (
-                  <span className="text-[10px] font-mono text-stodio-subtle uppercase px-2 py-0.5 rounded-full border border-stodio-border">
+                  <span className="text-[10px] font-mono text-stodio-subtle uppercase px-2 py-0.5 rounded-full border border-stodio-border group-hover:border-stodio-red/40 transition-colors">
                     {brand.sector}
                   </span>
                 )}

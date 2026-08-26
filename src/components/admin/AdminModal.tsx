@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import {
   Lock,
   Mail,
@@ -296,14 +297,21 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
       <div className="w-full max-w-6xl rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl overflow-hidden flex flex-col max-h-[96vh]">
         {/* Top Header */}
         <div className="p-4 sm:p-5 border-b border-stodio-border flex items-center justify-between bg-stodio-surface/50">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center text-stodio-red">
-              <Sparkles className="w-4 h-4" />
+          <div className="flex items-center gap-3.5">
+            <div className="bg-[#A51E23] px-3 py-1 rounded-full flex items-center justify-center shadow-sm hidden sm:flex">
+              <Image
+                src="/images/arohana-logo.png"
+                alt="Ārohana"
+                width={100}
+                height={18}
+                className="h-4.5 w-auto object-contain"
+              />
             </div>
+            <div className="h-4 w-px bg-stodio-border hidden sm:inline-block" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-stodio-white tracking-tight">
-                  Ārohana Content Management Studio
+                  Content Management Studio
                 </span>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full hidden sm:inline">
                   Real-Time CRUD Layer
@@ -330,7 +338,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
             )}
             <button
               onClick={onClose}
-              className="p-2 rounded-full bg-stodio-surface border border-stodio-border text-stodio-muted hover:text-white hover:border-stodio-red transition-colors cursor-pointer"
+              className="p-2 rounded-full bg-stodio-surface border border-stodio-border text-stodio-muted hover:text-stodio-white hover:border-stodio-red transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -370,7 +378,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       placeholder="Enter administrator email"
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3 text-xs sm:text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3 text-xs sm:text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10 font-medium"
                     />
                     <Mail className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3.5" />
                   </div>
@@ -387,7 +395,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3 text-xs sm:text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3 text-xs sm:text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10 font-medium"
                     />
                     <KeyRound className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3.5" />
                   </div>
@@ -433,14 +441,14 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                     className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
                       isActive
                         ? 'bg-stodio-red text-white shadow-glow'
-                        : 'text-stodio-muted hover:text-white hover:bg-stodio-card'
+                        : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
                       <span className="truncate">{tab.label}</span>
                     </div>
-                    <span className="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px] font-mono">
+                    <span className="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px] font-mono text-white">
                       {tab.count}
                     </span>
                   </button>
@@ -456,14 +464,14 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
                   activeTab === 'crmPipeline'
                     ? 'bg-stodio-red text-white shadow-glow'
-                    : 'text-stodio-muted hover:text-white hover:bg-stodio-card'
+                    : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
                 }`}
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Briefcase className="w-3.5 h-3.5 flex-shrink-0" />
                   <span className="truncate">Leads CRM Pipeline</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 text-[10px] font-mono font-bold">
                   {cms.inquiries.length}
                 </span>
               </button>
@@ -488,7 +496,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                     className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
                       isActive
                         ? 'bg-stodio-red text-white shadow-glow'
-                        : 'text-stodio-muted hover:text-white hover:bg-stodio-card'
+                        : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
@@ -544,7 +552,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           value={caseStudySearch}
                           onChange={(e) => setCaseStudySearch(e.target.value)}
                           placeholder="Search case studies by client name, sector, or slug..."
-                          className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                          className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10 font-medium"
                         />
                         <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
                       </div>
@@ -568,7 +576,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             >
                               <div className="space-y-1.5 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                  <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight">
                                     {study.clientName}
                                   </h5>
                                   <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
@@ -599,7 +607,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     setCaseStudyDraft(JSON.parse(JSON.stringify(study)));
                                     setCaseStudyMode('edit');
                                   }}
-                                  className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                  className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer font-medium"
                                 >
                                   <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
                                   <span>Edit Case Study</span>
@@ -628,7 +636,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         <button
                           type="button"
                           onClick={() => setCaseStudyMode('list')}
-                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                         >
                           <ArrowLeft className="w-4 h-4" />
                           <span>Back to All Case Studies</span>
@@ -638,7 +646,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           <button
                             type="button"
                             onClick={() => setCaseStudyMode('list')}
-                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -679,7 +687,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={caseStudyDraft.clientName}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, clientName: e.target.value })}
                               placeholder="e.g. Raysons Group"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white focus:outline-none focus:border-stodio-red"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium focus:outline-none focus:border-stodio-red"
                             />
                           </div>
                           <div>
@@ -692,7 +700,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={caseStudyDraft.slug}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, slug: e.target.value })}
                               placeholder="raysons-group"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white focus:outline-none focus:border-stodio-red font-mono"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white focus:outline-none focus:border-stodio-red font-mono font-medium"
                             />
                           </div>
                         </div>
@@ -704,7 +712,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             value={caseStudyDraft.heroBusinessStatement}
                             onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, heroBusinessStatement: e.target.value })}
                             placeholder="Core commercial transformation statement..."
-                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-bold focus:outline-none focus:border-stodio-red"
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-stodio-white font-bold focus:outline-none focus:border-stodio-red"
                           />
                         </div>
 
@@ -718,7 +726,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={caseStudyDraft.heroMedia}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, heroMedia: e.target.value })}
                               placeholder="https://... or /images/case-studies/..."
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                             />
                           </div>
                           <div>
@@ -726,10 +734,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             <select
                               value={caseStudyDraft.snapshot?.sector || 'Hospitality & F&B'}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, sector: e.target.value } })}
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white cursor-pointer"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium cursor-pointer"
                             >
                               {SECTORS_LIST.map((s) => (
-                                <option key={s} value={s} className="bg-stodio-card">{s}</option>
+                                <option key={s} value={s} className="bg-stodio-card text-stodio-white">{s}</option>
                               ))}
                             </select>
                           </div>
@@ -743,7 +751,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={caseStudyDraft.snapshot?.location || ''}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, location: e.target.value } })}
                               placeholder="Kolhapur, Maharashtra"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                           <div>
@@ -753,7 +761,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={caseStudyDraft.snapshot?.engagementType || ''}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, engagementType: e.target.value } })}
                               placeholder="Brand Strategy & Retainer"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                           <div>
@@ -763,7 +771,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={caseStudyDraft.snapshot?.duration || ''}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, snapshot: { ...caseStudyDraft.snapshot, duration: e.target.value } })}
                               placeholder="Active Client Engagement"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                         </div>
@@ -776,7 +784,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               rows={3}
                               value={(caseStudyDraft.theSituation || []).join('\n\n')}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theSituation: e.target.value.split('\n\n') })}
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                             />
                           </div>
                           <div>
@@ -785,7 +793,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               rows={3}
                               value={(caseStudyDraft.theRealChallenge || []).join('\n\n')}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theRealChallenge: e.target.value.split('\n\n') })}
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                             />
                           </div>
                           <div>
@@ -794,7 +802,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               rows={3}
                               value={(caseStudyDraft.theThinking || []).join('\n\n')}
                               onChange={(e) => setCaseStudyDraft({ ...caseStudyDraft, theThinking: e.target.value.split('\n\n') })}
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                             />
                           </div>
                         </div>
@@ -815,7 +823,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                   theWork: [...current, { workstreamTitle: 'New Workstream', workstreamDetails: 'Details...' }],
                                 });
                               }}
-                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1 cursor-pointer font-medium"
                             >
                               <Plus className="w-3 h-3" />
                               <span>Add Workstream</span>
@@ -834,7 +842,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     setCaseStudyDraft({ ...caseStudyDraft, theWork: copy });
                                   }}
                                   placeholder="Workstream Title"
-                                  className="font-bold text-xs text-white bg-transparent border-b border-stodio-border/60 pb-1 w-full max-w-sm"
+                                  className="font-bold text-xs text-stodio-white bg-transparent border-b border-stodio-border/60 pb-1 w-full max-w-sm"
                                 />
                                 <button
                                   type="button"
@@ -874,7 +882,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                   proofOutcomes: [...current, { metricOrChange: 'Metric Metric', description: 'Outcome...' }],
                                 });
                               }}
-                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1 cursor-pointer font-medium"
                             >
                               <Plus className="w-3 h-3" />
                               <span>Add Outcome</span>
@@ -892,7 +900,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                   setCaseStudyDraft({ ...caseStudyDraft, proofOutcomes: copy });
                                 }}
                                 placeholder="Metric / Value"
-                                className="text-xs font-bold text-white bg-transparent border-b border-stodio-border/60 pb-1 w-1/3"
+                                className="text-xs font-bold text-stodio-white bg-transparent border-b border-stodio-border/60 pb-1 w-1/3"
                               />
                               <input
                                 type="text"
@@ -966,7 +974,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             value={workSearch}
                             onChange={(e) => setWorkSearch(e.target.value)}
                             placeholder="Search projects by title, client, or tags..."
-                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10 font-medium"
                           />
                           <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
                         </div>
@@ -977,7 +985,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${
                               workSectorFilter === 'all'
                                 ? 'bg-stodio-red text-white font-semibold'
-                                : 'bg-stodio-surface text-stodio-muted hover:text-white border border-stodio-border'
+                                : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
                             }`}
                           >
                             All Sectors
@@ -989,7 +997,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${
                                 workSectorFilter === s
                                   ? 'bg-stodio-red text-white font-semibold'
-                                  : 'bg-stodio-surface text-stodio-muted hover:text-white border border-stodio-border'
+                                  : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
                               }`}
                             >
                               {s}
@@ -1018,7 +1026,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             >
                               <div className="space-y-1.5 flex-1">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                  <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight">
                                     {item.projectTitle}
                                   </h5>
                                   <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
@@ -1042,7 +1050,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     setWorkDraft(JSON.parse(JSON.stringify(item)));
                                     setWorkMode('edit');
                                   }}
-                                  className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                  className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer font-medium"
                                 >
                                   <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
                                   <span>Edit Project</span>
@@ -1071,7 +1079,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         <button
                           type="button"
                           onClick={() => setWorkMode('list')}
-                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                         >
                           <ArrowLeft className="w-4 h-4" />
                           <span>Back to All Work Projects</span>
@@ -1081,7 +1089,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           <button
                             type="button"
                             onClick={() => setWorkMode('list')}
-                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1090,7 +1098,6 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             onClick={() => {
                               if (!workDraft.projectTitle.trim()) {
                                 alert('Please provide a Project Title.');
-                                return;
                               }
                               const toSave = { ...workDraft, id: workDraft.id || `proj-${Date.now()}` };
                               cms.saveWorkDirectoryItem(toSave);
@@ -1117,7 +1124,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={workDraft.projectTitle}
                               onChange={(e) => setWorkDraft({ ...workDraft, projectTitle: e.target.value })}
                               placeholder="e.g. Misu Contemporary Dining"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                           <div>
@@ -1125,10 +1132,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             <select
                               value={workDraft.sector}
                               onChange={(e) => setWorkDraft({ ...workDraft, sector: e.target.value as SectorType })}
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white cursor-pointer"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium cursor-pointer"
                             >
                               {SECTORS_LIST.map((s) => (
-                                <option key={s} value={s} className="bg-stodio-card">{s}</option>
+                                <option key={s} value={s} className="bg-stodio-card text-stodio-white">{s}</option>
                               ))}
                             </select>
                           </div>
@@ -1141,7 +1148,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             value={workDraft.shortDescription}
                             onChange={(e) => setWorkDraft({ ...workDraft, shortDescription: e.target.value })}
                             placeholder="Comprehensive operational turnaround, menu engineering, and brand overhaul..."
-                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                           />
                         </div>
 
@@ -1155,7 +1162,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={workDraft.thumbnail}
                               onChange={(e) => setWorkDraft({ ...workDraft, thumbnail: e.target.value })}
                               placeholder="https://... or /images/work/..."
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                             />
                           </div>
                           <div>
@@ -1167,7 +1174,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={workDraft.caseStudyLink || ''}
                               onChange={(e) => setWorkDraft({ ...workDraft, caseStudyLink: e.target.value })}
                               placeholder="/work/misu"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                             />
                           </div>
                         </div>
@@ -1220,7 +1227,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           >
                             <div className="space-y-1.5 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight">
                                   {pkg.title}
                                 </h5>
                                 <span className="text-[10px] font-mono text-stodio-red bg-stodio-red/10 px-2 py-0.5 rounded-full border border-stodio-red/30">
@@ -1242,7 +1249,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                   setTourinDraft(JSON.parse(JSON.stringify(pkg)));
                                   setTourinMode('edit');
                                 }}
-                                className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer font-medium"
                               >
                                 <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
                                 <span>Edit Itinerary</span>
@@ -1271,7 +1278,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         <button
                           type="button"
                           onClick={() => setTourinMode('list')}
-                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                         >
                           <ArrowLeft className="w-4 h-4" />
                           <span>Back to All Expeditions</span>
@@ -1281,7 +1288,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           <button
                             type="button"
                             onClick={() => setTourinMode('list')}
-                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1317,7 +1324,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={tourinDraft.title}
                               onChange={(e) => setTourinDraft({ ...tourinDraft, title: e.target.value })}
                               placeholder="e.g. In Search of Solitude — Changthang & High Lakes"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                           <div>
@@ -1329,7 +1336,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={tourinDraft.pacingStyle}
                               onChange={(e) => setTourinDraft({ ...tourinDraft, pacingStyle: e.target.value })}
                               placeholder="High Himalayan / 09 Days"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                         </div>
@@ -1340,7 +1347,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             rows={3}
                             value={tourinDraft.overview}
                             onChange={(e) => setTourinDraft({ ...tourinDraft, overview: e.target.value })}
-                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                           />
                         </div>
 
@@ -1353,7 +1360,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             value={tourinDraft.gallery?.[0] || ''}
                             onChange={(e) => setTourinDraft({ ...tourinDraft, gallery: [e.target.value] })}
                             placeholder="https://... or /images/tourin/..."
-                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                           />
                         </div>
 
@@ -1370,7 +1377,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                   itinerary: [...current, { dayOrPhase: `Day 0${current.length + 1}`, title: 'Phase Title', description: 'Details...' }],
                                 });
                               }}
-                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                              className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1 cursor-pointer font-medium"
                             >
                               <Plus className="w-3 h-3" />
                               <span>Add Phase</span>
@@ -1400,7 +1407,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     setTourinDraft({ ...tourinDraft, itinerary: copy });
                                   }}
                                   placeholder="Title"
-                                  className="font-bold text-xs text-white bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
+                                  className="font-bold text-xs text-stodio-white bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
                                 />
                                 <button
                                   type="button"
@@ -1476,7 +1483,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           >
                             <div className="space-y-1.5 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight">
                                   {p.title}
                                 </h5>
                                 {p.unitOrContext && (
@@ -1502,7 +1509,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                   setArmyDraft(JSON.parse(JSON.stringify(p)));
                                   setArmyMode('edit');
                                 }}
-                                className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                className="px-4 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer font-medium"
                               >
                                 <Edit3 className="w-3.5 h-3.5 text-stodio-red" />
                                 <span>Edit Brief</span>
@@ -1531,7 +1538,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         <button
                           type="button"
                           onClick={() => setArmyMode('list')}
-                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                          className="flex items-center gap-1.5 text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                         >
                           <ArrowLeft className="w-4 h-4" />
                           <span>Back to All Defence Briefs</span>
@@ -1541,7 +1548,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           <button
                             type="button"
                             onClick={() => setArmyMode('list')}
-                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-white cursor-pointer"
+                            className="px-3 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted hover:text-stodio-white cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1577,7 +1584,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={armyDraft.title}
                               onChange={(e) => setArmyDraft({ ...armyDraft, title: e.target.value })}
                               placeholder="e.g. Western Command Investiture Ceremony Films"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                           <div>
@@ -1589,7 +1596,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               value={armyDraft.unitOrContext || ''}
                               onChange={(e) => setArmyDraft({ ...armyDraft, unitOrContext: e.target.value })}
                               placeholder="HQ Western Command"
-                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                              className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                             />
                           </div>
                         </div>
@@ -1600,14 +1607,14 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             rows={3}
                             value={armyDraft.narrative}
                             onChange={(e) => setArmyDraft({ ...armyDraft, narrative: e.target.value })}
-                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                            className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                           />
                         </div>
 
                         {/* Confidentiality Toggle */}
                         <div className="p-4 rounded-2xl bg-stodio-surface/50 border border-stodio-border flex items-center justify-between gap-4">
                           <div className="space-y-0.5">
-                            <span className="text-xs font-bold text-white flex items-center gap-2">
+                            <span className="text-xs font-bold text-stodio-white flex items-center gap-2">
                               <Shield className="w-4 h-4 text-amber-400" />
                               <span>Confidential Project (Text-Only Mode)</span>
                             </span>
@@ -1637,7 +1644,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     gallery: [...current, { image: '/images/army/western-command-1.jpg', caption: 'Ceremonial photo.' }],
                                   });
                                 }}
-                                className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-white hover:border-stodio-red flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1 cursor-pointer font-medium"
                               >
                                 <Plus className="w-3 h-3" />
                                 <span>Add Photo</span>
@@ -1655,7 +1662,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     setArmyDraft({ ...armyDraft, gallery: copy });
                                   }}
                                   placeholder="Image URL: https://... or /images/army/..."
-                                  className="text-xs font-mono text-white bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
+                                  className="text-xs font-mono text-stodio-white font-medium bg-transparent border-b border-stodio-border/60 pb-1 flex-1"
                                 />
                                 <input
                                   type="text"
@@ -1666,7 +1673,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     setArmyDraft({ ...armyDraft, gallery: copy });
                                   }}
                                   placeholder="Caption"
-                                  className="text-xs text-stodio-muted bg-transparent border-b border-stodio-border/60 pb-1 w-1/3"
+                                  className="text-xs text-stodio-muted bg-transparent border-b border-stodio-border/60 pb-1 w-1/3 font-medium"
                                 />
                                 <button
                                   type="button"
@@ -1716,22 +1723,22 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         placeholder="Brand Name (e.g. Taj Hotels)"
                         value={newLogoName}
                         onChange={(e) => setNewLogoName(e.target.value)}
-                        className="sm:col-span-4 rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                        className="sm:col-span-4 rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                       />
                       <input
                         type="text"
                         placeholder="Logo URL: https://... or /images/..."
                         value={newLogoFile}
                         onChange={(e) => setNewLogoFile(e.target.value)}
-                        className="sm:col-span-4 rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="sm:col-span-4 rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                       <select
                         value={newLogoSector}
                         onChange={(e) => setNewLogoSector(e.target.value as SectorType)}
-                        className="sm:col-span-2 rounded-xl bg-stodio-surface border border-stodio-border px-2 py-2 text-xs text-white cursor-pointer"
+                        className="sm:col-span-2 rounded-xl bg-stodio-surface border border-stodio-border px-2 py-2 text-xs text-stodio-white font-medium cursor-pointer"
                       >
                         {SECTORS_LIST.map((s) => (
-                          <option key={s} value={s} className="bg-stodio-card">{s}</option>
+                          <option key={s} value={s} className="bg-stodio-card text-stodio-white">{s}</option>
                         ))}
                       </select>
                       <button
@@ -1766,7 +1773,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                     {cms.clientLogos.map((logo) => (
                       <div key={logo.id} className="p-3.5 rounded-2xl bg-stodio-surface/40 border border-stodio-border flex items-center justify-between gap-3 hover:bg-stodio-surface/70 transition-colors">
                         <div className="space-y-0.5">
-                          <span className="text-xs font-bold text-white block">{logo.brandName}</span>
+                          <span className="text-xs font-bold text-stodio-white block">{logo.brandName}</span>
                           <span className="text-[10px] font-mono text-stodio-muted block truncate max-w-xs">{logo.logoFile} · {logo.sector || 'Partner'}</span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -1777,7 +1784,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             }}
                             className={`px-3 py-1 rounded-full text-xs font-mono cursor-pointer transition-all ${
                               logo.isPublicApproved
-                                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                                ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/40'
                                 : 'bg-zinc-800 text-zinc-500 border border-zinc-700'
                             }`}
                           >
@@ -1834,7 +1841,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         type="text"
                         value={homeDraft.heroTagline || ''}
                         onChange={(e) => setHomeDraft({ ...homeDraft, heroTagline: e.target.value })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-medium"
                       />
                     </div>
                     <div>
@@ -1846,7 +1853,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         value={homeDraft.heroVideoUrl || ''}
                         onChange={(e) => setHomeDraft({ ...homeDraft, heroVideoUrl: e.target.value })}
                         placeholder="https://.../video.mp4 or /videos/..."
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                     </div>
                   </div>
@@ -1858,7 +1865,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         rows={2}
                         value={homeDraft.heroHeadline || ''}
                         onChange={(e) => setHomeDraft({ ...homeDraft, heroHeadline: e.target.value })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-bold"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-stodio-white font-bold"
                       />
                     </div>
                     <div>
@@ -1870,7 +1877,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         value={homeDraft.heroFallbackImage || ''}
                         onChange={(e) => setHomeDraft({ ...homeDraft, heroFallbackImage: e.target.value })}
                         placeholder="https://... or /images/..."
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                     </div>
                   </div>
@@ -1881,7 +1888,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       rows={2}
                       value={homeDraft.heroDescription || ''}
                       onChange={(e) => setHomeDraft({ ...homeDraft, heroDescription: e.target.value })}
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white"
+                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                     />
                   </div>
 
@@ -1896,7 +1903,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           povSection: { ...homeDraft.povSection, headline: e.target.value },
                         })
                       }
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white"
+                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-stodio-white font-medium"
                     />
                   </div>
 
@@ -1912,7 +1919,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             contactDetails: { ...homeDraft.contactDetails, email: e.target.value },
                           })
                         }
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                     </div>
                     <div>
@@ -1926,7 +1933,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             contactDetails: { ...homeDraft.contactDetails, displayPhone: e.target.value },
                           })
                         }
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                     </div>
                   </div>
@@ -1963,12 +1970,12 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       rows={3}
                       value={aboutDraft.heroQuote || ''}
                       onChange={(e) => setAboutDraft({ ...aboutDraft, heroQuote: e.target.value })}
-                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-white font-medium"
+                      className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-sm text-stodio-white font-medium"
                     />
                   </div>
 
                   <div className="space-y-3">
-                    <span className="text-xs font-bold text-white block">Founder Story Sections</span>
+                    <span className="text-xs font-bold text-stodio-white block">Founder Story Sections</span>
                     {(aboutDraft.founderStory || []).map((sec, idx) => (
                       <div key={idx} className="p-3 rounded-2xl bg-stodio-surface/40 border border-stodio-border space-y-1.5">
                         <span className="text-xs font-bold text-stodio-red font-mono">{sec.title}</span>
@@ -1980,7 +1987,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             copy[idx].content = e.target.value;
                             setAboutDraft({ ...aboutDraft, founderStory: copy });
                           }}
-                          className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white leading-relaxed"
+                          className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-normal leading-relaxed"
                         />
                       </div>
                     ))}
@@ -2019,7 +2026,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         rows={4}
                         value={(servicesDraft.digitalBrandGrowthItems || []).join('\n')}
                         onChange={(e) => setServicesDraft({ ...servicesDraft, digitalBrandGrowthItems: e.target.value.split('\n') })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                     </div>
                     <div>
@@ -2028,7 +2035,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         rows={4}
                         value={(servicesDraft.hospitalityConsultingItems || []).join('\n')}
                         onChange={(e) => setServicesDraft({ ...servicesDraft, hospitalityConsultingItems: e.target.value.split('\n') })}
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white font-mono"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white font-mono font-medium"
                       />
                     </div>
                   </div>
@@ -2054,7 +2061,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             cms.updateSeo(pageKey as any, seoData);
                             showToast(`Updated SEO for /${pageKey}`);
                           }}
-                          className="text-[11px] font-mono text-stodio-white hover:text-stodio-red cursor-pointer"
+                          className="text-[11px] font-mono text-stodio-white hover:text-stodio-red cursor-pointer font-medium"
                         >
                           Save /{pageKey}
                         </button>
@@ -2064,14 +2071,14 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         value={seoData?.metaTitle || ''}
                         onChange={(e) => setSeoDraft({ ...seoDraft, [pageKey]: { ...seoData, metaTitle: e.target.value } })}
                         placeholder="Meta Title"
-                        className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-1.5 text-xs text-white"
+                        className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-1.5 text-xs text-stodio-white font-medium"
                       />
                       <textarea
                         rows={2}
                         value={seoData?.metaDescription || ''}
                         onChange={(e) => setSeoDraft({ ...seoDraft, [pageKey]: { ...seoData, metaDescription: e.target.value } })}
                         placeholder="Meta Description"
-                        className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-1.5 text-xs text-stodio-muted"
+                        className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-1.5 text-xs text-stodio-muted font-normal"
                       />
                     </div>
                   ))}
@@ -2088,7 +2095,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                     <div>
                       <div className="flex items-center gap-2">
                         <h4 className="text-base font-bold text-stodio-white">Client Inquiry & CRM Pipeline</h4>
-                        <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red">
+                        <span className="px-2 py-0.5 rounded-full bg-stodio-surface border border-stodio-border text-[10px] font-mono text-stodio-red font-semibold">
                           {cms.inquiries.length} Total Submissions
                         </span>
                       </div>
@@ -2109,7 +2116,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           a.click();
                           showToast('CSV export downloaded successfully.');
                         }}
-                        className="px-3.5 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        className="px-3.5 py-1.5 rounded-full bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-white hover:border-stodio-red flex items-center gap-1.5 cursor-pointer shadow-sm font-medium"
                       >
                         <Download className="w-3.5 h-3.5 text-stodio-red" />
                         <span>Export CSV</span>
@@ -2125,7 +2132,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         value={crmSearch}
                         onChange={(e) => setCrmSearch(e.target.value)}
                         placeholder="Search by client name, company, email, phone, message content..."
-                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10"
+                        className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-2.5 text-xs text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red pl-10 font-medium"
                       />
                       <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
                     </div>
@@ -2138,7 +2145,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                           className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer ${
                             crmStatusFilter === st
                               ? 'bg-stodio-red text-white font-semibold'
-                              : 'bg-stodio-surface text-stodio-muted hover:text-white border border-stodio-border'
+                              : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
                           }`}
                         >
                           {st === 'all' ? 'All' : STATUS_CONFIG[st as InquiryStatus]?.label || st}
@@ -2179,7 +2186,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                 </div>
                                 <div className="space-y-1">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <h5 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                                    <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight">
                                       {inq.name}
                                     </h5>
                                     {inq.company && (
@@ -2231,7 +2238,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                         e.stopPropagation();
                                         copyInquiryDetails(inq);
                                       }}
-                                      className="px-3 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-muted hover:text-white flex items-center gap-1.5 cursor-pointer"
+                                      className="px-3 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-muted hover:text-stodio-white flex items-center gap-1.5 cursor-pointer font-medium"
                                     >
                                       <Copy className="w-3 h-3" />
                                       <span>Copy Lead Details</span>
@@ -2246,12 +2253,12 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border">
                                   <div className="space-y-1">
                                     <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Contact Person</span>
-                                    <p className="text-sm font-semibold text-white">{inq.name}</p>
+                                    <p className="text-sm font-semibold text-stodio-white">{inq.name}</p>
                                   </div>
 
                                   <div className="space-y-1">
                                     <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Company / Venture</span>
-                                    <p className="text-sm font-semibold text-white">{inq.company || 'Direct Inquiry'}</p>
+                                    <p className="text-sm font-semibold text-stodio-white">{inq.company || 'Direct Inquiry'}</p>
                                   </div>
 
                                   <div className="space-y-1">
@@ -2282,7 +2289,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                     </span>
                                     <div className="flex items-center gap-2">
                                       <span className="w-2 h-2 rounded-full bg-stodio-red" />
-                                      <span className="text-sm font-semibold text-white">
+                                      <span className="text-sm font-semibold text-stodio-white">
                                         {inq.service || 'Digital Brand Growth & Strategy'}
                                       </span>
                                     </div>
@@ -2340,7 +2347,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                       })
                                     }
                                     placeholder="Add private notes on client background, agreed deliverables, or follow-up schedule..."
-                                    className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red resize-y"
+                                    className="w-full rounded-xl bg-stodio-surface border border-stodio-border px-3 py-2 text-xs text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red resize-y font-normal"
                                   />
                                 </div>
 
@@ -2356,7 +2363,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
 
                                     <a
                                       href={`tel:${inq.phone}`}
-                                      className="px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-white text-xs font-mono font-medium hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
+                                      className="px-4 py-2 rounded-full bg-stodio-surface border border-stodio-border text-stodio-white text-xs font-mono font-medium hover:border-stodio-red flex items-center gap-1.5 cursor-pointer"
                                     >
                                       <Phone className="w-3.5 h-3.5 text-stodio-red" />
                                       <span>Call {inq.phone}</span>

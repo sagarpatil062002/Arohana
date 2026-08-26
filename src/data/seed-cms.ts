@@ -363,6 +363,123 @@ export const SEED_CASE_STUDIES: CaseStudyItem[] = [
     tags: ['Gourmet Dining', 'Content Systems', 'Creative Direction', 'Social Growth'],
   },
   {
+    clientName: 'SHE',
+    slug: 'she',
+    heroBusinessStatement: 'A community initiative built around health, dignity and sustainability.',
+    heroMedia: '/images/case-studies/she-hero.jpg',
+    heroMediaCaption: 'SHE community outreach and sustainable hygiene workshops in high-altitude Ladakh.',
+    snapshot: {
+      sector: 'Healthcare & Community Outreach',
+      location: '8 Remote Border Villages, Ladakh',
+      engagementType: 'Identity, Communication & Documentary Production',
+      duration: 'Field-based initiative under Operation Sadbhavana',
+      coreCapabilities: [
+        'Naming & Visual Identity',
+        'Bilingual Educational Design',
+        'Field-Level Sensitivity & Workshops',
+        'Documentary Film Production',
+      ],
+    },
+    theSituation: [
+      'In remote high-altitude villages across Ladakh, women faced severe challenges regarding menstrual hygiene, access to sustainable sanitation products, and basic health awareness.',
+      'Aligned with the Indian Army’s Operation Sadbhavana, a comprehensive health empowerment program was initiated across eight remote villages.',
+    ],
+    theRealChallenge: [
+      'Menstrual hygiene in traditional Himalayan communities is culturally sensitive and rarely discussed openly.',
+      'Generic corporate health campaigns, patronising language, or complex medical terminology would trigger resistance.',
+    ],
+    theThinking: [
+      'We created the brand identity "SHE — Sustainable Health Empowerment", designing warm, dignified visual emblems that avoided clinical coldness.',
+      'We produced intuitive, illustrated educational guides translated into local context, focusing on hygiene, comfort, and sustainable reuse.',
+    ],
+    theWork: [
+      {
+        workstreamTitle: 'Identity & Dignified Visual System',
+        workstreamDetails:
+          'Created the name SHE and developed an empathetic visual language that celebrated local Ladakhi culture, mountain resilience, and personal wellbeing.',
+      },
+      {
+        workstreamTitle: 'Bilingual Educational Collateral & Film',
+        workstreamDetails:
+          'Designed simplified, illustrated health education materials and directed an on-ground documentary film chronicling the journey across eight high-altitude villages.',
+      },
+    ],
+    proofOutcomes: [
+      {
+        metricOrChange: '8 High-Altitude Villages Reached',
+        description: 'Initiative implemented across 8 remote villages in Ladakh under Operation Sadbhavana.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/images/case-studies/she-hero.jpg',
+        caption: 'On-ground engagement: Conducting health and hygiene sessions with village elders and young women.',
+        alt: 'SHE community session in Ladakh',
+      },
+    ],
+    seo: {
+      metaTitle: 'SHE Case Study | Community Health Empowerment in Ladakh',
+      metaDescription: 'Empathetic healthcare communication and documentary storytelling in remote Himalayan settlements.',
+      ogImage: '/images/case-studies/she-hero.jpg',
+    },
+    tags: ['Naming & Identity', 'Community Communication', 'Documentary Film', 'Field Execution'],
+  },
+  {
+    clientName: 'RR Skins',
+    slug: 'rr-skins',
+    heroBusinessStatement: 'Making a specialised healthcare offering easier to understand and trust.',
+    heroMedia: '/images/case-studies/rrskins-hero.jpg',
+    heroMediaCaption: 'RR Skins clinical dermatology consultation: patient-first medical communication.',
+    snapshot: {
+      sector: 'Healthcare & Clinical Dermatology',
+      location: 'Kolhapur & Regional Healthcare Hub',
+      engagementType: 'Strategic Brand & Patient Education Partnership',
+      duration: 'Ongoing Digital & Communication Retainer',
+      coreCapabilities: [
+        'Healthcare Communication Strategy',
+        'Doctor-Led Video Education',
+        'Patient Journey Demystification',
+        'Ethical Clinical Positioning',
+      ],
+    },
+    theSituation: [
+      'RR Skins is a specialised clinical dermatology and advanced aesthetic healthcare practice providing treatments ranging from chronic conditions to cutting-edge laser aesthetics.',
+    ],
+    theRealChallenge: [
+      'How do you build a healthcare brand that stands apart from aggressive commercial cosmetic noise without sounding intimidatingly technical or clinical?',
+    ],
+    theThinking: [
+      'We completely rejected discount-driven cosmetic marketing in favor of doctor-led medical education and patient clarity.',
+      'We positioned the chief dermatologists as trusted educators, creating video explainers addressing common myths.',
+    ],
+    theWork: [
+      {
+        workstreamTitle: 'Doctor-Led Educational Content System',
+        workstreamDetails:
+          'Produced bite-sized, accessible video explainers where dermatologists address patient questions regarding acne, pigmentation, lasers, and hair loss.',
+      },
+    ],
+    proofOutcomes: [
+      {
+        metricOrChange: 'High Patient Trust & High-Intent Bookings',
+        description: 'Shifted patient acquisition to informed, high-intent consultation bookings.',
+      },
+    ],
+    gallery: [
+      {
+        src: '/images/case-studies/rrskins-hero.jpg',
+        caption: 'Clinical consultation: Fostering doctor-patient trust through empathetic, evidence-based dialogue.',
+        alt: 'RR Skins clinical consultation',
+      },
+    ],
+    seo: {
+      metaTitle: 'RR Skins Case Study | Clinical Healthcare & Patient Education',
+      metaDescription: 'Building medical trust and demystifying specialized dermatology through doctor-led education.',
+      ogImage: '/images/case-studies/rrskins-hero.jpg',
+    },
+    tags: ['Medical Trust', 'Patient Education', 'Doctor Positioning', 'Digital Strategy'],
+  },
+  {
     clientName: 'Western Command — Indian Army',
     slug: 'western-command',
     heroBusinessStatement: 'Ceremonial investiture documentation & institutional film production.',
@@ -381,19 +498,19 @@ export const SEED_CASE_STUDIES: CaseStudyItem[] = [
       ],
     },
     theSituation: [
-      'The Western Command Investiture Ceremony in February 2026 honored gallantry awardees, distinguished service medal recipients, and unit citations. The event demanded flawless military decorum, precise camera choreography, and rapid film delivery.',
+      'The Western Command Investiture Ceremony in February 2026 honored gallantry awardees, distinguished service medal recipients, and unit citations.',
     ],
     theRealChallenge: [
-      'In military investiture ceremonies, there are no retakes. Every salute, medal pinning, guard of honor, and ceremonial march happens once in real time under strict protocol constraints.',
+      'In military investiture ceremonies, there are no retakes. Every salute, medal pinning, and ceremonial march happens once in real time under strict protocol constraints.',
     ],
     theThinking: [
-      'Ārohana deployed an elite multi-camera production crew briefed on army protocol, capturing multi-angle coverage with disciplined silence, followed by expedited same-day broadcast-grade editing and master archival packaging.',
+      'Ārohana deployed an elite multi-camera production crew briefed on army protocol, capturing multi-angle coverage followed by expedited broadcast-grade editing.',
     ],
     theWork: [
       {
         workstreamTitle: 'Protocol Shoot Direction & Film Editing',
         workstreamDetails:
-          'Flawless live multi-camera coverage of honors presentation followed by master color grading, ceremonial music synchronization, and archival package delivery.',
+          'Flawless live multi-camera coverage followed by master color grading and archival package delivery.',
       },
     ],
     proofOutcomes: [
@@ -408,11 +525,6 @@ export const SEED_CASE_STUDIES: CaseStudyItem[] = [
         caption: 'Multi-camera protocol coverage of honors and awards presentation.',
         alt: 'Western Command Investiture ceremony honors presentation',
       },
-      {
-        src: '/images/army/western-command-2.jpg',
-        caption: 'Master sound choreography and archival footage curation.',
-        alt: 'Western Command ceremonial archive and editing',
-      },
     ],
     seo: {
       metaTitle: 'Western Command Case Study | Indian Army Investiture Ceremony Production',
@@ -424,6 +536,7 @@ export const SEED_CASE_STUDIES: CaseStudyItem[] = [
 ];
 
 export const SEED_WORK_DIRECTORY: WorkDirectoryItem[] = [
+  // Hospitality & F&B
   {
     id: 'misu',
     projectTitle: 'Misu Pan-Asian',
@@ -453,54 +566,185 @@ export const SEED_WORK_DIRECTORY: WorkDirectoryItem[] = [
     tags: ['Resort Hospitality', 'F&B Operations', 'Digital Strategy'],
   },
   {
+    id: 'qubice',
+    projectTitle: 'Qubice Lounge & Dine',
+    client: 'Qubice Hospitality',
+    sector: 'Hospitality & F&B',
+    shortDescription: 'Modern lounge and urban dining format. Bar concepting, menu engineering, and local customer acquisition.',
+    thumbnail: '/images/work/misu-thumb.jpg',
+    tags: ['Lounge Concept', 'Menu Engineering', 'Digital Marketing'],
+  },
+  {
+    id: 'kanopy',
+    projectTitle: 'Kanopy Cafe & Bistro',
+    client: 'Kanopy Dining',
+    sector: 'Hospitality & F&B',
+    shortDescription: 'Boutique garden café. Menu development, kitchen pass systems, and visual identity rollout.',
+    thumbnail: '/images/about/mother-india-cafe.jpg',
+    tags: ['Café Consulting', 'Kitchen Systems', 'Brand Direction'],
+  },
+  {
+    id: 'sorriso',
+    projectTitle: 'Sorriso Gourmet',
+    client: 'Sorriso Hospitality',
+    sector: 'Hospitality & F&B',
+    shortDescription: 'Artisanal Italian dining. Food cost controls, recipe standardization, and digital storytelling.',
+    thumbnail: '/images/about/passcode-ops.jpg',
+    tags: ['Culinary Advisory', 'Food Cost Control', 'Content Direction'],
+  },
+  {
+    id: 'spice-goa',
+    projectTitle: 'Spice Goa',
+    client: 'Spice Goa Culinary',
+    sector: 'Hospitality & F&B',
+    shortDescription: 'Authentic coastal culinary institution. Brand positioning, kitchen workflow, and digital engagement.',
+    thumbnail: '/images/about/hospitality-muscat.jpg',
+    tags: ['Culinary Legacy', 'Workflow Systems', 'Digital Growth'],
+  },
+  {
+    id: 'khana-khazana',
+    projectTitle: 'Khana Khazana',
+    client: 'Khana Khazana Dining',
+    sector: 'Hospitality & F&B',
+    shortDescription: 'Multi-cuisine family dining. Kitchen pass SOPs, portion control, and local dining marketing.',
+    thumbnail: '/images/work/misu-thumb.jpg',
+    tags: ['Kitchen SOPs', 'Portion Control', 'Local Marketing'],
+  },
+  {
+    id: 'khau-gali',
+    projectTitle: 'Khau Gali Street Food',
+    client: 'Khau Gali Concepts',
+    sector: 'Hospitality & F&B',
+    shortDescription: 'Curated street food destination. QSR operational systems, franchise SOPs, and visual branding.',
+    thumbnail: '/images/work/neora-thumb.jpg',
+    tags: ['QSR Systems', 'Franchise SOPs', 'Brand Rollout'],
+  },
+
+  // Real Estate & Built Environment
+  {
     id: 'raysons-realty',
-    projectTitle: 'Raysons Parkview & Commercial',
-    client: 'Raysons Realty',
+    projectTitle: 'Raysons Group — Built Environment',
+    client: 'Raysons Group',
     sector: 'Real Estate & Built Environment',
-    shortDescription: 'Premium residential towers and commercial spaces. Architectural shoot direction, brochure design, and investor pitch books.',
+    shortDescription: 'One group. Multiple businesses. Different communication needs across commercial realty, casting and hospitality.',
     thumbnail: '/images/work/raysons-realty-thumb.jpg',
-    tags: ['Real Estate Marketing', 'Brochure Design', 'Investor Presentations'],
+    tags: ['Brand Strategy', 'Corporate Communication', 'Digital Retainer'],
     caseStudyLink: '/work/raysons-group',
   },
   {
-    id: 'loom-crafts-pods',
-    projectTitle: 'Loom Crafts Extreme Habitats',
-    client: 'Loom Crafts Luxury Outdoors',
+    id: 'citron-spaces',
+    projectTitle: 'Citron Commercial & Workspaces',
+    client: 'Citron Living & Commercial',
     sector: 'Real Estate & Built Environment',
-    shortDescription: 'High-altitude insulated geodesic domes and pods. Ladakh field shoot direction and institutional sales literature.',
-    thumbnail: '/images/work/loom-thumb.jpg',
-    tags: ['High-Altitude Shoot', 'Architectural Products', 'B2B Sales Enablement'],
-    caseStudyLink: '/work/loom-crafts',
+    shortDescription: 'Contemporary commercial spaces and lifestyle developments. Positioning, sales collateral, and campaign rollout.',
+    thumbnail: '/images/work/raysons-realty-thumb.jpg',
+    tags: ['Commercial Realty', 'Sales Collateral', 'Digital Presence'],
   },
   {
+    id: 'loom-crafts-pods',
+    projectTitle: 'Loom Crafts Extreme Habitats & Living',
+    client: 'Loom Crafts Luxury Outdoors',
+    sector: 'Real Estate & Built Environment',
+    shortDescription: 'One brand, two very different buying journeys across luxury outdoor furniture and high-altitude modular habitats.',
+    thumbnail: '/images/work/loom-thumb.jpg',
+    tags: ['Dual Buying Journey', 'Luxury Retail', 'High-Altitude Shoot'],
+    caseStudyLink: '/work/loom-crafts',
+  },
+
+  // Healthcare
+  {
+    id: 'rr-skins',
+    projectTitle: 'RR Skins Dermatology & Aesthetics',
+    client: 'RR Skins Healthcare',
+    sector: 'Healthcare',
+    shortDescription: 'Making a specialised healthcare offering easier to understand and trust through clinical reputation and patient education.',
+    thumbnail: '/images/case-studies/rr-skins-hero.jpg',
+    tags: ['Healthcare Trust', 'Patient Education', 'Brand Positioning'],
+    caseStudyLink: '/work/rr-skins',
+  },
+
+  // Lifestyle & Consumer
+  {
+    id: 'dtk-karekar',
+    projectTitle: 'DTK Karekar Jewellery',
+    client: 'DTK Karekar Jewellers',
+    sector: 'Lifestyle & Consumer',
+    shortDescription: 'Heritage fine jewellery brand. Digital brand storytelling, festive collection launches, and luxury visual direction.',
+    thumbnail: '/images/about/arohana-today.jpg',
+    tags: ['Luxury Retail', 'Heritage Brand', 'Collection Launches'],
+  },
+  {
+    id: 'fraganta-perfumery',
+    projectTitle: 'Fraganta Artisanal Fragrances',
+    client: 'Fraganta Consumer Brands',
+    sector: 'Lifestyle & Consumer',
+    shortDescription: 'Niche fragrance and lifestyle brand. Packaging design, e-commerce brand presence, and visual campaigns.',
+    thumbnail: '/images/about/passcode-ops.jpg',
+    tags: ['Packaging Design', 'E-commerce Brand', 'Visual Direction'],
+  },
+
+  // Entertainment & Media
+  {
+    id: 'picturetime-leh',
+    projectTitle: 'PictureTime — Cinema & Beyond',
+    client: 'Picture Time Digiplex',
+    sector: 'Entertainment & Media',
+    shortDescription: 'From cinema promotion to a broader brand story. World’s highest digital cinema documentary and on-ground cultural documentation.',
+    thumbnail: '/images/work/picturetime-thumb.jpg',
+    tags: ['Brand Narrative', 'Documentary Production', 'On-Ground Content'],
+    caseStudyLink: '/work/picturetime',
+  },
+
+  // Travel & Tourism
+  {
     id: 'tourin-ladakh',
-    projectTitle: 'Tourin — Ladakh Journeys',
+    projectTitle: 'Tourin — Experiential Ladakh',
     client: 'Ārohana Owned Venture',
     sector: 'Travel & Tourism',
-    shortDescription: 'Experiential Himalayan travel brand conceived, branded, and run by Ārohana. 15+ curated journeys conducted to date.',
+    shortDescription: 'An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue. 15+ curated journeys conducted.',
     thumbnail: '/images/work/tourin-thumb.jpg',
-    tags: ['Brand Conception', 'Experiential Travel', 'Content Production'],
+    tags: ['Experiential Brand', '15+ Journeys', 'Content Production'],
     caseStudyLink: '/tourin',
   },
   {
-    id: 'western-command-film',
-    projectTitle: 'Western Command Investiture',
-    client: 'Western Command Indian Army',
+    id: 'holiday-village-resort',
+    projectTitle: 'Holiday Village Resort',
+    client: 'Holiday Village Hospitality',
+    sector: 'Travel & Tourism',
+    shortDescription: 'Eco-resort and experiential leisure getaway. Guest experience curation, digital distribution, and seasonal marketing.',
+    thumbnail: '/images/work/blu-thumb.jpg',
+    tags: ['Eco-Tourism', 'Guest Experience', 'Digital Distribution'],
+  },
+
+  // Institutional / Community
+  {
+    id: 'she-initiative',
+    projectTitle: 'SHE — Women’s Health in Ladakh',
+    client: 'SHE Foundation / Ladakh Outreach',
     sector: 'Institutional / Community',
-    shortDescription: 'Protocol video shoot, ceremonial sound design, and master documentary edit for the 2026 Investiture Ceremony.',
-    thumbnail: '/images/work/western-command-thumb.jpg',
-    tags: ['Ceremonial Shoot', 'Documentary Film', 'Rapid Post-Production'],
-    caseStudyLink: '/work/western-command',
+    shortDescription: 'A community initiative built around health, dignity and sustainability across 8 remote villages in Ladakh.',
+    thumbnail: '/images/case-studies/she-hero.jpg',
+    tags: ['Institutional Communication', 'Remote Outreach', 'Documentary Film'],
+    caseStudyLink: '/work/she',
   },
   {
-    id: 'picturetime-leh',
-    projectTitle: 'World’s Highest Cinema',
-    client: 'Picture Time Digiplex',
-    sector: 'Entertainment & Media',
-    shortDescription: 'Documentary production documenting the highest inflatable digital cinema theatre in the world at 11,562 ft in Leh, Ladakh.',
-    thumbnail: '/images/work/picturetime-thumb.jpg',
-    tags: ['Documentary Production', 'High-Altitude Shoot', 'Cultural Storytelling'],
-    caseStudyLink: '/work/picturetime',
+    id: 'operation-sampark',
+    projectTitle: 'Operation Sampark — Homestay Skill Development',
+    client: 'Community & Tourism Development',
+    sector: 'Institutional / Community',
+    shortDescription: 'Hospitality training, sanitation standards, and operational coaching for remote Himalayan border homestays.',
+    thumbnail: '/images/about/ladakh-field.jpg',
+    tags: ['Homestay Training', 'Skill Development', 'Border Communities'],
+  },
+  {
+    id: 'western-command-film',
+    projectTitle: 'Western Command Investiture Ceremony',
+    client: 'Western Command Indian Army',
+    sector: 'Institutional / Community',
+    shortDescription: 'Ceremonial video shoot, protocol direction, and rapid post-production for the prestigious 2026 investiture.',
+    thumbnail: '/images/army/western-command-1.jpg',
+    tags: ['Ceremonial Shoot', 'Protocol Film', 'Military Archive'],
+    caseStudyLink: '/army-projects',
   },
 ];
 
@@ -591,89 +835,121 @@ export const SEED_ARMY_PROJECTS: ArmyProjectItem[] = [
 ];
 
 export const SEED_CLIENT_LOGOS: ClientLogoItem[] = [
-  { id: '1', brandName: 'Western Command', logoFile: '/images/logos/western-command.svg', isPublicApproved: true, sector: 'Defence' },
-  { id: '2', brandName: '14 Corps', logoFile: '/images/logos/14-corps.svg', isPublicApproved: true, sector: 'Defence' },
-  { id: '3', brandName: 'Fire & Fury', logoFile: '/images/logos/fire-fury.svg', isPublicApproved: true, sector: 'Defence' },
-  { id: '4', brandName: 'Raysons Group', logoFile: '/images/logos/raysons.svg', isPublicApproved: true, sector: 'Industry & Realty' },
-  { id: '5', brandName: 'Loom Crafts', logoFile: '/images/logos/loom-crafts.svg', isPublicApproved: true, sector: 'Luxury & Architecture' },
-  { id: '6', brandName: 'Picture Time', logoFile: '/images/logos/picturetime.svg', isPublicApproved: true, sector: 'Entertainment' },
-  { id: '7', brandName: 'Misu Pan-Asian', logoFile: '/images/logos/misu.svg', isPublicApproved: true, sector: 'Hospitality' },
-  { id: '8', brandName: 'Tourin Ladakh', logoFile: '/images/logos/tourin.svg', isPublicApproved: true, sector: 'Travel' },
+  { id: '1', brandName: 'Raysons Group', logoFile: '/images/logos/raysons.svg', isPublicApproved: true, sector: 'Industry & Realty' },
+  { id: '2', brandName: 'PictureTime', logoFile: '/images/logos/picturetime.svg', isPublicApproved: true, sector: 'Entertainment' },
+  { id: '3', brandName: 'Loom Crafts', logoFile: '/images/logos/loom-crafts.svg', isPublicApproved: true, sector: 'Luxury & Architecture' },
+  { id: '4', brandName: 'Neora Deck', logoFile: '/images/logos/neora.svg', isPublicApproved: true, sector: 'Hospitality' },
+  { id: '5', brandName: 'Misu', logoFile: '/images/logos/misu.svg', isPublicApproved: true, sector: 'Hospitality' },
+  { id: '6', brandName: 'RR Skins', logoFile: '/images/logos/rrskins.svg', isPublicApproved: true, sector: 'Healthcare' },
+  { id: '7', brandName: 'Blu Resorts', logoFile: '/images/logos/blu.svg', isPublicApproved: true, sector: 'Hospitality' },
+  { id: '8', brandName: 'Qubice', logoFile: '/images/logos/qubice.svg', isPublicApproved: true, sector: 'Design & Realty' },
+  { id: '9', brandName: 'Kanopy', logoFile: '/images/logos/kanopy.svg', isPublicApproved: true, sector: 'Lifestyle' },
+  { id: '10', brandName: 'Citron', logoFile: '/images/logos/citron.svg', isPublicApproved: true, sector: 'Hospitality' },
+  { id: '11', brandName: 'DTK Karekar Jewellery', logoFile: '/images/logos/dtk.svg', isPublicApproved: true, sector: 'Luxury Retail' },
+  { id: '12', brandName: 'Western Command', logoFile: '/images/logos/western-command.svg', isPublicApproved: true, sector: 'Defence' },
+  { id: '13', brandName: '14 Corps', logoFile: '/images/logos/14-corps.svg', isPublicApproved: true, sector: 'Defence' },
+  { id: '14', brandName: 'Fire & Fury', logoFile: '/images/logos/fire-fury.svg', isPublicApproved: true, sector: 'Defence' },
 ];
 
 export const SEED_HOME_PAGE: HomePageSingleton = {
   heroVideoUrl: '/videos/hero-montage.mp4',
   heroFallbackImage: '/images/home/hero-poster.jpg',
-  heroTagline: 'Next-Gen Creative Consultancy',
+  heroTagline: 'Brands, Businesses & Experiences',
   heroHeadline: 'We build brands, businesses & experiences.',
   heroDescription:
-    'Ārohana brings together business thinking, creative communication, and disciplined execution — from digital brand growth and content systems to hospitality consulting and complex on-ground projects.',
-  heroPrimaryCtaText: 'Start a Conversation',
+    'Ārohana brings together business thinking, creative communication and execution — from digital brand growth and content to hospitality consulting and complex on-ground projects.',
+  heroPrimaryCtaText: 'Start a conversation',
   heroPrimaryCtaLink: '/contact',
-  heroSecondaryCtaText: 'View Selected Work',
+  heroSecondaryCtaText: 'See our work',
   heroSecondaryCtaLink: '/work',
   povSection: {
-    tag: 'Our Point of View',
-    headline: '“Some businesses need better marketing. Others need a better way of thinking about the business itself.”',
+    tag: 'A Point of View',
+    headline: 'Some businesses need better marketing. Others need a better way of thinking about the business itself.',
     bodyNarrative1:
-      'Most creative agencies start and end with campaigns, posts, and aesthetic treatments. But when a restaurant is bleeding margins, an industrial group has confusing vertical messaging, or a high-altitude initiative requires sensitive local adoption, marketing templates fall apart.',
+      'Ārohana works where those two things meet. We bring the commercial context, sector understanding and creative execution needed to move from an idea to something people can actually see, understand and act on.',
     bodyNarrative2:
-      'Ārohana works at the intersection where commercial reality and creative execution meet. We combine business-side hospitality experience, sector-specific insight, and disciplined on-ground production to solve root challenges — making businesses clearer, more credible, and commercially resilient.',
+      'We do not separate business strategy from creative execution. The team that defines your market positioning directs your video shoots, structures your operational SOPs, and manages your brand rollout.',
     portraitImage: '/images/home/madhura-editorial.jpg',
-    portraitAlt: 'Madhura Hawal directing on-ground in the field',
-    portraitCaption: 'On-ground direction and operational execution across remote Himalayan and commercial environments.',
+    portraitAlt: 'Madhura Hawal on-ground directing a project in Ladakh',
+    portraitCaption: 'Madhura Hawal on-ground directing projects across Ladakh and regional commercial hubs.',
     founderBadge: 'Madhura Hawal · Founder',
   },
-  featuredCaseStudySlugs: ['raysons-group', 'loom-crafts', 'picturetime', 'misu', 'sorriso', 'western-command'],
+  featuredCaseStudySlugs: ['raysons-group', 'loom-crafts', 'picturetime', 'she', 'misu', 'rr-skins'],
   armyTeaserImages: ['/images/army/western-command-1.jpg', '/images/army/rezang-la-1.jpg'],
   tourinTeaserImages: ['/images/tourin/tourin-1.jpg', '/images/tourin/tourin-2.jpg'],
   contactDetails: {
     email: 'founder@byarohana.com',
     phone: '+918380092241',
-    displayPhone: '+91 83800 92241',
+    displayPhone: '+91 8380092241',
   },
 };
 
 export const SEED_ABOUT_PAGE: AboutPageSingleton = {
-  heroQuote: '“I didn’t start Ārohana to build a traditional advertising agency. I started it because I saw businesses struggling with problems that marketing alone could never solve.”',
+  heroQuote: 'The road to Ārohana was anything but straight. I built it after spending years inside businesses — learning what makes them work, what makes them struggle, and what people see only after they become responsible for the whole thing.',
   heroSubheadline: 'Founder Story & Philosophy · Madhura Hawal',
   founderStory: [
     {
       title: 'It Started With Hospitality',
       content:
-        'My background began deep in the operational trenches of hospitality and F&B. When you manage a kitchen, balance razor-thin food margins, choreograph service staff, and try to keep 100 tables happy every night, you quickly learn that superficial branding is useless if the core operation fails.',
+        'My first world was hospitality. I studied Hospitality Management in Muscat before completing my degree in Goa. While I was studying in Goa, I was selected among the Top 13 finalists from the West Zone for Femina Miss India — an unexpected opportunity that took me into a completely different world and taught me a great deal about confidence, communication and being comfortable outside my comfort zone. Not long after, I was selected as one of just 16 students from across India for the Taj Management Training Programme.\n\nOver the years, I worked in Muscat, returned to Kolhapur and eventually decided to build something of my own — Mother India Cafe. Running a café teaches you things no business textbook can quite prepare you for. You learn about people, margins, suppliers, staff, customers, bad days, good days and the uncomfortable reality that every decision eventually shows up in the numbers.\n\nWhile the café was still running, another opportunity took me to Goa. I joined Passcode Hospitality as Operations Head and worked on two upcoming restaurants, Pings Bia Hoi and Jamun. That experience took me deeper into the machinery behind a hospitality business — not just how a brand looks, but how an experience is actually built.\n\nLater, I moved into institutional business and sales with Latambarcem Brewers Private Limited, working across Goa and Delhi. It gave me another perspective on business: relationships, commercial thinking, negotiation and growth.\n\nBy then, I had understood something that would eventually become central to Ārohana: a business can have a great-looking brand and still have a problem underneath it. And sometimes what looks like a marketing problem isn’t a marketing problem at all.',
     },
     {
-      title: 'Unexpected Detours & High-Altitude Terrains',
+      title: 'There Were a Few Unexpected Detours',
       content:
-        'Our journey took an unexpected and defining turn when we began working on complex communication and film projects in Ladakh and remote border sectors with the Indian Army. Working at 14,000 ft in sub-zero temperatures strips away agency fluff — you learn extreme discipline, resilience, and logistical precision.',
+        'And then, like it did for so many people, COVID changed the direction of things. The café had to close. My work in hospitality was disrupted. What came next wasn’t a carefully planned five-year strategy. It was the beginning of a different kind of work. That work gradually became Ārohana.',
     },
     {
-      title: 'The Work Got Interesting',
+      title: 'And Then, The Work Got Interesting',
       content:
-        'We realized our greatest strength is operating where creative storytelling, rigorous operational understanding, and boots-on-the-ground execution intersect. Whether launching a boutique resort, producing an industrial documentary for global manufacturing buyers, or authoring a historical military book — we dive directly into the reality of the business.',
+        'What began with digital marketing projects slowly expanded. We found ourselves working with restaurants and resorts, real-estate businesses, healthcare brands, consumer businesses and entertainment companies. Sometimes the requirement was a brand strategy. Sometimes it was a complete digital presence. Sometimes it was a campaign, a film, a new menu or an operational problem inside a restaurant.\n\nAnd sometimes the brief took us somewhere completely unexpected. My work in Ladakh became one of those chapters. There, I worked on projects associated with the Indian Army, including work connected with 14 Corps, Fire & Fury Corps, Operation Sadbhavana and Operation Sampark. That work eventually extended to other Army environments as well, including Western Command and 12 Rashtriya Rifles under Delta Force.\n\nThe environments were different. The audiences were different. The responsibility was different. And that experience reinforced something I had already learnt from hospitality: you cannot create meaningful communication without understanding the people, the environment and the reality behind it.',
     },
     {
       title: 'Where Ārohana Stands Today',
       content:
-        'Today, Ārohana operates across Kolhapur, Goa, Delhi, and Ladakh. We work with a select portfolio of clients who value direct founder access, uncompromised craft, and commercial clarity over cookie-cutter retainers.',
+        'What remains constant is the standard: clear thinking, sector-aware strategy, strong creative work and disciplined execution — brought together to make the business more visible, more relevant and more valuable to the people it is trying to reach.\n\nThat is also why our work can move from a real-estate brand to a healthcare practice, from a restaurant to a consumer brand, or from a commercial campaign to a project in an entirely different environment. The category changes. The thinking has to change with it.\n\nThe work may begin with a brand question, a business challenge or simply the sense that something is not working as it should. From there, strategy, communication, creative and execution come together around what the business actually needs — rather than around a fixed list of deliverables.\n\nWe work with businesses at points where a standard agency approach is not enough — when a brand needs sharper positioning, a stronger market presence, a more deliberate digital strategy, or a hospitality business needs to rethink the experience it is creating.\n\nToday, Ārohana sits at the intersection of brand thinking, business understanding and execution.',
     },
   ],
   founderPortraits: [
     {
-      src: '/images/home/madhura-editorial.jpg',
-      alt: 'Madhura Hawal directing on-ground in Ladakh',
-      caption: 'Directing documentary production in remote Himalayan locations.',
+      src: '/images/about/madhura-portrait.jpg',
+      alt: 'Madhura Hawal, Founder of Ārohana',
+      caption: 'Madhura Hawal · Founder & Principal Consultant',
     },
     {
-      src: '/images/about/madhura-field.jpg',
-      alt: 'Madhura Hawal on location shoot',
-      caption: 'Boots-on-the-ground operational review with client leadership.',
+      src: '/images/about/mother-india-cafe.jpg',
+      alt: 'Mother India Cafe in Kolhapur',
+      caption: 'Mother India Cafe: Entrepreneurial operations on the ground.',
+    },
+    {
+      src: '/images/about/hospitality-muscat.jpg',
+      alt: 'Hospitality Management in Muscat & Goa',
+      caption: 'Hospitality operations & guest experience management.',
+    },
+    {
+      src: '/images/about/passcode-ops.jpg',
+      alt: 'Passcode Hospitality operations',
+      caption: 'Passcode Hospitality: Pre-opening and floor operations.',
+    },
+    {
+      src: '/images/about/covid-pivot.jpg',
+      alt: 'Transition during COVID period',
+      caption: 'The pivot towards multi-sector creative consulting.',
+    },
+    {
+      src: '/images/about/ladakh-field.jpg',
+      alt: 'Ladakh on-ground project work',
+      caption: 'High-altitude production and field execution in Ladakh.',
+    },
+    {
+      src: '/images/about/arohana-today.jpg',
+      alt: 'Ārohana today: Strategy & execution',
+      caption: 'Where Ārohana stands today: Brand thinking & execution.',
     },
   ],
   pullQuotes: [
-    '“Proof over claims. Discipline over hype. Commercial reality over vanity metrics.”',
-    '“When you understand the root business challenge, the creative solution becomes obvious and powerful.”',
+    '“A business can have a great-looking brand and still have a problem underneath it. And sometimes what looks like a marketing problem isn’t a marketing problem at all.”',
+    '“You cannot create meaningful communication without understanding the people, the environment and the reality behind it.”',
+    '“A brand is only as strong as the thinking behind it.”',
   ],
 };
 

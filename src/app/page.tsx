@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight, Shield, Compass, Sparkles, Phone, Mail } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Compass, Sparkles, Phone, Mail, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SectorBand } from '@/components/ui/SectorBand';
@@ -12,70 +12,89 @@ import { TagPill } from '@/components/ui/TagPill';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { HeroSection } from '@/components/home/HeroSection';
 import { SERVICE_PILLARS } from '@/data/services';
-import { TOURIN_PHILOSOPHY } from '@/data/tourin';
+import { CASE_STUDIES } from '@/data/case-studies';
+import { SEED_CASE_STUDIES, SEED_HOME_PAGE } from '@/data/seed-cms';
 import { useCmsStore } from '@/lib/cmsStore';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import { StaggerContainer, StaggerItem } from '@/components/motion/StaggerContainer';
 
 export default function HomePage() {
   const { home, caseStudies } = useCmsStore();
 
-  const caseStudiesList = Array.isArray(caseStudies) ? caseStudies : [];
-  const featuredSlugs = Array.isArray(home?.featuredCaseStudySlugs) ? home.featuredCaseStudySlugs : [];
+  const currentHome = home || SEED_HOME_PAGE;
+  const caseStudiesList = Array.isArray(caseStudies) && caseStudies.length > 0 ? caseStudies : SEED_CASE_STUDIES;
 
-  // Get featured case studies based on selection order
-  const featuredStudies = featuredSlugs
-    .map((slug) => caseStudiesList.find((c) => c.slug === slug))
-    .filter(Boolean) as typeof caseStudiesList;
+  // Exact 6 featured case studies as per specification
+  const targetSlugs = ['raysons-group', 'loom-crafts', 'picturetime', 'she', 'misu', 'rr-skins'];
 
-  const displayStudies = featuredStudies.length > 0 ? featuredStudies : caseStudiesList.slice(0, 6);
+  // Map case studies preserving order, fallback to CASE_STUDIES static array
+  const displayStudies = targetSlugs.map((slug) => {
+    const fromCms = caseStudiesList.find((c) => c.slug === slug);
+    if (fromCms) return fromCms;
+    const fromStatic = CASE_STUDIES.find((c) => c.slug === slug);
+    if (fromStatic) {
+      return {
+        clientName: fromStatic.title,
+        slug: fromStatic.slug,
+        heroBusinessStatement: fromStatic.subtitle,
+        heroMedia: fromStatic.heroImage,
+        snapshot: fromStatic.snapshot,
+        theSituation: fromStatic.situation,
+        theRealChallenge: fromStatic.realChallenge,
+        theThinking: fromStatic.thinking,
+        theWork: fromStatic.work.map((w) => ({
+          workstreamTitle: w.title,
+          workstreamDetails: w.description,
+          bullets: w.bullets,
+        })),
+        proofOutcomes: [
+          {
+            metricOrChange: fromStatic.snapshot.coreCapabilities[0] || 'Verified Outcome',
+            description: fromStatic.proof.verifiedText,
+          },
+        ],
+        gallery: fromStatic.gallery.map((g) => ({
+          src: g.image,
+          caption: g.caption,
+          alt: g.alt,
+        })),
+        tags: fromStatic.tags,
+      };
+    }
+    return caseStudiesList[0];
+  }).filter(Boolean);
 
-  const pov = home?.povSection || {
-    tag: 'Our Point of View',
-    headline: 'Most agencies build what looks good in a pitch deck. We build what works in the commercial reality of your business.',
-    bodyNarrative1: 'Founded by Madhura Hawal, Ārohana grew out of hotel operations, restaurant turnarounds, multi-city production and strategic execution for institutional defence bodies.',
-    bodyNarrative2: 'We don’t separate strategy from craft. The same team that shapes your market positioning directs your video production, designs your publications, and oversees your rollout.',
-    portraitImage: '/images/home/madhura-editorial.jpg',
-    portraitAlt: 'Madhura Hawal directing on-ground in the field',
-    portraitCaption: 'Directing on-ground production · Ladakh & Northern Sector',
-    founderBadge: 'Madhura Hawal · Founder',
-  };
-
-  const contact = home?.contactDetails || {
-    email: 'founder@byarohana.com',
-    phone: '+918380092241',
-    displayPhone: '+91 8380092241',
-    address: 'Goa & New Delhi, India',
-    officeHours: 'Mon - Fri: 09:00 - 18:00 IST',
-  };
-
-  const armyTeaser1 = home?.armyTeaserImages?.[0] || '/images/army/western-command-1.jpg';
-  const armyTeaser2 = home?.armyTeaserImages?.[1] || '/images/army/rezang-la-1.jpg';
-  const tourinTeaser = home?.tourinTeaserImages?.[0] || '/images/tourin/tourin-1.jpg';
+  const pov = currentHome?.povSection || SEED_HOME_PAGE.povSection;
 
   return (
     <div className="space-y-0 text-stodio-white">
-      {/* 1. HERO SECTION (Dynamic Live CMS) */}
+      {/* 1. HERO SECTION */}
       <HeroSection />
 
-      {/* 2. SECTION: A POINT OF VIEW (Dynamic Live CMS) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
+      {/* 2. SECTION 2 — A POINT OF VIEW */}
+      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Column */}
-            <div className="lg:col-span-7 space-y-8">
+            <ScrollReveal variant="slide-up" duration={700} className="lg:col-span-7 space-y-8">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">
                   [ 01 ]
                 </span>
-                <TagPill>{pov.tag || 'Our Point of View'}</TagPill>
+                <TagPill>{pov.tag || 'A Point of View'}</TagPill>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-stodio-white leading-tight">
-                {pov.headline}
+                {pov.headline || 'Some businesses need better marketing. Others need a better way of thinking about the business itself.'}
               </h2>
 
               <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed">
-                <p>{pov.bodyNarrative1}</p>
-                <p>{pov.bodyNarrative2}</p>
+                <p>
+                  {pov.bodyNarrative1 || 'Ārohana works where those two things meet. We bring the commercial context, sector understanding and creative execution needed to move from an idea to something people can actually see, understand and act on.'}
+                </p>
+                {pov.bodyNarrative2 && (
+                  <p>{pov.bodyNarrative2}</p>
+                )}
               </div>
 
               <div className="pt-4">
@@ -83,109 +102,203 @@ export default function HomePage() {
                   Read Founder Story & Philosophy
                 </Button>
               </div>
-            </div>
+            </ScrollReveal>
 
-            {/* Right Column */}
-            <div className="lg:col-span-5">
+            {/* Right Column: Editorial Visual */}
+            <ScrollReveal variant="scale-up" delay={150} duration={800} className="lg:col-span-5">
               <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
                 <Image
                   src={pov.portraitImage || '/images/home/madhura-editorial.jpg'}
-                  alt={pov.portraitAlt || 'Madhura Hawal directing on-ground in the field'}
+                  alt={pov.portraitAlt || 'Madhura on-ground in Ladakh directing a project'}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
                 <div className="absolute bottom-6 left-6 right-6 space-y-1">
                   <TagPill variant="red">{pov.founderBadge || 'Madhura Hawal · Founder'}</TagPill>
                   <p className="text-xs text-white font-normal pt-2">
-                    {pov.portraitCaption}
+                    {pov.portraitCaption || 'Madhura Hawal on-ground directing projects across Ladakh & Northern Sector.'}
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* 3. SECTION: THREE WAYS WE WORK */}
+      {/* 3. SECTION 3 — THREE WAYS WE WORK */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="02"
-            tag="Core Offerings"
-            title="Three ways we work with businesses."
-            subtitle="Tailored specialist capability structured around the actual commercial requirement — from continuous brand growth to operational consulting and standalone film production."
+            tag="Three Ways We Work"
+            title="Three ways we work."
+            subtitle="Tailored specialist capability structured around the actual commercial requirement — from digital brand growth and hospitality consulting to high-grade brand production."
             align="split"
             rightElement={
               <Button href="/services" variant="dark" size="md" icon="upRight">
-                Explore All 6 Pillars
+                Explore All Services
               </Button>
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {SERVICE_PILLARS.slice(0, 3).map((pillar) => (
-              <div
-                key={pillar.number}
-                className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-all duration-500 flex flex-col justify-between overflow-hidden shadow-card"
-              >
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Pillar 01 */}
+            <StaggerItem index={0}>
+              <div className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover hover:-translate-y-2 transition-all duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-glow h-full">
                 <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
                   <Image
-                    src={pillar.image}
-                    alt={pillar.title}
+                    src="/images/services/digital-growth.jpg"
+                    alt="Digital Brand Growth"
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute top-4 left-4">
                     <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
-                      {pillar.number}
+                      01
                     </span>
                   </div>
                 </div>
 
                 <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                   <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors">
-                      {pillar.title}
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      Digital Brand Growth
                     </h3>
                     <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
-                      {pillar.description}
+                      Brand and communication strategy, social ecosystems, content, creative direction, production, performance and platform execution.
                     </p>
                   </div>
 
                   <div className="space-y-2 pt-4 border-t border-stodio-border">
                     <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                      Core Workstreams
+                      Core Capabilities
                     </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {pillar.capabilities.slice(0, 3).map((cap: any, idx: number) => (
+                      {['Strategy', 'Social Ecosystems', 'Content', 'Creative Direction', 'Performance'].map((cap, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface"
+                          className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
                         >
-                          {cap.name || cap}
+                          {cap}
                         </span>
                       ))}
                     </div>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            </StaggerItem>
+
+            {/* Pillar 02 */}
+            <StaggerItem index={1}>
+              <div className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover hover:-translate-y-2 transition-all duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-glow h-full">
+                <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
+                  <Image
+                    src="/images/services/hospitality-consulting.jpg"
+                    alt="Hospitality Consulting"
+                    fill
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
+                      02
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
+                  <div className="space-y-3">
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      Hospitality Consulting
+                    </h3>
+                    <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                      Restaurant concept, menu development, food cost, pricing, SOPs, staffing, kitchen control, revenue optimisation and marketing.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 pt-4 border-t border-stodio-border">
+                    <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                      Core Capabilities
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Concept', 'Menu Engineering', 'Food Cost', 'Kitchen SOPs', 'Revenue'].map((cap, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
+                        >
+                          {cap}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </StaggerItem>
+
+            {/* Pillar 03 */}
+            <StaggerItem index={2}>
+              <div className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover hover:-translate-y-2 transition-all duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-glow h-full">
+                <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
+                  <Image
+                    src="/images/services/brand-production.jpg"
+                    alt="Content & Brand Production"
+                    fill
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
+                      03
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
+                  <div className="space-y-3">
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      Content & Brand Production
+                    </h3>
+                    <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                      Films, documentaries, corporate/institutional videos, campaign content, scripting, shoots and post-production.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 pt-4 border-t border-stodio-border">
+                    <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                      Core Capabilities
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {['Films', 'Documentaries', 'Corporate Videos', 'Scripting', 'Shoots & Edit'].map((cap, idx) => (
+                        <span
+                          key={idx}
+                          className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
+                        >
+                          {cap}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </section>
 
-      {/* 4. SECTION: SELECTED CASE STUDIES */}
+      {/* 4. SECTION 4 — SELECTED WORK */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="03"
-            tag="Selected Proof"
-            title="Work that created verified commercial outcome."
-            subtitle="Explore how Ārohana solves complex operational, brand positioning, and production challenges across hospitality, real estate, lifestyle and high-altitude projects."
+            tag="Selected Work"
+            title="A few businesses we’ve helped shape, communicate or build."
+            subtitle="Explore how Ārohana solves complex operational, brand positioning, and production challenges across hospitality, real estate, healthcare, and high-altitude projects."
             align="split"
             rightElement={
               <Button href="/work" variant="dark" size="md" icon="upRight">
@@ -194,49 +307,50 @@ export default function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <StaggerContainer staggerDelay={120} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {displayStudies.map((study, index) => (
-              <CaseStudyCard
-                key={study.slug}
-                study={study}
-                index={index}
-              />
+              <StaggerItem key={study.slug} index={index}>
+                <CaseStudyCard
+                  study={study}
+                  index={index}
+                />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
-      {/* 5. SECTION: WHERE OUR EXPERIENCE SITS */}
+      {/* 5. SECTION 5 — WHERE OUR EXPERIENCE SITS */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SectionHeading
             number="04"
             tag="Sector Depth"
             title="Where our experience sits."
-            subtitle="Cross-disciplinary capability deployed across 7 distinct commercial and institutional sectors."
+            subtitle="Cross-disciplinary capability deployed across 6 core commercial and institutional sectors."
           />
           <SectorBand />
         </div>
       </section>
 
-      {/* 6. SECTION: SELECTED BRANDS MARQUEE (Dynamic Filtered by Approval) */}
+      {/* 6. SECTION 6 — SELECTED BRANDS & ORGANISATIONS */}
       <section className="py-12 bg-stodio-bg">
         <LogoStrip />
       </section>
 
-      {/* 7. SECTION: DEFENCE & COMMUNITY */}
+      {/* 7. SECTION 7 — THE WORK THAT DOESN'T FIT A STANDARD AGENCY BOX */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
+          <ScrollReveal variant="slide-up" duration={800} className="rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-7 space-y-6">
+              <div className="lg:col-span-6 space-y-6">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-stodio-red font-semibold">
                     [ 05 ]
                   </span>
-                  <TagPill variant="red">Defence & Community</TagPill>
+                  <TagPill variant="red">High-Stakes Projects</TagPill>
                 </div>
 
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
@@ -244,106 +358,142 @@ export default function HomePage() {
                 </h2>
 
                 <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-                  From ceremonial investiture video shoots for Western Command and 14 Corps institutional films, to commemorative books for the battle of Rezang La and rural women’s hygiene outreach across remote Himalayan settlements — Ārohana works in rigorous, high-stakes environments where generic marketing templates cannot survive.
+                  From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
                 </p>
 
                 <div className="pt-4 flex flex-wrap items-center gap-4">
                   <Button href="/army-projects" variant="red" size="md" icon="arrow">
-                    Explore Indian Army Projects
+                    Explore selected projects
                   </Button>
                   <span className="text-xs font-mono text-stodio-subtle uppercase">
-                    Western Command · 14 Corps · Fire & Fury
+                    Western Command · 14 Corps · Ladakh
                   </span>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm">
+              {/* 3-Image Strip: SHE, Operation Sampark, Approved Army Film Still */}
+              <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                   <Image
-                    src={armyTeaser1}
-                    alt="Western Command Investiture Ceremony"
+                    src="/images/case-studies/she-hero.jpg"
+                    alt="SHE Community Health Initiative in Ladakh"
                     fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 768px) 33vw, 20vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md">
-                    Ceremonial
+                  <span className="absolute bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md truncate text-center">
+                    SHE Ladakh
                   </span>
                 </div>
 
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border mt-6 shadow-sm">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card mt-4">
                   <Image
-                    src={armyTeaser2}
-                    alt="Rezang La War Memorial Book"
+                    src="/images/tourin/tourin-2.jpg"
+                    alt="Operation Sampark / Remote Homestay Training"
                     fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 768px) 33vw, 20vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md">
-                    Rezang La
+                  <span className="absolute bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md truncate text-center">
+                    Field Training
+                  </span>
+                </div>
+
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                  <Image
+                    src="/images/army/western-command-1.jpg"
+                    alt="Western Command Indian Army Film Still"
+                    fill
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 768px) 33vw, 20vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md truncate text-center">
+                    Army Film
                   </span>
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* 8. SECTION: TOURIN TEASER */}
+      {/* 8. SECTION 8 — TOURIN */}
       <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[4/3] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
-              <Image
-                src={tourinTeaser}
-                alt="Tourin Experiential Ladakh Travel"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
-              <div className="absolute top-6 left-6">
-                <TagPill variant="red">Ārohana-Built Brand</TagPill>
-              </div>
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-mono text-white font-semibold uppercase block">
-                    Tourin · Ladakh Journeys
-                  </span>
-                  <p className="text-xs text-white/90">
-                    15+ verified journeys conducted to date
-                  </p>
+            {/* Visuals: 2 Strong Ladakh Photographs */}
+            <ScrollReveal variant="scale-up" duration={800} className="lg:col-span-6 grid grid-cols-2 gap-4">
+              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
+                <Image
+                  src="/images/tourin/tourin-1.jpg"
+                  alt="Tourin Experiential Ladakh Journey"
+                  fill
+                  className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <TagPill variant="red">Tourin</TagPill>
                 </div>
-                <span className="text-[10px] font-mono text-white/90 bg-black/60 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
-                  High-Altitude Travel
-                </span>
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="text-[11px] font-mono text-white uppercase font-semibold block">
+                    Ladakh Expeditions
+                  </span>
+                  <span className="text-[10px] font-mono text-white/80">
+                    High-Altitude Journeys
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <div className="lg:col-span-6 space-y-6">
+              <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card mt-6">
+                <Image
+                  src="/images/tourin/tourin-3.jpg"
+                  alt="Tourin Remote Himalayan Mountain Landscape"
+                  fill
+                  className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="text-[11px] font-mono text-white uppercase font-semibold block">
+                    15+ Bookings / Trips
+                  </span>
+                  <span className="text-[10px] font-mono text-white/80">
+                    Verified Field Proof
+                  </span>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Content */}
+            <ScrollReveal variant="slide-up" delay={150} duration={750} className="lg:col-span-6 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">
                   [ 06 ]
                 </span>
-                <TagPill>Owned Brand Venture</TagPill>
+                <TagPill>Experiential Travel</TagPill>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
-                {TOURIN_PHILOSOPHY.heroHeadline}
+                And then there is Tourin.
               </h2>
 
               <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-                {TOURIN_PHILOSOPHY.heroSubheadline}
+                An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue.
               </p>
 
-              <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-3">
-                <span className="text-xs font-mono text-stodio-red uppercase tracking-wider font-semibold block">
-                  The Tourin Difference
-                </span>
-                <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
-                  {TOURIN_PHILOSOPHY.whatWeBelieve}
+              <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
+                  <span className="text-xs font-mono text-stodio-white uppercase font-semibold">
+                    15+ separate bookings/trips so far.
+                  </span>
+                </div>
+                <p className="text-xs text-stodio-muted leading-relaxed pl-6">
+                  Curated Himalayan routes, community homestays, and high-altitude logistics planned directly by people who know the mountain terrain intimately.
                 </p>
               </div>
 
@@ -352,21 +502,21 @@ export default function HomePage() {
                   Explore Tourin Journeys
                 </Button>
                 <Button href="/contact" variant="dark" size="md" icon="upRight">
-                  Plan a Ladakh Journey
+                  Plan a Journey
                 </Button>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* 9. FINAL CTA SECTION (Connected to dynamic contact details) */}
+      {/* 9. FINAL CTA SECTION */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
-          <TagPill variant="red">Let’s Start With Context</TagPill>
+        <ScrollReveal variant="slide-up" duration={800} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
+          <TagPill variant="red">Start A Conversation</TagPill>
 
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.05]">
-            Have a brand, hospitality or production challenge?
+            If you’re building something serious, let’s talk about what it actually needs.
           </h2>
 
           <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
@@ -375,15 +525,22 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start a Conversation
+              Start a conversation
             </Button>
             <Button
-              href={`tel:${contact.phone || '+918380092241'}`}
+              href="mailto:founder@byarohana.com"
               variant="dark"
               size="lg"
               icon="upRight"
             >
-              Call: {contact.displayPhone || '+91 8380092241'}
+              founder@byarohana.com
+            </Button>
+            <Button
+              href="tel:+918380092241"
+              variant="white"
+              size="lg"
+            >
+              +91 8380092241
             </Button>
           </div>
 
@@ -394,8 +551,9 @@ export default function HomePage() {
             <span>·</span>
             <span>Proof Over Claims</span>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );
 }
+

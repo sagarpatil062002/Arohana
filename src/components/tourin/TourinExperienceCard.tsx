@@ -11,14 +11,14 @@ interface TourinExperienceCardProps {
 
 export function TourinExperienceCard({ experience }: TourinExperienceCardProps) {
   return (
-    <div className="group rounded-3xl bg-stodio-card hover:bg-stodio-cardHover border border-stodio-border hover:border-stodio-red/50 transition-all duration-500 overflow-hidden flex flex-col shadow-card">
+    <div className="group rounded-3xl bg-stodio-card hover:bg-stodio-cardHover hover:-translate-y-2 border border-stodio-border hover:border-stodio-red/50 transition-all duration-500 ease-editorial overflow-hidden flex flex-col shadow-card hover:shadow-glow">
       {/* Image & Header */}
       <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
         <Image
           src={experience.image}
           alt={experience.title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />

@@ -62,15 +62,15 @@ export function Button({
       </span>
 
       {icon === 'arrow' && (
-        <ArrowRight className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0" />
+        <ArrowRight className="w-3.5 h-3.5 transform transition-transform duration-300 ease-editorial group-hover:translate-x-1.5 flex-shrink-0" />
       )}
       {icon === 'upRight' && (
-        <ArrowUpRight className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
+        <ArrowUpRight className="w-3.5 h-3.5 transform transition-transform duration-300 ease-editorial group-hover:translate-x-1 group-hover:-translate-y-1 flex-shrink-0" />
       )}
     </span>
   );
 
-  const baseClasses = `group relative inline-flex items-center justify-center rounded-full hover:rounded-2xl transition-all duration-300 font-sans cursor-pointer select-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const baseClasses = `group relative inline-flex items-center justify-center rounded-full hover:rounded-2xl transition-all duration-300 ease-editorial active:scale-[0.98] font-sans cursor-pointer select-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   if (href) {
     if (external) {

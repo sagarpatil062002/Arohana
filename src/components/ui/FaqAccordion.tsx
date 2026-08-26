@@ -27,7 +27,7 @@ export function FaqAccordion({ items, className = '' }: FaqAccordionProps) {
         return (
           <div
             key={index}
-            className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
+            className={`rounded-3xl border transition-all duration-400 ease-editorial overflow-hidden ${
               isOpen
                 ? 'bg-stodio-card border-stodio-red/50 shadow-glow'
                 : 'bg-stodio-card/60 border-stodio-border hover:border-stodio-border/80 hover:bg-stodio-card'
@@ -49,14 +49,14 @@ export function FaqAccordion({ items, className = '' }: FaqAccordionProps) {
 
               {/* Stodio Plus/Minus Circular Badge */}
               <div
-                className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-400 ease-editorial ${
                   isOpen
-                    ? 'bg-stodio-red text-white rotate-45'
+                    ? 'bg-stodio-red text-white rotate-45 scale-105'
                     : 'bg-stodio-surface border border-stodio-border text-stodio-muted'
                 }`}
               >
                 <svg
-                  className="w-4 h-4"
+                  className="w-4 h-4 transition-transform duration-300"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -70,11 +70,24 @@ export function FaqAccordion({ items, className = '' }: FaqAccordionProps) {
               </div>
             </button>
 
-            {isOpen && (
-              <div className="px-6 md:px-8 pb-6 pt-0 text-sm sm:text-base text-stodio-muted font-normal leading-relaxed border-t border-stodio-border/40 mt-2">
-                <p className="pt-4">{item.answer}</p>
+            {/* Smooth CSS Grid Accordion Collapse/Expand */}
+            <div
+              className="grid transition-all duration-400 ease-editorial"
+              style={{
+                gridTemplateRows: isOpen ? '1fr' : '0fr',
+              }}
+            >
+              <div className="overflow-hidden">
+                <div
+                  className="px-6 md:px-8 pb-6 pt-0 text-sm sm:text-base text-stodio-muted font-normal leading-relaxed border-t border-stodio-border/40 mt-2 transition-opacity duration-300"
+                  style={{
+                    opacity: isOpen ? 1 : 0,
+                  }}
+                >
+                  <p className="pt-4">{item.answer}</p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

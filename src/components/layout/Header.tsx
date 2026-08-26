@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { MAIN_NAVIGATION } from '@/data/navigation';
@@ -30,25 +31,24 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ease-editorial ${
           isScrolled
-            ? 'py-3.5 bg-white/90 backdrop-blur-xl border-b border-stodio-border shadow-sm'
+            ? 'py-3 bg-white/92 backdrop-blur-xl border-b border-stodio-border shadow-sm'
             : 'py-5 md:py-6 bg-white/70 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Stodio Brand Logo */}
-          <Link href="/" className="group flex items-center gap-3 focus:outline-none select-none">
-            <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center group-hover:border-stodio-red transition-colors">
-              <span className="w-2.5 h-2.5 rounded-full bg-stodio-red group-hover:scale-125 transition-transform" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-lg md:text-xl font-bold tracking-tighter text-stodio-white group-hover:text-stodio-red transition-colors leading-none">
-                ĀROHANA
-              </span>
-              <span className="text-[9px] tracking-widest uppercase text-stodio-muted group-hover:text-stodio-white transition-colors font-mono mt-0.5">
-                CONSULTANCY
-              </span>
+          {/* Ārohana Official Brand Logo with Pure Maroon #A51E23 Background & #142936 Logo Blue */}
+          <Link href="/" className="group flex items-center focus:outline-none select-none">
+            <div className="bg-[#A51E23] px-4 py-2 rounded-full flex items-center justify-center shadow-sm group-hover:bg-[#8E171B] transition-all duration-300 ease-editorial active:scale-95">
+              <Image
+                src="/images/arohana-logo.png"
+                alt="Ārohana Consultancy"
+                width={130}
+                height={24}
+                priority
+                className="h-5 md:h-5.5 w-auto object-contain"
+              />
             </div>
           </Link>
 
@@ -60,7 +60,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-all duration-300 flex items-center gap-1.5 select-none ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-tight transition-all duration-250 ease-editorial flex items-center gap-1.5 select-none ${
                     isActive
                       ? 'bg-stodio-surface text-stodio-white font-semibold border border-stodio-border shadow-sm'
                       : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/70'
@@ -87,16 +87,16 @@ export function Header() {
               <button
                 onClick={() => setPagesDropdownOpen(!pagesDropdownOpen)}
                 onMouseEnter={() => setPagesDropdownOpen(true)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-stodio-muted hover:text-stodio-white transition-colors flex items-center gap-1 cursor-pointer focus:outline-none"
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-stodio-muted hover:text-stodio-white transition-colors duration-250 ease-editorial flex items-center gap-1 cursor-pointer focus:outline-none"
               >
                 <span>Directory</span>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ${pagesDropdownOpen ? 'rotate-180 text-stodio-red' : ''}`} />
+                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ease-editorial ${pagesDropdownOpen ? 'rotate-180 text-stodio-red' : ''}`} />
               </button>
 
               {pagesDropdownOpen && (
                 <div
                   onMouseLeave={() => setPagesDropdownOpen(false)}
-                  className="absolute top-full right-0 mt-3 w-80 p-3 rounded-3xl bg-white border border-stodio-border shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn"
+                  className="absolute top-full right-0 mt-3 w-80 p-3 rounded-3xl bg-white/95 border border-stodio-border shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn"
                 >
                   <div className="text-[10px] font-mono text-stodio-subtle uppercase px-3 py-1.5 mb-1">
                     Direct Navigation
@@ -105,49 +105,49 @@ export function Header() {
                     <Link
                       href="/army-projects"
                       onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
                     >
                       <div className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
                         <span>Indian Army Projects</span>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
                     </Link>
 
                     <Link
                       href="/tourin"
                       onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
                     >
                       <div className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
                         <span>Tourin Experiential Travel</span>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
                     </Link>
 
                     <Link
                       href="/work"
                       onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
                     >
                       <div className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
                         <span>6 Primary Case Studies</span>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
                     </Link>
 
                     <Link
                       href="/services"
                       onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors flex items-center justify-between text-xs text-stodio-white group"
+                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
                     >
                       <div className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
                         <span>Capabilities vs Retainer</span>
                       </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
                     </Link>
                   </div>
                 </div>

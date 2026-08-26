@@ -23,7 +23,7 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
   return (
     <Link
       href={`/work/${study.slug}`}
-      className={`group relative rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/60 hover:bg-stodio-cardHover transition-all duration-500 overflow-hidden flex flex-col justify-between shadow-card hover:shadow-glow ${
+      className={`group relative rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/60 hover:bg-stodio-cardHover hover:-translate-y-2 transition-all duration-500 ease-editorial overflow-hidden flex flex-col justify-between shadow-card hover:shadow-glow ${
         featured ? 'lg:col-span-2' : ''
       }`}
     >
@@ -33,7 +33,7 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
           src={study.heroImage || study.heroMedia || '/images/case-studies/raysons-hero.jpg'}
           alt={study.title || study.clientName || 'Case study'}
           fill
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -56,7 +56,7 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
             {(study.tags || []).slice(0, 3).map((tag: string, idx: number) => (
               <span
                 key={idx}
-                className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface"
+                className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
               >
                 {tag}
               </span>
@@ -74,11 +74,11 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
 
         {/* Action Footer */}
         <div className="pt-4 border-t border-stodio-border flex items-center justify-between">
-          <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
+          <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors duration-300">
             View Case Study
           </span>
           <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all duration-300">
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
       </div>

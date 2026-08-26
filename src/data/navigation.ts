@@ -11,7 +11,7 @@ export const MAIN_NAVIGATION: NavItem[] = [
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work', number: '06' },
   { label: 'Army Projects', href: '/army-projects' },
-  { label: 'Tourin', href: '/tourin', badge: 'Experiential' },
+  { label: 'Tourin', href: '/tourin' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -57,27 +57,27 @@ export const SITE_METADATA = {
   },
   seo: {
     home: {
-      title: 'Arohana Consultancy | Brands, Businesses & Experiences',
+      title: 'Ārohana Consultancy | Brands, Businesses & Experiences',
       description:
         'Ārohana combines business thinking, creative communication and execution across digital brand growth, hospitality consulting and content production.',
       h1: 'We build brands, businesses & experiences.',
     },
     about: {
-      title: 'About Ārohana Consultancy',
+      title: 'About Ārohana | Madhura Hawal, Founder',
       description:
-        'The story, thinking and experience behind Ārohana. Meet Madhura Hawal, founder of Ārohana Consultancy.',
-      h1: 'The story, thinking and experience behind Ārohana.',
+        'Meet Madhura Hawal, founder of Ārohana Consultancy. From hospitality and entrepreneurship to brand strategy, digital growth and complex on-ground projects.',
+      h1: "I didn't plan to build Ārohana.",
     },
     services: {
       title: 'Services | Ārohana Consultancy',
       description:
-        'Digital brand growth, hospitality consulting, content production, strategy & advisory, design & communication, and on-ground execution.',
-      h1: 'What we do.',
+        'Digital brand growth, content production and hospitality consulting for businesses across India and selected international markets.',
+      h1: 'What we do depends on what the business actually needs.',
     },
     work: {
       title: 'Our Work | Ārohana Consultancy',
       description:
-        'The work is the proof. Selected case studies and project directory across hospitality, real estate, healthcare, lifestyle, and institutions.',
+        'Selected work across hospitality, real estate, healthcare, consumer brands, entertainment, travel and complex institutional projects.',
       h1: 'The work is the proof.',
     },
     army: {

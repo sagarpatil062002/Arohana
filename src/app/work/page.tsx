@@ -3,33 +3,56 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Filter } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Filter, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { ProjectDirectoryCard } from '@/components/work/ProjectDirectoryCard';
+import { LogoStrip } from '@/components/ui/LogoStrip';
 import { useCmsStore } from '@/lib/cmsStore';
 import { SectorType } from '@/types/cms';
 import { SEED_CASE_STUDIES, SEED_WORK_DIRECTORY } from '@/data/seed-cms';
+import { CASE_STUDIES } from '@/data/case-studies';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import { StaggerContainer, StaggerItem } from '@/components/motion/StaggerContainer';
+
+const FEATURED_SLUGS_ORDER = [
+  'raysons-group',
+  'loom-crafts',
+  'picturetime',
+  'she',
+  'misu',
+  'rr-skins',
+];
 
 const SECTOR_FILTERS: { label: string; value: 'all' | SectorType }[] = [
   { label: 'All Projects', value: 'all' },
   { label: 'Hospitality & F&B', value: 'Hospitality & F&B' },
-  { label: 'Real Estate & Built Env.', value: 'Real Estate & Built Environment' },
-  { label: 'Healthcare & Clinical', value: 'Healthcare' },
+  { label: 'Real Estate & Built Environment', value: 'Real Estate & Built Environment' },
+  { label: 'Healthcare', value: 'Healthcare' },
   { label: 'Lifestyle & Consumer', value: 'Lifestyle & Consumer' },
   { label: 'Entertainment & Media', value: 'Entertainment & Media' },
   { label: 'Travel & Tourism', value: 'Travel & Tourism' },
-  { label: 'Institutional & Community', value: 'Institutional / Community' },
+  { label: 'Institutional / Community', value: 'Institutional / Community' },
 ];
 
 export default function WorkPage() {
   const { caseStudies, workDirectory } = useCmsStore();
   const [activeFilter, setActiveFilter] = useState<'all' | SectorType>('all');
 
-  const listStudies = Array.isArray(caseStudies) && caseStudies.length > 0 ? caseStudies : SEED_CASE_STUDIES;
+  const allStudies = Array.isArray(caseStudies) && caseStudies.length > 0 ? caseStudies : SEED_CASE_STUDIES;
   const listDirectory = Array.isArray(workDirectory) && workDirectory.length > 0 ? workDirectory : SEED_WORK_DIRECTORY;
+
+  // Order featured case studies strictly according to the handover spec:
+  // 01 Raysons Group, 02 Loom Crafts, 03 PictureTime, 04 SHE, 05 Misu, 06 RR Skins
+  const orderedStudies = FEATURED_SLUGS_ORDER.map((slug) => {
+    return (
+      allStudies.find((s) => s.slug === slug) ||
+      CASE_STUDIES.find((s) => s.slug === slug) ||
+      SEED_CASE_STUDIES.find((s) => s.slug === slug)
+    );
+  }).filter(Boolean);
 
   const filteredProjects = activeFilter === 'all'
     ? listDirectory
@@ -38,124 +61,132 @@ export default function WorkPage() {
   return (
     <div className="space-y-0 text-stodio-white">
       {/* 1. HERO SECTION */}
-      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
+      <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl space-y-6">
+          <ScrollReveal variant="slide-up" duration={750} className="max-w-4xl space-y-6">
             <div className="flex items-center gap-3">
-              <TagPill variant="red">Portfolio & Verified Work</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase">
-                {listStudies.length} Primary Case Studies · {listDirectory.length}+ Projects
+              <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+              <TagPill variant="red">Selected Proof & Case Studies</TagPill>
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+                06 Primary Cases · {listDirectory.length}+ Directory Projects
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance">
               The work is the proof.
             </h1>
 
             <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
-              From corporate brand architectures and high-altitude documentary productions to restaurant turnarounds and military publications — here is what we’ve built, fixed, and scaled.
+              A selection of businesses and projects that show how Ārohana thinks, creates and executes across very different environments.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
-                Start a Project
+                Start a conversation
               </Button>
               <Button href="#project-directory" variant="dark" size="lg" icon="upRight">
-                Explore Full Directory
+                Explore Project Directory
               </Button>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* 2. FEATURED CASE STUDIES */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SectionHeading
-            number="01"
-            tag="Primary Proof"
-            title="Featured Case Studies"
-            subtitle="Deep-dive stories highlighting the situation, real challenge, thinking, workstreams, and verified results."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {listStudies.map((study, index) => (
-              <CaseStudyCard
-                key={study.slug}
-                study={study}
-                index={index}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. PROJECT DIRECTORY / GRID (SECTOR FILTERING) */}
-      <section id="project-directory" className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* 2. FEATURED CASE STUDIES (6 Ordered In Exact Spec) */}
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
           <SectionHeading
             number="02"
-            tag="Complete Archive"
-            title="Project Directory by Sector"
-            subtitle="Explore additional projects and consulting engagements across our seven practice areas."
+            tag="Primary Case Studies"
+            title="A few businesses we’ve helped shape, communicate or build."
+            subtitle="Deep-dive examinations of the business shift, challenge, thinking, and verified execution."
           />
 
-          {/* Sector Filter Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 [mask-image:linear-gradient(to_right,black_85%,transparent)]">
-            {SECTOR_FILTERS.map((filter) => (
-              <button
-                key={filter.value}
-                onClick={() => setActiveFilter(filter.value)}
-                className={`px-4 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer select-none ${
-                  activeFilter === filter.value
-                    ? 'bg-stodio-red text-white shadow-glow'
-                    : 'bg-stodio-card border border-stodio-border text-stodio-muted hover:text-white hover:border-stodio-border/80'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
+          <StaggerContainer staggerDelay={100} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {orderedStudies.map((study, index) => {
+              if (!study) return null;
+              return (
+                <StaggerItem key={study.slug} index={index}>
+                  <CaseStudyCard
+                    study={study as any}
+                    index={index}
+                  />
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* 3. CLIENT / PROJECT DIRECTORY (SECTOR FILTERING) */}
+      <section id="project-directory" className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+          <SectionHeading
+            number="03"
+            tag="Project Directory"
+            title="Complete Client & Project Directory"
+            subtitle="Additional projects across hospitality, built environment, healthcare, consumer, entertainment, travel, and defence."
+          />
+
+          {/* Sector Filter Bar */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            {SECTOR_FILTERS.map((f) => {
+              const isActive = activeFilter === f.value;
+              return (
+                <button
+                  key={f.value}
+                  onClick={() => setActiveFilter(f.value)}
+                  className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-300 ease-editorial cursor-pointer flex-shrink-0 ${
+                    isActive
+                      ? 'bg-stodio-red text-white shadow-glow'
+                      : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white hover:bg-white border border-stodio-border'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project) => (
+          {/* Directory Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredProjects.map((project, idx) => (
               <ProjectDirectoryCard
-                key={project.id}
-                project={{
-                  id: project.id,
-                  name: project.projectTitle,
-                  sector: project.sector,
-                  tags: project.tags,
-                  description: project.shortDescription,
-                  image: project.thumbnail,
-                  caseStudySlug: project.caseStudyLink ? project.caseStudyLink.replace('/work/', '') : undefined,
-                }}
+                key={project.id || idx}
+                item={project}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. CLOSING CTA */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-8">
-          <TagPill variant="red">Have a Challenge?</TagPill>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-tight">
-            Have a similar business challenge?
+      {/* 4. BRANDS & ORGANISATIONS LOGO STRIP */}
+      <section className="py-16 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden">
+        <LogoStrip />
+      </section>
+
+      {/* 5. FINAL CTA */}
+      <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
+        <ScrollReveal variant="slide-up" duration={800} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
+          <TagPill variant="red">Next Step</TagPill>
+
+          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.08]">
+            Want to see what this could look like for your business?
           </h2>
-          <p className="text-base sm:text-lg text-stodio-muted">
-            Let’s start with the context, not a template.
+
+          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
+            Tell us what you are building, fixing or scaling.
           </p>
-          <div className="pt-4 flex items-center justify-center gap-4">
+
+          <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
             <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start a Conversation
+              Start a conversation
             </Button>
             <Button href="/services" variant="dark" size="lg" icon="upRight">
-              View All Services
+              Explore capabilities
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

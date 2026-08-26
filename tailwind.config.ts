@@ -39,9 +39,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["'Suisse Intl'", "'Suisse International'", "var(--font-sans)", "Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["'Suisse Intl'", "'Suisse Int\\'l'", "'Suisse International'", "var(--font-sans)", "Inter", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
-        display: ["'Suisse Intl'", "'Suisse International'", "var(--font-sans)", "Inter", "sans-serif"],
+        display: ["'Suisse Intl'", "'Suisse Int\\'l'", "'Suisse International'", "var(--font-sans)", "Inter", "sans-serif"],
       },
       letterSpacing: {
         tighter: "-0.045em",
@@ -67,11 +67,34 @@ const config: Config = {
         "marquee-fast": "marquee 20s linear infinite",
         spinSlow: "spin 12s linear infinite",
         pulseSubtle: "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        fadeIn: "fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        slideUp: "slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+      },
+      transitionTimingFunction: {
+        editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
+        smooth: "cubic-bezier(0.25, 1, 0.5, 1)",
+        outBack: "cubic-bezier(0.34, 1.3, 0.64, 1)",
+      },
+      transitionDuration: {
+        "400": "400ms",
+        "600": "600ms",
+        "800": "800ms",
+        "900": "900ms",
+        "1000": "1000ms",
+        "1200": "1200ms",
       },
       keyframes: {
         marquee: {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        slideUp: {
+          "0%": { opacity: "0", transform: "translateY(30px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
     },

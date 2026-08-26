@@ -2,9 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
 import { FOOTER_NAVIGATION, SITE_METADATA } from '@/data/navigation';
 import { TagPill } from '@/components/ui/TagPill';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -20,7 +22,7 @@ export function Footer() {
   return (
     <footer className="w-full px-3 md:px-6 pb-6 pt-12">
       {/* Massive Stodio Curved Light Container */}
-      <div className="max-w-7xl mx-auto rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
+      <ScrollReveal variant="slide-up" duration={800} className="max-w-7xl mx-auto rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
         {/* Subtle Ambient Radial Glow */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -28,7 +30,15 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-stodio-dashed border-stodio-border">
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3">
-              <TagPill>+ SYSTEM: ĀROHANA</TagPill>
+              <div className="bg-[#A51E23] px-3.5 py-1.5 rounded-full flex items-center justify-center shadow-sm">
+                <Image
+                  src="/images/arohana-logo.png"
+                  alt="Ārohana Consultancy"
+                  width={130}
+                  height={24}
+                  className="h-5 sm:h-5.5 w-auto object-contain"
+                />
+              </div>
               <span className="text-[11px] font-mono text-stodio-muted uppercase">
                 EST. YR2020
               </span>
@@ -46,20 +56,20 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={`mailto:${SITE_METADATA.contact.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all group shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all duration-300 ease-editorial group shadow-sm active:scale-95"
               >
-                <Mail className="w-3.5 h-3.5 text-stodio-red group-hover:text-white" />
+                <Mail className="w-3.5 h-3.5 text-stodio-red group-hover:text-white transition-colors" />
                 <span>{SITE_METADATA.contact.email}</span>
-                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white" />
+                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <a
                 href={`tel:${SITE_METADATA.contact.phone}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all group shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all duration-300 ease-editorial group shadow-sm active:scale-95"
               >
-                <Phone className="w-3.5 h-3.5 text-stodio-red group-hover:text-white" />
+                <Phone className="w-3.5 h-3.5 text-stodio-red group-hover:text-white transition-colors" />
                 <span>{SITE_METADATA.contact.displayPhone}</span>
-                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white" />
+                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
@@ -76,13 +86,13 @@ export function Footer() {
             </div>
 
             {submitted ? (
-              <div className="p-4 rounded-2xl bg-white border border-stodio-red/50 flex items-center gap-3 text-sm text-stodio-white shadow-sm">
+              <div className="p-4 rounded-2xl bg-white border border-stodio-red/50 flex items-center gap-3 text-sm text-stodio-white shadow-sm animate-fadeIn">
                 <CheckCircle2 className="w-5 h-5 text-stodio-red flex-shrink-0" />
                 <span>Thank you. We will reach out within 24 hours.</span>
               </div>
             ) : (
               <form onSubmit={handleSubscribe} className="relative">
-                <div className="flex items-center rounded-full border border-stodio-border bg-white hover:border-stodio-red focus-within:border-stodio-red p-1.5 transition-all duration-300 shadow-sm">
+                <div className="flex items-center rounded-full border border-stodio-border bg-white hover:border-stodio-red focus-within:border-stodio-red p-1.5 transition-all duration-300 ease-editorial shadow-sm">
                   <input
                     type="email"
                     required
@@ -93,7 +103,7 @@ export function Footer() {
                   />
                   <button
                     type="submit"
-                    className="w-10 h-10 rounded-full bg-stodio-red text-white flex items-center justify-center flex-shrink-0 hover:bg-stodio-redHover hover:rotate-45 transition-all duration-300 shadow-glow"
+                    className="w-10 h-10 rounded-full bg-stodio-red text-white flex items-center justify-center flex-shrink-0 hover:bg-stodio-redHover hover:rotate-45 active:scale-95 transition-all duration-300 ease-editorial shadow-glow"
                     aria-label="Submit inquiry"
                   >
                     <ArrowUpRight className="w-4 h-4" />
@@ -123,7 +133,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-200"
+                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-250 ease-editorial"
                   >
                     {link.label}
                   </Link>
@@ -142,7 +152,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-200"
+                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-250 ease-editorial"
                   >
                     {link.label}
                   </Link>
@@ -161,7 +171,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-200"
+                    className="text-sm text-stodio-muted hover:text-stodio-white hover:translate-x-1 inline-block transition-all duration-250 ease-editorial"
                   >
                     {link.label}
                   </Link>
@@ -172,10 +182,14 @@ export function Footer() {
         </div>
 
         {/* Massive Stodio Bottom Branding Headline */}
-        <div className="pt-12 pb-8 text-center select-none">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-bold tracking-tighter text-stodio-border hover:text-stodio-subtle transition-colors duration-500 uppercase leading-none">
-            ĀROHANA
-          </h2>
+        <div className="pt-12 pb-8 flex justify-center items-center select-none opacity-20 hover:opacity-40 transition-opacity duration-500">
+          <Image
+            src="/images/arohana-logo.png"
+            alt="Ārohana"
+            width={640}
+            height={115}
+            className="w-full max-w-xl h-auto object-contain pointer-events-none"
+          />
         </div>
 
         {/* Bottom Bar: Copyright, Legal & Presence */}
@@ -192,28 +206,28 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link href="/contact" className="hover:text-stodio-white transition-colors">
+            <Link href="/contact" className="hover:text-stodio-white transition-colors duration-200">
               Contact
             </Link>
             <span>/</span>
-            <Link href="/army-projects" className="hover:text-stodio-white transition-colors">
+            <Link href="/army-projects" className="hover:text-stodio-white transition-colors duration-200">
               Army Work
             </Link>
             <span>/</span>
-            <Link href="/tourin" className="hover:text-stodio-white transition-colors">
+            <Link href="/tourin" className="hover:text-stodio-white transition-colors duration-200">
               Tourin
             </Link>
             <span>/</span>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent('arohana:open_admin'))}
-              className="text-stodio-red hover:underline transition-colors flex items-center gap-1 font-mono cursor-pointer"
+              className="text-stodio-red hover:underline transition-colors duration-200 flex items-center gap-1 font-mono cursor-pointer"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Admin / CRM</span>
             </button>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }

@@ -5,6 +5,7 @@ import { TagPill } from '@/components/ui/TagPill';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { SITE_METADATA } from '@/data/navigation';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 
 export const metadata = {
   title: SITE_METADATA.seo.contact.title,
@@ -40,7 +41,7 @@ export default function ContactPage() {
       {/* 1. HERO SECTION */}
       <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl space-y-6">
+          <ScrollReveal variant="slide-up" duration={750} className="max-w-4xl space-y-6">
             <div className="flex items-center gap-3">
               <TagPill variant="red">Direct Inquiries & Briefs</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
@@ -55,7 +56,7 @@ export default function ContactPage() {
             <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
               Every conversation starts with understanding your business, your commercial reality, and what actually needs to be created, fixed, or scaled.
             </p>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -64,16 +65,16 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Interactive Stodio Contact Form */}
-            <div className="lg:col-span-7 space-y-6">
+            <ScrollReveal variant="slide-up" duration={700} className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
                 <TagPill>Structured Inquiry</TagPill>
               </div>
               <ContactForm />
-            </div>
+            </ScrollReveal>
 
             {/* Right Column: Direct Founder Contacts, Hours & Trust Indicators */}
-            <div className="lg:col-span-5 space-y-6">
+            <ScrollReveal variant="slide-up" delay={150} duration={750} className="lg:col-span-5 space-y-6">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
                 <TagPill>Direct Channels</TagPill>
@@ -95,7 +96,7 @@ export default function ContactPage() {
                   {/* Email */}
                   <a
                     href={`mailto:${SITE_METADATA.contact.email}`}
-                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all"
+                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all duration-300 ease-editorial"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
@@ -103,18 +104,18 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Email Address</span>
-                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors">
+                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200">
                           {SITE_METADATA.contact.email}
                         </span>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red group-hover:translate-x-1 transition-all" />
+                    <ArrowRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red group-hover:translate-x-1 transition-all duration-200 ease-editorial" />
                   </a>
 
                   {/* Phone */}
                   <a
                     href={`tel:${SITE_METADATA.contact.phone}`}
-                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all"
+                    className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red flex items-center justify-between group transition-all duration-300 ease-editorial"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-stodio-card flex items-center justify-center text-stodio-red">
@@ -122,12 +123,12 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="text-[10px] font-mono text-stodio-subtle uppercase block">Telephone / WhatsApp</span>
-                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors">
+                        <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200">
                           {SITE_METADATA.contact.displayPhone}
                         </span>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red group-hover:translate-x-1 transition-all" />
+                    <ArrowRight className="w-4 h-4 text-stodio-muted group-hover:text-stodio-red group-hover:translate-x-1 transition-all duration-200 ease-editorial" />
                   </a>
 
                   {/* Hours */}
@@ -179,7 +180,7 @@ export default function ContactPage() {
                   </li>
                 </ul>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -200,7 +201,7 @@ export default function ContactPage() {
 
       {/* 4. CLOSING STATEMENT */}
       <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-6">
+        <ScrollReveal variant="slide-up" duration={800} className="max-w-3xl mx-auto px-6 md:px-12 space-y-6">
           <TagPill variant="red">Quick Note</TagPill>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-stodio-white">
             “Tell us about your project.”
@@ -208,7 +209,7 @@ export default function ContactPage() {
           <p className="text-base text-stodio-muted">
             We look forward to understanding what you are building.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

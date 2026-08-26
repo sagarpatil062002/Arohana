@@ -1,5 +1,8 @@
+'use client';
+
 import React from 'react';
 import { TagPill } from './TagPill';
+import { ScrollReveal } from '@/components/motion/ScrollReveal';
 
 interface SectionHeadingProps {
   tag?: string;
@@ -23,7 +26,7 @@ export function SectionHeading({
   if (align === 'split') {
     return (
       <div className={`flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 md:mb-20 ${className}`}>
-        <div className="max-w-3xl space-y-4">
+        <ScrollReveal variant="slide-up" duration={650} className="max-w-3xl space-y-4">
           <div className="flex items-center gap-3">
             {number && (
               <span className="text-xs font-mono text-stodio-red font-medium">
@@ -40,15 +43,23 @@ export function SectionHeading({
               {subtitle}
             </p>
           )}
-        </div>
-        {rightElement && <div className="flex-shrink-0">{rightElement}</div>}
+        </ScrollReveal>
+        {rightElement && (
+          <ScrollReveal variant="slide-up" delay={150} duration={650} className="flex-shrink-0">
+            {rightElement}
+          </ScrollReveal>
+        )}
       </div>
     );
   }
 
   if (align === 'center') {
     return (
-      <div className={`text-center max-w-3xl mx-auto space-y-5 mb-16 md:mb-20 ${className}`}>
+      <ScrollReveal
+        variant="slide-up"
+        duration={650}
+        className={`text-center max-w-3xl mx-auto space-y-5 mb-16 md:mb-20 ${className}`}
+      >
         <div className="flex items-center justify-center gap-3">
           {number && (
             <span className="text-xs font-mono text-stodio-red font-medium">
@@ -65,12 +76,16 @@ export function SectionHeading({
             {subtitle}
           </p>
         )}
-      </div>
+      </ScrollReveal>
     );
   }
 
   return (
-    <div className={`space-y-4 max-w-3xl mb-14 md:mb-16 ${className}`}>
+    <ScrollReveal
+      variant="slide-up"
+      duration={650}
+      className={`space-y-4 max-w-3xl mb-14 md:mb-16 ${className}`}
+    >
       <div className="flex items-center gap-3">
         {number && (
           <span className="text-xs font-mono text-stodio-red font-medium">
@@ -87,6 +102,7 @@ export function SectionHeading({
           {subtitle}
         </p>
       )}
-    </div>
+    </ScrollReveal>
   );
 }
+
