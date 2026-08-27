@@ -30,10 +30,10 @@ const containerVariants: Variants = {
 
 export function StaggerDrift({
   children,
-  staggerInterval = 0.18,
+  staggerInterval = 0.15,
   delayChildren = 0.05,
-  threshold = 0.12,
-  once = true,
+  threshold = 0.08,
+  once = false,
   className = '',
   ...motionProps
 }: StaggerDriftProps) {

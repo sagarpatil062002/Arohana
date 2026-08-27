@@ -17,7 +17,7 @@ interface UseInViewOptions {
 export function useInView<T extends HTMLElement = HTMLDivElement>(
   options: UseInViewOptions = {}
 ): [RefObject<T>, boolean] {
-  const { threshold = 0.12, rootMargin = '0px 0px -30px 0px', triggerOnce = false } = options;
+  const { threshold = 0.08, rootMargin = '0px 0px -20px 0px', triggerOnce = false } = options;
   const ref = useRef<T>(null);
   const [isInView, setIsInView] = useState(false);
   const prefersReduced = usePrefersReducedMotion();
@@ -43,9 +43,7 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
           }
         } else {
           // If the element exits through the bottom of the viewport (user scrolled UP),
-          // reset it so that when the user scrolls back DOWN, it animates again.
-          // If it exited through the top of the viewport (user scrolled DOWN past it),
-          // keep it visible so it doesn't disappear abruptly when scrolling up.
+          // reset it so that when the user scrolls back DOWN, it animates again every time.
           if (!triggerOnce) {
             const isBelowViewport = entry.boundingClientRect.top > 0;
             if (isBelowViewport) {

@@ -36,7 +36,7 @@ export function ImageReveal({
   const [ref, inView] = useInView<HTMLDivElement>({
     threshold,
     rootMargin,
-    triggerOnce: true,
+    triggerOnce: false,
   });
   const [isHovered, setIsHovered] = useState(false);
   const prefersReduced = usePrefersReducedMotion();

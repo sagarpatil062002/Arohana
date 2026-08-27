@@ -27,7 +27,7 @@ export function ScrollReveal({
   duration = 600,
   threshold = 0.08,
   rootMargin = '0px 0px -20px 0px',
-  triggerOnce = true,
+  triggerOnce = false,
   className = '',
   as: Component = 'div',
   style = {},
