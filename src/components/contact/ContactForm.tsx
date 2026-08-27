@@ -120,7 +120,7 @@ export function ContactForm() {
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="e.g. Sagar Patil"
+                placeholder="e.g. John Doe"
                 className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.name && (
@@ -143,7 +143,7 @@ export function ContactForm() {
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="sagar@company.com"
+                placeholder="john@company.com"
                 className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.email && (
@@ -266,10 +266,7 @@ export function ContactForm() {
                   <span>Submitting Inquiry...</span>
                 </>
               ) : (
-                <span className="btn-stodio-text-slide">
-                  <span>Start a Conversation</span>
-                  <span aria-hidden="true">Start a Conversation</span>
-                </span>
+                <span>Start a Conversation</span>
               )}
               <Send className="w-4 h-4 ml-1" />
             </button>
