@@ -58,12 +58,12 @@ export default function WorkPage() {
     : listDirectory.filter((p) => p.sector === activeFilter);
 
   return (
-    <div className="space-y-0 text-stodio-white">
+    <div className="space-y-0 text-stodio-white text-left">
       {/* 1. HERO SECTION */}
-      <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl space-y-6">
-            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex items-center gap-3">
+      <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <div className="w-full space-y-6 text-left">
+            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex items-center justify-start gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
               <TagPill variant="red">Selected Proof & Case Studies</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
@@ -72,18 +72,18 @@ export default function WorkPage() {
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance text-left w-full">
                 The work is the proof.
               </h1>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
-              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed w-full text-left">
                 A selection of businesses and projects that show how Ārohana thinks, creates and executes across very different environments.
               </p>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.3} className="flex flex-wrap items-center gap-4 pt-4">
+            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.3} className="flex flex-wrap items-center justify-start gap-4 pt-4">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a conversation
               </Button>
@@ -96,8 +96,8 @@ export default function WorkPage() {
       </section>
 
       {/* 2. FEATURED CASE STUDIES */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="02"
@@ -107,7 +107,7 @@ export default function WorkPage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 text-left">
             {orderedStudies.map((study, index) => {
               if (!study) return null;
               return (
@@ -124,8 +124,8 @@ export default function WorkPage() {
       </section>
 
       {/* 3. CLIENT / PROJECT DIRECTORY */}
-      <section id="project-directory" className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+      <section id="project-directory" className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="03"
@@ -136,7 +136,7 @@ export default function WorkPage() {
           </ScrollDrift>
 
           {/* Sector Filter Bar */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex items-center justify-start gap-2 overflow-x-auto pb-2 scrollbar-none text-left">
             {SECTOR_FILTERS.map((f) => {
               const isActive = activeFilter === f.value;
               return (
@@ -156,7 +156,7 @@ export default function WorkPage() {
           </div>
 
           {/* Directory Grid with Staggered Floating Reveal */}
-          <StaggerDrift staggerInterval={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <StaggerDrift staggerInterval={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 text-left">
             {filteredProjects.map((project, idx) => (
               <StaggerDriftItem key={project.id || idx} index={idx} distance={40} duration={1.2}>
                 <ProjectDirectoryCard
@@ -169,34 +169,46 @@ export default function WorkPage() {
       </section>
 
       {/* 4. BRANDS & ORGANISATIONS LOGO STRIP (70s Slow Marquee) */}
-      <section className="py-16 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden">
+      <section className="py-16 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden text-left">
         <LogoStrip />
       </section>
 
       {/* 5. FINAL CTA */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
-        <ScrollDrift direction="up" distance={60} duration={1.4} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
-          <AntigravityFloat amplitude={4} duration={6}>
-            <TagPill variant="red">Next Step</TagPill>
-          </AntigravityFloat>
+      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex items-center justify-start gap-3">
+              <AntigravityFloat amplitude={4} duration={6}>
+                <TagPill variant="red">Next Step</TagPill>
+              </AntigravityFloat>
+            </div>
 
-          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.08]">
-            Want to see what this could look like for your business?
-          </h2>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.08] text-left w-full">
+              Want to see what this could look like for your business?
+            </h2>
 
-          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
-            Tell us what you are building, fixing or scaling.
-          </p>
+            <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left">
+              Tell us what you are building, fixing or scaling.
+            </p>
 
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start a conversation
-            </Button>
-            <Button href="/services" variant="dark" size="lg" icon="upRight">
-              Explore capabilities
-            </Button>
-          </div>
-        </ScrollDrift>
+            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Start a conversation
+              </Button>
+              <Button href="/services" variant="dark" size="lg" icon="upRight">
+                Explore capabilities
+              </Button>
+            </div>
+
+            <div className="pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-6 text-xs font-mono text-stodio-subtle uppercase text-left">
+              <span>Direct Founder Access</span>
+              <span>·</span>
+              <span>Case-Specific Strategy</span>
+              <span>·</span>
+              <span>Ground Execution</span>
+            </div>
+          </ScrollDrift>
+        </div>
       </section>
     </div>
   );

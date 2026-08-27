@@ -20,9 +20,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full px-3 md:px-6 pb-6 pt-12">
+    <footer className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-8 pt-12 text-left">
       {/* Massive Stodio Curved Light Container */}
-      <ScrollReveal variant="slide-up" duration={800} className="max-w-7xl mx-auto rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
+      <ScrollReveal variant="slide-up" duration={800} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-12 lg:p-16 relative overflow-hidden shadow-sm text-left">
         {/* Subtle Ambient Radial Glow */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 

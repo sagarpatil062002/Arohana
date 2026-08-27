@@ -14,7 +14,7 @@ export function LogoStrip() {
 
   return (
     <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center gap-8 md:gap-12">
         {/* Intro Ticker Lead with Rotating Star Icon */}
         <div className="flex items-center gap-3.5 flex-shrink-0 z-10 bg-stodio-bg pr-4">
           <div className="w-8 h-8 rounded-full border border-stodio-border bg-stodio-card flex items-center justify-center flex-shrink-0 shadow-sm">

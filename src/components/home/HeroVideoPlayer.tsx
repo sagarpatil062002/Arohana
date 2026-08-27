@@ -37,7 +37,7 @@ export function HeroVideoPlayer({
   };
 
   return (
-    <div className="relative rounded-3xl md:rounded-[2.5rem] border border-stodio-border bg-stodio-card overflow-hidden shadow-2xl group">
+    <div className="relative rounded-3xl border border-stodio-border bg-stodio-card overflow-hidden shadow-2xl group">
       <div className="relative aspect-[16/9] md:aspect-[21/9] w-full bg-stodio-bg">
         {/* HTML5 Video Layer */}
         <video

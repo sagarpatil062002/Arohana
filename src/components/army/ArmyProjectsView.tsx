@@ -6,11 +6,8 @@ import Link from 'next/link';
 import { Shield, BookOpen, Film, Users, Award, MapPin, ArrowRight, ArrowUpRight, Lock, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ARMY_PAGE_CONTENT } from '@/data/army-projects';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
-import { StaggerContainer, StaggerItem } from '@/components/motion/StaggerContainer';
-import { ParallaxImage } from '@/components/motion/ParallaxImage';
 
 export function ArmyProjectsView() {
   const {
@@ -26,37 +23,38 @@ export function ArmyProjectsView() {
   const deltaForceSection = sections.find((s) => s.id === '12-rashtriya-rifles');
 
   return (
-    <div className="space-y-0 text-stodio-white">
-      {/* 1. HERO SECTION */}
-      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl space-y-6 mb-12">
-            <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+    <div className="space-y-0 text-stodio-white text-left font-sans">
+      {/* 1. HERO SECTION: SELECTED INDIAN ARMY PROJECTS */}
+      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left space-y-12">
+          {/* Header Content Group: Spanning full width matching the image width */}
+          <div className="w-full space-y-6 text-left">
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center justify-start gap-3">
               <TagPill variant="red">Defence & Institutional Practice</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase">
+              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
                 Western Command · 14 Corps · Fire & Fury
               </span>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold tracking-tighter text-stodio-white leading-[1.05]">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold tracking-tighter text-stodio-white leading-[1.05] text-left w-full">
                 {hero.title}
               </h1>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={100} duration={700}>
-              <p className="text-lg sm:text-xl md:text-2xl text-stodio-white/90 font-medium leading-relaxed">
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-white/90 font-medium leading-relaxed text-left w-full">
                 {hero.subheadline}
               </p>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={150} duration={700}>
-              <p className="text-sm sm:text-base text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
                 {hero.editorialIntro}
               </p>
             </ScrollReveal>
 
-            <ScrollReveal variant="slide-up" delay={200} duration={700} className="flex flex-wrap items-center gap-4 pt-4">
+            <ScrollReveal variant="slide-up" delay={200} duration={700} className="flex flex-wrap items-center justify-start gap-4 pt-2">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Discuss an Institutional Brief
               </Button>
@@ -66,71 +64,68 @@ export function ArmyProjectsView() {
             </ScrollReveal>
           </div>
 
-          {/* Hero Visual: One strong approved image from actual work */}
-          <ScrollReveal variant="scale-up" delay={150} duration={850}>
-            <ParallaxImage speed={0.06} maxOffset={20} className="rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
-                <Image
-                  src={hero.heroVisual.image}
-                  alt={hero.heroVisual.alt}
-                  fill
-                  priority
-                  className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <TagPill variant="red">Institutional Production</TagPill>
-                    <p className="text-xs sm:text-sm text-stodio-white font-medium">
-                      {hero.heroVisual.caption}
-                    </p>
-                  </div>
-                  <span className="text-[11px] font-mono text-white/90 bg-black/60 px-4 py-1.5 rounded-full border border-white/20 backdrop-blur-md">
-                    Defence & Public Initiatives
-                  </span>
+          {/* Hero Visual: Aligned strictly to the global 7xl container and Western Command grid */}
+          <ScrollReveal variant="slide-up" delay={250} duration={850}>
+            <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-card group">
+              <Image
+                src={hero.heroVisual.image}
+                alt={hero.heroVisual.alt}
+                fill
+                priority
+                className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 1200px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pointer-events-none">
+                <div className="space-y-1.5">
+                  <TagPill variant="red">Institutional Production</TagPill>
+                  <p className="text-xs sm:text-sm text-stodio-white font-medium text-left">
+                    {hero.heroVisual.caption}
+                  </p>
                 </div>
+                <span className="text-[11px] font-mono text-white/90 bg-black/60 px-4 py-1.5 rounded-full border border-white/20 backdrop-blur-md self-start sm:self-auto">
+                  Defence & Public Initiatives
+                </span>
               </div>
-            </ParallaxImage>
+            </div>
           </ScrollReveal>
         </div>
       </section>
 
       {/* 2. SECTION 01: WESTERN COMMAND */}
       {westernCommandSection && (
-        <section
-          id="western-command"
-          className="py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg scroll-mt-24"
-        >
-          <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-            <ScrollReveal variant="slide-up" duration={700} className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stodio-border pb-8">
-              <div className="space-y-3">
+        <section id="western-command" className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left scroll-mt-20">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+            {/* Section Header */}
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stodio-border pb-8 text-left">
+              <div className="space-y-3 text-left">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-stodio-red font-semibold">[ {westernCommandSection.sectionNumber} ]</span>
                   <TagPill variant="red">Army Command</TagPill>
                 </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white text-left">
                   {westernCommandSection.organization}
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm font-mono text-stodio-muted max-w-md">
+              <p className="text-xs sm:text-sm font-mono text-stodio-muted max-w-md text-left">
                 Independent Command Theatre · Ceremonial Production & Documentation
               </p>
             </ScrollReveal>
 
+            {/* Engagement Cards */}
             {westernCommandSection.engagements.map((eng) => (
               <ScrollReveal
                 key={eng.id}
                 variant="slide-up"
                 duration={750}
-                className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card space-y-8"
+                className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card space-y-8 text-left"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border">
-                  <div className="space-y-1">
-                    <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+                  <div className="space-y-1 text-left">
+                    <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold">
                       Ceremonial Shoot & Post-Production
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight text-left">
                       {eng.title}
                     </h3>
                   </div>
@@ -146,16 +141,16 @@ export function ArmyProjectsView() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                  <div className="lg:col-span-5 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
+                  <div className="lg:col-span-5 space-y-6 text-left">
                     <ScrollReveal variant="slide-up" duration={650}>
-                      <p className="text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal">
+                      <p className="text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal text-left">
                         {eng.description}
                       </p>
                     </ScrollReveal>
-                    <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs text-stodio-muted space-y-1">
+                    <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs text-stodio-muted space-y-1 text-left">
                       <span className="font-mono text-stodio-red block uppercase text-[10px] font-bold">Scope Timeline</span>
-                      <p>Western Command Investiture Ceremony · February 2026</p>
+                      <p className="text-left">Western Command Investiture Ceremony · February 2026</p>
                     </div>
                   </div>
 
@@ -163,7 +158,7 @@ export function ArmyProjectsView() {
                     {eng.visuals?.map((vis, vIdx) => (
                       <div
                         key={vIdx}
-                        className="group flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-colors"
+                        className="group flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-colors text-left"
                       >
                         <div className="relative aspect-[16/10] w-full overflow-hidden bg-stodio-bg">
                           <Image
@@ -174,7 +169,7 @@ export function ArmyProjectsView() {
                             sizes="(max-width: 768px) 100vw, 30vw"
                           />
                         </div>
-                        <p className="p-3 text-xs text-stodio-muted leading-relaxed font-mono">
+                        <p className="p-3 text-xs text-stodio-muted leading-relaxed font-mono text-left">
                           {vis.caption}
                         </p>
                       </div>
@@ -191,20 +186,20 @@ export function ArmyProjectsView() {
       {corps14Section && (
         <section
           id="14-corps-hq"
-          className="py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg scroll-mt-24"
+          className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left scroll-mt-24"
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-            <ScrollReveal variant="slide-up" duration={700} className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stodio-border pb-8">
-              <div className="space-y-3">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stodio-border pb-8 text-left">
+              <div className="space-y-3 text-left">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-stodio-red font-semibold">[ {corps14Section.sectionNumber} ]</span>
                   <TagPill variant="red">Corps Headquarters</TagPill>
                 </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white text-left">
                   {corps14Section.organization}
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm font-mono text-stodio-muted max-w-md">
+              <p className="text-xs sm:text-sm font-mono text-stodio-muted max-w-md text-left">
                 High-Altitude Formation · Visual Communication & Video Production
               </p>
             </ScrollReveal>
@@ -214,14 +209,14 @@ export function ArmyProjectsView() {
                 key={eng.id}
                 variant="slide-up"
                 duration={750}
-                className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card space-y-8"
+                className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card space-y-8 text-left"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border">
-                  <div className="space-y-1">
-                    <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+                  <div className="space-y-1 text-left">
+                    <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold">
                       Institutional Production & Narrative
                     </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight text-left">
                       {eng.title}
                     </h3>
                   </div>
@@ -237,16 +232,16 @@ export function ArmyProjectsView() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                  <div className="lg:col-span-5 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
+                  <div className="lg:col-span-5 space-y-6 text-left">
                     <ScrollReveal variant="slide-up" duration={650}>
-                      <p className="text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal">
+                      <p className="text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal text-left">
                         {eng.description}
                       </p>
                     </ScrollReveal>
-                    <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs text-stodio-muted space-y-1">
+                    <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs text-stodio-muted space-y-1 text-left">
                       <span className="font-mono text-stodio-red block uppercase text-[10px] font-bold">Execution Disciplines</span>
-                      <p>Scripting · Voice-over direction · Editing · Sound design</p>
+                      <p className="text-left">Scripting · Voice-over direction · Editing · Sound design</p>
                     </div>
                   </div>
 
@@ -254,7 +249,7 @@ export function ArmyProjectsView() {
                     {eng.visuals?.map((vis, vIdx) => (
                       <div
                         key={vIdx}
-                        className="group flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-colors"
+                        className="group flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-colors text-left"
                       >
                         <div className="relative aspect-[16/10] w-full overflow-hidden bg-stodio-bg">
                           <Image
@@ -265,7 +260,7 @@ export function ArmyProjectsView() {
                             sizes="(max-width: 768px) 100vw, 30vw"
                           />
                         </div>
-                        <p className="p-3 text-xs text-stodio-muted leading-relaxed font-mono">
+                        <p className="p-3 text-xs text-stodio-muted leading-relaxed font-mono text-left">
                           {vis.caption}
                         </p>
                       </div>
@@ -278,37 +273,37 @@ export function ArmyProjectsView() {
         </section>
       )}
 
-      {/* 4. SECTION 03: FIRE & FURY CORPS (Single Comprehensive Section) */}
+      {/* 4. SECTION 03: FIRE & FURY CORPS */}
       {fireAndFurySection && (
         <section
           id="fire-and-fury-corps"
-          className="py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg scroll-mt-24"
+          className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left scroll-mt-24"
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-14">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-14 text-left">
             {/* Section Header with Context Intro */}
-            <ScrollReveal variant="slide-up" duration={700} className="space-y-6 border-b border-stodio-border pb-10">
+            <ScrollReveal variant="slide-up" duration={700} className="space-y-6 border-b border-stodio-border pb-10 text-left">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ {fireAndFurySection.sectionNumber} ]</span>
                 <TagPill variant="red">XIV Corps Formation</TagPill>
               </div>
 
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                <div className="space-y-3 max-w-3xl">
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left w-full">
+                <div className="space-y-3 w-full text-left">
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white text-left">
                     {fireAndFurySection.organization}
                   </h2>
-                  <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+                  <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left">
                     {fireAndFurySection.description}
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-stodio-card border border-stodio-border text-xs font-mono text-stodio-muted max-w-sm">
+                <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs font-mono text-stodio-muted max-w-sm text-left">
                   <span className="text-stodio-red block font-bold mb-1">[ SCOPE SUMMARY ]</span>
                   Publications · Video · Sadbhavana Outreach · Border Tourism
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* List of 5 Projects belonging to Fire & Fury */}
+            {/* List of Projects belonging to Fire & Fury */}
             <div className="space-y-12">
               {fireAndFurySection.engagements.map((eng, idx) => (
                 <ScrollReveal
@@ -316,10 +311,10 @@ export function ArmyProjectsView() {
                   id={eng.id}
                   variant="slide-up"
                   duration={750}
-                  className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card space-y-8"
+                  className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card space-y-8 text-left"
                 >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border">
-                    <div className="space-y-1">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+                    <div className="space-y-1 text-left">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono text-stodio-red font-bold">
                           {fireAndFurySection.sectionNumber}.{idx + 1}
@@ -330,7 +325,7 @@ export function ArmyProjectsView() {
                           </span>
                         )}
                       </div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight text-left">
                         {eng.title}
                       </h3>
                     </div>
@@ -347,25 +342,25 @@ export function ArmyProjectsView() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                    <div className="lg:col-span-5 space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start text-left">
+                    <div className="lg:col-span-5 space-y-6 text-left">
                       <ScrollReveal variant="slide-up" duration={650}>
-                        <p className="text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal">
+                        <p className="text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal text-left">
                           {eng.description}
                         </p>
                       </ScrollReveal>
 
                       {/* Factual Note if applicable */}
                       {eng.factualNote && (
-                        <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs text-stodio-muted leading-relaxed space-y-1">
+                        <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border text-xs text-stodio-muted leading-relaxed space-y-1 text-left">
                           <span className="font-mono text-stodio-red block uppercase text-[10px] font-bold">Factual Attribution</span>
-                          <p>{eng.factualNote}</p>
+                          <p className="text-left">{eng.factualNote}</p>
                         </div>
                       )}
 
-                      {/* CTA link if applicable (SHE Case Study) */}
+                      {/* CTA link if applicable */}
                       {eng.linkToCaseStudy && (
-                        <div className="pt-2">
+                        <div className="pt-2 text-left">
                           <Button href={eng.linkToCaseStudy} variant="red" size="md" icon="arrow">
                             {eng.linkText || 'View the SHE case study →'}
                           </Button>
@@ -373,24 +368,24 @@ export function ArmyProjectsView() {
                       )}
                     </div>
 
-                    {/* Visuals */}
+                    {/* Visuals: 1 visual or 2 visuals */}
                     {eng.visuals && eng.visuals.length > 0 && (
-                      <div className={`lg:col-span-7 grid grid-cols-1 ${eng.visuals.length > 1 ? 'sm:grid-cols-2' : ''} gap-4`}>
+                      <div className={`lg:col-span-7 ${eng.visuals.length > 1 ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'w-full'}`}>
                         {eng.visuals.map((vis, vIdx) => (
                           <div
                             key={vIdx}
-                            className="group flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-colors"
+                            className="group flex flex-col rounded-2xl overflow-hidden bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-colors text-left"
                           >
-                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-stodio-bg">
+                            <div className={`relative ${eng.visuals && eng.visuals.length === 1 ? 'aspect-[16/10] sm:aspect-[16/9]' : 'aspect-[16/10]'} w-full overflow-hidden bg-stodio-bg`}>
                               <Image
                                 src={vis.image}
                                 alt={vis.alt || vis.caption}
                                 fill
                                 className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                                sizes="(max-width: 768px) 100vw, 30vw"
+                                sizes={eng.visuals && eng.visuals.length > 1 ? "(max-width: 768px) 100vw, 30vw" : "(max-width: 768px) 100vw, 55vw"}
                               />
                             </div>
-                            <p className="p-3 text-xs text-stodio-muted leading-relaxed font-mono">
+                            <p className="p-3 text-xs text-stodio-muted leading-relaxed font-mono text-left">
                               {vis.caption}
                             </p>
                           </div>
@@ -405,24 +400,24 @@ export function ArmyProjectsView() {
         </section>
       )}
 
-      {/* 5. SECTION 04: 12 RASHTRIYA RIFLES / DELTA FORCE (Confidential / Text-only) */}
+      {/* 5. SECTION 04: 12 RASHTRIYA RIFLES / DELTA FORCE */}
       {deltaForceSection && (
         <section
           id="12-rashtriya-rifles"
-          className="py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg scroll-mt-24"
+          className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left scroll-mt-24"
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-10">
-            <ScrollReveal variant="slide-up" duration={700} className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stodio-border pb-8">
-              <div className="space-y-3">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-10 text-left">
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stodio-border pb-8 text-left">
+              <div className="space-y-3 text-left">
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-mono text-stodio-red font-semibold">[ {deltaForceSection.sectionNumber} ]</span>
                   <TagPill variant="red">Operational Unit</TagPill>
                 </div>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white text-left">
                   {deltaForceSection.organization}
                 </h2>
               </div>
-              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
+              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider text-left">
                 Confidential Project Brief
               </span>
             </ScrollReveal>
@@ -432,10 +427,10 @@ export function ArmyProjectsView() {
                 key={eng.id}
                 variant="slide-up"
                 duration={750}
-                className="p-8 sm:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6"
+                className="p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 text-left shadow-card"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <h3 className="text-2xl font-bold text-stodio-white">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+                  <h3 className="text-2xl font-bold text-stodio-white text-left">
                     {eng.title}
                   </h3>
                   <span className="text-xs font-mono text-stodio-red bg-stodio-surface px-3 py-1 rounded-full border border-stodio-border">
@@ -444,15 +439,15 @@ export function ArmyProjectsView() {
                 </div>
 
                 <ScrollReveal variant="slide-up" duration={650}>
-                  <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed max-w-3xl">
+                  <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed w-full text-left">
                     {eng.description}
                   </p>
                 </ScrollReveal>
 
                 {eng.disclosureNote && (
-                  <div className="p-5 rounded-2xl bg-stodio-surface border border-stodio-dashed border-stodio-border flex items-start gap-3.5 max-w-2xl">
+                  <div className="p-5 rounded-2xl bg-stodio-surface border border-stodio-dashed border-stodio-border flex items-start gap-3.5 w-full text-left">
                     <Lock className="w-4 h-4 text-stodio-red flex-shrink-0 mt-1" />
-                    <p className="text-xs font-mono text-stodio-muted leading-relaxed">
+                    <p className="text-xs font-mono text-stodio-muted leading-relaxed text-left">
                       {eng.disclosureNote}
                     </p>
                   </div>
@@ -464,34 +459,34 @@ export function ArmyProjectsView() {
       )}
 
       {/* 6. CONSOLIDATED CAPABILITY STATEMENT: "THE WORK" */}
-      <section className="py-24 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-14 rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-red/40 shadow-glow space-y-8">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+          <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 lg:p-14 rounded-3xl bg-stodio-card border border-stodio-red/40 shadow-glow space-y-8 text-left">
             <div className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ CAPABILITY STATEMENT ]</span>
               <TagPill variant="red">{theWork.title}</TagPill>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
               {theWork.statement}
             </h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-stodio-border">
-              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
-                <span className="text-xs font-mono text-stodio-red block">01</span>
-                <span className="text-sm font-medium text-stodio-white">Communication & Storytelling</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-stodio-border">
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1 text-left">
+                <span className="text-xs font-mono text-stodio-red block font-bold">01</span>
+                <span className="text-sm font-medium text-stodio-white block">Communication & Storytelling</span>
               </div>
-              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
-                <span className="text-xs font-mono text-stodio-red block">02</span>
-                <span className="text-sm font-medium text-stodio-white">Publication & Book Design</span>
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1 text-left">
+                <span className="text-xs font-mono text-stodio-red block font-bold">02</span>
+                <span className="text-sm font-medium text-stodio-white block">Publication & Book Design</span>
               </div>
-              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
-                <span className="text-xs font-mono text-stodio-red block">03</span>
-                <span className="text-sm font-medium text-stodio-white">Scripting, Voice-Over & Sound</span>
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1 text-left">
+                <span className="text-xs font-mono text-stodio-red block font-bold">03</span>
+                <span className="text-sm font-medium text-stodio-white block">Scripting, Voice-Over & Sound</span>
               </div>
-              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1">
-                <span className="text-xs font-mono text-stodio-red block">04</span>
-                <span className="text-sm font-medium text-stodio-white">Documentary & Field Video</span>
+              <div className="p-4 rounded-2xl bg-stodio-surface border border-stodio-border space-y-1 text-left">
+                <span className="text-xs font-mono text-stodio-red block font-bold">04</span>
+                <span className="text-sm font-medium text-stodio-white block">Documentary & Field Video</span>
               </div>
             </div>
           </ScrollReveal>
@@ -499,32 +494,45 @@ export function ArmyProjectsView() {
       </section>
 
       {/* 7. CLOSING STATEMENT & CTA */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <ScrollReveal variant="slide-up" duration={800} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8">
-          <div className="w-12 h-12 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center mx-auto text-stodio-red shadow-sm">
-            <Shield className="w-6 h-6" />
-          </div>
+      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollReveal variant="slide-up" duration={800} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-12 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex items-center justify-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center text-stodio-red shadow-sm">
+                <Shield className="w-5 h-5" />
+              </div>
+              <TagPill variant="red">Institutional Practice</TagPill>
+            </div>
 
-          <div className="space-y-4 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white leading-snug">
-              {closing.line1}
-            </h2>
-            <ScrollReveal variant="slide-up" duration={650}>
-              <p className="text-lg sm:text-xl text-stodio-muted font-normal leading-relaxed">
-                {closing.line2}
-              </p>
-            </ScrollReveal>
-          </div>
+            <div className="space-y-4 w-full text-left">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left w-full">
+                {closing.line1}
+              </h2>
+              <ScrollReveal variant="slide-up" duration={650}>
+                <p className="text-base sm:text-xl text-stodio-muted font-normal leading-relaxed text-left w-full">
+                  {closing.line2}
+                </p>
+              </ScrollReveal>
+            </div>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start an Institutional Conversation
-            </Button>
-            <Button href="/work" variant="dark" size="lg" icon="upRight">
-              View All Work & Case Studies
-            </Button>
-          </div>
-        </ScrollReveal>
+            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Start an Institutional Conversation
+              </Button>
+              <Button href="/work" variant="dark" size="lg" icon="upRight">
+                View All Work & Case Studies
+              </Button>
+            </div>
+
+            <div className="pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-6 text-xs font-mono text-stodio-subtle uppercase text-left">
+              <span>Classified & Sensitive Briefs</span>
+              <span>·</span>
+              <span>On-Ground Production</span>
+              <span>·</span>
+              <span>Institutional Dignity</span>
+            </div>
+          </ScrollReveal>
+        </div>
       </section>
     </div>
   );

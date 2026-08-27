@@ -16,12 +16,12 @@ import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 
 export default function ServicesPage() {
   return (
-    <div className="space-y-0 text-stodio-white">
+    <div className="space-y-0 text-stodio-white text-left">
       {/* 1. HERO SECTION */}
-      <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-4xl space-y-6">
-            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex items-center gap-3">
+      <section className="pt-10 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <div className="w-full space-y-6 text-left">
+            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex items-center justify-start gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
               <TagPill variant="red">Capabilities & How We Work</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
@@ -30,18 +30,18 @@ export default function ServicesPage() {
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] font-bold tracking-tighter text-stodio-white leading-[1.06] text-balance text-left w-full">
                 What we do depends on what the business actually needs.
               </h1>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
-              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed max-w-3xl">
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-muted font-normal leading-relaxed w-full text-left">
                 Ārohana can come in as an ongoing digital partner, a hospitality consultant, a content/production partner or a combination of these.
               </p>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.3} className="flex flex-wrap items-center gap-4 pt-4">
+            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.3} className="flex flex-wrap items-center justify-start gap-4 pt-4">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a conversation
               </Button>
@@ -54,8 +54,8 @@ export default function ServicesPage() {
       </section>
 
       {/* 2. THE THREE MAIN CAPABILITY PILLARS */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="02"
@@ -73,23 +73,23 @@ export default function ServicesPage() {
                 distance={60}
                 duration={1.4}
                 delay={pIdx * 0.1}
-                className="rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-12 lg:p-14 space-y-10 shadow-card hover:shadow-zero-g transition-shadow duration-500"
+                className="rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-12 lg:p-14 space-y-10 shadow-card hover:shadow-zero-g transition-shadow duration-500 text-left"
               >
                 {/* Pillar Header */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-8 border-b border-stodio-dashed border-stodio-border">
-                  <div className="lg:col-span-8 space-y-4">
-                    <div className="flex items-center gap-3">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-8 border-b border-stodio-dashed border-stodio-border text-left">
+                  <div className="lg:col-span-8 space-y-4 text-left">
+                    <div className="flex items-center justify-start gap-3">
                       <AntigravityFloat amplitude={3} duration={5.5}>
                         <span className="w-9 h-9 rounded-full bg-stodio-red/10 border border-stodio-red/30 text-xs font-mono text-stodio-red flex items-center justify-center font-bold">
                           {pillar.number}
                         </span>
                       </AntigravityFloat>
-                      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white">
+                      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white text-left">
                         {pillar.title}
                       </h2>
                     </div>
 
-                    <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed">
+                    <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
                       {pillar.description}
                     </p>
                   </div>
@@ -116,18 +116,18 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Capabilities Grid with Stagger Animation */}
-                <div className="space-y-4">
-                  <span className="text-xs font-mono uppercase tracking-widest text-stodio-muted block">
+                <div className="space-y-4 text-left">
+                  <span className="text-xs font-mono uppercase tracking-widest text-stodio-muted block text-left">
                     Core Capabilities & Scope
                   </span>
 
-                  <StaggerDrift staggerInterval={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <StaggerDrift staggerInterval={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-left">
                     {pillar.capabilities.map((cap, cIdx) => (
                       <StaggerDriftItem key={cIdx} index={cIdx} distance={30} duration={1.2}>
-                        <ZeroGHoverCard hoverScale={1.02} hoverY={-3} enableMagneticTilt={false} className="h-full">
-                          <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-stodio-border hover:border-stodio-red/40 transition-colors duration-300 shadow-sm h-full">
+                        <ZeroGHoverCard hoverScale={1.02} hoverY={-3} enableMagneticTilt={false} className="h-full text-left">
+                          <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-stodio-border hover:border-stodio-red/40 transition-colors duration-300 shadow-sm h-full text-left">
                             <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0 mt-0.5" />
-                            <span className="text-xs sm:text-sm font-medium text-stodio-white leading-snug">
+                            <span className="text-xs sm:text-sm font-medium text-stodio-white leading-snug text-left">
                               {cap}
                             </span>
                           </div>
@@ -139,7 +139,7 @@ export default function ServicesPage() {
 
                 {/* Important Notice or Experience Footer */}
                 {pillar.capabilityNotice && (
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-stodio-border text-xs sm:text-sm text-stodio-muted leading-relaxed font-mono">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-stodio-border text-xs sm:text-sm text-stodio-muted leading-relaxed font-mono text-left">
                     <strong className="text-stodio-red font-semibold font-sans mr-2">
                       {pillar.number === '01' ? 'Note on Scope:' : pillar.number === '02' ? 'Relevant Experience:' : 'Verified Proof:'}
                     </strong>
@@ -153,8 +153,8 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. HOW ENGAGEMENTS CAN WORK */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="03"
@@ -165,20 +165,20 @@ export default function ServicesPage() {
           </ScrollDrift>
 
           {/* Desktop Table View */}
-          <ScrollDrift direction="up" distance={50} duration={1.4} className="hidden md:block overflow-hidden rounded-3xl border border-stodio-border bg-stodio-surface shadow-sm">
+          <ScrollDrift direction="up" distance={50} duration={1.4} className="hidden md:block overflow-hidden rounded-3xl border border-stodio-border bg-stodio-surface shadow-sm text-left">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[650px]">
                 <thead>
                   <tr className="border-b border-stodio-border bg-white text-stodio-muted text-xs font-mono uppercase tracking-wider">
-                    <th className="p-5 sm:p-6 font-semibold w-1/3">Engagement Model</th>
-                    <th className="p-5 sm:p-6 font-semibold w-1/3">Best for</th>
-                    <th className="p-5 sm:p-6 font-semibold w-1/3">How It Operates</th>
+                    <th className="p-5 sm:p-6 font-semibold w-1/3 text-left">Engagement Model</th>
+                    <th className="p-5 sm:p-6 font-semibold w-1/3 text-left">Best for</th>
+                    <th className="p-5 sm:p-6 font-semibold w-1/3 text-left">How It Operates</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stodio-border text-xs sm:text-sm">
+                <tbody className="divide-y divide-stodio-border text-xs sm:text-sm text-left">
                   {ENGAGEMENT_MODELS.map((item, idx) => (
                     <tr key={idx} className="hover:bg-white/70 transition-colors">
-                      <td className="p-5 sm:p-6 font-semibold text-stodio-white">
+                      <td className="p-5 sm:p-6 font-semibold text-stodio-white text-left">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-mono text-stodio-red font-bold">
                             0{idx + 1}
@@ -186,10 +186,10 @@ export default function ServicesPage() {
                           <span>{item.model}</span>
                         </div>
                       </td>
-                      <td className="p-5 sm:p-6 text-stodio-white font-medium">
+                      <td className="p-5 sm:p-6 text-stodio-white font-medium text-left">
                         {item.bestFor}
                       </td>
-                      <td className="p-5 sm:p-6 text-stodio-muted leading-relaxed">
+                      <td className="p-5 sm:p-6 text-stodio-muted leading-relaxed text-left">
                         {item.description}
                       </td>
                     </tr>
@@ -200,23 +200,23 @@ export default function ServicesPage() {
           </ScrollDrift>
 
           {/* Mobile Card View */}
-          <div className="md:hidden space-y-4">
-            <StaggerDrift staggerInterval={0.1} className="space-y-4">
+          <div className="md:hidden space-y-4 text-left">
+            <StaggerDrift staggerInterval={0.1} className="space-y-4 text-left">
               {ENGAGEMENT_MODELS.map((item, idx) => (
                 <StaggerDriftItem key={idx} index={idx} distance={40} duration={1.2}>
-                  <ZeroGHoverCard hoverScale={1.02} hoverY={-4} className="p-6 rounded-2xl bg-stodio-card border border-stodio-border space-y-3">
+                  <ZeroGHoverCard hoverScale={1.02} hoverY={-4} className="p-6 rounded-2xl bg-stodio-card border border-stodio-border space-y-3 text-left">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono text-stodio-red font-bold">0{idx + 1}</span>
                       <TagPill variant="red">Model</TagPill>
                     </div>
-                    <h3 className="text-lg font-bold text-stodio-white">{item.model}</h3>
-                    <div className="space-y-1 text-xs">
-                      <span className="font-mono text-stodio-subtle uppercase block">Best For:</span>
-                      <p className="text-stodio-white font-medium">{item.bestFor}</p>
+                    <h3 className="text-lg font-bold text-stodio-white text-left">{item.model}</h3>
+                    <div className="space-y-1 text-xs text-left">
+                      <span className="font-mono text-stodio-subtle uppercase block text-left">Best For:</span>
+                      <p className="text-stodio-white font-medium text-left">{item.bestFor}</p>
                     </div>
-                    <div className="space-y-1 text-xs pt-2 border-t border-stodio-border">
-                      <span className="font-mono text-stodio-subtle uppercase block">Operation:</span>
-                      <p className="text-stodio-muted leading-relaxed">{item.description}</p>
+                    <div className="space-y-1 text-xs pt-2 border-t border-stodio-border text-left">
+                      <span className="font-mono text-stodio-subtle uppercase block text-left">Operation:</span>
+                      <p className="text-stodio-muted leading-relaxed text-left">{item.description}</p>
                     </div>
                   </ZeroGHoverCard>
                 </StaggerDriftItem>
@@ -227,14 +227,14 @@ export default function ServicesPage() {
       </section>
 
       {/* 4. A NOTE ON TEAM STRUCTURE */}
-      <section className="py-16 md:py-24 border-b border-stodio-dashed border-stodio-border">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <ScrollDrift direction="up" distance={50} duration={1.4} className="p-8 sm:p-12 rounded-3xl bg-stodio-surface border border-stodio-border space-y-4 shadow-card">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stodio-red font-semibold">
+      <section className="py-16 md:py-24 border-b border-stodio-dashed border-stodio-border text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={50} duration={1.4} className="w-full p-8 sm:p-10 md:p-12 rounded-3xl bg-stodio-surface border border-stodio-border space-y-4 shadow-card text-left">
+            <div className="flex items-center justify-start gap-2 text-xs font-mono uppercase tracking-widest text-stodio-red font-semibold">
               <Users2 className="w-4 h-4" />
               <span>{TEAM_STRUCTURE_NOTE.title}</span>
             </div>
-            <p className="text-base sm:text-lg md:text-xl text-stodio-white font-normal leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-stodio-white font-normal leading-relaxed text-left w-full">
               {TEAM_STRUCTURE_NOTE.content}
             </p>
           </ScrollDrift>
@@ -242,29 +242,41 @@ export default function ServicesPage() {
       </section>
 
       {/* 5. FINAL CTA */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
-        <ScrollDrift direction="up" distance={60} duration={1.4} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
-          <AntigravityFloat amplitude={4} duration={6}>
-            <TagPill variant="red">Next Step</TagPill>
-          </AntigravityFloat>
+      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex items-center justify-start gap-3">
+              <AntigravityFloat amplitude={4} duration={6}>
+                <TagPill variant="red">Next Step</TagPill>
+              </AntigravityFloat>
+            </div>
 
-          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.08]">
-            Don’t start with a service. Start with the problem.
-          </h2>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.08] text-left w-full">
+              Don’t start with a service. Start with the problem.
+            </h2>
 
-          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
-            Tell us what you are trying to build, fix or change.
-          </p>
+            <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left">
+              Tell us what you are trying to build, fix or change.
+            </p>
 
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start a conversation
-            </Button>
-            <Button href="/work" variant="dark" size="lg" icon="upRight">
-              See our work
-            </Button>
-          </div>
-        </ScrollDrift>
+            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Start a conversation
+              </Button>
+              <Button href="/work" variant="dark" size="lg" icon="upRight">
+                See our work
+              </Button>
+            </div>
+
+            <div className="pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-6 text-xs font-mono text-stodio-subtle uppercase text-left">
+              <span>Direct Founder Access</span>
+              <span>·</span>
+              <span>Tailored Scope</span>
+              <span>·</span>
+              <span>Commercial Clarity</span>
+            </div>
+          </ScrollDrift>
+        </div>
       </section>
     </div>
   );

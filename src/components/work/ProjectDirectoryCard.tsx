@@ -46,7 +46,7 @@ export function ProjectDirectoryCard({ item, project }: ProjectDirectoryCardProp
               </span>
             ))}
           </div>
-          <h4 className="text-lg font-medium text-stodio-white tracking-tight group-hover:text-stodio-red transition-colors duration-300">
+          <h4 className="text-lg font-bold text-stodio-white tracking-tight group-hover:text-stodio-red transition-colors duration-300">
             {title}
           </h4>
           <p className="text-xs text-stodio-muted font-normal leading-relaxed mt-1.5 line-clamp-3">

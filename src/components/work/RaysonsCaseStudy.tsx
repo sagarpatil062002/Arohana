@@ -29,7 +29,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
 
       {/* 1. HERO BLOCK */}
       <section className="pt-8 pb-16 md:pb-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
           {/* Back Navigation */}
           <div className="mb-8 text-left">
             <Link
@@ -41,22 +41,22 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </Link>
           </div>
 
-          <div className="max-w-4xl space-y-6 text-left">
-            <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center gap-3">
+          <div className="w-full space-y-6 text-left">
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center justify-start gap-3">
               <TagPill variant="red">Raysons Group</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
-                Hospitality · Real Estate · Industrial Casting
+              <span className="text-xs font-mono text-stodio-muted uppercase">
+                Multi-Entity Business Group
               </span>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-balance text-left">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-balance text-left w-full">
                 One relationship. Three very different businesses.
               </h1>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={100} duration={700}>
-              <p className="text-lg sm:text-xl md:text-2xl text-stodio-white/90 font-medium leading-relaxed max-w-3xl text-left">
+              <p className="text-lg sm:text-xl md:text-2xl text-stodio-white/90 font-medium leading-relaxed w-full text-left">
                 Our work with Raysons Group began with Neora Deck, expanded into the group&apos;s real-estate business, and later extended into a specialised production project for its casting business.
               </p>
             </ScrollReveal>
@@ -81,8 +81,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
 
           {/* Master Hero Visual: Single strong project image (Neora Deck) */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
-            <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
+            <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl">
+              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
                 <Image
                   src="/images/case-studies/raysons/neora-1.jpg"
                   alt="Neora Deck rooftop space and guest ambiance"
@@ -113,7 +113,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
 
       {/* 2. SNAPSHOT SPECIFICATION CARD */}
       <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
           <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-card text-left">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
               <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
@@ -176,10 +176,10 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
         </div>
       </section>
 
-      {/* 3. [ 01 ] THE RELATIONSHIP */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
-          <div className="max-w-4xl space-y-16 text-left">
+      {/* 3. THE BACKSTORY */}
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <div className="w-full space-y-16 text-left">
             <div className="space-y-6 text-left">
               <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
@@ -214,7 +214,7 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
             </div>
 
             {/* Highlighting the Core Value */}
-            <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-4 text-left">
+            <ScrollReveal variant="scale-up" duration={750} className="w-full p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-4 text-left">
               <div className="flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-stodio-red" />
                 <span className="text-xs font-mono text-stodio-red font-semibold uppercase tracking-wider">
@@ -229,10 +229,10 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
         </div>
       </section>
 
-      {/* 4. [ 02 ] NEORA DECK (Hospitality Vertical) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
-          <div className="max-w-4xl space-y-6 text-left">
+      {/* 4. BUSINESS 1: NEORA DECK */}
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+          <div className="w-full space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
               <TagPill variant="red">Hospitality Vertical</TagPill>
@@ -337,10 +337,10 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
         </div>
       </section>
 
-      {/* 5. [ 03 ] RAYSONS REAL ESTATE (Built Environment Vertical) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
-          <div className="max-w-4xl space-y-6 text-left">
+      {/* 5. RAYSONS REAL ESTATE (Built Environment Vertical) */}
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+          <div className="w-full space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
               <TagPill variant="red">Built Environment Vertical</TagPill>
@@ -457,10 +457,10 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
         </div>
       </section>
 
-      {/* 6. [ 04 ] CASTING / INDUSTRIAL FILM (Focused Production Assignment) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
-          <div className="max-w-4xl space-y-6 text-left">
+      {/* 6. CASTING / INDUSTRIAL FILM (Focused Production Assignment) */}
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+          <div className="w-full space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 04 ]</span>
               <TagPill variant="red">Specialised Production</TagPill>
@@ -502,8 +502,8 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
 
           {/* Master Section Hero Visual */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
-            <ParallaxImage speed={0.06} maxOffset={20} className="rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
+            <ParallaxImage speed={0.06} maxOffset={20} className="rounded-3xl">
+              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
                 <Image
                   src="/images/case-studies/raysons/casting-hero.jpg"
                   alt="Raysons industrial casting foundry floor and molten metal"
@@ -592,10 +592,10 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
         </div>
       </section>
 
-      {/* 7. [ 05 ] WHAT THIS PROJECT SHOWS */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
-          <div className="text-left max-w-3xl space-y-4">
+      {/* 7. WHAT THIS PROJECT SHOWS */}
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+          <div className="text-left w-full space-y-4">
             <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
               <TagPill variant="red">What This Project Shows</TagPill>
@@ -650,22 +650,24 @@ export function RaysonsCaseStudy({ caseStudy, nextCaseStudy }: RaysonsCaseStudyP
       </section>
 
       {/* 8. COMPACT CTA & NEXT CASE STUDY */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-12">
-          <ScrollReveal variant="slide-up" duration={800} className="p-8 md:p-14 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-2xl text-center">
-            <TagPill variant="red">Next Step</TagPill>
+      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollReveal variant="slide-up" duration={800} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex items-center justify-start gap-3">
+              <TagPill variant="red">Next Step</TagPill>
+            </div>
 
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left w-full">
               Have more than one business to communicate? Let&apos;s talk.
             </h2>
 
             <ScrollReveal variant="slide-up" duration={650}>
-              <p className="text-sm sm:text-base text-stodio-muted max-w-xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-stodio-muted w-full leading-relaxed text-left">
                 Let&apos;s start with the context of each business, not a generic template.
               </p>
             </ScrollReveal>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a Conversation
               </Button>

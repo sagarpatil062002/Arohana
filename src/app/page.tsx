@@ -75,79 +75,77 @@ export default function HomePage() {
       <HeroSection />
 
       {/* 2. SECTION 2 — A POINT OF VIEW */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Column */}
-            <ScrollDrift direction="up" distance={60} duration={1.4} className="lg:col-span-7 space-y-8">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">
-                  [ 01 ]
-                </span>
-                <TagPill>Positioning & Philosophy</TagPill>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance">
-                Some businesses need better marketing. Others need a better way of thinking about the business itself.
-              </h2>
-
-              <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed">
-                <p className="text-stodio-white/90 font-medium">
-                  Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.
-                </p>
-                <p>
-                  Depending on the brief, that can mean building a digital brand, running an ongoing social ecosystem, creating a film, fixing a restaurant&apos;s menu and operating systems, or taking a project from an idea to on-ground execution.
-                </p>
-              </div>
-
-              <div className="pt-4 flex flex-wrap items-center gap-4">
-                <Button href="/about" variant="dark" size="md" icon="arrow">
-                  Read Founder Story & Philosophy
-                </Button>
-                <Button href="/services" variant="white" size="md" icon="upRight">
-                  Explore Three Ways We Work
-                </Button>
-              </div>
-            </ScrollDrift>
-
-            {/* Right Column: Editorial Visual with Floating Parallax Depth */}
-            <div className="lg:col-span-5">
-              <ParallaxLayer speed={0.15}>
-                <ZeroGHoverCard
-                  enableMagneticTilt={true}
-                  maxTilt={5}
-                  hoverScale={1.03}
-                  hoverY={-8}
-                  idleFloat={true}
-                  idleAmplitude={5}
-                  idleDuration={6.5}
-                >
-                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
-                    <Image
-                      src={pov.portraitImage || '/images/home/madhura-editorial.jpg'}
-                      alt={pov.portraitAlt || 'Madhura on-ground in Ladakh directing a project'}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
-                    <div className="absolute bottom-6 left-6 right-6 space-y-1">
-                      <TagPill variant="red">{pov.founderBadge || 'Madhura Hawal · Founder'}</TagPill>
-                      <p className="text-xs text-white font-normal pt-2">
-                        {pov.portraitCaption || 'Madhura Hawal on-ground directing projects across Ladakh & Northern Sector.'}
-                      </p>
-                    </div>
-                  </div>
-                </ZeroGHoverCard>
-              </ParallaxLayer>
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          {/* Left Column */}
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left">
+            <div className="flex items-center justify-start gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold">
+                [ 01 ]
+              </span>
+              <TagPill>Positioning & Philosophy</TagPill>
             </div>
+
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left max-w-[24ch]">
+              Some businesses need better marketing. Others need a better way of thinking about the business itself.
+            </h2>
+
+            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
+              <p className="text-stodio-white/90 font-medium text-left">
+                Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.
+              </p>
+              <p className="text-left">
+                Depending on the brief, that can mean building a digital brand, running an ongoing social ecosystem, creating a film, fixing a restaurant&apos;s menu and operating systems, or taking a project from an idea to on-ground execution.
+              </p>
+            </div>
+
+            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+              <Button href="/about" variant="dark" size="md" icon="arrow">
+                Read Founder Story & Philosophy
+              </Button>
+              <Button href="/services" variant="white" size="md" icon="upRight">
+                Explore Three Ways We Work
+              </Button>
+            </div>
+          </ScrollDrift>
+
+          {/* Right Column: Editorial Visual with Floating Parallax Depth */}
+          <div className="w-full">
+            <ParallaxLayer speed={0.15}>
+              <ZeroGHoverCard
+                enableMagneticTilt={true}
+                maxTilt={5}
+                hoverScale={1.03}
+                hoverY={-8}
+                idleFloat={true}
+                idleAmplitude={5}
+                idleDuration={6.5}
+              >
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
+                  <Image
+                    src={pov.portraitImage || '/images/home/madhura-editorial.jpg'}
+                    alt={pov.portraitAlt || 'Madhura on-ground in Ladakh directing a project'}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
+                  <div className="absolute bottom-6 left-6 right-6 space-y-1">
+                    <TagPill variant="red">{pov.founderBadge || 'Madhura Hawal · Founder'}</TagPill>
+                    <p className="text-xs text-white font-normal pt-2">
+                      {pov.portraitCaption || 'Madhura Hawal on-ground directing projects across Ladakh & Northern Sector.'}
+                    </p>
+                  </div>
+                </div>
+              </ZeroGHoverCard>
+            </ParallaxLayer>
           </div>
         </div>
       </section>
 
       {/* 2B. SECTION 2B — WHAT SETS US APART (SIX CORE BELIEFS) */}
-      <section className="py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="02"
@@ -157,7 +155,7 @@ export default function HomePage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
             {[
               {
                 number: '01',
@@ -200,21 +198,21 @@ export default function HomePage() {
                   idleAmplitude={4}
                   idleDuration={5.5 + (bIdx % 3) * 0.6}
                   idleDelay={(bIdx % 4) * 0.3}
-                  className="h-full"
+                  className="h-full text-left"
                 >
-                  <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
+                  <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-4 text-left">
+                    <div className="space-y-3 text-left">
                       <span className="text-xs font-mono text-stodio-red font-bold px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border inline-block">
                         {belief.number}
                       </span>
-                      <h3 className="text-xl font-bold text-stodio-white tracking-tight">
+                      <h3 className="text-xl font-bold text-stodio-white tracking-tight text-left">
                         {belief.title}
                       </h3>
-                      <p className="text-sm text-stodio-muted font-normal leading-relaxed">
+                      <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
                         {belief.description}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-stodio-border flex items-center gap-2 text-[11px] font-mono text-stodio-subtle">
+                    <div className="pt-3 border-t border-stodio-border flex items-center gap-2 text-[11px] font-mono text-stodio-subtle text-left">
                       <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red" />
                       <span>Ārohana Principle</span>
                     </div>
@@ -227,8 +225,8 @@ export default function HomePage() {
       </section>
 
       {/* 3. SECTION 3 — THREE WAYS WE WORK */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="03"
@@ -276,7 +274,7 @@ export default function HomePage() {
 
                   <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
                         Digital Brand Growth
                       </h3>
                       <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
@@ -336,7 +334,7 @@ export default function HomePage() {
 
                   <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
                         Hospitality Consulting
                       </h3>
                       <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
@@ -396,7 +394,7 @@ export default function HomePage() {
 
                   <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
                         Content & Brand Production
                       </h3>
                       <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
@@ -428,8 +426,8 @@ export default function HomePage() {
       </section>
 
       {/* 4. SECTION 4 — SELECTED WORK */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="04"
@@ -445,7 +443,7 @@ export default function HomePage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
             {displayStudies.map((study, index) => (
               <StaggerDriftItem key={study.slug} index={index} distance={60} duration={1.4}>
                 <CaseStudyCard
@@ -459,8 +457,8 @@ export default function HomePage() {
       </section>
 
       {/* 5. SECTION 5 — WHERE OUR EXPERIENCE SITS */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="05"
@@ -474,34 +472,35 @@ export default function HomePage() {
       </section>
 
       {/* 6. SECTION 6 — SELECTED BRANDS & ORGANISATIONS (70s Slow Marquee) */}
-      <section className="py-12 bg-stodio-bg">
+      <section className="py-12 bg-stodio-bg text-left">
         <LogoStrip />
       </section>
 
       {/* 7. SECTION 7 — THE WORK THAT DOESN'T FIT A STANDARD AGENCY BOX */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="rounded-3xl md:rounded-[2.5rem] bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm text-left">
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-6 space-y-6">
-                <div className="flex items-center gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-left">
+              {/* Left Column (Text & Content Area) */}
+              <div className="space-y-6 text-left">
+                <div className="flex items-center justify-start gap-3">
                   <span className="text-xs font-mono text-stodio-red font-semibold">
                     [ 06 ]
                   </span>
                   <TagPill variant="red">Special Project Experience</TagPill>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full">
                   Work that doesn’t fit a standard agency box.
                 </h2>
 
-                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
                   From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
                 </p>
 
-                <div className="pt-4 flex flex-wrap items-center gap-4">
+                <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
                   <Button href="/army-projects" variant="red" size="md" icon="arrow">
                     Explore selected projects
                   </Button>
@@ -511,8 +510,8 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* 3-Image Strip with Floating Zero-G Interactivity */}
-              <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
+              {/* Right Column: 3-Image Strip with Floating Zero-G Interactivity */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
                 <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={5.5} className="w-full">
                   <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                     <Image
@@ -567,155 +566,134 @@ export default function HomePage() {
       </section>
 
       {/* 8. SECTION 8 — TOURIN */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Visuals: 2 Strong Ladakh Photographs with Multi-Speed Parallax */}
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <ParallaxLayer speed={0.12}>
-                <ZeroGHoverCard hoverScale={1.03} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={6}>
-                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
-                    <Image
-                      src="/images/tourin/tourin-1.jpg"
-                      alt="Tourin Experiential Ladakh Journey"
-                      fill
-                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <TagPill variant="red">Tourin</TagPill>
-                    </div>
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <span className="text-[11px] font-mono text-white uppercase font-semibold block">
-                        Ladakh Expeditions
-                      </span>
-                      <span className="text-[10px] font-mono text-white/80">
-                        High-Altitude Journeys
-                      </span>
-                    </div>
-                  </div>
-                </ZeroGHoverCard>
-              </ParallaxLayer>
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          {/* Left Column (Text & Content Area) */}
+          <div className="space-y-6 text-left">
+            <ScrollDrift direction="up" distance={50} duration={1.4}>
+              <div className="flex items-center justify-start gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold">
+                  [ 07 ]
+                </span>
+                <TagPill>Experiential Travel</TagPill>
+              </div>
+            </ScrollDrift>
 
-              <ParallaxLayer speed={-0.1} className="mt-6">
-                <ZeroGHoverCard hoverScale={1.03} hoverY={-8} idleFloat={true} idleAmplitude={5} idleDuration={6.8} idleDelay={0.5}>
-                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
-                    <Image
-                      src="/images/tourin/tourin-3.jpg"
-                      alt="Tourin Remote Himalayan Mountain Landscape"
-                      fill
-                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <span className="text-[11px] font-mono text-white uppercase font-semibold block">
-                        15+ Bookings / Trips
-                      </span>
-                      <span className="text-[10px] font-mono text-white/80">
-                        Verified Field Proof
-                      </span>
-                    </div>
-                  </div>
-                </ZeroGHoverCard>
-              </ParallaxLayer>
-            </div>
+            <ScrollDrift direction="up" distance={55} duration={1.4} delay={0.1}>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left max-w-[24ch]">
+                And then there is Tourin.
+              </h2>
+            </ScrollDrift>
 
-            {/* Content */}
-            <div className="lg:col-span-6 space-y-6">
-              <ScrollDrift direction="up" distance={50} duration={1.4}>
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-mono text-stodio-red font-semibold">
-                    [ 07 ]
+            <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
+              <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
+                An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue.
+              </p>
+            </ScrollDrift>
+
+            <ScrollDrift direction="up" distance={40} duration={1.4} delay={0.3}>
+              <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2 text-left">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
+                  <span className="text-xs font-mono text-stodio-white uppercase font-semibold">
+                    15+ separate bookings/trips so far.
                   </span>
-                  <TagPill>Experiential Travel</TagPill>
                 </div>
-              </ScrollDrift>
-
-              <ScrollDrift direction="up" distance={55} duration={1.4} delay={0.1}>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight">
-                  And then there is Tourin.
-                </h2>
-              </ScrollDrift>
-
-              <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
-                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
-                  An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue.
+                <p className="text-xs text-stodio-muted leading-relaxed pl-6 text-left max-w-[65ch]">
+                  Curated Himalayan routes, community homestays, and high-altitude logistics planned directly by people who know the mountain terrain intimately.
                 </p>
-              </ScrollDrift>
+              </div>
+            </ScrollDrift>
 
-              <ScrollDrift direction="up" distance={40} duration={1.4} delay={0.3}>
-                <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
-                    <span className="text-xs font-mono text-stodio-white uppercase font-semibold">
-                      15+ separate bookings/trips so far.
-                    </span>
+            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.4} className="pt-2 flex flex-wrap items-center justify-start gap-4">
+              <Button href="/tourin" variant="red" size="md" icon="arrow">
+                Explore Tourin Journeys
+              </Button>
+              <Button href="/contact" variant="dark" size="md" icon="upRight">
+                Plan a Journey
+              </Button>
+            </ScrollDrift>
+          </div>
+
+          {/* Right Column: Standardized Media Card */}
+          <div className="w-full">
+            <ParallaxLayer speed={0.12}>
+              <ZeroGHoverCard hoverScale={1.03} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={6}>
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
+                  <Image
+                    src="/images/tourin/tourin-1.jpg"
+                    alt="Tourin Experiential Ladakh Journey"
+                    fill
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90" />
+                  <div className="absolute top-4 left-4">
+                    <TagPill variant="red">Tourin</TagPill>
                   </div>
-                  <p className="text-xs text-stodio-muted leading-relaxed pl-6">
-                    Curated Himalayan routes, community homestays, and high-altitude logistics planned directly by people who know the mountain terrain intimately.
-                  </p>
+                  <div className="absolute bottom-6 left-6 right-6 space-y-1">
+                    <span className="text-xs font-mono text-white uppercase font-semibold block">
+                      Ladakh Expeditions · 15+ Verified Journeys
+                    </span>
+                    <p className="text-xs text-white/80 font-normal">
+                      High-altitude itineraries, community homestays & local mountain logistics.
+                    </p>
+                  </div>
                 </div>
-              </ScrollDrift>
-
-              <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.4} className="pt-2 flex flex-wrap items-center gap-4">
-                <Button href="/tourin" variant="red" size="md" icon="arrow">
-                  Explore Tourin Journeys
-                </Button>
-                <Button href="/contact" variant="dark" size="md" icon="upRight">
-                  Plan a Journey
-                </Button>
-              </ScrollDrift>
-            </div>
+              </ZeroGHoverCard>
+            </ParallaxLayer>
           </div>
         </div>
       </section>
 
       {/* 9. FINAL CTA SECTION */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center relative overflow-hidden">
-        <ScrollDrift direction="up" distance={60} duration={1.4} className="max-w-4xl mx-auto px-6 md:px-12 space-y-8 relative z-10">
-          <AntigravityFloat amplitude={4} duration={6}>
-            <TagPill variant="red">Start A Conversation</TagPill>
-          </AntigravityFloat>
+      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex items-center justify-start gap-3">
+              <AntigravityFloat amplitude={4} duration={6}>
+                <TagPill variant="red">Start A Conversation</TagPill>
+              </AntigravityFloat>
+            </div>
 
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.05]">
-            If you’re building something serious, let’s talk about what it actually needs.
-          </h2>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.05] text-left w-full">
+              If you’re building something serious, let’s talk about what it actually needs.
+            </h2>
 
-          <p className="text-base sm:text-xl text-stodio-muted font-normal max-w-2xl mx-auto leading-relaxed">
-            Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
-          </p>
+            <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left">
+              Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
+            </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Button href="/contact" variant="red" size="lg" icon="arrow">
-              Start a conversation
-            </Button>
-            <Button
-              href="mailto:founder@byarohana.com"
-              variant="dark"
-              size="lg"
-              icon="upRight"
-            >
-              founder@byarohana.com
-            </Button>
-            <Button
-              href="tel:+918380092241"
-              variant="white"
-              size="lg"
-            >
-              +91 8380092241
-            </Button>
-          </div>
+            <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Start a conversation
+              </Button>
+              <Button
+                href="mailto:founder@byarohana.com"
+                variant="dark"
+                size="lg"
+                icon="upRight"
+              >
+                founder@byarohana.com
+              </Button>
+              <Button
+                href="tel:+918380092241"
+                variant="white"
+                size="lg"
+              >
+                +91 8380092241
+              </Button>
+            </div>
 
-          <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-stodio-subtle uppercase">
-            <span>Direct Founder Access</span>
-            <span>·</span>
-            <span>No Generic Jargon</span>
-            <span>·</span>
-            <span>Proof Over Claims</span>
-          </div>
-        </ScrollDrift>
+            <div className="pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-6 text-xs font-mono text-stodio-subtle uppercase text-left">
+              <span>Direct Founder Access</span>
+              <span>·</span>
+              <span>No Generic Jargon</span>
+              <span>·</span>
+              <span>Proof Over Claims</span>
+            </div>
+          </ScrollDrift>
+        </div>
       </section>
     </div>
   );

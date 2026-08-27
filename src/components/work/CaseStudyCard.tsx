@@ -76,7 +76,7 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
               ))}
             </div>
 
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
               {study.title || study.clientName}
             </h3>
 

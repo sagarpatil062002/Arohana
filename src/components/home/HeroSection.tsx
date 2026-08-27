@@ -61,10 +61,10 @@ export function HeroSection({
       </ParallaxLayer>
 
       {/* 2. Foreground Content Layer */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex-1 flex flex-col justify-between py-12 md:py-16 lg:py-20 text-left">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex-1 flex flex-col justify-between py-12 md:py-16 lg:py-20 text-left">
         {/* Top Row: Floating High-Contrast Badges */}
         <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.1}>
-          <div className="hero-badges flex flex-wrap items-center gap-3">
+          <div className="hero-badges flex flex-wrap items-center justify-start gap-3">
             <AntigravityFloat amplitude={4} duration={6} delay={0}>
               <span className="badge-item">
                 <svg
@@ -97,10 +97,10 @@ export function HeroSection({
         </ScrollDrift>
 
         {/* Center Content: Heading, Description, CTA with Extended Travel Drift */}
-        <div className="max-w-4xl space-y-6 my-auto py-8 sm:py-12 md:py-16 text-left">
+        <div className="w-full space-y-6 my-auto py-8 sm:py-12 md:py-16 text-left">
           <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.15}>
             <h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.05] text-balance text-left"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.05] text-balance text-left w-full"
               style={{
                 textShadow: '0 2px 12px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9)',
               }}
@@ -111,7 +111,7 @@ export function HeroSection({
 
           <ScrollDrift direction="up" distance={50} duration={1.4} delay={0.25}>
             <p
-              className="text-base sm:text-lg md:text-xl text-white font-normal leading-relaxed max-w-3xl text-left"
+              className="text-base sm:text-lg md:text-xl text-white font-normal leading-relaxed w-full text-left"
               style={{
                 textShadow: '0 2px 10px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9)',
               }}

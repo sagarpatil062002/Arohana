@@ -126,6 +126,12 @@ const config: Config = {
           "50%": { transform: "translateY(6px)" },
         },
       },
+      maxWidth: {
+        'headline': '24ch',
+        'headline-tight': '18ch',
+        'reading': '65ch',
+        'container-site': '80rem',
+      },
     },
   },
   plugins: [],

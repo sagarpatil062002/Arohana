@@ -76,7 +76,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-3xl md:rounded-[2.5rem] bg-stodio-card border border-stodio-border p-6 sm:p-10 md:p-12 relative overflow-hidden shadow-2xl">
+    <div className="rounded-3xl bg-stodio-card border border-stodio-border p-6 sm:p-10 md:p-12 relative overflow-hidden shadow-2xl">
       {status === 'success' ? (
         <div className="py-12 text-center max-w-lg mx-auto space-y-6 animate-fadeIn">
           <div className="w-16 h-16 bg-stodio-surface border border-stodio-red/50 rounded-full flex items-center justify-center mx-auto text-stodio-red shadow-glow">

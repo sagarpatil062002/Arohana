@@ -37,7 +37,7 @@ export function Header() {
             : 'py-5 md:py-6 bg-white/70 backdrop-blur-md'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
           {/* Ārohana Official Brand Logo with Pure Maroon #A51E23 Background & #142936 Logo Blue */}
           <Link href="/" className="group flex items-center focus:outline-none select-none">
             <div className="bg-[#A51E23] px-4 py-2 rounded-full flex items-center justify-center shadow-sm group-hover:bg-[#8E171B] transition-all duration-300 ease-editorial active:scale-95">

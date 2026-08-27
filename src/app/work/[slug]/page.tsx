@@ -29,7 +29,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   if (!caseStudy) {
     return (
-      <div className="min-h-[60vh] flex items-center px-6 md:px-12 py-16 text-left">
+      <div className="min-h-[60vh] flex items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-left">
         <div className="space-y-4 text-left max-w-md">
           <h2 className="text-2xl font-bold text-stodio-white text-left">Case Study Not Found</h2>
           <Button href="/work" variant="red">
@@ -124,10 +124,9 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
     <article className="pb-28 bg-stodio-bg text-stodio-white text-left">
       {/* Scroll Progress Bar at Top */}
       <ScrollProgressBar />
-
       {/* 1. HERO BLOCK */}
       <section className="pt-8 pb-16 md:pb-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
           {/* Back Navigation */}
           <div className="mb-8 text-left">
             <Link
@@ -139,8 +138,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </Link>
           </div>
 
-          <div className="max-w-4xl space-y-6 text-left">
-            <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center gap-3">
+          <div className="w-full space-y-6 text-left">
+            <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center justify-start gap-3">
               <TagPill variant="red">{clientName}</TagPill>
               <span className="text-xs font-mono text-stodio-muted uppercase">
                 {snapshot.sector}
@@ -148,7 +147,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={50} duration={750}>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-left">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-bold tracking-tighter text-stodio-white leading-[1.08] text-left w-full">
                 {heroStatement}
               </h1>
             </ScrollReveal>
@@ -168,8 +167,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
           {/* Master Hero Visual */}
           <ScrollReveal variant="scale-up" delay={150} duration={850}>
-            <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl md:rounded-[2.5rem]">
-              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl md:rounded-[2.5rem] border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
+            <ParallaxImage speed={0.08} maxOffset={25} className="mt-12 md:mt-16 rounded-3xl">
+              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group text-left">
                 <Image
                   src={heroImage}
                   alt={clientName}
@@ -200,7 +199,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       {/* 2. SNAPSHOT SPECIFICATION CARD */}
       <section className="py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
           <ScrollReveal variant="slide-up" duration={700} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border shadow-card text-left">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
               <div className="space-y-1.5 border-l-2 border-stodio-red pl-4 text-left">
@@ -260,12 +259,12 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 3, 4, 5: THE SITUATION, THE REAL CHALLENGE & THE THINKING */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-left">
-          <div className="max-w-4xl space-y-20 md:space-y-28 text-left">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <div className="w-full space-y-20 md:space-y-28 text-left">
             {/* The Situation */}
             <div className="space-y-6 text-left">
-              <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+              <ScrollReveal variant="slide-up" duration={700} className="flex items-center justify-start gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
                 <TagPill>The Situation</TagPill>
               </ScrollReveal>
@@ -274,7 +273,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                   What the business was dealing with.
                 </h2>
               </ScrollReveal>
-              <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left">
+              <div className="space-y-4 text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left max-w-4xl">
                 {situation.map((para: string, idx: number) => (
                   <ScrollReveal key={idx} variant="slide-up" duration={650}>
                     <p className="text-left">{para}</p>
@@ -284,15 +283,15 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
 
             {/* The Real Challenge */}
-            <ScrollReveal variant="scale-up" duration={750} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-6 text-left">
-              <div className="flex items-center gap-3">
+            <ScrollReveal variant="scale-up" duration={750} className="w-full p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-red/50 shadow-glow space-y-6 text-left">
+              <div className="flex items-center justify-start gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
                 <TagPill variant="red">The Real Challenge</TagPill>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white text-left">
                 What actually needed to change and why.
               </h2>
-              <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed text-left">
+              <div className="space-y-4 text-base text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
                 {challenge.map((para: string, idx: number) => (
                   <ScrollReveal key={idx} variant="slide-up" duration={650}>
                     <p className="text-left">{para}</p>
@@ -303,16 +302,16 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
 
             {/* The Thinking */}
             <div className="space-y-6 text-left">
-              <ScrollReveal variant="slide-up" duration={700} className="flex items-center gap-3">
+              <ScrollReveal variant="slide-up" duration={700} className="flex items-center justify-start gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
                 <TagPill>The Thinking</TagPill>
               </ScrollReveal>
               <ScrollReveal variant="slide-up" delay={50} duration={750}>
-                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white text-left">
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-stodio-white text-left w-full">
                   How Ārohana approached the brief.
                 </h2>
               </ScrollReveal>
-              <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left">
+              <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 font-normal leading-relaxed text-left w-full">
                 {thinking.map((para: string, idx: number) => (
                   <ScrollReveal key={idx} variant="slide-up" duration={650}>
                     <p className="text-left">{para}</p>
@@ -325,8 +324,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 6. THE WORK (SPECIFIC WORKSTREAMS) */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
           <SectionHeading
             number="04"
             tag="The Execution"
@@ -345,7 +344,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                     <h3 className="text-xl sm:text-2xl font-bold text-stodio-white leading-snug text-left">
                       {w.workstreamTitle}
                     </h3>
-                    <p className="text-sm sm:text-base text-stodio-muted font-normal leading-relaxed text-left">
+                    <p className="text-sm sm:text-base text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
                       {w.workstreamDetails}
                     </p>
                   </div>
@@ -373,8 +372,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 7. PROOF & MEASURABLE OUTCOMES */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
           <SectionHeading
             number="05"
             tag="The Outcomes"
@@ -386,14 +385,14 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
             {proof.map((o: any, idx: number) => (
               <StaggerItem key={idx} index={idx}>
                 <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border space-y-4 hover:border-stodio-red/50 transition-all duration-300 shadow-sm h-full text-left">
-                  <div className="flex items-center gap-2 text-stodio-red text-xs font-mono font-semibold">
+                  <div className="flex items-center justify-start gap-2 text-stodio-red text-xs font-mono font-semibold">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Verified Result</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-stodio-white tracking-tight leading-tight text-left">
                     {o.metricOrChange}
                   </h3>
-                  <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left">
+                  <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
                     {o.description}
                   </p>
                 </div>
@@ -404,8 +403,8 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 8. VISUAL PROOF & CURATED PRODUCTION GALLERY */}
-      <section className="py-24 md:py-36 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-16 text-left">
+      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
           <SectionHeading
             number="06"
             tag="Visual Proof"
@@ -429,7 +428,7 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
                     />
                   </div>
                   <div className="p-6 text-left">
-                    <p className="text-xs text-stodio-muted leading-relaxed text-left">
+                    <p className="text-xs text-stodio-muted leading-relaxed text-left max-w-[65ch]">
                       {item.caption}
                     </p>
                   </div>
@@ -441,18 +440,22 @@ export default function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       {/* 9. CLOSING & NEXT CASE STUDY */}
-      <section className="py-24 md:py-36 bg-stodio-bg text-center">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 space-y-12">
-          <ScrollReveal variant="slide-up" duration={800} className="p-8 md:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 text-center">
-            <h3 className="text-xl sm:text-2xl font-bold text-stodio-white">
+      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+          <ScrollReveal variant="slide-up" duration={800} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex items-center justify-start gap-3">
+              <TagPill variant="red">Next Step</TagPill>
+            </div>
+
+            <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white text-left w-full">
               Have a similar business challenge?
             </h3>
-            <ScrollReveal variant="slide-up" duration={650}>
-              <p className="text-sm text-stodio-muted">
-                Let’s start with the context, not a template.
-              </p>
-            </ScrollReveal>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+
+            <p className="text-base sm:text-lg text-stodio-muted font-normal w-full leading-relaxed text-left">
+              Let’s start with the context, not a template.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a Conversation
               </Button>
