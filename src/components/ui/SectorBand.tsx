@@ -70,11 +70,11 @@ export function SectorBand() {
                   <span className="text-[11px] font-mono text-stodio-red font-semibold uppercase tracking-wider">
                     0{index + 1}
                   </span>
-                  <span className="text-[10px] font-mono text-stodio-muted uppercase px-2.5 py-0.5 rounded-full border border-stodio-border group-hover:border-stodio-red/30 transition-colors">
+                  <span className="text-[11px] font-sans font-semibold text-stodio-dark uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/40 group-hover:text-stodio-red transition-colors shadow-sm">
                     {sector.count}
                   </span>
                 </div>
-                <h3 className="text-xl font-medium text-stodio-white tracking-tight mb-2 group-hover:text-stodio-red transition-colors">
+                <h3 className="text-xl font-bold text-stodio-white tracking-tight mb-2 group-hover:text-stodio-red transition-colors">
                   {sector.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
@@ -83,10 +83,10 @@ export function SectorBand() {
               </div>
 
               <div className="mt-6 flex items-center justify-between pt-4 border-t border-stodio-border">
-                <span className="text-[11px] font-mono text-stodio-subtle uppercase tracking-wider group-hover:text-stodio-white transition-colors">
+                <span className="text-xs font-mono font-semibold text-stodio-dark uppercase tracking-wider group-hover:text-stodio-red transition-colors duration-300">
                   Explore Sector
                 </span>
-                <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all duration-300">
+                <div className="w-8 h-8 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-dark group-hover:bg-stodio-red group-hover:text-white group-hover:border-stodio-red transition-all duration-300 shadow-sm">
                   <ArrowUpRight className="w-4 h-4 transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </div>

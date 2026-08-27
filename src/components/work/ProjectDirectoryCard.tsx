@@ -31,7 +31,7 @@ export function ProjectDirectoryCard({ item, project }: ProjectDirectoryCardProp
           sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute top-3 right-3">
-          <span className="text-[9px] font-mono text-stodio-white uppercase px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border shadow-sm">
+          <span className="text-[10px] font-sans font-semibold text-stodio-dark uppercase px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-stodio-border shadow-sm">
             {sector}
           </span>
         </div>
@@ -39,13 +39,18 @@ export function ProjectDirectoryCard({ item, project }: ProjectDirectoryCardProp
 
       <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
         <div>
-          <div className="flex flex-wrap gap-1 mb-2">
-            {tags.map((tag, idx) => (
-              <span key={idx} className="text-[9px] font-mono text-stodio-muted uppercase">
-                #{tag}
-              </span>
-            ))}
-          </div>
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-2.5">
+              {tags.map((tag, idx) => (
+                <span
+                  key={idx}
+                  className="text-[10px] font-sans font-semibold text-stodio-dark/90 uppercase tracking-wider px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
           <h4 className="text-lg font-bold text-stodio-white tracking-tight group-hover:text-stodio-red transition-colors duration-300">
             {title}
           </h4>
@@ -54,11 +59,11 @@ export function ProjectDirectoryCard({ item, project }: ProjectDirectoryCardProp
           </p>
         </div>
 
-        <div className="pt-3 border-t border-stodio-border flex items-center justify-between text-[11px] font-mono text-stodio-subtle">
-          <span className="group-hover:text-stodio-white transition-colors duration-300">
+        <div className="pt-3 border-t border-stodio-border flex items-center justify-between text-xs font-mono font-semibold text-stodio-dark">
+          <span className="group-hover:text-stodio-red transition-colors duration-300">
             {link ? 'Read Full Story' : 'Project Overview'}
           </span>
-          <div className="w-6 h-6 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-muted group-hover:bg-stodio-red group-hover:text-white transition-all duration-300">
+          <div className="w-6 h-6 rounded-full bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-dark group-hover:bg-stodio-red group-hover:text-white group-hover:border-stodio-red transition-all duration-300 shadow-sm">
             <ArrowUpRight className="w-3 h-3 transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>

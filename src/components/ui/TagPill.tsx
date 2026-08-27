@@ -14,19 +14,19 @@ export function TagPill({
   withIcon = true,
 }: TagPillProps) {
   const variantStyles = {
-    dark: 'bg-white border-stodio-border text-stodio-white hover:border-stodio-red/50 shadow-sm',
-    light: 'bg-stodio-surface border-stodio-border text-stodio-white hover:border-stodio-red/50',
-    red: 'bg-stodio-red/10 border-stodio-red/30 text-stodio-red font-semibold',
-    subtle: 'bg-stodio-surface border-stodio-borderSubtle text-stodio-muted',
-    heroGlass: 'bg-black/45 backdrop-blur-md border-white/20 text-white font-semibold shadow-md',
-    heroAccent: 'bg-black/45 backdrop-blur-md border-white/20 text-[#FF5A43] font-semibold shadow-md',
+    dark: 'bg-white/95 backdrop-blur-md border-stodio-border text-stodio-dark hover:border-stodio-red/50 shadow-sm font-bold',
+    light: 'bg-stodio-surface border-stodio-border text-stodio-dark hover:border-stodio-red/50 font-semibold',
+    red: 'bg-stodio-red/10 border-stodio-red/30 text-stodio-red font-bold',
+    subtle: 'bg-stodio-surface border-stodio-borderSubtle text-stodio-dark font-medium',
+    heroGlass: 'bg-black/60 backdrop-blur-md border-white/20 text-white font-semibold shadow-md',
+    heroAccent: 'bg-black/60 backdrop-blur-md border-white/20 text-[#FF5A43] font-semibold shadow-md',
   };
 
   const isHero = variant === 'heroGlass' || variant === 'heroAccent';
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors duration-300 ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border text-[11px] sm:text-xs font-sans uppercase tracking-[0.05em] min-w-0 max-w-full transition-colors duration-300 ${variantStyles[variant]} ${className}`}
     >
       {withIcon && (
         <svg
@@ -41,7 +41,7 @@ export function TagPill({
           />
         </svg>
       )}
-      <span className="whitespace-nowrap">{children}</span>
+      <span className="truncate block">{children}</span>
     </div>
   );
 }

@@ -200,7 +200,7 @@ export default function AboutPage() {
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                      <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md whitespace-nowrap">
+                      <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/75 text-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md shadow-sm whitespace-nowrap">
                         {item.tag}
                       </span>
                     </div>
@@ -376,7 +376,7 @@ export default function AboutPage() {
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                      <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md whitespace-nowrap">
+                      <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/75 text-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md shadow-sm whitespace-nowrap">
                         {item.tag}
                       </span>
                     </div>

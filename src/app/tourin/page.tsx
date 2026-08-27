@@ -272,7 +272,7 @@ export default function TourinPage() {
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                         />
                         <div className="absolute top-3 left-3">
-                          <span className="text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md">
+                          <span className="text-[10px] font-mono uppercase tracking-wider bg-black/75 text-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md shadow-sm">
                             {img.category}
                           </span>
                         </div>

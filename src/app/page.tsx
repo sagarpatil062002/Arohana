@@ -32,9 +32,15 @@ export default function HomePage() {
 
   // Map case studies preserving order, fallback to CASE_STUDIES static array
   const displayStudies = targetSlugs.map((slug) => {
-    const fromCms = caseStudiesList.find((c) => c.slug === slug);
-    if (fromCms) return fromCms;
     const fromStatic = CASE_STUDIES.find((c) => c.slug === slug);
+    const fromCms = caseStudiesList.find((c) => c.slug === slug);
+    if (fromCms) {
+      return {
+        ...fromCms,
+        sector: fromStatic?.sector || fromCms.snapshot?.sector || 'Consulting',
+        tags: (Array.isArray(fromCms.tags) && fromCms.tags.length > 0) ? fromCms.tags : (fromStatic?.tags || []),
+      };
+    }
     if (fromStatic) {
       return {
         clientName: fromStatic.title,
@@ -62,6 +68,7 @@ export default function HomePage() {
           alt: g.alt,
         })),
         tags: fromStatic.tags,
+        sector: fromStatic.sector,
       };
     }
     return caseStudiesList[0];

@@ -46,11 +46,16 @@ export default function WorkPage() {
   const listDirectory = Array.isArray(workDirectory) && workDirectory.length > 0 ? workDirectory : SEED_WORK_DIRECTORY;
 
   const orderedStudies = FEATURED_SLUGS_ORDER.map((slug) => {
-    return (
-      allStudies.find((s) => s.slug === slug) ||
-      CASE_STUDIES.find((s) => s.slug === slug) ||
-      SEED_CASE_STUDIES.find((s) => s.slug === slug)
-    );
+    const fromStatic = CASE_STUDIES.find((s) => s.slug === slug);
+    const fromCms = allStudies.find((s) => s.slug === slug) || SEED_CASE_STUDIES.find((s) => s.slug === slug);
+    if (fromCms) {
+      return {
+        ...fromCms,
+        sector: fromStatic?.sector || fromCms.snapshot?.sector || 'Case Study',
+        tags: (Array.isArray(fromCms.tags) && fromCms.tags.length > 0) ? fromCms.tags : (fromStatic?.tags || []),
+      };
+    }
+    return fromStatic;
   }).filter(Boolean);
 
   const filteredProjects = activeFilter === 'all'
