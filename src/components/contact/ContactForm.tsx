@@ -93,12 +93,12 @@ export function ContactForm() {
 
           <div className="pt-6 border-t border-stodio-border text-xs text-stodio-muted space-y-1">
             <p>Direct founder contact:</p>
-            <p className="text-stodio-red font-mono font-medium">founder@byarohana.com · +91 8380092241</p>
+            <p className="text-stodio-red font-semibold">founder@byarohana.com · +91 8380092241</p>
           </div>
 
           <button
             onClick={() => setStatus('idle')}
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stodio-red hover:underline pt-4"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-stodio-red hover:underline pt-4"
           >
             <span>Send another inquiry</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -111,7 +111,7 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="name"
-                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
+                className="block text-xs uppercase tracking-wider text-stodio-white font-semibold mb-2"
               >
                 Your Name <span className="text-stodio-red">*</span>
               </label>
@@ -124,7 +124,7 @@ export function ContactForm() {
                 className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.name && (
-                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
+                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-medium">
                   <AlertCircle className="w-3 h-3" /> {errors.name}
                 </p>
               )}
@@ -134,7 +134,7 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
+                className="block text-xs uppercase tracking-wider text-stodio-white font-semibold mb-2"
               >
                 Email Address <span className="text-stodio-red">*</span>
               </label>
@@ -147,7 +147,7 @@ export function ContactForm() {
                 className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.email && (
-                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
+                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-medium">
                   <AlertCircle className="w-3 h-3" /> {errors.email}
                 </p>
               )}
@@ -159,7 +159,7 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="phone"
-                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
+                className="block text-xs uppercase tracking-wider text-stodio-white font-semibold mb-2"
               >
                 Phone Number <span className="text-stodio-red">*</span>
               </label>
@@ -172,7 +172,7 @@ export function ContactForm() {
                 className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors"
               />
               {errors.phone && (
-                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
+                <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-medium">
                   <AlertCircle className="w-3 h-3" /> {errors.phone}
                 </p>
               )}
@@ -182,7 +182,7 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="company"
-                className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
+                className="block text-xs uppercase tracking-wider text-stodio-white font-semibold mb-2"
               >
                 Company / Project
               </label>
@@ -201,7 +201,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="service"
-              className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
+              className="block text-xs uppercase tracking-wider text-stodio-white font-semibold mb-2"
             >
               Primary Area of Engagement
             </label>
@@ -225,7 +225,7 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="message"
-              className="block text-xs font-mono uppercase tracking-wider text-stodio-white mb-2"
+              className="block text-xs uppercase tracking-wider text-stodio-white font-semibold mb-2"
             >
               Tell us about your project <span className="text-stodio-red">*</span>
             </label>
@@ -238,14 +238,14 @@ export function ContactForm() {
               className="w-full rounded-2xl bg-stodio-surface border border-stodio-border px-4 py-3.5 text-sm text-stodio-white placeholder:text-stodio-subtle focus:outline-none focus:border-stodio-red transition-colors resize-y"
             />
             {errors.message && (
-              <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-mono">
+              <p className="text-[11px] text-stodio-red mt-1.5 flex items-center gap-1 font-medium">
                 <AlertCircle className="w-3 h-3" /> {errors.message}
               </p>
             )}
           </div>
 
           {status === 'error' && (
-            <div className="p-4 rounded-2xl bg-stodio-red/10 border border-stodio-red/40 text-xs text-stodio-red font-mono">
+            <div className="p-4 rounded-2xl bg-stodio-red/10 border border-stodio-red/40 text-xs text-stodio-red font-medium">
               There was an issue sending your message. Please reach us directly at{' '}
               <a href="mailto:founder@byarohana.com" className="underline font-semibold text-stodio-red">
                 founder@byarohana.com
@@ -274,7 +274,7 @@ export function ContactForm() {
               <Send className="w-4 h-4 ml-1" />
             </button>
 
-            <span className="text-xs text-stodio-subtle font-mono uppercase">
+            <span className="text-xs text-stodio-subtle font-medium uppercase tracking-wider">
               Direct founder review · No generic automated sales queues
             </span>
           </div>

@@ -29,7 +29,7 @@ export function SectionHeading({
         <ScrollReveal variant="slide-up" duration={650} className="w-full space-y-3 sm:space-y-4 text-left">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {number && (
-              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
+              <span className="text-xs text-stodio-red font-bold tracking-wider whitespace-nowrap shrink-0">
                 [{number}]
               </span>
             )}
@@ -62,7 +62,7 @@ export function SectionHeading({
     >
       <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         {number && (
-          <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
+          <span className="text-xs text-stodio-red font-bold tracking-wider whitespace-nowrap shrink-0">
             [{number}]
           </span>
         )}

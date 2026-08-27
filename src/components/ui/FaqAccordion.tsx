@@ -39,7 +39,7 @@ export function FaqAccordion({ items, className = '' }: FaqAccordionProps) {
               aria-expanded={isOpen}
             >
               <div className="flex items-center gap-4">
-                <span className="text-xs font-mono text-stodio-red font-semibold">
+                <span className="text-xs text-stodio-red font-bold tracking-wider">
                   0{index + 1}
                 </span>
                 <span className="text-base sm:text-lg font-medium text-stodio-white tracking-tight">

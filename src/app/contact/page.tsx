@@ -44,7 +44,7 @@ export default function ContactPage() {
           <div className="w-full space-y-4 sm:space-y-6 text-left">
             <ScrollReveal variant="slide-up" duration={700} className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
               <TagPill variant="red">Direct Inquiries & Briefs</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase whitespace-nowrap">
+              <span className="text-xs font-medium text-stodio-muted uppercase tracking-wider whitespace-nowrap">
                 Direct Founder Access
               </span>
             </ScrollReveal>
@@ -71,7 +71,7 @@ export default function ContactPage() {
             {/* Left Column: Interactive Stodio Contact Form */}
             <ScrollReveal variant="slide-up" duration={700} className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 01 ]</span>
+                <span className="text-xs text-stodio-red font-bold tracking-wider whitespace-nowrap shrink-0">[ 01 ]</span>
                 <TagPill>Structured Inquiry</TagPill>
               </div>
               <ContactForm />
@@ -80,7 +80,7 @@ export default function ContactPage() {
             {/* Right Column: Direct Founder Contacts, Hours & Trust Indicators */}
             <ScrollReveal variant="slide-up" delay={150} duration={750} className="lg:col-span-5 space-y-4 sm:space-y-6 text-left">
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 02 ]</span>
+                <span className="text-xs text-stodio-red font-bold tracking-wider whitespace-nowrap shrink-0">[ 02 ]</span>
                 <TagPill>Direct Channels</TagPill>
               </div>
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   <h3 className="text-xl sm:text-2xl font-bold text-stodio-white mt-3 text-left break-words">
                     Madhura Hawal
                   </h3>
-                  <p className="text-xs text-stodio-muted font-mono uppercase mt-0.5 text-left">
+                  <p className="text-xs text-stodio-muted font-medium uppercase tracking-wider mt-0.5 text-left">
                     Founder & Principal Consultant
                   </p>
                 </div>
@@ -107,7 +107,7 @@ export default function ContactPage() {
                         <Mail className="w-4 h-4" />
                       </div>
                       <div className="text-left min-w-0">
-                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Email Address</span>
+                        <span className="text-[11px] font-semibold text-stodio-subtle uppercase tracking-wider block text-left">Email Address</span>
                         <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200 text-left truncate block">
                           {SITE_METADATA.contact.email}
                         </span>
@@ -126,7 +126,7 @@ export default function ContactPage() {
                         <Phone className="w-4 h-4" />
                       </div>
                       <div className="text-left min-w-0">
-                        <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Telephone / WhatsApp</span>
+                        <span className="text-[11px] font-semibold text-stodio-subtle uppercase tracking-wider block text-left">Telephone / WhatsApp</span>
                         <span className="text-xs sm:text-sm font-medium text-stodio-white group-hover:text-stodio-red transition-colors duration-200 text-left truncate block">
                           {SITE_METADATA.contact.displayPhone}
                         </span>
@@ -141,7 +141,7 @@ export default function ContactPage() {
                       <Clock className="w-4 h-4" />
                     </div>
                     <div className="text-left">
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Business Hours</span>
+                      <span className="text-[11px] font-semibold text-stodio-subtle uppercase tracking-wider block text-left">Business Hours</span>
                       <span className="text-xs text-stodio-white text-left break-words">
                         {SITE_METADATA.contact.hours}
                       </span>
@@ -154,7 +154,7 @@ export default function ContactPage() {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div className="text-left">
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase block text-left">Geographic Reach</span>
+                      <span className="text-[11px] font-semibold text-stodio-subtle uppercase tracking-wider block text-left">Geographic Reach</span>
                       <span className="text-xs text-stodio-white text-left break-words">
                         {SITE_METADATA.contact.presence}
                       </span>
@@ -165,7 +165,7 @@ export default function ContactPage() {
 
               {/* Trust Indicators Card */}
               <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border space-y-3 sm:space-y-4 shadow-card text-left">
-                <div className="flex items-center justify-start gap-2 text-xs font-mono text-stodio-red uppercase font-semibold">
+                <div className="flex items-center justify-start gap-2 text-xs text-stodio-red uppercase font-bold tracking-wider">
                   <ShieldCheck className="w-4 h-4" />
                   <span>How We Respond</span>
                 </div>
@@ -222,7 +222,7 @@ export default function ContactPage() {
             <div className="pt-2">
               <a
                 href={`mailto:${SITE_METADATA.contact.email}`}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-stodio-red hover:underline break-all"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-stodio-red hover:underline break-all"
               >
                 <span>{SITE_METADATA.contact.email}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
