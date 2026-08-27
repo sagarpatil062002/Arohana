@@ -26,11 +26,11 @@ export function TagPill({
 
   return (
     <div
-      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-sans font-semibold uppercase tracking-[0.05em] transition-colors duration-300 ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.05em] whitespace-nowrap shrink-0 transition-colors duration-300 ${variantStyles[variant]} ${className}`}
     >
       {withIcon && (
         <svg
-          className="w-3.5 h-3.5 flex-shrink-0"
+          className="w-3 sm:w-3.5 h-3 sm:h-3.5 flex-shrink-0"
           viewBox="0 0 20 20"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +41,7 @@ export function TagPill({
           />
         </svg>
       )}
-      <span>{children}</span>
+      <span className="whitespace-nowrap">{children}</span>
     </div>
   );
 }

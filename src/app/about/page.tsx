@@ -21,23 +21,23 @@ export default function AboutPage() {
   return (
     <article className="space-y-0 text-stodio-white bg-stodio-bg selection:bg-stodio-red selection:text-white text-left">
       {/* 1. HERO SECTION — FOUNDER STORY & PHILOSOPHY */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Content Area) */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8 text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 01 ]</span>
               <TagPill variant="red">Founder Story & Philosophy</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline whitespace-nowrap shrink-0">
                 Madhura Hawal
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.08] text-balance text-left w-full">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.12] sm:leading-[1.08] text-balance text-left w-full break-words">
               The road to Ārohana was anything but straight.
             </h1>
 
-            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
               <p className="text-left">
                 I built it after spending years inside businesses — learning what makes them work, what makes them struggle, and what people see only after they become responsible for the whole thing.
               </p>
@@ -46,7 +46,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+            <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
               <Button href="/contact" variant="red" size="md" icon="arrow">
                 Start a conversation
               </Button>
@@ -92,23 +92,23 @@ export default function AboutPage() {
       </section>
 
       {/* 2. CHAPTER 1: IT STARTED WITH HOSPITALITY (Stacked Full-Width Layout) */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
           {/* Header & Narrative Area */}
-          <ScrollDrift direction="up" distance={50} duration={1.4} className="space-y-8 text-left w-full">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
+          <ScrollDrift direction="up" distance={50} duration={1.4} className="space-y-6 sm:space-y-8 text-left w-full">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 02 ]</span>
               <TagPill>Chapter One</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline whitespace-nowrap shrink-0">
                 Hospitality Roots
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full break-words">
               It Started With Hospitality
             </h2>
 
-            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
               <p className="text-left">
                 My first world was hospitality.
               </p>
@@ -137,14 +137,14 @@ export default function AboutPage() {
           </ScrollDrift>
 
           {/* Principle Callout Box */}
-          <ScrollDrift direction="up" distance={40} duration={1.3} className="w-full p-8 sm:p-10 rounded-3xl bg-stodio-surface border border-stodio-border space-y-3 shadow-card text-left">
-            <p className="text-lg sm:text-xl md:text-2xl text-stodio-white font-bold tracking-tight leading-snug text-left">
+          <ScrollDrift direction="up" distance={40} duration={1.3} className="w-full p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border space-y-3 shadow-card text-left">
+            <p className="text-base sm:text-xl md:text-2xl text-stodio-white font-bold tracking-tight leading-snug text-left break-words">
               &ldquo;A business can have a great-looking brand and still have a problem underneath it. And sometimes what looks like a marketing problem isn’t a marketing problem at all.&rdquo;
             </p>
           </ScrollDrift>
 
           {/* 3-Image Horizontal Gallery */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-2 sm:pt-4 text-left">
             {[
               {
                 src: '/images/about/mother-india-cafe.jpg',
@@ -174,7 +174,7 @@ export default function AboutPage() {
                 idleDuration={5.5 + idx * 0.6}
                 className="w-full h-full"
               >
-                <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card h-full text-left">
+                <div className="group flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card h-full text-left">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                     <Image
                       src={item.src}
@@ -184,12 +184,12 @@ export default function AboutPage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md">
+                    <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md whitespace-nowrap">
                       {item.tag}
                     </span>
                   </div>
-                  <div className="p-5 flex-1 flex items-center text-left">
-                    <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left">
+                  <div className="p-4 sm:p-5 flex-1 flex items-center text-left">
+                    <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left break-words">
                       {item.caption}
                     </p>
                   </div>
@@ -201,23 +201,23 @@ export default function AboutPage() {
       </section>
 
       {/* 3. CHAPTER 2: THERE WERE A FEW UNEXPECTED DETOURS (2-Column Layout) */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Content Area) */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8 text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 03 ]</span>
               <TagPill>Chapter Two</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline whitespace-nowrap shrink-0">
                 The Strategic Pivot
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full break-words">
               There Were a Few Unexpected Detours
             </h2>
 
-            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
               <p className="text-left">
                 And then, like it did for so many people, COVID changed the direction of things.
               </p>
@@ -265,23 +265,23 @@ export default function AboutPage() {
       </section>
 
       {/* 4. CHAPTER 3: AND THEN, THE WORK GOT INTERESTING (Stacked Full-Width Layout) */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
           {/* Header & Narrative Area */}
-          <ScrollDrift direction="up" distance={50} duration={1.4} className="space-y-8 text-left w-full">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 04 ]</span>
+          <ScrollDrift direction="up" distance={50} duration={1.4} className="space-y-6 sm:space-y-8 text-left w-full">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 04 ]</span>
               <TagPill>Chapter Three</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline whitespace-nowrap shrink-0">
                 Defence & Special Briefs
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full break-words">
               And Then, The Work Got Interesting
             </h2>
 
-            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
               <p className="text-left">
                 What began with digital marketing projects slowly expanded across restaurants, resorts, real-estate businesses, healthcare brands, consumer businesses, and entertainment companies.
               </p>
@@ -298,14 +298,14 @@ export default function AboutPage() {
           </ScrollDrift>
 
           {/* Principle Callout Box */}
-          <ScrollDrift direction="up" distance={40} duration={1.3} className="w-full p-8 sm:p-10 rounded-3xl bg-stodio-surface border border-stodio-border space-y-3 shadow-card text-left">
-            <p className="text-lg sm:text-xl md:text-2xl text-stodio-white font-bold tracking-tight leading-snug text-left">
+          <ScrollDrift direction="up" distance={40} duration={1.3} className="w-full p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border space-y-3 shadow-card text-left">
+            <p className="text-base sm:text-xl md:text-2xl text-stodio-white font-bold tracking-tight leading-snug text-left break-words">
               &ldquo;You cannot create meaningful communication without understanding the people, the environment and the reality behind it.&rdquo;
             </p>
           </ScrollDrift>
 
           {/* 3-Image Horizontal Gallery */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-2 sm:pt-4 text-left">
             {[
               {
                 src: '/images/about/ladakh-field.jpg',
@@ -335,7 +335,7 @@ export default function AboutPage() {
                 idleDuration={5.5 + idx * 0.6}
                 className="w-full h-full"
               >
-                <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card h-full text-left">
+                <div className="group flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-all duration-400 ease-editorial shadow-card h-full text-left">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                     <Image
                       src={item.src}
@@ -345,12 +345,12 @@ export default function AboutPage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md">
+                    <span className="absolute bottom-3 left-3 text-[10px] font-mono uppercase tracking-wider bg-black/70 text-stodio-white px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md whitespace-nowrap">
                       {item.tag}
                     </span>
                   </div>
-                  <div className="p-5 flex-1 flex items-center text-left">
-                    <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left">
+                  <div className="p-4 sm:p-5 flex-1 flex items-center text-left">
+                    <p className="text-xs text-stodio-muted leading-relaxed font-mono group-hover:text-stodio-white transition-colors text-left break-words">
                       {item.caption}
                     </p>
                   </div>
@@ -367,24 +367,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. CHAPTER 4: WHERE ĀROHANA STANDS TODAY */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+      {/* 5. CHAPTER 4: WHERE ĀROHANA STANDS TODAY (2-Column Layout) */}
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Content Area) */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8 text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 05 ]</span>
               <TagPill>Chapter Four</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline">
+              <span className="text-xs font-mono text-stodio-muted uppercase hidden sm:inline whitespace-nowrap shrink-0">
                 Where We Stand
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full break-words">
               Where Ārohana Stands Today
             </h2>
 
-            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
               <p className="text-left">
                 What remains constant is the standard: clear thinking, sector-aware strategy, strong creative work and disciplined execution — brought together to make the business more visible, more relevant and more valuable to the people it is trying to reach.
               </p>
@@ -396,7 +396,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-start gap-4">
+            <div className="pt-2 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
               <Button href="/services" variant="white" size="md" icon="upRight">
                 Explore Three Ways We Work
               </Button>
@@ -438,31 +438,31 @@ export default function AboutPage() {
       </section>
 
       {/* 6. CLOSING & CALL TO ACTION */}
-      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Action Area) */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 06 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8 text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 06 ]</span>
               <AntigravityFloat amplitude={4} duration={6}>
                 <TagPill variant="red">The Standard</TagPill>
               </AntigravityFloat>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.08] text-balance text-left w-full">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.12] sm:leading-[1.08] text-balance text-left w-full break-words">
               A brand is only as strong as the thinking behind it.
             </h2>
 
             <div className="space-y-4 w-full text-left">
-              <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left">
+              <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left break-words">
                 That thinking comes from years of being inside businesses — building, running, selling, solving and starting again. Today, it is what we bring to the businesses we work with.
               </p>
-              <p className="text-lg sm:text-xl text-stodio-white font-medium pt-2 text-left">
+              <p className="text-base sm:text-lg md:text-xl text-stodio-white font-medium pt-2 text-left break-words">
                 If you’re building something worth building, let’s talk.
               </p>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+            <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a conversation
               </Button>
@@ -484,27 +484,27 @@ export default function AboutPage() {
                 idleAmplitude={4}
                 idleDuration={6.5}
               >
-                <div className="p-8 md:p-10 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-2xl text-left relative overflow-hidden">
+                <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-2xl text-left relative overflow-hidden">
                   <div className="space-y-2">
                     <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block font-semibold">
                       Direct Engagement
                     </span>
-                    <h3 className="text-2xl font-bold text-stodio-white tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-stodio-white tracking-tight break-words">
                       Work Directly With Leadership
                     </h3>
-                    <p className="text-sm text-stodio-muted font-normal leading-relaxed">
+                    <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
                       No account management layers or outsourced junior delegates. Direct access to principal leadership across strategy, production, and rollout.
                     </p>
                   </div>
 
                   <div className="space-y-3 pt-4 border-t border-stodio-border">
-                    <div className="flex items-center gap-3 text-sm text-stodio-white font-medium">
+                    <div className="flex items-center gap-3 text-xs sm:text-sm text-stodio-white font-medium break-all">
                       <Mail className="w-4 h-4 text-stodio-red flex-shrink-0" />
                       <a href="mailto:founder@byarohana.com" className="hover:text-stodio-red transition-colors">
                         founder@byarohana.com
                       </a>
                     </div>
-                    <div className="flex items-center gap-3 text-sm text-stodio-white font-medium">
+                    <div className="flex items-center gap-3 text-xs sm:text-sm text-stodio-white font-medium">
                       <Phone className="w-4 h-4 text-stodio-red flex-shrink-0" />
                       <a href="tel:+918380092241" className="hover:text-stodio-red transition-colors">
                         +91 8380092241
@@ -512,14 +512,14 @@ export default function AboutPage() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-stodio-border flex flex-wrap gap-2 text-[11px] font-mono text-stodio-muted uppercase">
-                    <span className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border">
+                  <div className="pt-4 border-t border-stodio-border flex flex-wrap gap-2 text-[10px] sm:text-[11px] font-mono text-stodio-muted uppercase">
+                    <span className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border whitespace-nowrap">
                       Direct Founder Access
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border">
+                    <span className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border whitespace-nowrap">
                       Founder-Led Advisory
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border">
+                    <span className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border whitespace-nowrap">
                       Proof Over Claims
                     </span>
                   </div>

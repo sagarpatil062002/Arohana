@@ -33,21 +33,21 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ease-editorial ${
           isScrolled
-            ? 'py-3 bg-white/92 backdrop-blur-xl border-b border-stodio-border shadow-sm'
-            : 'py-5 md:py-6 bg-white/70 backdrop-blur-md'
+            ? 'py-2.5 sm:py-3 bg-white/92 backdrop-blur-xl border-b border-stodio-border shadow-sm'
+            : 'py-4 sm:py-5 md:py-6 bg-white/70 backdrop-blur-md'
         }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
           {/* Ārohana Official Brand Logo with Pure Maroon #A51E23 Background & #142936 Logo Blue */}
           <Link href="/" className="group flex items-center focus:outline-none select-none">
-            <div className="bg-[#A51E23] px-4 py-2 rounded-full flex items-center justify-center shadow-sm group-hover:bg-[#8E171B] transition-all duration-300 ease-editorial active:scale-95">
+            <div className="bg-[#A51E23] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full flex items-center justify-center shadow-sm group-hover:bg-[#8E171B] transition-all duration-300 ease-editorial active:scale-95">
               <Image
                 src="/images/arohana-logo.png"
                 alt="Ārohana Consultancy"
                 width={130}
                 height={24}
                 priority
-                className="h-5 md:h-6 w-auto object-contain"
+                className="h-4.5 sm:h-5 md:h-6 w-auto object-contain"
               />
             </div>
           </Link>

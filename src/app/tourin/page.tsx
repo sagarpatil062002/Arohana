@@ -34,36 +34,36 @@ export default function TourinPage() {
   return (
     <div className="space-y-0 text-stodio-white text-left">
       {/* 1. HERO SECTION */}
-      <section className="pt-8 pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
-          <div className="w-full space-y-6 mb-12 text-left">
-            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex items-center justify-start gap-3">
+      <section className="pt-6 sm:pt-8 pb-14 sm:pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+          <div className="w-full space-y-4 sm:space-y-6 mb-8 sm:mb-12 text-left">
+            <ScrollDrift direction="up" distance={30} duration={1.2} className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
               <TagPill variant="red">Ārohana-Built Brand</TagPill>
-              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
+              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider whitespace-nowrap">
                 Experiential Travel · High Himalayas
               </span>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.1}>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.04] text-left w-full">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5.5rem] font-bold tracking-tighter text-stodio-white leading-[1.12] sm:leading-[1.04] text-left w-full break-words">
                 {hero.headline}
               </h1>
             </ScrollDrift>
 
-            <div className="space-y-3 w-full text-left">
+            <div className="space-y-2 sm:space-y-3 w-full text-left">
               <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
-                <p className="text-xl sm:text-2xl md:text-3xl text-stodio-white font-medium leading-snug text-left w-full">
+                <p className="text-lg sm:text-2xl md:text-3xl text-stodio-white font-medium leading-snug text-left w-full break-words">
                   {hero.subheadlineLead}
                 </p>
               </ScrollDrift>
               <ScrollDrift direction="up" distance={35} duration={1.4} delay={0.3}>
-                <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed text-left w-full">
+                <p className="text-sm sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
                   {hero.subheadlineBody}
                 </p>
               </ScrollDrift>
             </div>
 
-            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.4} className="flex flex-wrap items-center justify-start gap-4 pt-4">
+            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.4} className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-2 sm:pt-4">
               <Button href="#experiences" variant="red" size="lg" icon="arrow">
                 {closing.primaryCta.text}
               </Button>
@@ -75,7 +75,7 @@ export default function TourinPage() {
 
           {/* Hero Visual with Parallax Depth & Floating Badges */}
           <ParallaxLayer speed={0.1}>
-            <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
+            <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-2xl group">
               <Image
                 src={hero.heroVisual.image}
                 alt={hero.heroVisual.alt}
@@ -85,15 +85,15 @@ export default function TourinPage() {
                 sizes="(max-width: 768px) 100vw, 1200px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
                 <div className="space-y-1 text-left">
                   <TagPill variant="red">Tourin</TagPill>
-                  <p className="text-xs sm:text-sm text-stodio-white font-medium text-left">
+                  <p className="text-xs sm:text-sm text-stodio-white font-medium text-left break-words">
                     {hero.heroVisual.caption}
                   </p>
                 </div>
                 <AntigravityFloat amplitude={4} duration={6}>
-                  <span className="text-[11px] font-mono text-white/90 bg-black/60 px-4 py-1.5 rounded-full border border-white/20 backdrop-blur-md inline-block shadow-md">
+                  <span className="text-[10px] sm:text-[11px] font-mono text-white/90 bg-black/60 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/20 backdrop-blur-md inline-block shadow-md whitespace-nowrap self-start sm:self-auto">
                     15+ Curated Expeditions Completed
                   </span>
                 </AntigravityFloat>
@@ -104,22 +104,22 @@ export default function TourinPage() {
       </section>
 
       {/* 2. PHILOSOPHY FIRST: WHY TOURIN & WHAT WE BELIEVE */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-20 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12 sm:space-y-20 text-left">
           {/* A. Why Tourin */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left w-full">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8 text-left w-full">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 01 ]</span>
               <TagPill>{whyTourin.tag}</TagPill>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight break-words">
               {whyTourin.title}
             </h2>
 
-            <div className="space-y-6 text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-white/90 leading-relaxed font-normal w-full break-words">
               {whyTourin.paragraphs.map((p, idx) => (
-                <p key={idx} className={idx === 1 ? 'text-lg sm:text-xl font-medium text-stodio-white' : ''}>
+                <p key={idx} className={idx === 1 ? 'text-base sm:text-lg md:text-xl font-medium text-stodio-white' : ''}>
                   {p}
                 </p>
               ))}
@@ -127,17 +127,17 @@ export default function TourinPage() {
           </ScrollDrift>
 
           {/* B. What We Believe */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="p-8 md:p-14 rounded-3xl bg-stodio-card border border-stodio-border space-y-8 shadow-card hover:shadow-zero-g transition-shadow duration-500">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="p-6 sm:p-10 md:p-14 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border space-y-6 sm:space-y-8 shadow-card hover:shadow-zero-g transition-shadow duration-500">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 02 ]</span>
               <TagPill variant="red">{whatWeBelieve.tag}</TagPill>
             </div>
 
-            <blockquote className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white leading-snug">
+            <blockquote className="text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white leading-snug break-words">
               {whatWeBelieve.leadQuote}
             </blockquote>
 
-            <div className="space-y-6 text-base sm:text-lg text-stodio-muted leading-relaxed font-normal pt-4 border-t border-stodio-border">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted leading-relaxed font-normal pt-4 border-t border-stodio-border w-full break-words">
               {whatWeBelieve.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -145,17 +145,17 @@ export default function TourinPage() {
           </ScrollDrift>
 
           {/* C. Why Ladakh */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 03 ]</span>
               <TagPill>{whyLadakh.tag}</TagPill>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight break-words">
               {whyLadakh.title}
             </h2>
 
-            <div className="space-y-6 text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-white/90 leading-relaxed font-normal w-full break-words">
               {whyLadakh.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -165,8 +165,8 @@ export default function TourinPage() {
       </section>
 
       {/* 3. GROUND PROOF: BY THE NUMBERS */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-16 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="04"
@@ -176,20 +176,20 @@ export default function TourinPage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.14} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerDrift staggerInterval={0.14} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {whoIsTourinFor.items.map((item, idx) => (
               <StaggerDriftItem key={idx} index={idx} distance={50} duration={1.3}>
                 <ZeroGHoverCard hoverScale={1.03} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={5.5 + (idx % 3) * 0.6} className="h-full">
-                  <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-6 text-left">
-                    <div className="space-y-4 text-left">
-                      <div className="w-10 h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red font-mono text-sm font-bold">
+                  <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-4 sm:space-y-6 text-left">
+                    <div className="space-y-3 sm:space-y-4 text-left">
+                      <div className="w-9 sm:w-10 h-9 sm:h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red font-mono text-sm font-bold">
                         0{idx + 1}
                       </div>
-                      <p className="text-base sm:text-lg font-medium text-stodio-white leading-snug text-left">
+                      <p className="text-sm sm:text-lg font-medium text-stodio-white leading-snug text-left break-words">
                         {item}
                       </p>
                     </div>
-                    <div className="pt-4 border-t border-stodio-border flex items-center gap-2 text-xs font-mono text-stodio-muted">
+                    <div className="pt-3 sm:pt-4 border-t border-stodio-border flex items-center gap-2 text-xs font-mono text-stodio-muted">
                       <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red" />
                       <span>Considered Experience</span>
                     </div>
@@ -202,20 +202,20 @@ export default function TourinPage() {
       </section>
 
       {/* 4. THE EXPERIENCE & PROOF */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-16 text-left">
           {/* The Experience Narrative */}
-          <ScrollDrift direction="up" distance={50} duration={1.4} className="w-full space-y-6 text-left">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
+          <ScrollDrift direction="up" distance={50} duration={1.4} className="w-full space-y-4 sm:space-y-6 text-left">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 05 ]</span>
               <TagPill variant="red">{theExperience.tag}</TagPill>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left break-words">
               {theExperience.title}
             </h2>
 
-            <div className="space-y-4 text-base sm:text-lg text-stodio-muted leading-relaxed font-normal text-left">
+            <div className="space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg text-stodio-muted leading-relaxed font-normal text-left w-full break-words">
               {theExperience.paragraphs.map((p, idx) => (
                 <p key={idx} className={idx === 1 ? 'text-stodio-white font-medium' : ''}>
                   {p}
@@ -225,22 +225,22 @@ export default function TourinPage() {
           </ScrollDrift>
 
           {/* Proof That The Idea Works Card */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="p-8 sm:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-card hover:shadow-zero-g transition-shadow duration-500 text-left">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border space-y-4 sm:space-y-6 shadow-card hover:shadow-zero-g transition-shadow duration-500 text-left">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-stodio-border text-left">
               <div className="space-y-1 text-left">
                 <span className="text-xs font-mono text-stodio-red uppercase tracking-wider block">
                   {proof.tag}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-stodio-white tracking-tight text-left">
+                <h3 className="text-xl sm:text-3xl font-bold text-stodio-white tracking-tight text-left break-words">
                   {proof.title}
                 </h3>
               </div>
-              <div className="text-xs font-mono text-stodio-white bg-stodio-surface px-4 py-2 rounded-full border border-stodio-border">
+              <div className="text-xs font-mono text-stodio-white bg-stodio-surface px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-stodio-border whitespace-nowrap self-start sm:self-auto">
                 15+ Separate Bookings Conducted
               </div>
             </div>
 
-            <div className="space-y-4 text-base sm:text-lg text-stodio-white/90 leading-relaxed font-normal w-full text-left">
+            <div className="space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg text-stodio-white/90 leading-relaxed font-normal w-full text-left break-words">
               {proof.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -248,21 +248,21 @@ export default function TourinPage() {
           </ScrollDrift>
 
           {/* Curated Images Grid */}
-          <div className="space-y-6 text-left">
-            <div className="flex items-center justify-between">
+          <div className="space-y-4 sm:space-y-6 text-left">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">
                 Visual Proof · People, Stays, Food, Roads, Landscapes & Journeys
               </span>
-              <span className="text-xs font-mono text-stodio-red font-semibold">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap">
                 8 Curated Frames
               </span>
             </div>
 
-            <StaggerDrift staggerInterval={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <StaggerDrift staggerInterval={0.08} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {proof.gallery.map((img, idx) => (
                 <StaggerDriftItem key={idx} index={idx} distance={40} duration={1.2}>
                   <ZeroGHoverCard hoverScale={1.04} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={5.5 + (idx % 3) * 0.5} className="h-full">
-                    <div className="group flex flex-col rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-400 ease-editorial shadow-card hover:shadow-zero-g h-full text-left">
+                    <div className="group flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-400 ease-editorial shadow-card hover:shadow-zero-g h-full text-left">
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stodio-surface">
                         <Image
                           src={img.src}
@@ -277,8 +277,8 @@ export default function TourinPage() {
                           </span>
                         </div>
                       </div>
-                      <div className="p-4 flex-1 flex items-center">
-                        <p className="text-xs text-stodio-muted font-mono leading-relaxed group-hover:text-stodio-white transition-colors text-left">
+                      <div className="p-3 sm:p-4 flex-1 flex items-center">
+                        <p className="text-xs text-stodio-muted font-mono leading-relaxed group-hover:text-stodio-white transition-colors text-left w-full break-words">
                           {img.caption}
                         </p>
                       </div>
@@ -292,38 +292,38 @@ export default function TourinPage() {
       </section>
 
       {/* 5. AROHANA CONNECTION & THE NEXT CHAPTER */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 text-left">
-          <ScrollDrift direction="up" distance={50} duration={1.4} className="p-8 sm:p-12 rounded-3xl bg-stodio-card border border-stodio-border space-y-6 shadow-card hover:shadow-zero-g transition-shadow duration-500 text-left">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 06 ]</span>
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 text-left">
+          <ScrollDrift direction="up" distance={50} duration={1.4} className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border space-y-4 sm:space-y-6 shadow-card hover:shadow-zero-g transition-shadow duration-500 text-left">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 06 ]</span>
               <TagPill>{fromArohanaToTourin.tag}</TagPill>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white text-left">
+            <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-stodio-white text-left break-words">
               {fromArohanaToTourin.title}
             </h3>
 
-            <div className="space-y-4 text-base text-stodio-muted leading-relaxed font-normal text-left">
+            <div className="space-y-3 sm:space-y-4 text-xs sm:text-base text-stodio-muted leading-relaxed font-normal text-left w-full break-words">
               {fromArohanaToTourin.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
           </ScrollDrift>
 
-          <ScrollDrift direction="up" distance={50} duration={1.4} delay={0.15} className="p-8 sm:p-12 rounded-3xl bg-stodio-card border border-stodio-red/40 space-y-6 shadow-glow hover:shadow-zero-g transition-shadow duration-500 text-left">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 07 ]</span>
+          <ScrollDrift direction="up" distance={50} duration={1.4} delay={0.15} className="p-6 sm:p-10 md:p-12 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-red/40 space-y-4 sm:space-y-6 shadow-glow hover:shadow-zero-g transition-shadow duration-500 text-left">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 07 ]</span>
               <TagPill variant="red">{theNextChapter.tag}</TagPill>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-stodio-white text-left">
+            <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-stodio-white text-left break-words">
               {theNextChapter.title}
             </h3>
 
-            <div className="space-y-4 text-base text-stodio-white/90 leading-relaxed font-normal text-left">
+            <div className="space-y-3 sm:space-y-4 text-xs sm:text-base text-stodio-white/90 leading-relaxed font-normal text-left w-full break-words">
               {theNextChapter.paragraphs.map((p, idx) => (
-                <p key={idx} className={idx === 0 ? 'text-lg font-medium text-stodio-white' : ''}>
+                <p key={idx} className={idx === 0 ? 'text-sm sm:text-lg font-medium text-stodio-white' : ''}>
                   {p}
                 </p>
               ))}
@@ -333,8 +333,8 @@ export default function TourinPage() {
       </section>
 
       {/* 6. SAMPLE JOURNEYS GRID */}
-      <section id="experiences" className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-16 text-left">
+      <section id="experiences" className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-16 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="08"
@@ -344,11 +344,11 @@ export default function TourinPage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.14} className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+          <StaggerDrift staggerInterval={0.14} className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-left">
             {experiences.map((exp, idx) => (
               <StaggerDriftItem key={exp.id || idx} index={idx} distance={60} duration={1.4}>
                 <ZeroGHoverCard hoverScale={1.03} hoverY={-10} idleFloat={true} idleAmplitude={4} idleDuration={6 + (idx % 3) * 0.7} className="h-full">
-                  <div className="rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 transition-colors duration-400 ease-editorial shadow-card hover:shadow-zero-g flex flex-col justify-between h-full text-left">
+                  <div className="rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border overflow-hidden hover:border-stodio-red/50 transition-colors duration-400 ease-editorial shadow-card hover:shadow-zero-g flex flex-col justify-between h-full text-left">
                     {/* Image Header */}
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-stodio-surface">
                       <Image
@@ -367,19 +367,19 @@ export default function TourinPage() {
                     </div>
 
                     {/* Body Content */}
-                    <div className="p-8 space-y-6 flex-1 flex flex-col justify-between text-left">
-                      <div className="space-y-3 text-left">
-                        <h3 className="text-2xl font-bold tracking-tight text-stodio-white text-left">
+                    <div className="p-6 sm:p-8 space-y-4 sm:space-y-6 flex-1 flex flex-col justify-between text-left">
+                      <div className="space-y-2 sm:space-y-3 text-left">
+                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white text-left break-words">
                           {exp.title}
                         </h3>
                         <p className="text-xs font-mono text-stodio-red text-left">{exp.subtitle}</p>
-                        <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left">
+                        <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
                           {exp.overview}
                         </p>
                       </div>
 
                       {/* Highlights */}
-                      <div className="space-y-2 pt-4 border-t border-stodio-border text-left">
+                      <div className="space-y-2 pt-3 sm:pt-4 border-t border-stodio-border text-left">
                         <span className="text-[10px] font-mono text-stodio-muted uppercase tracking-wider block font-bold text-left">
                           Curated Highlights
                         </span>
@@ -387,15 +387,15 @@ export default function TourinPage() {
                           {exp.highlights.slice(0, 3).map((hl, hIdx) => (
                             <li key={hIdx} className="text-xs text-stodio-white/90 flex items-start gap-2 text-left">
                               <span className="text-stodio-red mt-0.5">•</span>
-                              <span>{hl}</span>
+                              <span className="break-words">{hl}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
                       {/* Notice & CTA */}
-                      <div className="pt-4 border-t border-stodio-border space-y-4 text-left">
-                        <p className="text-[11px] font-mono text-stodio-muted leading-tight text-left">
+                      <div className="pt-3 sm:pt-4 border-t border-stodio-border space-y-3 sm:space-y-4 text-left">
+                        <p className="text-[11px] font-mono text-stodio-muted leading-tight text-left break-words">
                           {exp.sampleNotice}
                         </p>
                         <Button href="/contact" variant="red" size="sm" icon="arrow" className="w-full justify-center">
@@ -412,25 +412,25 @@ export default function TourinPage() {
       </section>
 
       {/* 7. CLOSING SECTION */}
-      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
-            <div className="flex items-center justify-start gap-3">
+      <section className="py-14 sm:py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 space-y-6 sm:space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
               <AntigravityFloat amplitude={4} duration={6}>
                 <TagPill variant="red">Plan Your Experience</TagPill>
               </AntigravityFloat>
             </div>
 
-            <div className="space-y-4 w-full text-left">
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full">
+            <div className="space-y-3 sm:space-y-4 w-full text-left">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full break-words">
                 {closing.headline}
               </h2>
-              <p className="text-base sm:text-xl text-stodio-muted font-normal text-left w-full">
+              <p className="text-sm sm:text-base md:text-xl text-stodio-muted font-normal text-left w-full break-words">
                 {closing.subheadline}
               </p>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+            <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
               <Button href="#experiences" variant="red" size="lg" icon="arrow">
                 {closing.primaryCta.text}
               </Button>
@@ -439,7 +439,7 @@ export default function TourinPage() {
               </Button>
             </div>
 
-            <div className="pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-6 text-xs font-mono text-stodio-subtle uppercase text-left">
+            <div className="pt-4 sm:pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-3 sm:gap-6 text-[10px] sm:text-xs font-mono text-stodio-subtle uppercase text-left">
               <span>Direct Route Planning</span>
               <span>·</span>
               <span>Local Homestay Partnerships</span>

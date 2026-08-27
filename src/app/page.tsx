@@ -75,22 +75,22 @@ export default function HomePage() {
       <HeroSection />
 
       {/* 2. SECTION 2 — A POINT OF VIEW */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column */}
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-8 text-left">
-            <div className="flex items-center justify-start gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="space-y-6 sm:space-y-8 text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
                 [ 01 ]
               </span>
               <TagPill>Positioning & Philosophy</TagPill>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left max-w-[24ch]">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full break-words">
               Some businesses need better marketing. Others need a better way of thinking about the business itself.
             </h2>
 
-            <div className="space-y-6 text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
               <p className="text-stodio-white/90 font-medium text-left">
                 Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.
               </p>
@@ -99,7 +99,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+            <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
               <Button href="/about" variant="dark" size="md" icon="arrow">
                 Read Founder Story & Philosophy
               </Button>
@@ -144,8 +144,8 @@ export default function HomePage() {
       </section>
 
       {/* 2B. SECTION 2B — WHAT SETS US APART (SIX CORE BELIEFS) */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="02"
@@ -155,7 +155,7 @@ export default function HomePage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-left">
             {[
               {
                 number: '01',
@@ -200,15 +200,15 @@ export default function HomePage() {
                   idleDelay={(bIdx % 4) * 0.3}
                   className="h-full text-left"
                 >
-                  <div className="p-8 rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-4 text-left">
+                  <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-4 text-left">
                     <div className="space-y-3 text-left">
-                      <span className="text-xs font-mono text-stodio-red font-bold px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border inline-block">
+                      <span className="text-xs font-mono text-stodio-red font-bold px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border inline-block whitespace-nowrap">
                         {belief.number}
                       </span>
-                      <h3 className="text-xl font-bold text-stodio-white tracking-tight text-left">
+                      <h3 className="text-lg sm:text-xl font-bold text-stodio-white tracking-tight text-left break-words">
                         {belief.title}
                       </h3>
-                      <p className="text-sm text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
+                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
                         {belief.description}
                       </p>
                     </div>
@@ -225,8 +225,8 @@ export default function HomePage() {
       </section>
 
       {/* 3. SECTION 3 — THREE WAYS WE WORK */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="03"
@@ -242,7 +242,7 @@ export default function HomePage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* Pillar 01 */}
             <StaggerDriftItem index={0} distance={60} duration={1.4}>
               <ZeroGHoverCard
@@ -255,7 +255,7 @@ export default function HomePage() {
                 idleDuration={6}
                 className="h-full"
               >
-                <div className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
+                <div className="group rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
                   <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
                     <Image
                       src="/images/services/digital-growth.jpg"
@@ -274,10 +274,10 @@ export default function HomePage() {
 
                   <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300 break-words">
                         Digital Brand Growth
                       </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
                         Brand and communication strategy, social ecosystems, content, creative direction, production, performance and platform execution.
                       </p>
                     </div>
@@ -290,7 +290,7 @@ export default function HomePage() {
                         {['Strategy', 'Social Ecosystems', 'Content', 'Creative Direction', 'Performance'].map((cap, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
+                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors whitespace-nowrap"
                           >
                             {cap}
                           </span>
@@ -315,7 +315,7 @@ export default function HomePage() {
                 idleDelay={0.3}
                 className="h-full"
               >
-                <div className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
+                <div className="group rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
                   <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
                     <Image
                       src="/images/services/hospitality-consulting.jpg"
@@ -334,10 +334,10 @@ export default function HomePage() {
 
                   <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300 break-words">
                         Hospitality Consulting
                       </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
                         Restaurant concept, menu development, food cost, pricing, SOPs, staffing, kitchen control, revenue optimisation and marketing.
                       </p>
                     </div>
@@ -350,7 +350,7 @@ export default function HomePage() {
                         {['Concept', 'Menu Engineering', 'Food Cost', 'Kitchen SOPs', 'Revenue'].map((cap, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
+                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors whitespace-nowrap"
                           >
                             {cap}
                           </span>
@@ -375,7 +375,7 @@ export default function HomePage() {
                 idleDelay={0.6}
                 className="h-full"
               >
-                <div className="group rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
+                <div className="group rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
                   <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
                     <Image
                       src="/images/services/brand-production.jpg"
@@ -394,10 +394,10 @@ export default function HomePage() {
 
                   <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300 break-words">
                         Content & Brand Production
                       </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
+                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
                         Films, documentaries, corporate/institutional videos, campaign content, scripting, shoots and post-production.
                       </p>
                     </div>
@@ -410,7 +410,7 @@ export default function HomePage() {
                         {['Films', 'Documentaries', 'Corporate Videos', 'Scripting', 'Shoots & Edit'].map((cap, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
+                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors whitespace-nowrap"
                           >
                             {cap}
                           </span>
@@ -426,8 +426,8 @@ export default function HomePage() {
       </section>
 
       {/* 4. SECTION 4 — SELECTED WORK */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="04"
@@ -443,7 +443,7 @@ export default function HomePage() {
             />
           </ScrollDrift>
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-left">
             {displayStudies.map((study, index) => (
               <StaggerDriftItem key={study.slug} index={index} distance={60} duration={1.4}>
                 <CaseStudyCard
@@ -457,8 +457,8 @@ export default function HomePage() {
       </section>
 
       {/* 5. SECTION 5 — WHERE OUR EXPERIENCE SITS */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
           <ScrollDrift direction="up" distance={50} duration={1.4}>
             <SectionHeading
               number="05"
@@ -472,48 +472,48 @@ export default function HomePage() {
       </section>
 
       {/* 6. SECTION 6 — SELECTED BRANDS & ORGANISATIONS (70s Slow Marquee) */}
-      <section className="py-12 bg-stodio-bg text-left">
+      <section className="py-8 sm:py-12 bg-stodio-bg text-left">
         <LogoStrip />
       </section>
 
       {/* 7. SECTION 7 — THE WORK THAT DOESN'T FIT A STANDARD AGENCY BOX */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 relative overflow-hidden shadow-sm text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 relative overflow-hidden shadow-sm text-left">
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center text-left">
               {/* Left Column (Text & Content Area) */}
-              <div className="space-y-6 text-left">
-                <div className="flex items-center justify-start gap-3">
-                  <span className="text-xs font-mono text-stodio-red font-semibold">
+              <div className="space-y-4 sm:space-y-6 text-left">
+                <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+                  <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
                     [ 06 ]
                   </span>
                   <TagPill variant="red">Special Project Experience</TagPill>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full">
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full break-words">
                   Work that doesn’t fit a standard agency box.
                 </h2>
 
-                <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full">
+                <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
                   From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
                 </p>
 
-                <div className="pt-4 flex flex-wrap items-center justify-start gap-4">
+                <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
                   <Button href="/army-projects" variant="red" size="md" icon="arrow">
                     Explore selected projects
                   </Button>
-                  <span className="text-xs font-mono text-stodio-subtle uppercase">
+                  <span className="text-xs font-mono text-stodio-subtle uppercase whitespace-nowrap">
                     Western Command · 14 Corps · Ladakh
                   </span>
                 </div>
               </div>
 
               {/* Right Column: 3-Image Strip with Floating Zero-G Interactivity */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                 <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={5.5} className="w-full">
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                  <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                     <Image
                       src="/images/case-studies/she-hero.jpg"
                       alt="SHE Community Health Initiative in Ladakh"
@@ -522,14 +522,14 @@ export default function HomePage() {
                       sizes="(max-width: 768px) 33vw, 20vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
+                    <span className="absolute bottom-2 sm:bottom-3 left-1.5 sm:left-2 right-1.5 sm:right-2 text-[8px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-1.5 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
                       SHE Ladakh
                     </span>
                   </div>
                 </ZeroGHoverCard>
 
-                <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={5} idleDuration={6.5} idleDelay={0.4} className="w-full mt-4">
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={5} idleDuration={6.5} idleDelay={0.4} className="w-full mt-3 sm:mt-4">
+                  <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                     <Image
                       src="/images/tourin/tourin-2.jpg"
                       alt="Operation Sampark / Remote Homestay Training"
@@ -538,14 +538,14 @@ export default function HomePage() {
                       sizes="(max-width: 768px) 33vw, 20vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
+                    <span className="absolute bottom-2 sm:bottom-3 left-1.5 sm:left-2 right-1.5 sm:right-2 text-[8px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-1.5 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
                       Field Training
                     </span>
                   </div>
                 </ZeroGHoverCard>
 
                 <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={6} idleDelay={0.8} className="w-full">
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                  <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                     <Image
                       src="/images/army/western-command-1.jpg"
                       alt="Western Command Indian Army Film Still"
@@ -554,7 +554,7 @@ export default function HomePage() {
                       sizes="(max-width: 768px) 33vw, 20vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
+                    <span className="absolute bottom-2 sm:bottom-3 left-1.5 sm:left-2 right-1.5 sm:right-2 text-[8px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-1.5 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
                       Army Film
                     </span>
                   </div>
@@ -566,13 +566,13 @@ export default function HomePage() {
       </section>
 
       {/* 8. SECTION 8 — TOURIN */}
-      <section className="py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
+      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Content Area) */}
-          <div className="space-y-6 text-left">
+          <div className="space-y-4 sm:space-y-6 text-left">
             <ScrollDrift direction="up" distance={50} duration={1.4}>
-              <div className="flex items-center justify-start gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">
+              <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
                   [ 07 ]
                 </span>
                 <TagPill>Experiential Travel</TagPill>
@@ -580,32 +580,32 @@ export default function HomePage() {
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={55} duration={1.4} delay={0.1}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left max-w-[24ch]">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full break-words">
                 And then there is Tourin.
               </h2>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={45} duration={1.4} delay={0.2}>
-              <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed text-left max-w-[65ch]">
+              <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
                 An experiential travel brand beginning with Ladakh — built from lived experience rather than a generic destination catalogue.
               </p>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={40} duration={1.4} delay={0.3}>
-              <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2 text-left">
+              <div className="p-4 sm:p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2 text-left">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
                   <span className="text-xs font-mono text-stodio-white uppercase font-semibold">
                     15+ separate bookings/trips so far.
                   </span>
                 </div>
-                <p className="text-xs text-stodio-muted leading-relaxed pl-6 text-left max-w-[65ch]">
+                <p className="text-xs text-stodio-muted leading-relaxed pl-6 text-left w-full break-words">
                   Curated Himalayan routes, community homestays, and high-altitude logistics planned directly by people who know the mountain terrain intimately.
                 </p>
               </div>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.4} className="pt-2 flex flex-wrap items-center justify-start gap-4">
+            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.4} className="pt-2 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
               <Button href="/tourin" variant="red" size="md" icon="arrow">
                 Explore Tourin Journeys
               </Button>
@@ -647,24 +647,24 @@ export default function HomePage() {
       </section>
 
       {/* 9. FINAL CTA SECTION */}
-      <section className="py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
-        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-left">
-          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-14 lg:p-16 space-y-8 relative overflow-hidden shadow-card text-left">
-            <div className="flex items-center justify-start gap-3">
+      <section className="py-14 sm:py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+          <ScrollDrift direction="up" distance={60} duration={1.4} className="w-full rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 space-y-6 sm:space-y-8 relative overflow-hidden shadow-card text-left">
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
               <AntigravityFloat amplitude={4} duration={6}>
                 <TagPill variant="red">Start A Conversation</TagPill>
               </AntigravityFloat>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.05] text-left w-full">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.12] sm:leading-[1.05] text-left w-full break-words">
               If you’re building something serious, let’s talk about what it actually needs.
             </h2>
 
-            <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left">
+            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left break-words">
               Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
             </p>
 
-            <div className="flex flex-wrap items-center justify-start gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-2">
               <Button href="/contact" variant="red" size="lg" icon="arrow">
                 Start a conversation
               </Button>
@@ -685,7 +685,7 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <div className="pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-6 text-xs font-mono text-stodio-subtle uppercase text-left">
+            <div className="pt-4 sm:pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-3 sm:gap-6 text-[10px] sm:text-xs font-mono text-stodio-subtle uppercase text-left">
               <span>Direct Founder Access</span>
               <span>·</span>
               <span>No Generic Jargon</span>

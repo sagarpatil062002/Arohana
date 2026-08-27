@@ -20,56 +20,56 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-8 pt-12 text-left">
+    <footer className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-8 pt-8 sm:pt-12 text-left">
       {/* Massive Stodio Curved Light Container */}
-      <ScrollReveal variant="slide-up" duration={800} className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-8 md:p-12 lg:p-16 relative overflow-hidden shadow-sm text-left">
+      <ScrollReveal variant="slide-up" duration={800} className="w-full rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-12 lg:p-16 relative overflow-hidden shadow-sm text-left">
         {/* Subtle Ambient Radial Glow */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Top Block: Brand Intro & Quick Project Inquiry Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-14 border-b border-stodio-dashed border-stodio-border">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="bg-[#A51E23] px-3.5 py-1.5 rounded-full flex items-center justify-center shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 pb-10 sm:pb-14 border-b border-stodio-dashed border-stodio-border">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className="bg-[#A51E23] px-3 sm:px-3.5 py-1.5 rounded-full flex items-center justify-center shadow-sm shrink-0">
                 <Image
                   src="/images/arohana-logo.png"
                   alt="Ārohana Consultancy"
                   width={130}
                   height={24}
-                  className="h-5 sm:h-6 w-auto object-contain"
+                  className="h-4.5 sm:h-6 w-auto object-contain"
                 />
               </div>
-              <span className="text-[11px] font-mono text-stodio-muted uppercase">
+              <span className="text-[10px] sm:text-[11px] font-mono text-stodio-muted uppercase whitespace-nowrap">
                 EST. YR2020
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-stodio-white leading-snug">
+            <h3 className="text-xl sm:text-3xl md:text-4xl font-normal tracking-tight text-stodio-white leading-snug break-words">
               We build brands, businesses & experiences.
             </h3>
 
-            <p className="text-sm md:text-base text-stodio-muted font-normal leading-relaxed max-w-lg">
+            <p className="text-xs sm:text-base text-stodio-muted font-normal leading-relaxed max-w-lg break-words">
               Combining commercial strategy, culinary operations, high-altitude production, and boots-on-the-ground execution across India and beyond.
             </p>
 
             {/* Direct Contact Pills */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
               <a
                 href={`mailto:${SITE_METADATA.contact.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all duration-300 ease-editorial group shadow-sm active:scale-95"
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all duration-300 ease-editorial group shadow-sm active:scale-95 whitespace-nowrap"
               >
-                <Mail className="w-3.5 h-3.5 text-stodio-red group-hover:text-white transition-colors" />
+                <Mail className="w-3.5 h-3.5 text-stodio-red group-hover:text-white transition-colors shrink-0" />
                 <span>{SITE_METADATA.contact.email}</span>
-                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
               </a>
 
               <a
                 href={`tel:${SITE_METADATA.contact.phone}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all duration-300 ease-editorial group shadow-sm active:scale-95"
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-stodio-border text-xs text-stodio-white hover:border-stodio-red hover:bg-stodio-red hover:text-white transition-all duration-300 ease-editorial group shadow-sm active:scale-95 whitespace-nowrap"
               >
-                <Phone className="w-3.5 h-3.5 text-stodio-red group-hover:text-white transition-colors" />
+                <Phone className="w-3.5 h-3.5 text-stodio-red group-hover:text-white transition-colors shrink-0" />
                 <span>{SITE_METADATA.contact.displayPhone}</span>
-                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3 h-3 text-stodio-muted group-hover:text-white transform transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
               </a>
             </div>
           </div>
