@@ -63,8 +63,8 @@ export function HeroSection({
       {/* 2. Foreground Content Layer */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex-1 flex flex-col justify-between py-8 sm:py-12 md:py-16 lg:py-20 text-left">
         {/* Top Row: Floating High-Contrast Badges */}
-        <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.1}>
-          <div className="hero-badges flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+        <div className="hero-badges flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+          <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
             <AntigravityFloat amplitude={4} duration={6} delay={0}>
               <span className="badge-item whitespace-nowrap text-[11px] sm:text-xs">
                 <svg
@@ -81,24 +81,28 @@ export function HeroSection({
                 <span>{currentHome.heroTagline || 'BRANDS, BUSINESSES & EXPERIENCES'}</span>
               </span>
             </AntigravityFloat>
+          </ScrollDrift>
 
+          <ScrollDrift direction="up" distance={25} duration={1} delay={0.15}>
             <AntigravityFloat amplitude={5} duration={6.5} delay={0.4}>
               <span className="badge-item middle-badge whitespace-nowrap text-[11px] sm:text-xs">
                 + est. YR2020
               </span>
             </AntigravityFloat>
+          </ScrollDrift>
 
+          <ScrollDrift direction="up" distance={25} duration={1} delay={0.25}>
             <AntigravityFloat amplitude={4} duration={7} delay={0.8}>
               <span className="badge-item hidden sm:inline-flex whitespace-nowrap text-[11px] sm:text-xs">
                 + SYSTEM: ĀROHANA
               </span>
             </AntigravityFloat>
-          </div>
-        </ScrollDrift>
+          </ScrollDrift>
+        </div>
 
         {/* Center Content: Heading, Description, CTA with Extended Travel Drift */}
         <div className="w-full space-y-4 sm:space-y-6 my-auto py-6 sm:py-10 md:py-16 text-left">
-          <ScrollDrift direction="up" distance={60} duration={1.4} delay={0.15}>
+          <ScrollDrift direction="up" distance={50} duration={1.2} delay={0.15}>
             <h1
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.12] sm:leading-[1.05] text-balance text-left w-full break-words"
               style={{
@@ -109,7 +113,7 @@ export function HeroSection({
             </h1>
           </ScrollDrift>
 
-          <ScrollDrift direction="up" distance={50} duration={1.4} delay={0.25}>
+          <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.25}>
             <p
               className="text-sm sm:text-base md:text-lg lg:text-xl text-white font-normal leading-relaxed w-full text-left break-words"
               style={{
@@ -120,7 +124,7 @@ export function HeroSection({
             </p>
           </ScrollDrift>
 
-          <ScrollDrift direction="up" distance={40} duration={1.4} delay={0.35}>
+          <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.35}>
             <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-2">
               <Button
                 href={currentHome.heroPrimaryCtaLink || '/contact'}
@@ -143,23 +147,23 @@ export function HeroSection({
         </div>
 
         {/* Bottom Row */}
-        <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.4}>
-          <div className="pt-6 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-semibold text-white uppercase tracking-[0.05em] text-left">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-              <div className="flex items-center gap-2">
-                <span className="text-[#FF5A43] font-bold">+</span>
-                <span className="text-white font-semibold" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
-                  Define · Design · Deploy
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[#FF5A43] font-bold">+</span>
-                <span className="text-white font-semibold" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
-                  Hospitality · Industry · Defence · Travel
-                </span>
-              </div>
+        <div className="pt-6 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-semibold text-white uppercase tracking-[0.05em] text-left">
+          <ScrollDrift direction="up" distance={20} duration={1} delay={0.4} className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="flex items-center gap-2">
+              <span className="text-[#FF5A43] font-bold">+</span>
+              <span className="text-white font-semibold" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
+                Define · Design · Deploy
+              </span>
             </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[#FF5A43] font-bold">+</span>
+              <span className="text-white font-semibold" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.8)' }}>
+                Hospitality · Industry · Defence · Travel
+              </span>
+            </div>
+          </ScrollDrift>
 
+          <ScrollDrift direction="up" distance={20} duration={1} delay={0.5}>
             <AntigravityFloat amplitude={3} duration={5.5}>
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-white w-fit shadow-md">
                 <span className="w-2 h-2 rounded-full bg-[#FF5A43] animate-pulse flex-shrink-0" />
@@ -168,8 +172,8 @@ export function HeroSection({
                 </span>
               </div>
             </AntigravityFloat>
-          </div>
-        </ScrollDrift>
+          </ScrollDrift>
+        </div>
       </div>
     </section>
   );

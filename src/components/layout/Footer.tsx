@@ -30,13 +30,13 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 pb-10 sm:pb-14 border-b border-stodio-dashed border-stodio-border">
           <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <div className="bg-[#A51E23] px-3 sm:px-3.5 py-1.5 rounded-full flex items-center justify-center shadow-sm shrink-0">
+              <div className="bg-[#A51E23] px-3 sm:px-3.5 py-1.5 rounded-full inline-flex items-center justify-center shadow-sm shrink-0">
                 <Image
                   src="/images/arohana-logo.png"
                   alt="Ārohana Consultancy"
-                  width={130}
-                  height={24}
-                  className="h-4.5 sm:h-6 w-auto object-contain"
+                  width={110}
+                  height={20}
+                  className="h-4 sm:h-5 md:h-6 w-auto max-h-4 sm:max-h-5 md:max-h-6 max-w-[90px] sm:max-w-[110px] md:max-w-[130px] object-contain"
                 />
               </div>
               <span className="text-[10px] sm:text-[11px] font-mono text-stodio-muted uppercase whitespace-nowrap">
@@ -182,13 +182,13 @@ export function Footer() {
         </div>
 
         {/* Massive Stodio Bottom Branding Headline */}
-        <div className="pt-12 pb-8 flex justify-center items-center select-none opacity-20 hover:opacity-40 transition-opacity duration-500">
+        <div className="pt-8 sm:pt-12 pb-6 sm:pb-8 flex justify-center items-center select-none opacity-20 hover:opacity-40 transition-opacity duration-500 overflow-hidden px-4">
           <Image
             src="/images/arohana-logo.png"
             alt="Ārohana"
             width={640}
             height={115}
-            className="w-full max-w-xl h-auto object-contain pointer-events-none"
+            className="h-8 sm:h-12 md:h-16 w-auto max-w-[80vw] max-h-8 sm:max-h-12 md:max-h-16 object-contain pointer-events-none"
           />
         </div>
 
