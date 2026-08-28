@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { Menu, ArrowUpRight } from 'lucide-react';
 import { MAIN_NAVIGATION } from '@/data/navigation';
 import { Button } from '@/components/ui/Button';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -12,7 +12,6 @@ import { MobileNav } from '@/components/layout/MobileNav';
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [pagesDropdownOpen, setPagesDropdownOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -80,77 +79,6 @@ export function Header() {
               );
             })}
 
-            {/* Quick Explore Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setPagesDropdownOpen(!pagesDropdownOpen)}
-                onMouseEnter={() => setPagesDropdownOpen(true)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-stodio-muted hover:text-stodio-white transition-colors duration-250 ease-editorial flex items-center gap-1 cursor-pointer focus:outline-none"
-              >
-                <span>Directory</span>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-300 ease-editorial ${pagesDropdownOpen ? 'rotate-180 text-stodio-red' : ''}`} />
-              </button>
-
-              {pagesDropdownOpen && (
-                <div
-                  onMouseLeave={() => setPagesDropdownOpen(false)}
-                  className="absolute top-full right-0 mt-3 w-80 p-3 rounded-3xl bg-white/95 border border-stodio-border shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn"
-                >
-                  <div className="text-[10px] font-mono text-stodio-subtle uppercase px-3 py-1.5 mb-1">
-                    Direct Navigation
-                  </div>
-                  <div className="space-y-1">
-                    <Link
-                      href="/army-projects"
-                      onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
-                        <span>Indian Army Projects</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
-                    </Link>
-
-                    <Link
-                      href="/tourin"
-                      onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
-                        <span>Tourin Experiential Travel</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
-                    </Link>
-
-                    <Link
-                      href="/work"
-                      onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
-                        <span>6 Primary Case Studies</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
-                    </Link>
-
-                    <Link
-                      href="/services"
-                      onClick={() => setPagesDropdownOpen(false)}
-                      className="p-2.5 rounded-2xl hover:bg-stodio-surface transition-colors duration-200 flex items-center justify-between text-xs text-stodio-white group"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-stodio-red" />
-                        <span>Capabilities vs Retainer</span>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-stodio-muted group-hover:text-stodio-red transition-colors duration-200" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
           </nav>
 
           {/* Stodio Right CTA Button & Mobile Toggle */}
