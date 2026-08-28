@@ -38,18 +38,16 @@ export function Header() {
         }`}
       >
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
-          {/* Ārohana Official Brand Logo with Pure Maroon #A51E23 Background & #142936 Logo Blue */}
-          <Link href="/" className="group flex items-center focus:outline-none select-none shrink-0">
-            <div className="bg-[#A51E23] px-3 sm:px-4 py-1.5 sm:py-2 rounded-full inline-flex items-center justify-center shadow-sm group-hover:bg-[#8E171B] transition-all duration-300 ease-editorial active:scale-95 shrink-0">
-              <Image
-                src="/images/arohana-logo.png"
-                alt="Ārohana Consultancy"
-                width={110}
-                height={20}
-                priority
-                className="h-4 sm:h-5 md:h-6 w-auto max-h-4 sm:max-h-5 md:max-h-6 max-w-[90px] sm:max-w-[110px] md:max-w-[130px] object-contain"
-              />
-            </div>
+          {/* Ārohana Official Brand Logo sitting naturally on page background */}
+          <Link href="/" className="group flex items-center focus:outline-none select-none shrink-0 py-1 transition-transform duration-300 ease-editorial hover:opacity-85 active:scale-95">
+            <Image
+              src="/images/arohana-logo.png"
+              alt="Ārohana Consultancy"
+              width={140}
+              height={28}
+              priority
+              className="h-5 sm:h-6 md:h-7 w-auto max-h-5 sm:max-h-6 md:max-h-7 max-w-[110px] sm:max-w-[135px] md:max-w-[155px] object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}

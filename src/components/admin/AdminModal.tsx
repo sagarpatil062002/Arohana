@@ -298,14 +298,14 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
         {/* Top Header */}
         <div className="p-4 sm:p-5 border-b border-stodio-border flex items-center justify-between bg-stodio-surface/50">
           <div className="flex items-center gap-3.5">
-            <div className="flex-shrink-0 bg-[#A51E23] px-3.5 py-1.5 rounded-full flex items-center justify-center shadow-sm h-8">
+            <div className="flex-shrink-0 flex items-center justify-center py-1">
               <Image
                 src="/images/arohana-logo.png"
                 alt="Ārohana"
-                width={96}
-                height={18}
+                width={100}
+                height={20}
                 priority
-                className="h-4 w-auto max-w-[96px] object-contain"
+                className="h-5 w-auto max-w-[100px] object-contain"
               />
             </div>
             <div className="h-4 w-px bg-stodio-border hidden sm:inline-block" />

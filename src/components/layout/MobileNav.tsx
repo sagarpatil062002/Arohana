@@ -22,16 +22,14 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
     <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white/98 backdrop-blur-2xl transition-opacity duration-300 ease-editorial animate-fadeIn">
       {/* Header Bar */}
       <div className="p-6 flex items-center justify-between border-b border-stodio-border">
-        <Link href="/" onClick={onClose} className="flex items-center">
-          <div className="bg-[#A51E23] px-3.5 py-2 rounded-full flex items-center justify-center shadow-sm">
-            <Image
-              src="/images/arohana-logo.png"
-              alt="Ārohana Consultancy"
-              width={120}
-              height={22}
-              className="h-5 w-auto object-contain"
-            />
-          </div>
+        <Link href="/" onClick={onClose} className="flex items-center select-none py-1 hover:opacity-85 transition-opacity">
+          <Image
+            src="/images/arohana-logo.png"
+            alt="Ārohana Consultancy"
+            width={130}
+            height={26}
+            className="h-5 sm:h-6 w-auto max-h-6 max-w-[125px] object-contain"
+          />
         </Link>
 
         <button

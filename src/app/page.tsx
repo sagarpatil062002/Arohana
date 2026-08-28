@@ -6,17 +6,17 @@ import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Compass, Sparkles, Phone, Mail, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { SectorBand } from '@/components/ui/SectorBand';
 import { LogoStrip } from '@/components/ui/LogoStrip';
 import { TagPill } from '@/components/ui/TagPill';
-import { CaseStudyCard } from '@/components/work/CaseStudyCard';
 import { HeroSection } from '@/components/home/HeroSection';
-import { SERVICE_PILLARS } from '@/data/services';
+import { TheStandardInteractive } from '@/components/home/TheStandardInteractive';
+import { ThreeWaysWeWork } from '@/components/home/ThreeWaysWeWork';
+import { CaseStudyCarousel } from '@/components/home/CaseStudyCarousel';
+import { SectorDepthInteractive } from '@/components/home/SectorDepthInteractive';
 import { CASE_STUDIES } from '@/data/case-studies';
 import { SEED_CASE_STUDIES, SEED_HOME_PAGE } from '@/data/seed-cms';
 import { useCmsStore } from '@/lib/cmsStore';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
-import { StaggerDrift, StaggerDriftItem } from '@/components/motion/StaggerDrift';
 import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
 import { ZeroGHoverCard } from '@/components/motion/ZeroGHoverCard';
@@ -78,12 +78,12 @@ export default function HomePage() {
 
   return (
     <div className="space-y-0 text-stodio-white">
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION (Strictly locked & preserved exactly as designed) */}
       <HeroSection />
 
-      {/* 2. SECTION 2 — A POINT OF VIEW */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+      {/* 2. SECTION 2 — POSITIONING & PHILOSOPHY */}
+      <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column */}
           <div className="space-y-6 sm:space-y-8 text-left">
             <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
@@ -124,23 +124,23 @@ export default function HomePage() {
             </ScrollDrift>
           </div>
 
-          {/* Right Column: Editorial Visual with Floating Parallax Depth */}
+          {/* Right Column: Editorial Visual with Floating Depth */}
           <div className="w-full">
             <ScrollDrift direction="up" distance={50} duration={1.3} delay={0.2}>
-              <ParallaxLayer speed={0.15}>
+              <ParallaxLayer speed={0.12}>
                 <ZeroGHoverCard
                   enableMagneticTilt={true}
-                  maxTilt={5}
-                  hoverScale={1.03}
-                  hoverY={-8}
+                  maxTilt={4}
+                  hoverScale={1.02}
+                  hoverY={-6}
                   idleFloat={true}
-                  idleAmplitude={5}
+                  idleAmplitude={4}
                   idleDuration={6.5}
                 >
-                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
+                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
                     <Image
                       src={pov.portraitImage || '/images/home/madhura-editorial.jpg'}
-                      alt={pov.portraitAlt || 'Madhura on-ground in Ladakh directing a project'}
+                      alt={pov.portraitAlt || 'Madhura Hawal on-ground in Ladakh directing a project'}
                       fill
                       className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                       sizes="(max-width: 1024px) 100vw, 40vw"
@@ -160,348 +160,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2B. SECTION 2B — WHAT SETS US APART (SIX CORE BELIEFS) */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
-          <ScrollDrift direction="up" distance={50} duration={1.4}>
-            <SectionHeading
-              number="02"
-              tag="The Standard"
-              title="What we bring to every engagement."
-              subtitle="The rare combination of business-side hospitality experience, digital creative capability, sector-specific execution, and boots-on-the-ground delivery."
-            />
-          </ScrollDrift>
+      {/* 3. SECTION 2B — THE STANDARD (SPLIT INTERACTIVE ON DESKTOP, ACCORDION ON MOBILE) */}
+      <TheStandardInteractive />
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-left">
-            {[
-              {
-                number: '01',
-                title: 'Thinking Beyond Posts',
-                description: 'We do not view marketing as a calendar of social posts. Every communication initiative is tied to positioning, commercial clarity and real business outcomes.',
-              },
-              {
-                number: '02',
-                title: 'Sector Depth Over Templates',
-                description: 'We understand the distinct operational and margin realities of hospitality, real estate, healthcare, and consumer businesses rather than applying a single formula to everything.',
-              },
-              {
-                number: '03',
-                title: 'Owning Ground Execution',
-                description: 'We bridge strategy and physical execution — directing factory shoots, structuring kitchen pass SOPs, and managing multi-channel rollouts directly.',
-              },
-              {
-                number: '04',
-                title: 'Complex & Long-Term Partnerships',
-                description: 'Equipped for multi-year corporate retainers, fast-paced commercial launches, and cross-functional leadership advisory.',
-              },
-              {
-                number: '05',
-                title: 'Real, Hard-to-Replicate Proof',
-                description: 'From high-altitude Himalayan documentary productions and defence projects to luxury architectural spaces and fine dining turnarounds.',
-              },
-              {
-                number: '06',
-                title: 'Direct Decision-Maker Access',
-                description: 'Serious enough for established group businesses, nimble enough to work directly with founders, owners, and leadership teams.',
-              },
-            ].map((belief, bIdx) => (
-              <StaggerDriftItem key={bIdx} index={bIdx} distance={60} duration={1.4}>
-                <ZeroGHoverCard
-                  enableMagneticTilt={true}
-                  maxTilt={4}
-                  hoverScale={1.03}
-                  hoverY={-8}
-                  idleFloat={true}
-                  idleAmplitude={4}
-                  idleDuration={5.5 + (bIdx % 3) * 0.6}
-                  idleDelay={(bIdx % 4) * 0.3}
-                  className="h-full text-left"
-                >
-                  <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 transition-colors duration-300 ease-editorial shadow-card hover:shadow-zero-g h-full flex flex-col justify-between space-y-4 text-left">
-                    <div className="space-y-3 text-left">
-                      <span className="text-xs font-mono text-stodio-red font-bold px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border inline-block whitespace-nowrap">
-                        {belief.number}
-                      </span>
-                      <h3 className="text-lg sm:text-xl font-bold text-stodio-white tracking-tight text-left break-words">
-                        {belief.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
-                        {belief.description}
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-stodio-border flex items-center gap-2 text-[11px] font-mono text-stodio-subtle text-left">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red" />
-                      <span>Ārohana Principle</span>
-                    </div>
-                  </div>
-                </ZeroGHoverCard>
-              </StaggerDriftItem>
-            ))}
-          </StaggerDrift>
-        </div>
-      </section>
+      {/* 4. SECTION 3 — THREE WAYS WE WORK (COMPACT 3-COLUMN EDITORIAL) */}
+      <ThreeWaysWeWork />
 
-      {/* 3. SECTION 3 — THREE WAYS WE WORK */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
-          <ScrollDrift direction="up" distance={50} duration={1.4}>
-            <SectionHeading
-              number="03"
-              tag="Three Ways We Work"
-              title="Three ways we work."
-              subtitle="Tailored specialist capability structured around the actual commercial requirement — from digital brand growth and hospitality consulting to high-grade brand production."
-              align="split"
-              rightElement={
-                <Button href="/services" variant="dark" size="md" icon="upRight">
-                  Explore All Services
-                </Button>
-              }
-            />
-          </ScrollDrift>
+      {/* 5. SECTION 4 — SELECTED WORK (EDITORIAL CASE STUDY CAROUSEL FOR ALL 6 STUDIES) */}
+      <CaseStudyCarousel studies={displayStudies} />
 
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {/* Pillar 01 */}
-            <StaggerDriftItem index={0} distance={60} duration={1.4}>
-              <ZeroGHoverCard
-                enableMagneticTilt={true}
-                maxTilt={5}
-                hoverScale={1.03}
-                hoverY={-10}
-                idleFloat={true}
-                idleAmplitude={4}
-                idleDuration={6}
-                className="h-full"
-              >
-                <div className="group rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
-                    <Image
-                      src="/images/services/digital-growth.jpg"
-                      alt="Digital Brand Growth"
-                      fill
-                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
-                        01
-                      </span>
-                    </div>
-                  </div>
+      {/* 6. SECTION 5 — SECTOR DEPTH (COMPACT INTERACTIVE EXPLORER) */}
+      <SectorDepthInteractive />
 
-                  <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
-                    <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300 break-words">
-                        Digital Brand Growth
-                      </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
-                        Brand and communication strategy, social ecosystems, content, creative direction, production, performance and platform execution.
-                      </p>
-                    </div>
-
-                    <div className="space-y-2 pt-4 border-t border-stodio-border">
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                        Core Capabilities
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Strategy', 'Social Ecosystems', 'Content', 'Creative Direction', 'Performance'].map((cap, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors whitespace-nowrap"
-                          >
-                            {cap}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ZeroGHoverCard>
-            </StaggerDriftItem>
-
-            {/* Pillar 02 */}
-            <StaggerDriftItem index={1} distance={60} duration={1.4}>
-              <ZeroGHoverCard
-                enableMagneticTilt={true}
-                maxTilt={5}
-                hoverScale={1.03}
-                hoverY={-10}
-                idleFloat={true}
-                idleAmplitude={4}
-                idleDuration={6.5}
-                idleDelay={0.3}
-                className="h-full"
-              >
-                <div className="group rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
-                    <Image
-                      src="/images/services/hospitality-consulting.jpg"
-                      alt="Hospitality Consulting"
-                      fill
-                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
-                        02
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
-                    <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300 break-words">
-                        Hospitality Consulting
-                      </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
-                        Restaurant concept, menu development, food cost, pricing, SOPs, staffing, kitchen control, revenue optimisation and marketing.
-                      </p>
-                    </div>
-
-                    <div className="space-y-2 pt-4 border-t border-stodio-border">
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                        Core Capabilities
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Concept', 'Menu Engineering', 'Food Cost', 'Kitchen SOPs', 'Revenue'].map((cap, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors whitespace-nowrap"
-                          >
-                            {cap}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ZeroGHoverCard>
-            </StaggerDriftItem>
-
-            {/* Pillar 03 */}
-            <StaggerDriftItem index={2} distance={60} duration={1.4}>
-              <ZeroGHoverCard
-                enableMagneticTilt={true}
-                maxTilt={5}
-                hoverScale={1.03}
-                hoverY={-10}
-                idleFloat={true}
-                idleAmplitude={4}
-                idleDuration={7}
-                idleDelay={0.6}
-                className="h-full"
-              >
-                <div className="group rounded-2xl sm:rounded-3xl bg-stodio-card border border-stodio-border hover:border-stodio-red/50 hover:bg-stodio-cardHover transition-colors duration-500 ease-editorial flex flex-col justify-between overflow-hidden shadow-card hover:shadow-zero-g h-full">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-stodio-surface">
-                    <Image
-                      src="/images/services/brand-production.jpg"
-                      alt="Content & Brand Production"
-                      fill
-                      className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md border border-stodio-border text-xs font-mono text-stodio-red flex items-center justify-center font-bold shadow-sm">
-                        03
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
-                    <div className="space-y-3">
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300 break-words">
-                        Content & Brand Production
-                      </h3>
-                      <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed break-words">
-                        Films, documentaries, corporate/institutional videos, campaign content, scripting, shoots and post-production.
-                      </p>
-                    </div>
-
-                    <div className="space-y-2 pt-4 border-t border-stodio-border">
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                        Core Capabilities
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Films', 'Documentaries', 'Corporate Videos', 'Scripting', 'Shoots & Edit'].map((cap, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors whitespace-nowrap"
-                          >
-                            {cap}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ZeroGHoverCard>
-            </StaggerDriftItem>
-          </StaggerDrift>
-        </div>
-      </section>
-
-      {/* 4. SECTION 4 — SELECTED WORK */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
-          <ScrollDrift direction="up" distance={50} duration={1.4}>
-            <SectionHeading
-              number="04"
-              tag="Selected Work"
-              title="A few businesses we’ve helped shape, communicate or build."
-              subtitle="Explore how Ārohana solves complex operational, brand positioning, and production challenges across hospitality, real estate, healthcare, and high-altitude projects."
-              align="split"
-              rightElement={
-                <Button href="/work" variant="dark" size="md" icon="upRight">
-                  View All Case Studies
-                </Button>
-              }
-            />
-          </ScrollDrift>
-
-          <StaggerDrift staggerInterval={0.18} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-left">
-            {displayStudies.map((study, index) => (
-              <StaggerDriftItem key={study.slug} index={index} distance={60} duration={1.4}>
-                <CaseStudyCard
-                  study={study}
-                  index={index}
-                />
-              </StaggerDriftItem>
-            ))}
-          </StaggerDrift>
-        </div>
-      </section>
-
-      {/* 5. SECTION 5 — WHERE OUR EXPERIENCE SITS */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
-          <ScrollDrift direction="up" distance={50} duration={1.4}>
-            <SectionHeading
-              number="05"
-              tag="Sector Depth"
-              title="Where our experience sits."
-              subtitle="Cross-disciplinary capability deployed across 6 core commercial and institutional sectors."
-            />
-          </ScrollDrift>
-          <SectorBand />
-        </div>
-      </section>
-
-      {/* 6. SECTION 6 — SELECTED BRANDS & ORGANISATIONS (70s Slow Marquee) */}
-      <section className="py-8 sm:py-12 bg-stodio-bg text-left">
+      {/* 7. SECTION 6 — SELECTED BRANDS & ORGANISATIONS (Clean single-color Marquee Ticker) */}
+      <section className="py-6 sm:py-8 bg-stodio-bg text-left">
         <LogoStrip />
       </section>
 
-      {/* 7. SECTION 7 — THE WORK THAT DOESN'T FIT A STANDARD AGENCY BOX */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left">
+      {/* 8. SECTION 7 — SPECIAL PROJECT EXPERIENCE (INDIAN ARMY PROJECTS) */}
+      <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          <div className="w-full rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 relative overflow-hidden shadow-sm text-left">
+          <div className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-12 lg:p-14 relative overflow-hidden shadow-card text-left">
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center text-left">
-              {/* Left Column (Text & Content Area) */}
-              <div className="space-y-4 sm:space-y-6 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center text-left">
+              {/* Left Column (Text & Context) */}
+              <div className="lg:col-span-6 space-y-4 sm:space-y-6 text-left">
                 <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
                   <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
                     <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
@@ -512,7 +196,7 @@ export default function HomePage() {
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
-                  <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full break-words">
+                  <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left w-full break-words">
                     Work that doesn’t fit a standard agency box.
                   </h2>
                 </ScrollDrift>
@@ -526,20 +210,20 @@ export default function HomePage() {
                 <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.35}>
                   <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
                     <Button href="/army-projects" variant="red" size="md" icon="arrow">
-                      Explore selected projects
+                      Explore Selected Projects
                     </Button>
-                    <span className="text-xs font-mono text-stodio-subtle uppercase whitespace-nowrap">
+                    <span className="text-xs font-mono text-stodio-muted uppercase whitespace-nowrap">
                       Western Command · 14 Corps · Ladakh
                     </span>
                   </div>
                 </ScrollDrift>
               </div>
 
-              {/* Right Column: 3-Image Strip with Floating Zero-G Interactivity */}
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+              {/* Right Column: 3-Image Showcase with Uniform Alignment */}
+              <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
                 <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.15}>
-                  <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={5.5} className="w-full">
-                    <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                  <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={5.5} className="w-full">
+                    <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                       <Image
                         src="/images/case-studies/she-hero.jpg"
                         alt="SHE Community Health Initiative in Ladakh"
@@ -548,7 +232,7 @@ export default function HomePage() {
                         sizes="(max-width: 768px) 33vw, 20vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 sm:bottom-3 left-1.5 sm:left-2 right-1.5 sm:right-2 text-[8px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-1.5 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
+                      <span className="absolute bottom-2 sm:bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-1 rounded-full backdrop-blur-md truncate text-center block">
                         SHE Ladakh
                       </span>
                     </div>
@@ -556,8 +240,8 @@ export default function HomePage() {
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.25}>
-                  <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={5} idleDuration={6.5} idleDelay={0.4} className="w-full mt-3 sm:mt-4">
-                    <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                  <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={4} idleDuration={6.5} idleDelay={0.4} className="w-full">
+                    <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                       <Image
                         src="/images/tourin/tourin-2.jpg"
                         alt="Operation Sampark / Remote Homestay Training"
@@ -566,7 +250,7 @@ export default function HomePage() {
                         sizes="(max-width: 768px) 33vw, 20vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 sm:bottom-3 left-1.5 sm:left-2 right-1.5 sm:right-2 text-[8px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-1.5 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
+                      <span className="absolute bottom-2 sm:bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-1 rounded-full backdrop-blur-md truncate text-center block">
                         Field Training
                       </span>
                     </div>
@@ -574,8 +258,8 @@ export default function HomePage() {
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.35}>
-                  <ZeroGHoverCard hoverScale={1.05} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={6} idleDelay={0.8} className="w-full">
-                    <div className="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                  <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={6} idleDelay={0.8} className="w-full">
+                    <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
                       <Image
                         src="/images/army/western-command-1.jpg"
                         alt="Western Command Indian Army Film Still"
@@ -584,7 +268,7 @@ export default function HomePage() {
                         sizes="(max-width: 768px) 33vw, 20vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 sm:bottom-3 left-1.5 sm:left-2 right-1.5 sm:right-2 text-[8px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-1.5 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md truncate text-left">
+                      <span className="absolute bottom-2 sm:bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-1 rounded-full backdrop-blur-md truncate text-center block">
                         Army Film
                       </span>
                     </div>
@@ -596,10 +280,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. SECTION 8 — TOURIN */}
-      <section className="py-14 sm:py-20 md:py-32 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          {/* Left Column (Text & Content Area) */}
+      {/* 9. SECTION 8 — TOURIN (EXPERIENTIAL TRAVEL CHAPTER) */}
+      <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+          {/* Left Column (Text & Stats) */}
           <div className="space-y-4 sm:space-y-6 text-left">
             <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
@@ -611,7 +295,7 @@ export default function HomePage() {
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tighter text-stodio-white leading-tight text-left w-full break-words">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left w-full break-words">
                 And then there is Tourin.
               </h2>
             </ScrollDrift>
@@ -623,14 +307,14 @@ export default function HomePage() {
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.35}>
-              <div className="p-4 sm:p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2 text-left">
+              <div className="p-4 sm:p-6 rounded-2xl bg-stodio-surface border border-stodio-border space-y-2 text-left shadow-sm">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
                   <span className="text-xs font-mono text-stodio-white uppercase font-semibold">
                     15+ separate bookings/trips so far.
                   </span>
                 </div>
-                <p className="text-xs text-stodio-muted leading-relaxed pl-6 text-left w-full break-words">
+                <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed pl-6 text-left w-full break-words">
                   Curated Himalayan routes, community homestays, and high-altitude logistics planned directly by people who know the mountain terrain intimately.
                 </p>
               </div>
@@ -646,12 +330,12 @@ export default function HomePage() {
             </ScrollDrift>
           </div>
 
-          {/* Right Column: Standardized Media Card */}
+          {/* Right Column: Tourin Media Card */}
           <div className="w-full">
             <ScrollDrift direction="up" distance={50} duration={1.3} delay={0.2}>
               <ParallaxLayer speed={0.12}>
-                <ZeroGHoverCard hoverScale={1.03} hoverY={-8} idleFloat={true} idleAmplitude={4} idleDuration={6}>
-                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-2xl">
+                <ZeroGHoverCard hoverScale={1.02} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={6}>
+                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
                     <Image
                       src="/images/tourin/tourin-1.jpg"
                       alt="Tourin Experiential Ladakh Journey"
@@ -679,10 +363,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. FINAL CTA SECTION */}
-      <section className="py-14 sm:py-20 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+      {/* 10. FINAL CTA SECTION */}
+      <section className="py-14 sm:py-20 md:py-28 bg-stodio-bg relative overflow-hidden text-left">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          <div className="w-full rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 space-y-6 sm:space-y-8 relative overflow-hidden shadow-card text-left">
+          <div className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-12 lg:p-16 space-y-6 sm:space-y-8 relative overflow-hidden shadow-card text-left">
             <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
                 <AntigravityFloat amplitude={4} duration={6}>
@@ -692,7 +376,7 @@ export default function HomePage() {
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.12] sm:leading-[1.05] text-left w-full break-words">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-stodio-white leading-[1.12] sm:leading-[1.05] text-left w-full break-words">
                 If you’re building something serious, let’s talk about what it actually needs.
               </h2>
             </ScrollDrift>
