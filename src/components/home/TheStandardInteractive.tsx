@@ -206,40 +206,36 @@ export function TheStandardInteractive() {
         </div>
 
         {/* MOBILE COMPACT ACCORDION (Visible on screens < lg) */}
-        <div className="lg:hidden space-y-3">
+        <div className="lg:hidden divide-y divide-stodio-border border-t border-b border-stodio-border">
           {PRINCIPLES.map((item, idx) => {
             const isExpanded = selectedIndex === idx;
             return (
               <div
                 key={item.number}
-                className={`rounded-2xl border transition-all duration-300 ease-editorial overflow-hidden ${
-                  isExpanded
-                    ? 'bg-stodio-surface border-stodio-red shadow-sm'
-                    : 'bg-white border-stodio-border hover:border-stodio-muted'
-                }`}
+                className="py-1 transition-colors duration-300"
               >
                 <button
                   onClick={() => setSelectedIndex(isExpanded ? -1 : idx)}
-                  className="w-full p-4.5 sm:p-5 flex items-center justify-between text-left gap-3 focus:outline-none"
+                  className="w-full py-5 flex items-center justify-between text-left gap-3 focus:outline-none cursor-pointer"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-4">
                     <span
-                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border ${
-                        isExpanded
-                          ? 'bg-white text-stodio-red border-stodio-red/30'
-                          : 'bg-stodio-surface text-stodio-subtle border-stodio-border'
+                      className={`text-xs font-mono font-bold transition-colors ${
+                        isExpanded ? 'text-stodio-red' : 'text-stodio-subtle'
                       }`}
                     >
                       {item.number}
                     </span>
-                    <span className="text-base font-bold text-stodio-white tracking-tight">
+                    <span className={`text-base font-bold tracking-tight transition-colors ${
+                      isExpanded ? 'text-stodio-red' : 'text-stodio-white'
+                    }`}>
                       {item.title}
                     </span>
                   </div>
 
                   <ChevronDown
-                    className={`w-4 h-4 text-stodio-muted flex-shrink-0 transition-transform duration-300 ${
-                      isExpanded ? 'rotate-180 text-stodio-red' : ''
+                    className={`w-4 h-4 transition-transform duration-300 ${
+                      isExpanded ? 'rotate-180 text-stodio-red' : 'text-stodio-subtle'
                     }`}
                   />
                 </button>
@@ -253,11 +249,11 @@ export function TheStandardInteractive() {
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 pt-1 space-y-4 border-t border-stodio-border/60">
+                      <div className="pb-5 pt-1 space-y-4 pr-4">
                         <p className="text-sm text-stodio-muted leading-relaxed">
                           {item.description}
                         </p>
-                        <div className="flex items-center gap-2 text-[11px] font-mono text-stodio-subtle pt-2">
+                        <div className="flex items-center gap-2 text-[10px] font-mono text-stodio-subtle uppercase">
                           <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red" />
                           <span className="text-stodio-white font-semibold">
                             Ārohana Principle
