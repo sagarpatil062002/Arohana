@@ -100,30 +100,6 @@ export function ArmyProjectsView() {
               </Button>
             </div>
           </div>
-
-          {/* 6. Large Project Image Card */}
-          <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-card group">
-            <Image
-              src={hero.heroVisual.image}
-              alt={hero.heroVisual.alt || 'Ārohana Indian Army project production on-ground'}
-              fill
-              priority
-              className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-              sizes="(max-width: 768px) 100vw, 1200px"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-            <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pointer-events-none">
-              <div className="space-y-1 sm:space-y-1.5">
-                <TagPill variant="red">Institutional Production</TagPill>
-                <p className="text-xs sm:text-sm text-white font-medium text-left break-words">
-                  {hero.heroVisual.caption}
-                </p>
-              </div>
-              <span className="text-[10px] sm:text-[11px] font-mono text-white/90 bg-black/60 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/20 backdrop-blur-md self-start sm:self-auto whitespace-nowrap">
-                Defence & Public Initiatives
-              </span>
-            </div>
-          </div>
         </div>
       </section>
 
