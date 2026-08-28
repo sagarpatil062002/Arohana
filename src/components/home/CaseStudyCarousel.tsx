@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import { TagPill } from '@/components/ui/TagPill';
 import { Button } from '@/components/ui/Button';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
@@ -54,12 +54,6 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
   const imageSrc = active.heroImage || active.heroMedia || '/images/case-studies/raysons/neora-1.jpg';
   const sector = active.sector || active.snapshot?.sector || 'Consultancy & Execution';
   const tags = (Array.isArray(active.tags) && active.tags.length > 0) ? active.tags : [];
-  const verifiedHighlight =
-    active.proof?.verifiedText ||
-    active.proofOutcomes?.[0]?.description ||
-    active.theThinking?.[0] ||
-    active.theSituation?.[0] ||
-    'Long-term strategy-led execution and commercial outcomes.';
 
   const handlePrev = () => {
     setDirection(-1);
@@ -118,7 +112,7 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
 
         {/* MAIN CASE STUDY CAROUSEL CONTAINER */}
         <div className="w-full rounded-3xl bg-stodio-surface border border-stodio-border overflow-hidden shadow-card relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[560px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[480px] sm:min-h-[520px] lg:min-h-[560px]">
             {/* LEFT COLUMN: Large High-Resolution Project Visual */}
             <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[300px] sm:min-h-[400px] lg:min-h-[560px] overflow-hidden bg-stodio-card border-b lg:border-b-0 lg:border-r border-stodio-border group">
               <AnimatePresence mode="wait" initial={false}>
@@ -183,6 +177,11 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
                       <span className="text-[11px] font-mono text-stodio-muted uppercase px-3 py-1 rounded-full bg-white/80 border border-stodio-border font-medium">
                         {sector}
                       </span>
+                      {tags.length > 0 && (
+                        <span className="text-[11px] font-mono text-stodio-muted uppercase px-3 py-1 rounded-full bg-white/80 border border-stodio-border font-medium">
+                          {tags[0]}
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-stodio-white leading-tight break-words">
@@ -193,36 +192,6 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
                       {subtitle}
                     </p>
                   </div>
-
-                  {/* Strategy & Outcomes Box */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-stodio-border space-y-2 shadow-sm">
-                    <div className="flex items-center gap-2 text-xs font-mono text-stodio-red font-semibold uppercase">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Strategic Approach & Delivery</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed line-clamp-3">
-                      {verifiedHighlight}
-                    </p>
-                  </div>
-
-                  {/* Project Tags */}
-                  {tags.length > 0 && (
-                    <div className="space-y-2">
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                        Core Focus Areas
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {tags.slice(0, 4).map((tag, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] sm:text-[11px] font-mono text-stodio-muted uppercase px-2.5 py-1 rounded-full border border-stodio-border bg-white"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
                   {/* Direct Case Study Link */}
                   <div className="pt-2">

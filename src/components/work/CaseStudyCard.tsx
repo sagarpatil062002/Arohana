@@ -84,16 +84,9 @@ export function CaseStudyCard({ study, index, featured = false }: CaseStudyCardP
         <div className="p-6 md:p-8 flex flex-col justify-between flex-1 space-y-6">
           <div className="space-y-3">
             {tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {tags.map((tag: string, idx: number) => (
-                  <span
-                    key={idx}
-                    className="text-[11px] font-sans font-semibold text-stodio-dark uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#DCDCE2] bg-[#F4F4F6] group-hover:border-stodio-red/40 group-hover:text-stodio-red group-hover:bg-red-50/40 transition-all duration-300 shadow-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <span className="text-[11px] font-sans font-semibold text-stodio-dark uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#DCDCE2] bg-[#F4F4F6] group-hover:border-stodio-red/40 group-hover:text-stodio-red group-hover:bg-red-50/40 transition-all duration-300 shadow-sm">
+                {tags[0]}
+              </span>
             )}
 
             <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors duration-300">

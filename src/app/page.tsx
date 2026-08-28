@@ -220,7 +220,7 @@ export default function HomePage() {
               </div>
 
               {/* Right Column: 3-Image Showcase with Uniform Alignment */}
-              <div className="lg:col-span-6 grid grid-cols-3 gap-3 sm:gap-4">
+              <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.15}>
                   <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={5.5} className="w-full">
                     <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">

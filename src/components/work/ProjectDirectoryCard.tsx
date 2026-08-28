@@ -40,16 +40,9 @@ export function ProjectDirectoryCard({ item, project }: ProjectDirectoryCardProp
       <div className="p-6 flex flex-col justify-between flex-1 space-y-4">
         <div>
           {tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-2.5">
-              {tags.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="text-[10px] font-sans font-semibold text-stodio-dark/90 uppercase tracking-wider px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
+            <span className="text-[10px] font-sans font-semibold text-stodio-dark/90 uppercase tracking-wider px-2 py-0.5 rounded-full border border-stodio-border bg-stodio-surface group-hover:border-stodio-red/30 transition-colors">
+              #{tags[0]}
+            </span>
           )}
           <h4 className="text-lg font-bold text-stodio-white tracking-tight group-hover:text-stodio-red transition-colors duration-300">
             {title}
