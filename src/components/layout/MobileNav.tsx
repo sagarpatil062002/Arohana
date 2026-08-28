@@ -85,22 +85,6 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             </Link>
           );
         })}
-
-        {/* Direct Link to Army Projects */}
-        <Link
-          href="/army-projects"
-          onClick={onClose}
-          style={{
-            animationDelay: `${MAIN_NAVIGATION.length * 50}ms`,
-          }}
-          className="p-4 rounded-2xl flex items-center justify-between bg-stodio-surface/50 border border-stodio-border text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface transition-all duration-300 ease-editorial active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-stodio-red">08</span>
-            <span className="text-lg font-medium tracking-tight">Indian Army Projects</span>
-          </div>
-          <ArrowRight className="w-4 h-4 text-stodio-muted" />
-        </Link>
       </div>
 
       {/* Footer Info */}

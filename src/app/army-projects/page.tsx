@@ -1,7 +1,5 @@
-'use client';
-
-import { ArmyProjectsView } from '@/components/army/ArmyProjectsView';
+import { redirect } from 'next/navigation';
 
 export default function ArmyProjectsPage() {
-  return <ArmyProjectsView />;
+    redirect('/indian-army-projects');
 }

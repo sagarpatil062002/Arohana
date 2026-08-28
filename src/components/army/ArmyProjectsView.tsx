@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, ArrowRight, ArrowUpRight, Lock, CheckCircle2, MapPin, Film, BookOpen, Users, ChevronDown, ChevronUp } from 'lucide-react';
+import { Shield, ArrowUpRight, Lock, MapPin, Film, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { ARMY_PAGE_CONTENT } from '@/data/army-projects';
@@ -62,56 +62,68 @@ export function ArmyProjectsView() {
 
   return (
     <div className="space-y-0 text-stodio-white text-left font-sans">
-      {/* 1. IMMERSIVE DOCUMENTARY HERO */}
-      <section className="relative w-full h-[85vh] min-h-[600px] max-h-[900px] overflow-hidden bg-stodio-bg">
-        <Image
-          src={hero.heroVisual.image}
-          alt={hero.heroVisual.alt}
-          fill
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-stodio-bg/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-stodio-bg/80 via-transparent to-transparent" />
+      {/* 1. HERO SECTION: SELECTED INDIAN ARMY PROJECTS */}
+      <section className="pt-6 sm:pt-8 pb-14 sm:pb-20 md:pb-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left space-y-8 sm:space-y-12">
+          {/* Header Content Group: In normal flow immediately below navbar */}
+          <div className="w-full space-y-4 sm:space-y-6 text-left">
+            {/* 1. Small Top Meta Row */}
+            <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+              <TagPill variant="red">Defence & Institutional Practice</TagPill>
+              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider whitespace-nowrap">
+                Western Command · 14 Corps · Fire & Fury
+              </span>
+            </div>
 
-        <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:p-16 lg:p-20">
-          <div className="max-w-7xl mx-auto w-full space-y-6">
-            <ScrollReveal variant="slide-up" duration={700}>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
-                <TagPill variant="red">Special Project Experience</TagPill>
-              </div>
-            </ScrollReveal>
+            {/* 2. Main Heading */}
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[5.25rem] font-bold tracking-tighter text-stodio-white leading-[1.12] sm:leading-[1.05] text-left w-full break-words">
+              {hero.title}
+            </h1>
 
-            <ScrollReveal variant="slide-up" delay={100} duration={750}>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-stodio-white leading-[1.05] max-w-4xl">
-                Where the ground changes the work.
-              </h1>
-            </ScrollReveal>
+            {/* 3. Subtitle */}
+            <p className="text-base sm:text-xl md:text-2xl text-stodio-white font-medium leading-relaxed text-left w-full break-words">
+              {hero.subheadline}
+            </p>
 
-            <ScrollReveal variant="slide-up" delay={200} duration={700}>
-              <p className="text-base sm:text-lg md:text-xl text-stodio-white/80 font-medium max-w-2xl leading-relaxed">
-                {hero.editorialIntro}
-              </p>
-            </ScrollReveal>
+            {/* 4. Description */}
+            <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words max-w-4xl">
+              {hero.editorialIntro}
+            </p>
 
-            <ScrollReveal variant="slide-up" delay={300} duration={700}>
-              <div className="flex flex-wrap items-center gap-4 pt-4">
-                <Button href="/contact" variant="red" size="lg" icon="arrow">
-                  Discuss an Institutional Brief
-                </Button>
-                <Button href="#field-record" variant="dark" size="lg" icon="upRight">
-                  Explore Field Record
-                </Button>
-              </div>
-            </ScrollReveal>
+            {/* 5. CTA Buttons */}
+            <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-2">
+              <Button href="/contact" variant="red" size="lg" icon="arrow">
+                Discuss an Institutional Brief
+              </Button>
+              <Button href="#field-record" variant="dark" size="lg" icon="upRight">
+                Explore Engagements
+              </Button>
+            </div>
           </div>
-        </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <span className="text-[10px] font-mono text-stodio-muted uppercase tracking-wider">Scroll</span>
-          <div className="w-px h-8 bg-stodio-red/50 animate-pulse" />
+          {/* 6. Large Project Image Card */}
+          <div className="relative aspect-[16/9] md:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl border border-stodio-border overflow-hidden bg-stodio-card shadow-card group">
+            <Image
+              src={hero.heroVisual.image}
+              alt={hero.heroVisual.alt || 'Ārohana Indian Army project production on-ground'}
+              fill
+              priority
+              className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 1200px"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+            <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 md:bottom-8 md:left-8 md:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pointer-events-none">
+              <div className="space-y-1 sm:space-y-1.5">
+                <TagPill variant="red">Institutional Production</TagPill>
+                <p className="text-xs sm:text-sm text-white font-medium text-left break-words">
+                  {hero.heroVisual.caption}
+                </p>
+              </div>
+              <span className="text-[10px] sm:text-[11px] font-mono text-white/90 bg-black/60 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/20 backdrop-blur-md self-start sm:self-auto whitespace-nowrap">
+                Defence & Public Initiatives
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -141,16 +153,14 @@ export function ArmyProjectsView() {
                   }}
                   className="flex flex-col items-center gap-2 group cursor-pointer shrink-0"
                 >
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-300 ${
-                    activeMarker === idx
-                      ? 'bg-stodio-red border-stodio-red text-white'
-                      : 'bg-transparent border-stodio-border text-stodio-subtle group-hover:border-stodio-red group-hover:text-stodio-red'
-                  }`}>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-300 ${activeMarker === idx
+                    ? 'bg-stodio-red border-stodio-red text-white'
+                    : 'bg-transparent border-stodio-border text-stodio-subtle group-hover:border-stodio-red group-hover:text-stodio-red'
+                    }`}>
                     <span className="text-xs font-mono font-bold">{item.number}</span>
                   </div>
-                  <span className={`text-[10px] font-mono uppercase tracking-wider text-center max-w-[80px] transition-colors ${
-                    activeMarker === idx ? 'text-stodio-red' : 'text-stodio-subtle'
-                  }`}>
+                  <span className={`text-[10px] font-mono uppercase tracking-wider text-center max-w-[80px] transition-colors ${activeMarker === idx ? 'text-stodio-red' : 'text-stodio-subtle'
+                    }`}>
                     {item.shortTitle}
                   </span>
                 </button>
@@ -180,45 +190,44 @@ export function ArmyProjectsView() {
                     {/* Visual - ONE primary image only */}
                     {galleryImages.length > 0 && (
                       <div className="lg:col-span-7 space-y-3">
-                      <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border">
-                        {galleryImages.length > 0 && (
-                          <Image
-                            src={galleryImages[activeGalleryIndex]?.image || galleryImages[0].image}
-                            alt={galleryImages[activeGalleryIndex]?.alt || galleryImages[0].alt || activeEngagement.title}
-                            fill
-                            className="object-cover"
-                          />
-                        )}
-                      </div>
+                        <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border">
+                          {galleryImages.length > 0 && (
+                            <Image
+                              src={galleryImages[activeGalleryIndex]?.image || galleryImages[0].image}
+                              alt={galleryImages[activeGalleryIndex]?.alt || galleryImages[0].alt || activeEngagement.title}
+                              fill
+                              className="object-cover"
+                            />
+                          )}
+                        </div>
 
-                      {/* Compact gallery thumbnails - only if multiple images */}
-                      {hasMultipleImages && (
-                        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
-                          {galleryImages.map((vis, idx) => (
-                            <button
-                              key={idx}
-                              onClick={() => setActiveGalleryIndex(idx)}
-                              className={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border transition-all duration-200 ${
-                                activeGalleryIndex === idx
+                        {/* Compact gallery thumbnails - only if multiple images */}
+                        {hasMultipleImages && (
+                          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
+                            {galleryImages.map((vis, idx) => (
+                              <button
+                                key={idx}
+                                onClick={() => setActiveGalleryIndex(idx)}
+                                className={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border transition-all duration-200 ${activeGalleryIndex === idx
                                   ? 'border-stodio-red shadow-sm'
                                   : 'border-stodio-border opacity-70 hover:opacity-100'
-                              }`}
-                            >
-                              <Image
-                                src={vis.image}
-                                alt={vis.alt || vis.caption}
-                                fill
-                                className="object-cover"
-                              />
-                            </button>
-                          ))}
-                        </div>
-                       )}
-                     </div>
-                     )}
+                                  }`}
+                              >
+                                <Image
+                                  src={vis.image}
+                                  alt={vis.alt || vis.caption}
+                                  fill
+                                  className="object-cover"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
-                     {/* Details */}
-                     <div className={`${galleryImages.length > 0 ? 'lg:col-span-5' : ''} space-y-5`}>
+                    {/* Details */}
+                    <div className={`${galleryImages.length > 0 ? 'lg:col-span-5' : ''} space-y-5`}>
                       <div className="space-y-2">
                         <span className="text-xs font-mono text-stodio-red uppercase tracking-wider font-semibold">
                           {activeSection.organization}
@@ -328,35 +337,21 @@ export function ArmyProjectsView() {
       </section>
 
       {/* 3. WHAT THIS WORK DEMANDS */}
+      {/* 3. CONSOLIDATED CAPABILITY STATEMENT: THE WORK */}
       <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollReveal variant="slide-up" duration={600}>
-            <div className="max-w-3xl">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-stodio-white mt-4 leading-tight">
-                Remote conditions. Real stakes. No room for generic execution.
-              </h2>
-              <p className="text-sm sm:text-base text-stodio-muted mt-6 leading-relaxed">
-                Across these engagements, Ārohana has contributed across communication, visual design, publication design, storytelling, documentary and video production, scripting, voice-over, editing, sound and on-ground execution.
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* 4. CAPABILITY STATEMENT */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="p-6 sm:p-10 rounded-2xl bg-stodio-card border border-stodio-border space-y-6">
+          <div className="p-6 sm:p-10 md:p-14 rounded-2xl bg-stodio-card border border-stodio-border space-y-6 shadow-card text-left">
             <ScrollReveal variant="slide-up" duration={600}>
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 04 ]</span>
-                <TagPill variant="red">{theWork.tag}</TagPill>
+                <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
+                <TagPill variant="red">The Work</TagPill>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-stodio-white mt-4">{theWork.title}</h3>
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-stodio-white mt-4 leading-relaxed max-w-4xl">
+                {theWork.statement}
+              </h3>
             </ScrollReveal>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-stodio-border">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-6 border-t border-stodio-border">
               {['Communication & Storytelling', 'Publication & Book Design', 'Scripting, Voice-Over & Sound', 'Documentary & Field Video'].map((item, idx) => (
                 <ScrollReveal key={idx} variant="slide-up" delay={idx * 80} duration={600}>
                   <div className="p-4 rounded-xl bg-stodio-surface border border-stodio-border space-y-2 h-full">
@@ -370,10 +365,10 @@ export function ArmyProjectsView() {
         </div>
       </section>
 
-      {/* 5. CLOSING CTA */}
+      {/* 4. CLOSING */}
       <section className="py-10 sm:py-14 md:py-18 bg-stodio-bg relative overflow-hidden text-left">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="w-full rounded-2xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 space-y-6 relative overflow-hidden shadow-card">
+          <div className="w-full rounded-2xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 space-y-6 relative overflow-hidden shadow-card text-left">
             <ScrollReveal variant="slide-up" duration={600}>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-stodio-card border border-stodio-border flex items-center justify-center text-stodio-red">
@@ -384,13 +379,13 @@ export function ArmyProjectsView() {
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={100} duration={600}>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight max-w-2xl">
-                Some work is better understood on the ground.
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight max-w-3xl">
+                {closing.line1}
               </h2>
             </ScrollReveal>
 
             <ScrollReveal variant="slide-up" delay={200} duration={600}>
-              <p className="text-sm sm:text-base text-stodio-muted max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg text-stodio-muted max-w-2xl leading-relaxed">
                 {closing.line2}
               </p>
             </ScrollReveal>
@@ -398,7 +393,7 @@ export function ArmyProjectsView() {
             <ScrollReveal variant="slide-up" delay={300} duration={600}>
               <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
                 <Button href="/contact" variant="red" size="lg" icon="arrow">
-                  Start an Institutional Conversation
+                  Discuss an Institutional Brief
                 </Button>
                 <Button href="/work" variant="dark" size="lg" icon="upRight">
                   View All Work & Case Studies

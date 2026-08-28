@@ -10,7 +10,7 @@ export const MAIN_NAVIGATION: NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work', number: '06' },
-  { label: 'Army Projects', href: '/army-projects' },
+  { label: 'Indian Army Projects', href: '/indian-army-projects' },
   { label: 'Tourin', href: '/tourin' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -21,7 +21,7 @@ export const FOOTER_NAVIGATION = {
     { label: 'About Ārohana', href: '/about' },
     { label: 'Services & Capabilities', href: '/services' },
     { label: 'Selected Work', href: '/work' },
-    { label: 'Indian Army Projects', href: '/army-projects' },
+    { label: 'Indian Army Projects', href: '/indian-army-projects' },
     { label: 'Tourin Experiential Travel', href: '/tourin' },
     { label: 'Contact & Inquiry', href: '/contact' },
   ],

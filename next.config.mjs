@@ -4,6 +4,16 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/army-projects',
+        destination: '/indian-army-projects',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
+
