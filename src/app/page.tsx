@@ -9,8 +9,9 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { LogoStrip } from '@/components/ui/LogoStrip';
 import { TagPill } from '@/components/ui/TagPill';
 import { HeroSection } from '@/components/home/HeroSection';
+import { WorkMetricsSection } from '@/components/home/WorkMetricsSection';
+import { StodioServicesInteractive } from '@/components/home/StodioServicesInteractive';
 import { TheStandardInteractive } from '@/components/home/TheStandardInteractive';
-import { ThreeWaysWeWork } from '@/components/home/ThreeWaysWeWork';
 import { CaseStudyCarousel } from '@/components/home/CaseStudyCarousel';
 import { SectorDepthInteractive } from '@/components/home/SectorDepthInteractive';
 import { CASE_STUDIES } from '@/data/case-studies';
@@ -78,10 +79,147 @@ export default function HomePage() {
 
   return (
     <div className="space-y-0 text-stodio-white">
-      {/* 1. HERO SECTION (Strictly locked & preserved exactly as designed) */}
+      {/* 1. HERO / VIDEO CAROUSEL (With Overlaid Transparent Marquee & Modern Focus Areas) */}
       <HeroSection />
 
-      {/* 2. SECTION 2 — POSITIONING & PHILOSOPHY */}
+      {/* 2. SEE OUR WORK & FLIPPING PROJECT METRICS SECTION */}
+      <WorkMetricsSection />
+
+      {/* 3. SECTION 3 — SPECIAL PROJECT EXPERIENCE (INDIAN ARMY PROJECTS — LOCKED & UNCHANGED) */}
+      <section className="py-8 sm:py-10 md:py-12 lg:py-14 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left overflow-hidden">
+        <div className="w-full max-w-[1184px] mx-auto px-4 sm:px-6 lg:px-0 text-left">
+          <div className="w-full rounded-[28px] bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-[40px] lg:p-[56px] relative overflow-hidden shadow-card text-left">
+            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-[46%_54%] gap-8 lg:gap-[32px] items-start text-left relative z-10">
+              {/* LEFT COLUMN: Editorial Information (46% width on desktop) */}
+              <div className="text-left flex flex-col justify-start">
+                <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
+                  {/* [ 06 ] SPECIAL PROJECT EXPERIENCE */}
+                  <div className="flex items-center gap-2 mb-[28px]">
+                    <span className="text-[12px] font-mono text-stodio-red font-[600] tracking-[0.12em] leading-[1.2] uppercase whitespace-nowrap">
+                      [ 06 ]
+                    </span>
+                    <span className="text-[12px] font-[600] tracking-[0.12em] leading-[1.2] uppercase text-stodio-red/90 bg-stodio-red/10 border border-stodio-red/30 px-3 py-1 rounded-full">
+                      Special Project Experience
+                    </span>
+                  </div>
+                </ScrollDrift>
+
+                <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.15}>
+                  {/* Main Left Heading */}
+                  <h2 className="text-[36px] sm:text-[40px] lg:text-[48px] font-[600] leading-[0.98] tracking-[-0.035em] text-stodio-white text-left w-full max-w-[500px] break-words">
+                    Work that doesn’t fit a standard agency box.
+                  </h2>
+                </ScrollDrift>
+
+                <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.25}>
+                  {/* Left Description */}
+                  <p className="text-[15px] sm:text-[16px] font-[400] leading-[1.65] text-stodio-muted text-left w-full max-w-[500px] mt-[28px] break-words">
+                    From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
+                  </p>
+                </ScrollDrift>
+
+                <ScrollDrift direction="up" distance={20} duration={1.2} delay={0.35}>
+                  {/* CTA Button */}
+                  <div className="mt-[36px]">
+                    <Link
+                      href="/indian-army-projects"
+                      className="h-[44px] px-[22px] rounded-full text-[13px] font-[600] inline-flex items-center gap-2 bg-[#DE322D] hover:bg-[#C5221E] text-white shadow-glow hover:shadow-lg transition-all duration-300 ease-editorial active:scale-95 border border-white/20"
+                    >
+                      <span>Explore Selected Projects</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+
+                  {/* Understated Metadata */}
+                  <div className="mt-[28px] text-[10px] font-[500] tracking-[0.12em] leading-[1.4] uppercase text-stodio-subtle">
+                    WESTERN COMMAND · 14 CORPS · LADAKH
+                  </div>
+                </ScrollDrift>
+              </div>
+
+              {/* RIGHT COLUMN: Project Showcase (54% width on desktop) */}
+              <div className="text-left">
+                {/* Large Background/Editorial Heading: INDIAN ARMY PROJECTS */}
+                <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
+                  <h3 className="text-[32px] sm:text-[40px] lg:text-[52px] font-[700] leading-[0.95] tracking-[-0.035em] uppercase text-[#a5a7ad] mb-[16px] whitespace-normal lg:whitespace-nowrap">
+                    INDIAN ARMY PROJECTS
+                  </h3>
+                </ScrollDrift>
+
+                {/* 3 Project Cards in One Horizontal Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] sm:gap-[12px] lg:gap-[16px] items-stretch">
+                  {/* Card 01: SHE LADAKH */}
+                  <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.15}>
+                    <ZeroGHoverCard hoverScale={1.03} hoverY={-4} className="w-full h-[220px] sm:h-[180px] lg:h-[208px]">
+                      <div className="relative w-full h-full rounded-[16px] overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                        <Image
+                          src="/images/case-studies/she-hero.jpg"
+                          alt="SHE Community Health Initiative in Ladakh"
+                          fill
+                          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 200px"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                        <div className="absolute bottom-3 left-2.5 right-2.5 text-center">
+                          <span className="text-[10px] font-[600] tracking-[0.04em] uppercase text-white block bg-black/75 backdrop-blur-md py-1 px-2 rounded-full border border-white/20 truncate">
+                            SHE LADAKH
+                          </span>
+                        </div>
+                      </div>
+                    </ZeroGHoverCard>
+                  </ScrollDrift>
+
+                  {/* Card 02: FIELD TRAINING */}
+                  <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.25}>
+                    <ZeroGHoverCard hoverScale={1.03} hoverY={-4} className="w-full h-[220px] sm:h-[180px] lg:h-[208px]">
+                      <div className="relative w-full h-full rounded-[16px] overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                        <Image
+                          src="/images/tourin/tourin-2.jpg"
+                          alt="Operation Sampark / Remote Homestay Training"
+                          fill
+                          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 200px"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                        <div className="absolute bottom-3 left-2.5 right-2.5 text-center">
+                          <span className="text-[10px] font-[600] tracking-[0.04em] uppercase text-white block bg-black/75 backdrop-blur-md py-1 px-2 rounded-full border border-white/20 truncate">
+                            FIELD TRAINING
+                          </span>
+                        </div>
+                      </div>
+                    </ZeroGHoverCard>
+                  </ScrollDrift>
+
+                  {/* Card 03: ARMY FILM */}
+                  <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.35}>
+                    <ZeroGHoverCard hoverScale={1.03} hoverY={-4} className="w-full h-[220px] sm:h-[180px] lg:h-[208px]">
+                      <div className="relative w-full h-full rounded-[16px] overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
+                        <Image
+                          src="/images/army/western-command-1.jpg"
+                          alt="Western Command Indian Army Film Still"
+                          fill
+                          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 200px"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                        <div className="absolute bottom-3 left-2.5 right-2.5 text-center">
+                          <span className="text-[10px] font-[600] tracking-[0.04em] uppercase text-white block bg-black/75 backdrop-blur-md py-1 px-2 rounded-full border border-white/20 truncate">
+                            ARMY FILM
+                          </span>
+                        </div>
+                      </div>
+                    </ZeroGHoverCard>
+                  </ScrollDrift>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. SECTION 4 — POSITIONING & PHILOSOPHY (FOUNDER STORY) */}
       <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column */}
@@ -89,7 +227,7 @@ export default function HomePage() {
             <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
-                  [ 01 ]
+                  [ 04 ]
                 </span>
                 <TagPill>Positioning & Philosophy</TagPill>
               </div>
@@ -118,7 +256,7 @@ export default function HomePage() {
                   Read Founder Story & Philosophy
                 </Button>
                 <Button href="/services" variant="white" size="md" icon="upRight">
-                  Explore Three Ways We Work
+                  Explore Three Practice Areas
                 </Button>
               </div>
             </ScrollDrift>
@@ -140,7 +278,7 @@ export default function HomePage() {
                   <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stodio-border bg-stodio-card group shadow-card">
                     <Image
                       src={pov.portraitImage || '/images/home/madhura-editorial.jpg'}
-                      alt={pov.portraitAlt || 'Madhura Hawal on-ground in Ladakh directing a project'}
+                      alt={pov.portraitAlt || 'Madhura Hawal on-ground directing a project'}
                       fill
                       className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                       sizes="(max-width: 1024px) 100vw, 40vw"
@@ -160,127 +298,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SECTION 2B — THE STANDARD (SPLIT INTERACTIVE ON DESKTOP, ACCORDION ON MOBILE) */}
+      {/* 5. SECTION 5 — STODIO-STYLE INTERACTIVE EDITORIAL SERVICES */}
+      <StodioServicesInteractive />
+
+      {/* 6. SECTION 6 — THE STANDARD (SPLIT INTERACTIVE ON DESKTOP, ACCORDION ON MOBILE) */}
       <TheStandardInteractive />
 
-      {/* 4. SECTION 3 — THREE WAYS WE WORK (COMPACT 3-COLUMN EDITORIAL) */}
-      <ThreeWaysWeWork />
-
-      {/* 5. SECTION 4 — SELECTED WORK (EDITORIAL CASE STUDY CAROUSEL FOR ALL 6 STUDIES) */}
+      {/* 7. SECTION 7 — SELECTED WORK (EDITORIAL CASE STUDY CAROUSEL FOR ALL 6 STUDIES) */}
       <CaseStudyCarousel studies={displayStudies} />
 
-      {/* 6. SECTION 5 — SECTOR DEPTH (COMPACT INTERACTIVE EXPLORER) */}
+      {/* 8. SECTION 8 — SECTOR DEPTH (COMPACT INTERACTIVE EXPLORER) */}
       <SectorDepthInteractive />
 
-      {/* 7. SECTION 6 — SELECTED BRANDS & ORGANISATIONS (Clean single-color Marquee Ticker) */}
-      <section className="py-6 sm:py-8 bg-stodio-bg text-left">
-        <LogoStrip />
-      </section>
-
-      {/* 8. SECTION 7 — SPECIAL PROJECT EXPERIENCE (INDIAN ARMY PROJECTS) */}
-      <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          <div className="w-full rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-12 lg:p-14 relative overflow-hidden shadow-card text-left">
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center text-left">
-              {/* Left Column (Text & Context) */}
-              <div className="lg:col-span-6 space-y-4 sm:space-y-6 text-left">
-                <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
-                  <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                    <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
-                      [ 06 ]
-                    </span>
-                    <TagPill variant="red">Special Project Experience</TagPill>
-                  </div>
-                </ScrollDrift>
-
-                <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
-                  <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-left w-full break-words">
-                    Work that doesn’t fit a standard agency box.
-                  </h2>
-                </ScrollDrift>
-
-                <ScrollDrift direction="up" distance={35} duration={1.2} delay={0.25}>
-                  <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
-                    From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
-                  </p>
-                </ScrollDrift>
-
-                <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.35}>
-                  <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
-                    <Button href="/army-projects" variant="red" size="md" icon="arrow">
-                      Explore Selected Projects
-                    </Button>
-                    <span className="text-xs font-mono text-stodio-muted uppercase whitespace-nowrap">
-                      Western Command · 14 Corps · Ladakh
-                    </span>
-                  </div>
-                </ScrollDrift>
-              </div>
-
-              {/* Right Column: 3-Image Showcase with Uniform Alignment */}
-              <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-                <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.15}>
-                  <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={5.5} className="w-full">
-                    <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
-                      <Image
-                        src="/images/case-studies/she-hero.jpg"
-                        alt="SHE Community Health Initiative in Ladakh"
-                        fill
-                        className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                        sizes="(max-width: 768px) 33vw, 20vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 sm:bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-1 rounded-full backdrop-blur-md truncate text-center block">
-                        SHE Ladakh
-                      </span>
-                    </div>
-                  </ZeroGHoverCard>
-                </ScrollDrift>
-
-                <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.25}>
-                  <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={4} idleDuration={6.5} idleDelay={0.4} className="w-full">
-                    <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
-                      <Image
-                        src="/images/tourin/tourin-2.jpg"
-                        alt="Operation Sampark / Remote Homestay Training"
-                        fill
-                        className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                        sizes="(max-width: 768px) 33vw, 20vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 sm:bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-1 rounded-full backdrop-blur-md truncate text-center block">
-                        Field Training
-                      </span>
-                    </div>
-                  </ZeroGHoverCard>
-                </ScrollDrift>
-
-                <ScrollDrift direction="up" distance={40} duration={1.2} delay={0.35}>
-                  <ZeroGHoverCard hoverScale={1.03} hoverY={-6} idleFloat={true} idleAmplitude={3} idleDuration={6} idleDelay={0.8} className="w-full">
-                    <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
-                      <Image
-                        src="/images/army/western-command-1.jpg"
-                        alt="Western Command Indian Army Film Still"
-                        fill
-                        className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                        sizes="(max-width: 768px) 33vw, 20vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 sm:bottom-3 left-2 right-2 text-[9px] sm:text-[10px] font-mono text-white uppercase bg-black/60 px-2 py-1 rounded-full backdrop-blur-md truncate text-center block">
-                        Army Film
-                      </span>
-                    </div>
-                  </ZeroGHoverCard>
-                </ScrollDrift>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. SECTION 8 — TOURIN (EXPERIENTIAL TRAVEL CHAPTER) */}
+      {/* 9. SECTION 9 — TOURIN (EXPERIENTIAL TRAVEL CHAPTER) */}
       <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Stats) */}

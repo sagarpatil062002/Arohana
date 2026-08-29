@@ -36,18 +36,20 @@ export function Header() {
             : 'py-4 sm:py-5 md:py-6 bg-white/70 backdrop-blur-md'
         }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
-          {/* Ārohana Official Brand Logo sitting naturally on page background */}
-          <Link href="/" className="group flex items-center focus:outline-none select-none shrink-0 py-1 transition-transform duration-300 ease-editorial hover:opacity-85 active:scale-95">
-            <Image
-              src="/images/arohana-logo.png"
-              alt="Ārohana Consultancy"
-              width={140}
-              height={28}
-              priority
-              className="h-5 sm:h-6 md:h-7 w-auto max-h-5 sm:max-h-6 md:max-h-7 max-w-[110px] sm:max-w-[135px] md:max-w-[155px] object-contain"
-            />
-          </Link>
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 relative flex items-center justify-between min-h-[40px] sm:min-h-[44px]">
+          {/* Ārohana Official Brand Logo - Shifted more to the left on desktop, centered on mobile */}
+          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 lg:static lg:translate-x-0 lg:translate-y-0 lg:-ml-1.5 z-10 flex items-center">
+            <Link href="/" className="group flex items-center focus:outline-none select-none shrink-0 py-1 transition-transform duration-300 ease-editorial hover:opacity-85 active:scale-95">
+              <Image
+                src="/images/arohana-logo.png"
+                alt="Ārohana Consultancy"
+                width={140}
+                height={28}
+                priority
+                className="h-5 sm:h-6 md:h-7 w-auto max-h-5 sm:max-h-6 md:max-h-7 max-w-[110px] sm:max-w-[135px] md:max-w-[155px] object-contain"
+              />
+            </Link>
+          </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-1 border border-stodio-border bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full shadow-sm">
@@ -78,11 +80,10 @@ export function Header() {
                 </Link>
               );
             })}
-
           </nav>
 
           {/* Stodio Right CTA Button & Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-3 z-10">
             <Button
               href="/contact"
               variant="red"
