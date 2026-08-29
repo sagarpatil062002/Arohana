@@ -79,8 +79,106 @@ const CHAPTER_THREE_PROJECTS: ChapterThreeProject[] = [
   },
 ];
 
+// Team Members & Leadership Interface
+interface TeamMember {
+  id: string;
+  prefix?: string;
+  name: string;
+  role: string;
+  division: string;
+  category: 'board' | 'creative' | 'strategy' | 'operations';
+  image: string;
+  bio?: string;
+  socials: {
+    linkedin?: string;
+    twitter?: string;
+    email?: string;
+  };
+  tags: string[];
+}
+
+const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'madhura-hawal',
+    prefix: 'Ms.',
+    name: 'Madhura Hawal',
+    role: 'Founder & Principal Consultant',
+    division: 'Executive Board & Commercial Strategy',
+    category: 'board',
+    image: '/images/about/madhura-portrait.jpg',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+      email: 'founder@byarohana.com',
+    },
+    tags: ['Commercial Strategy', 'Hospitality', 'Military Ops'],
+  },
+  {
+    id: 'aditya-kulkarni',
+    prefix: 'Mr.',
+    name: 'Aditya Kulkarni',
+    role: 'Creative Director & Brand Architect',
+    division: 'Brand Systems & Visual Direction',
+    category: 'creative',
+    image: '/images/about/team-creative-director.jpg',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+    },
+    tags: ['Identity Systems', 'Spatial Experience', 'Art Direction'],
+  },
+  {
+    id: 'tanvi-deshmukh',
+    prefix: 'Ms.',
+    name: 'Tanvi Deshmukh',
+    role: 'Head of Strategic Communications',
+    division: 'Positioning & Content Strategy',
+    category: 'strategy',
+    image: '/images/about/team-strategy-lead.jpg',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+    },
+    tags: ['Editorial Strategy', 'Brand Positioning', 'PR'],
+  },
+  {
+    id: 'arjun-patel',
+    prefix: 'Mr.',
+    name: 'Arjun Patel',
+    role: 'Lead Cinematographer & Film Director',
+    division: 'Film, Sound & Documentary Media',
+    category: 'creative',
+    image: '/images/about/team-film-director.jpg',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+    },
+    tags: ['High-Altitude Films', 'Documentaries', 'Sound Design'],
+  },
+  {
+    id: 'neha-sharma',
+    prefix: 'Ms.',
+    name: 'Neha Sharma',
+    role: 'Director of Operations & Field Logistics',
+    division: 'Ground Execution & SOP Systems',
+    category: 'operations',
+    image: '/images/about/team-ops-director.jpg',
+    socials: {
+      linkedin: 'https://linkedin.com',
+      twitter: 'https://twitter.com',
+    },
+    tags: ['Field Logistics', 'Operational SOPs', 'Cross-Entity Rollouts'],
+  },
+];
+
 export default function AboutPage() {
   const [activeChapter, setActiveChapter] = useState(0);
+  const [selectedTeamCategory, setSelectedTeamCategory] = useState<'all' | 'board' | 'strategy' | 'creative' | 'operations'>('all');
+
+  // Filter team members based on tab
+  const filteredTeamMembers = selectedTeamCategory === 'all'
+    ? TEAM_MEMBERS
+    : TEAM_MEMBERS.filter((m) => m.category === selectedTeamCategory);
 
   // Chapter 1 sub-visual selection state
   const [c1VisualIdx, setC1VisualIdx] = useState(0);
@@ -502,10 +600,178 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. THE STANDARD (Reusing Homepage visual standard selector interaction style) */}
+      {/* 4. TEAM MEMBERS & LEADERSHIP SECTION (Modeled after executive leadership grid) */}
+      <section className="py-16 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left relative overflow-hidden">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12 text-left">
+          {/* Header Block with requested anchor keyword */}
+          <div className="space-y-4 max-w-4xl text-left">
+            <ScrollDrift direction="up" distance={20} duration={0.8} delay={0.05}>
+              <div className="flex flex-wrap items-center justify-start gap-2">
+                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap">[ 04 / Team & Leadership ]</span>
+                <TagPill variant="red">Leadership Collective</TagPill>
+              </div>
+            </ScrollDrift>
+
+            <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-stodio-white leading-[1.1] text-left">
+                Brand is only as strong as the thinking behind it.
+              </h2>
+            </ScrollDrift>
+
+            <ScrollDrift direction="up" distance={25} duration={1} delay={0.25}>
+              <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left max-w-3xl">
+                Behind Ārohana is a multi-disciplinary collective of business operators, strategists, filmmakers, and creative directors who have built, run, and scaled systems on the ground.
+              </p>
+            </ScrollDrift>
+          </div>
+
+          {/* Sub-navigation / Category Filter (Mahindra Leadership Style) */}
+          <ScrollDrift direction="up" distance={20} duration={0.9} delay={0.2}>
+            <div className="flex items-center justify-start overflow-x-auto no-scrollbar gap-2 sm:gap-3 pb-2 border-b border-stodio-border">
+              {[
+                { key: 'all', label: 'All Leadership' },
+                { key: 'board', label: 'Executive Board' },
+                { key: 'strategy', label: 'Strategy & Positioning' },
+                { key: 'creative', label: 'Creative & Film' },
+                { key: 'operations', label: 'Operations & Logistics' },
+              ].map((tab) => {
+                const isActive = selectedTeamCategory === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    onClick={() => setSelectedTeamCategory(tab.key as any)}
+                    className={`relative px-4 py-2 text-xs sm:text-sm font-medium tracking-tight whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? 'text-stodio-red font-semibold'
+                        : 'text-stodio-muted hover:text-stodio-white'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeTeamTab"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-stodio-red"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </ScrollDrift>
+
+          {/* Team Members Grid (3 Columns Responsive) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <AnimatePresence mode="popLayout">
+              {filteredTeamMembers.map((member, idx) => (
+                <motion.div
+                  key={member.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  className="group rounded-2xl bg-white border border-stodio-border overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                >
+                  {/* Portrait Area (Soft Neutral Studio Backdrop) */}
+                  <div className="relative aspect-[4/5] w-full bg-[#EAEDF1] overflow-hidden">
+                    <Image
+                      src={member.image}
+                      alt={`${member.name}, ${member.role}`}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-104"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </div>
+
+                  {/* Card Content (Clean Executive Details) */}
+                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-4 bg-white text-left">
+                    <div className="space-y-1.5 text-left">
+                      <div className="flex items-baseline gap-1.5">
+                        {member.prefix && (
+                          <span className="text-sm font-semibold text-gray-500">{member.prefix}</span>
+                        )}
+                        <h3 className="text-lg sm:text-xl font-bold text-gray-950 tracking-tight">
+                          {member.name}
+                        </h3>
+                      </div>
+                      <p className="text-xs sm:text-sm font-medium text-[#DE322D] leading-snug">
+                        {member.role}
+                      </p>
+                      <p className="text-[11px] font-mono text-gray-500 uppercase tracking-wider pt-0.5">
+                        {member.division}
+                      </p>
+                    </div>
+
+                    {/* Sector / Focus Tags */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {member.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] font-mono text-gray-600 bg-gray-100 border border-gray-200 px-2 py-0.5 rounded-full"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Social / Action Links (X and LinkedIn) */}
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        {member.socials.twitter && (
+                          <a
+                            href={member.socials.twitter}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${member.name} on X`}
+                            className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-900 hover:text-white text-gray-800 flex items-center justify-center transition-all duration-200"
+                          >
+                            <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                          </a>
+                        )}
+
+                        {member.socials.linkedin && (
+                          <a
+                            href={member.socials.linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${member.name} on LinkedIn`}
+                            className="w-7 h-7 rounded-full bg-gray-100 hover:bg-[#0077B5] hover:text-white text-gray-800 flex items-center justify-center transition-all duration-200"
+                          >
+                            <span className="font-bold text-[11px] font-mono leading-none">in</span>
+                          </a>
+                        )}
+
+                        {member.socials.email && (
+                          <a
+                            href={`mailto:${member.socials.email}`}
+                            aria-label={`Email ${member.name}`}
+                            className="w-7 h-7 rounded-full bg-gray-100 hover:bg-[#DE322D] hover:text-white text-gray-800 flex items-center justify-center transition-all duration-200"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+
+                      <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider">
+                        Ārohana
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. THE STANDARD (Reusing Homepage visual standard selector interaction style) */}
       <TheStandardInteractive />
 
-      {/* 5. CLOSING & CALL TO ACTION */}
+      {/* 6. CLOSING & CALL TO ACTION */}
       <section className="py-14 sm:py-20 md:py-28 bg-stodio-bg relative overflow-hidden text-left">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
           {/* Left Column (Text & Action Area) */}
@@ -514,24 +780,24 @@ export default function AboutPage() {
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
                 <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 06 ]</span>
                 <AntigravityFloat amplitude={4} duration={6}>
-                  <TagPill variant="red">The Standard</TagPill>
+                  <TagPill variant="red">Partnership</TagPill>
                 </AntigravityFloat>
               </div>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.12] text-balance text-left w-full break-words">
-                A brand is only as strong as the thinking behind it.
+                If you’re building something worth building, let’s talk.
               </h2>
             </ScrollDrift>
 
             <ScrollDrift direction="up" distance={35} duration={1.2} delay={0.25}>
               <div className="space-y-4 w-full text-left">
                 <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left break-words">
-                  That thinking comes from years of being inside businesses — building, running, selling, solving and starting again. Today, it is what we bring to the businesses we work with.
+                  Our collective brings years of operational grit, creative agility, and strategic clarity. We work directly with founders and leadership teams who value rigorous execution.
                 </p>
                 <p className="text-base sm:text-lg md:text-xl text-stodio-white font-medium pt-2 text-left break-words">
-                  If you’re building something worth building, let’s talk.
+                  Direct engagement. No outsourced layers.
                 </p>
               </div>
             </ScrollDrift>
