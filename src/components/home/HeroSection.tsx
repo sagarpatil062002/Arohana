@@ -69,87 +69,79 @@ export function HeroSection({
       </ParallaxLayer>
 
       {/* 2. Main Foreground Hero Composition */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col justify-between flex-1 space-y-8 sm:space-y-10 my-auto">
-        {/* Architectural Hero Content Box */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-between flex-1 space-y-8 sm:space-y-10 my-auto">
+        {/* Top Row: Floating High-Contrast Badges */}
         <ScrollDrift direction="up" distance={30} duration={1.1} delay={0.1}>
-          <div className="relative rounded-2xl sm:rounded-3xl md:rounded-[2rem] border border-white/30 bg-black/40 backdrop-blur-xl p-5 sm:p-8 md:p-12 lg:p-14 shadow-2xl overflow-hidden text-left">
-            {/* Architectural Crosshair / Registration Markers */}
-            <div className="absolute top-3 left-3 text-white/30 text-xs font-mono select-none pointer-events-none">+</div>
-            <div className="absolute top-3 right-3 text-white/30 text-xs font-mono select-none pointer-events-none">+</div>
-            <div className="absolute bottom-3 left-3 text-white/30 text-xs font-mono select-none pointer-events-none">+</div>
-            <div className="absolute bottom-3 right-3 text-white/30 text-xs font-mono select-none pointer-events-none">+</div>
-
-            {/* Subtle Inner Glow */}
-            <div className="absolute -top-32 -left-32 w-80 h-80 bg-stodio-red/15 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 space-y-5 sm:space-y-6 md:space-y-7">
-              {/* Top Row: Floating High-Contrast Badges */}
-              <div className="hero-badges flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <AntigravityFloat amplitude={3} duration={6} delay={0}>
-                  <span className="badge-item whitespace-nowrap text-[10px] sm:text-xs">
-                    <svg
-                      className="w-3 sm:w-3.5 h-3 sm:h-3.5 flex-shrink-0"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M16.25 2.5H3.75C3.06 2.5 2.5 3.06 2.5 3.75V16.25C2.5 16.94 3.06 17.5 3.75 17.5H16.25C16.94 17.5 17.5 16.94 17.5 16.25V3.75C17.5 3.06 16.94 2.5 16.25 2.5ZM13.125 10.625H10.625V13.125C10.625 13.47 10.345 13.75 10 13.75C9.655 13.75 9.375 13.47 9.375 13.125V10.625H6.875C6.53 10.625 6.25 10.345 6.25 10C6.25 9.655 6.53 9.375 6.875 9.375H9.375V6.875C9.375 6.53 9.655 6.25 10 6.25C10.345 6.25 10.625 6.53 10.625 6.875V9.375H13.125C13.47 9.375 13.75 9.655 13.75 10C13.75 10.345 13.47 10.625 13.125 10.625Z"
-                        fill="#DE322D"
-                      />
-                    </svg>
-                    <span>{currentHome.heroTagline || 'BRANDS, BUSINESSES & EXPERIENCES'}</span>
-                  </span>
-                </AntigravityFloat>
-
-                <AntigravityFloat amplitude={4} duration={6.5} delay={0.3}>
-                  <span className="badge-item middle-badge whitespace-nowrap text-[10px] sm:text-xs">
-                    + est. YR2020
-                  </span>
-                </AntigravityFloat>
-
-                <AntigravityFloat amplitude={3} duration={7} delay={0.6}>
-                  <span className="badge-item hidden sm:inline-flex whitespace-nowrap text-[10px] sm:text-xs">
-                    + SYSTEM: ĀROHANA
-                  </span>
-                </AntigravityFloat>
-              </div>
-
-              {/* Main Headline */}
-              <h1
-                className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-white leading-[1.12] sm:leading-[1.05] text-balance text-left w-full break-words max-w-4xl"
-                style={{
-                  textShadow: '0 2px 14px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9)',
-                }}
-              >
-                {currentHome.heroHeadline || SEED_HOME_PAGE.heroHeadline}
-              </h1>
-
-              {/* Supporting Copy */}
-              <p
-                className="text-xs sm:text-base md:text-lg text-white/95 font-normal leading-relaxed w-full max-w-3xl text-left break-words"
-                style={{
-                  textShadow: '0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9)',
-                }}
-              >
-                {currentHome.heroDescription || SEED_HOME_PAGE.heroDescription}
-              </p>
-
-              {/* Primary Integrated CTA: Start a conversation */}
-              <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-start gap-4">
-                <Link
-                  href={currentHome.heroPrimaryCtaLink || '/contact'}
-                  className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#DE322D] hover:bg-[#C5221E] text-white font-medium text-xs sm:text-sm md:text-base tracking-tight shadow-glow hover:shadow-lg transition-all duration-300 ease-editorial active:scale-95 border border-white/20"
+          <div className="hero-badges flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+            <AntigravityFloat amplitude={3} duration={6} delay={0}>
+              <span className="badge-item whitespace-nowrap text-[10px] sm:text-xs">
+                <svg
+                  className="w-3 sm:w-3.5 h-3 sm:h-3.5 flex-shrink-0"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <span>{currentHome.heroPrimaryCtaText || 'Start a conversation'}</span>
-                  <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
-                    <ArrowRight className="w-3.5 h-3.5 text-white" />
-                  </div>
-                </Link>
-              </div>
-            </div>
+                  <path
+                    d="M16.25 2.5H3.75C3.06 2.5 2.5 3.06 2.5 3.75V16.25C2.5 16.94 3.06 17.5 3.75 17.5H16.25C16.94 17.5 17.5 16.94 17.5 16.25V3.75C17.5 3.06 16.94 2.5 16.25 2.5ZM13.125 10.625H10.625V13.125C10.625 13.47 10.345 13.75 10 13.75C9.655 13.75 9.375 13.47 9.375 13.125V10.625H6.875C6.53 10.625 6.25 10.345 6.25 10C6.25 9.655 6.53 9.375 6.875 9.375H9.375V6.875C9.375 6.53 9.655 6.25 10 6.25C10.345 6.25 10.625 6.53 10.625 6.875V9.375H13.125C13.47 9.375 13.75 9.655 13.75 10C13.75 10.345 13.47 10.625 13.125 10.625Z"
+                    fill="#DE322D"
+                  />
+                </svg>
+                <span>{currentHome.heroTagline || 'BRANDS, BUSINESSES & EXPERIENCES'}</span>
+              </span>
+            </AntigravityFloat>
+
+            <AntigravityFloat amplitude={4} duration={6.5} delay={0.3}>
+              <span className="badge-item middle-badge whitespace-nowrap text-[10px] sm:text-xs">
+                + est. YR2020
+              </span>
+            </AntigravityFloat>
+
+            <AntigravityFloat amplitude={3} duration={7} delay={0.6}>
+              <span className="badge-item hidden sm:inline-flex whitespace-nowrap text-[10px] sm:text-xs">
+                + SYSTEM: ĀROHANA
+              </span>
+            </AntigravityFloat>
           </div>
         </ScrollDrift>
+
+        {/* Center Content: Heading, Description, CTA */}
+        <div className="w-full space-y-5 sm:space-y-6 md:space-y-7 text-left">
+          <ScrollDrift direction="up" distance={40} duration={1.1} delay={0.15}>
+            <h1
+              className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.12] sm:leading-[1.05] text-balance text-left w-full break-words max-w-5xl"
+              style={{
+                textShadow: '0 2px 14px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9)',
+              }}
+            >
+              {currentHome.heroHeadline || SEED_HOME_PAGE.heroHeadline}
+            </h1>
+          </ScrollDrift>
+
+          <ScrollDrift direction="up" distance={35} duration={1.1} delay={0.25}>
+            <p
+              className="text-sm sm:text-base md:text-lg lg:text-xl text-white/95 font-normal leading-relaxed w-full max-w-3xl text-left break-words"
+              style={{
+                textShadow: '0 2px 10px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9)',
+              }}
+            >
+              {currentHome.heroDescription || SEED_HOME_PAGE.heroDescription}
+            </p>
+          </ScrollDrift>
+
+          <ScrollDrift direction="up" distance={30} duration={1.1} delay={0.35}>
+            <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-start gap-4">
+              <Link
+                href={currentHome.heroPrimaryCtaLink || '/contact'}
+                className="group relative inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#DE322D] hover:bg-[#C5221E] text-white font-medium text-xs sm:text-sm md:text-base tracking-tight shadow-glow hover:shadow-lg transition-all duration-300 ease-editorial active:scale-95 border border-white/20"
+              >
+                <span>{currentHome.heroPrimaryCtaText || 'Start a conversation'}</span>
+                <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                  <ArrowRight className="w-3.5 h-3.5 text-white" />
+                </div>
+              </Link>
+            </div>
+          </ScrollDrift>
+        </div>
 
         {/* 3. TRANSPARENT BRANDS & ORGANISATIONS MARQUEE OVERLAID OVER THE HERO VIDEO */}
         <ScrollDrift direction="up" distance={25} duration={1.1} delay={0.25}>
