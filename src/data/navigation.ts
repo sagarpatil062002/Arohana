@@ -10,7 +10,7 @@ export const MAIN_NAVIGATION: NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work', number: '06' },
-  { label: 'Indian Army Projects', href: '/indian-army-projects' },
+  { label: 'Army Projects', href: '/indian-army-projects' },
   { label: 'Tourin', href: '/tourin' },
   { label: 'Contact', href: '/contact' },
 ];

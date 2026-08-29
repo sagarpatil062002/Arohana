@@ -92,7 +92,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     image: '/images/services/content-production.jpg',
     capabilityNotice:
-      'Proof: SHE documentary/content, Western Command Investiture Ceremony, Indian Army project videos, PictureTime festival/on-ground content, Raysons industrial/casting film.',
+      'Proof: SHE documentary/content, PictureTime festival/on-ground content, Raysons industrial/casting film, high-altitude field productions.',
   },
 ];
 

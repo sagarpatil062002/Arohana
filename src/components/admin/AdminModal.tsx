@@ -439,11 +439,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       setTourinMode('list');
                       setArmyMode('list');
                     }}
-                    className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-stodio-red text-white shadow-glow'
-                        : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
-                    }`}
+                    className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${isActive
+                      ? 'bg-stodio-red text-white shadow-glow'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
+                      }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
@@ -462,11 +461,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
 
               <button
                 onClick={() => setActiveTab('crmPipeline')}
-                className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                  activeTab === 'crmPipeline'
-                    ? 'bg-stodio-red text-white shadow-glow'
-                    : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
-                }`}
+                className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${activeTab === 'crmPipeline'
+                  ? 'bg-stodio-red text-white shadow-glow'
+                  : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
+                  }`}
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <Briefcase className="w-3.5 h-3.5 flex-shrink-0" />
@@ -494,11 +492,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-stodio-red text-white shadow-glow'
-                        : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
-                    }`}
+                    className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${isActive
+                      ? 'bg-stodio-red text-white shadow-glow'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
+                      }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
@@ -662,7 +659,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                 .toLowerCase()
                                 .replace(/[^a-z0-9]+/g, '-')
                                 .replace(/(^-|-$)/g, '');
-                              
+
                               const finalStudy = { ...caseStudyDraft, slug: finalSlug };
                               cms.saveCaseStudy(finalStudy);
                               setCaseStudyMode('list');
@@ -983,11 +980,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         <div className="sm:col-span-5 flex items-center gap-1 overflow-x-auto pb-1">
                           <button
                             onClick={() => setWorkSectorFilter('all')}
-                            className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${
-                              workSectorFilter === 'all'
-                                ? 'bg-stodio-red text-white font-semibold'
-                                : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
-                            }`}
+                            className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${workSectorFilter === 'all'
+                              ? 'bg-stodio-red text-white font-semibold'
+                              : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
+                              }`}
                           >
                             All Sectors
                           </button>
@@ -995,11 +991,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             <button
                               key={s}
                               onClick={() => setWorkSectorFilter(s)}
-                              className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${
-                                workSectorFilter === s
-                                  ? 'bg-stodio-red text-white font-semibold'
-                                  : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
-                              }`}
+                              className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap cursor-pointer ${workSectorFilter === s
+                                ? 'bg-stodio-red text-white font-semibold'
+                                : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
+                                }`}
                             >
                               {s}
                             </button>
@@ -1783,11 +1778,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               cms.toggleLogoApproval(logo.id);
                               showToast(`Toggled approval for ${logo.brandName}`);
                             }}
-                            className={`px-3 py-1 rounded-full text-xs font-mono cursor-pointer transition-all ${
-                              logo.isPublicApproved
-                                ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/40'
-                                : 'bg-zinc-800 text-zinc-500 border border-zinc-700'
-                            }`}
+                            className={`px-3 py-1 rounded-full text-xs font-mono cursor-pointer transition-all ${logo.isPublicApproved
+                              ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/40'
+                              : 'bg-zinc-800 text-zinc-500 border border-zinc-700'
+                              }`}
                           >
                             {logo.isPublicApproved ? '✓ Approved' : 'Hidden'}
                           </button>
@@ -2143,11 +2137,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         <button
                           key={st}
                           onClick={() => setCrmStatusFilter(st)}
-                          className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer ${
-                            crmStatusFilter === st
-                              ? 'bg-stodio-red text-white font-semibold'
-                              : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
-                          }`}
+                          className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer ${crmStatusFilter === st
+                            ? 'bg-stodio-red text-white font-semibold'
+                            : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
+                            }`}
                         >
                           {st === 'all' ? 'All' : STATUS_CONFIG[st as InquiryStatus]?.label || st}
                         </button>
@@ -2170,11 +2163,10 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         return (
                           <div
                             key={inq.id}
-                            className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
-                              isExpanded
-                                ? 'bg-stodio-card border-stodio-red shadow-2xl'
-                                : 'bg-stodio-card/60 border-stodio-border hover:border-stodio-border/90 hover:bg-stodio-card'
-                            }`}
+                            className={`rounded-3xl border transition-all duration-300 overflow-hidden ${isExpanded
+                              ? 'bg-stodio-card border-stodio-red shadow-2xl'
+                              : 'bg-stodio-card/60 border-stodio-border hover:border-stodio-border/90 hover:bg-stodio-card'
+                              }`}
                           >
                             {/* Summary Header Row */}
                             <div

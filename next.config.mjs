@@ -11,6 +11,11 @@ const nextConfig = {
         destination: '/indian-army-projects',
         permanent: true,
       },
+      {
+        source: '/army-project',
+        destination: '/indian-army-projects',
+        permanent: true,
+      },
     ];
   },
 };

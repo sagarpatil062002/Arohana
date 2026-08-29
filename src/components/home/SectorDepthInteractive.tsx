@@ -118,35 +118,31 @@ export function SectorDepthInteractive() {
                   key={sector.id}
                   onClick={() => setSelectedIndex(idx)}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`p-5 rounded-2xl text-left flex flex-col justify-between transition-all duration-300 ease-editorial border cursor-pointer group ${
-                    isSelected
+                  className={`p-5 rounded-2xl text-left flex flex-col justify-between transition-all duration-300 ease-editorial border cursor-pointer group ${isSelected
                       ? 'bg-stodio-surface border-stodio-red shadow-sm scale-[1.02]'
                       : 'bg-white border-stodio-border hover:border-stodio-muted/80 hover:bg-stodio-surface/40'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
-                      className={`text-xs font-mono font-bold transition-colors ${
-                        isSelected ? 'text-stodio-red' : 'text-stodio-subtle group-hover:text-stodio-white'
-                      }`}
+                      className={`text-xs font-mono font-bold transition-colors ${isSelected ? 'text-stodio-red' : 'text-stodio-subtle group-hover:text-stodio-white'
+                        }`}
                     >
                       {sector.number}
                     </span>
                     <span
-                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border transition-colors ${
-                        isSelected
+                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border transition-colors ${isSelected
                           ? 'bg-white text-stodio-red border-stodio-red/30 font-semibold'
                           : 'bg-stodio-surface text-stodio-muted border-stodio-border'
-                      }`}
+                        }`}
                     >
                       {sector.count}
                     </span>
                   </div>
 
                   <h3
-                    className={`text-base font-bold tracking-tight transition-colors ${
-                      isSelected ? 'text-stodio-white' : 'text-stodio-muted group-hover:text-stodio-white'
-                    }`}
+                    className={`text-base font-bold tracking-tight transition-colors ${isSelected ? 'text-stodio-white' : 'text-stodio-muted group-hover:text-stodio-white'
+                      }`}
                   >
                     {sector.title}
                   </h3>
@@ -234,15 +230,13 @@ export function SectorDepthInteractive() {
                 >
                   <div className="flex items-center gap-4">
                     <span
-                      className={`text-xs font-mono font-bold transition-colors ${
-                        isExpanded ? 'text-stodio-red' : 'text-stodio-subtle'
-                      }`}
+                      className={`text-xs font-mono font-bold transition-colors ${isExpanded ? 'text-stodio-red' : 'text-stodio-subtle'
+                        }`}
                     >
                       {sector.number}
                     </span>
-                    <span className={`text-base font-bold tracking-tight transition-colors ${
-                      isExpanded ? 'text-stodio-red' : 'text-stodio-white'
-                    }`}>
+                    <span className={`text-base font-bold tracking-tight transition-colors ${isExpanded ? 'text-stodio-red' : 'text-stodio-white'
+                      }`}>
                       {sector.title}
                     </span>
                   </div>
@@ -252,9 +246,8 @@ export function SectorDepthInteractive() {
                       {sector.count.split(' ')[0]}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${
-                        isExpanded ? 'rotate-180 text-stodio-red' : 'text-stodio-subtle'
-                      }`}
+                      className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? 'rotate-180 text-stodio-red' : 'text-stodio-subtle'
+                        }`}
                     />
                   </div>
                 </button>

@@ -267,11 +267,10 @@ export default function AboutPage() {
                       <button
                         key={item.id}
                         onClick={() => setC1VisualIdx(idx)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer ${
-                          c1VisualIdx === idx
+                        className={`px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer ${c1VisualIdx === idx
                             ? 'bg-stodio-red border-stodio-red text-white'
                             : 'bg-white border-stodio-border text-stodio-muted hover:text-stodio-white hover:border-stodio-muted'
-                        }`}
+                          }`}
                       >
                         {item.tag.split(' · ')[0]}
                       </button>
@@ -379,11 +378,10 @@ export default function AboutPage() {
                         <button
                           key={item.id}
                           onClick={() => setC3ProjectIdx(idx)}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold border transition-all cursor-pointer ${
-                            c3ProjectIdx === idx
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-semibold border transition-all cursor-pointer ${c3ProjectIdx === idx
                               ? 'bg-stodio-white border-stodio-white text-white'
                               : 'bg-stodio-surface border-stodio-border text-stodio-muted hover:text-stodio-white'
-                          }`}
+                            }`}
                         >
                           {item.title.split(' ')[0]}
                         </button>
