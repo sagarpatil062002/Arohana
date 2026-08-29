@@ -282,22 +282,22 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
   });
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-5 bg-black/85 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-[110] animate-bounce">
-          <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-500 text-white font-mono text-xs shadow-2xl border border-white/20">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{toastMessage}</span>
+        <div className="fixed top-4 sm:top-6 right-4 sm:right-6 z-[110] animate-bounce">
+          <div className="flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl bg-emerald-500 text-white font-mono text-xs shadow-2xl border border-white/20">
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+            <span className="truncate max-w-[260px] sm:max-w-none">{toastMessage}</span>
           </div>
         </div>
       )}
 
       {/* Main Studio Card */}
-      <div className="w-full max-w-6xl rounded-3xl bg-stodio-card border border-stodio-border shadow-2xl overflow-hidden flex flex-col max-h-[96vh]">
+      <div className="w-full max-w-6xl h-full sm:h-auto max-h-[100dvh] sm:max-h-[96vh] rounded-none sm:rounded-3xl bg-stodio-card border-0 sm:border border-stodio-border shadow-2xl overflow-hidden flex flex-col">
         {/* Top Header */}
-        <div className="p-4 sm:p-5 border-b border-stodio-border flex items-center justify-between bg-stodio-surface/50">
-          <div className="flex items-center gap-3.5">
+        <div className="p-3 sm:p-4 md:p-5 border-b border-stodio-border flex items-center justify-between bg-stodio-surface/50 gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <div className="flex-shrink-0 flex items-center justify-center py-1">
               <Image
                 src="/images/arohana-logo.png"
@@ -305,41 +305,41 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 width={100}
                 height={20}
                 priority
-                className="h-5 w-auto max-w-[100px] object-contain"
+                className="h-4 sm:h-5 w-auto max-w-[85px] sm:max-w-[100px] object-contain"
               />
             </div>
             <div className="h-4 w-px bg-stodio-border hidden sm:inline-block" />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-stodio-white tracking-tight">
-                  Content Management Studio
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="text-xs sm:text-sm font-bold text-stodio-white tracking-tight truncate">
+                  CMS Studio
                 </span>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full hidden sm:inline">
-                  Real-Time CRUD Layer
+                <span className="text-[9px] sm:text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 sm:px-2 py-0.2 rounded-full hidden sm:inline whitespace-nowrap">
+                  Real-Time CRUD
                 </span>
               </div>
-              <p className="text-[11px] text-stodio-muted font-mono">
-                {isAuthenticated ? 'Secure Studio Session' : 'Secure Administrator Authentication'}
+              <p className="text-[10px] sm:text-[11px] text-stodio-muted font-mono truncate hidden xs:block">
+                {isAuthenticated ? 'Secure Studio Session' : 'Administrator Authentication'}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             {isAuthenticated && (
               <button
                 onClick={() => {
                   logout();
                   showToast('Logged out of Admin Studio.');
                 }}
-                className="px-3 py-1.5 rounded-full bg-stodio-red/10 border border-stodio-red/30 text-[11px] font-mono text-stodio-red hover:bg-stodio-red hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-stodio-red/10 border border-stodio-red/30 text-[10px] sm:text-[11px] font-mono text-stodio-red hover:bg-stodio-red hover:text-white transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5"
               >
                 <LogOut className="w-3 h-3" />
-                <span>Log Out</span>
+                <span className="hidden xs:inline">Log Out</span>
               </button>
             )}
             <button
               onClick={onClose}
-              className="p-2 rounded-full bg-stodio-surface border border-stodio-border text-stodio-muted hover:text-stodio-white hover:border-stodio-red transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-full bg-stodio-surface border border-stodio-border text-stodio-muted hover:text-stodio-white hover:border-stodio-red transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -348,13 +348,13 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
 
         {/* 1. NOT AUTHENTICATED: LOGIN SCREEN */}
         {!isAuthenticated ? (
-          <div className="p-8 sm:p-14 overflow-y-auto flex items-center justify-center">
+          <div className="p-6 sm:p-14 overflow-y-auto flex items-center justify-center flex-1">
             <div className="w-full max-w-md space-y-6">
               <div className="text-center space-y-2">
                 <div className="w-12 h-12 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center mx-auto text-stodio-red shadow-glow">
                   <Lock className="w-6 h-6" />
                 </div>
-                <h3 className="text-2xl font-bold text-stodio-white">Administrator Access</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-stodio-white">Administrator Access</h3>
                 <p className="text-xs text-stodio-muted">
                   Enter your administrative credentials to manage content and leads.
                 </p>
@@ -414,18 +414,18 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
         ) : (
           /* 2. AUTHENTICATED: FULL TEMPLATE-DRIVEN CMS STUDIO */
           <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
-            {/* Sidebar Navigation */}
-            <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-stodio-border bg-stodio-surface/40 p-3 space-y-1 overflow-y-auto flex-shrink-0">
-              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-3 py-1.5">
+            {/* Sidebar / Horizontal Mobile Tab Rail */}
+            <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-stodio-border bg-stodio-surface/40 p-2 sm:p-3 flex md:flex-col overflow-x-auto md:overflow-y-auto no-scrollbar flex-shrink-0 gap-1 sm:gap-1.5">
+              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-2 md:px-3 py-1 hidden md:block">
                 Dynamic Collections
               </div>
 
               {[
-                { id: 'caseStudies', label: 'Case Studies (/work/[slug])', icon: FolderKanban, count: cms.caseStudies.length },
-                { id: 'workDirectory', label: 'Work Directory Grid (/work)', icon: Grid, count: cms.workDirectory.length },
-                { id: 'tourinPackages', label: 'Tourin Itineraries (/tourin)', icon: Compass, count: cms.tourinPackages.length },
-                { id: 'armyProjects', label: 'Army Projects (/army)', icon: Shield, count: cms.armyProjects.length },
-                { id: 'clientLogos', label: 'Client Logos & Marquee', icon: ImageIcon, count: cms.clientLogos.length },
+                { id: 'caseStudies', label: 'Case Studies', fullLabel: 'Case Studies (/work/[slug])', icon: FolderKanban, count: cms.caseStudies.length },
+                { id: 'workDirectory', label: 'Work Grid', fullLabel: 'Work Directory Grid (/work)', icon: Grid, count: cms.workDirectory.length },
+                { id: 'tourinPackages', label: 'Tourin', fullLabel: 'Tourin Itineraries (/tourin)', icon: Compass, count: cms.tourinPackages.length },
+                { id: 'armyProjects', label: 'Army Projects', fullLabel: 'Army Projects (/army)', icon: Shield, count: cms.armyProjects.length },
+                { id: 'clientLogos', label: 'Client Logos', fullLabel: 'Client Logos & Marquee', icon: ImageIcon, count: cms.clientLogos.length },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -439,14 +439,15 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       setTourinMode('list');
                       setArmyMode('list');
                     }}
-                    className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${isActive
+                    className={`shrink-0 md:w-full px-3 py-2 rounded-xl sm:rounded-2xl text-xs font-medium flex items-center gap-2 whitespace-nowrap md:whitespace-normal justify-between transition-all cursor-pointer ${isActive
                       ? 'bg-stodio-red text-white shadow-glow'
-                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card bg-stodio-surface/70 md:bg-transparent'
                       }`}
                   >
-                    <div className="flex items-center gap-2.5 truncate">
+                    <div className="flex items-center gap-2 truncate">
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span className="truncate">{tab.label}</span>
+                      <span className="truncate hidden md:inline">{tab.fullLabel}</span>
+                      <span className="truncate md:hidden">{tab.label}</span>
                     </div>
                     <span className="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px] font-mono text-white">
                       {tab.count}
@@ -455,36 +456,37 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                 );
               })}
 
-              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-3 pt-3 pb-1.5">
+              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-2 md:px-3 pt-0 md:pt-3 pb-0 md:pb-1 hidden md:block">
                 CRM & Pipeline
               </div>
 
               <button
                 onClick={() => setActiveTab('crmPipeline')}
-                className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${activeTab === 'crmPipeline'
+                className={`shrink-0 md:w-full px-3 py-2 rounded-xl sm:rounded-2xl text-xs font-medium flex items-center gap-2 whitespace-nowrap md:whitespace-normal justify-between transition-all cursor-pointer ${activeTab === 'crmPipeline'
                   ? 'bg-stodio-red text-white shadow-glow'
-                  : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
+                  : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card bg-stodio-surface/70 md:bg-transparent'
                   }`}
               >
-                <div className="flex items-center gap-2.5 truncate">
+                <div className="flex items-center gap-2 truncate">
                   <Briefcase className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span className="truncate">Leads CRM Pipeline</span>
+                  <span className="truncate hidden md:inline">Leads CRM Pipeline</span>
+                  <span className="truncate md:hidden">CRM Leads</span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 text-[10px] font-mono font-bold">
+                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-500 text-[10px] font-mono font-bold">
                   {cms.inquiries.length}
                 </span>
               </button>
 
-              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-3 pt-3 pb-1.5">
-                Page-Level Singletons
+              <div className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider px-2 md:px-3 pt-0 md:pt-3 pb-0 md:pb-1 hidden md:block">
+                Page Singletons & Tools
               </div>
 
               {[
-                { id: 'homeSingleton', label: 'Home Page Copy (/)', icon: Video },
-                { id: 'aboutSingleton', label: 'About Page & Story (/about)', icon: FileText },
-                { id: 'servicesSingleton', label: 'Services & Pillars (/services)', icon: Layers },
-                { id: 'seoSettings', label: 'Global SEO & Metadata', icon: Globe },
-                { id: 'factoryReset', label: 'Reset & Diagnostics', icon: RotateCcw },
+                { id: 'homeSingleton', label: 'Home Copy', fullLabel: 'Home Page Copy (/)', icon: Video },
+                { id: 'aboutSingleton', label: 'About Story', fullLabel: 'About Page & Story (/about)', icon: FileText },
+                { id: 'servicesSingleton', label: 'Services', fullLabel: 'Services & Pillars (/services)', icon: Layers },
+                { id: 'seoSettings', label: 'SEO', fullLabel: 'Global SEO & Metadata', icon: Globe },
+                { id: 'factoryReset', label: 'Reset', fullLabel: 'Reset & Diagnostics', icon: RotateCcw },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -492,14 +494,15 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full px-3 py-2 rounded-2xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${isActive
+                    className={`shrink-0 md:w-full px-3 py-2 rounded-xl sm:rounded-2xl text-xs font-medium flex items-center gap-2 whitespace-nowrap md:whitespace-normal justify-between transition-all cursor-pointer ${isActive
                       ? 'bg-stodio-red text-white shadow-glow'
-                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-card bg-stodio-surface/70 md:bg-transparent'
                       }`}
                   >
-                    <div className="flex items-center gap-2.5 truncate">
+                    <div className="flex items-center gap-2 truncate">
                       <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span className="truncate">{tab.label}</span>
+                      <span className="truncate hidden md:inline">{tab.fullLabel}</span>
+                      <span className="truncate md:hidden">{tab.label}</span>
                     </div>
                   </button>
                 );
@@ -507,7 +510,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
             </div>
 
             {/* Workspace Content */}
-            <div className="flex-1 p-5 sm:p-6 overflow-y-auto bg-stodio-bg">
+            <div className="flex-1 p-3.5 sm:p-5 md:p-6 overflow-y-auto bg-stodio-bg">
               {/* ======================================================= */}
               {/* SECTION A: CASE STUDIES (LIST VIEW ↔ EDIT VIEW)         */}
               {/* ======================================================= */}
@@ -2120,8 +2123,8 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                   </div>
 
                   {/* Filter & Search Bar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <div className="sm:col-span-7 relative">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-3">
+                    <div className="sm:col-span-6 md:col-span-7 relative">
                       <input
                         type="text"
                         value={crmSearch}
@@ -2132,12 +2135,12 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                       <Search className="w-4 h-4 text-stodio-subtle absolute left-3.5 top-3" />
                     </div>
 
-                    <div className="sm:col-span-5 flex items-center gap-1 overflow-x-auto pb-1">
+                    <div className="sm:col-span-6 md:col-span-5 flex items-center gap-1 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
                       {['all', 'new', 'contacted', 'proposal_sent', 'closed', 'archived'].map((st) => (
                         <button
                           key={st}
                           onClick={() => setCrmStatusFilter(st)}
-                          className={`px-3 py-2 rounded-xl text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer ${crmStatusFilter === st
+                          className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[10px] sm:text-[11px] font-mono whitespace-nowrap shrink-0 transition-all cursor-pointer ${crmStatusFilter === st
                             ? 'bg-stodio-red text-white font-semibold'
                             : 'bg-stodio-surface text-stodio-muted hover:text-stodio-white border border-stodio-border'
                             }`}
@@ -2150,12 +2153,12 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
 
                   {/* Inquiries List & Full Detail Inspector */}
                   {filteredInquiries.length === 0 ? (
-                    <div className="p-12 text-left rounded-3xl bg-stodio-surface/30 border border-stodio-border space-y-3">
+                    <div className="p-8 sm:p-12 text-left rounded-3xl bg-stodio-surface/30 border border-stodio-border space-y-3">
                       <Briefcase className="w-8 h-8 text-stodio-subtle" />
                       <p className="text-sm text-stodio-muted text-left">No client inquiries found matching your filters.</p>
                     </div>
                   ) : (
-                    <div className="space-y-4">
+                    <div className="space-y-3 sm:space-y-4">
                       {filteredInquiries.map((inq) => {
                         const isExpanded = expandedInquiryId === inq.id;
                         const cfg = STATUS_CONFIG[inq.status] || STATUS_CONFIG.new;
@@ -2163,7 +2166,7 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                         return (
                           <div
                             key={inq.id}
-                            className={`rounded-3xl border transition-all duration-300 overflow-hidden ${isExpanded
+                            className={`rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${isExpanded
                               ? 'bg-stodio-card border-stodio-red shadow-2xl'
                               : 'bg-stodio-card/60 border-stodio-border hover:border-stodio-border/90 hover:bg-stodio-card'
                               }`}
@@ -2171,34 +2174,34 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                             {/* Summary Header Row */}
                             <div
                               onClick={() => setExpandedInquiryId(isExpanded ? null : inq.id)}
-                              className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer select-none"
+                              className="p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 cursor-pointer select-none"
                             >
-                              <div className="flex items-start sm:items-center gap-3.5">
-                                <div className="w-10 h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red flex-shrink-0">
-                                  <User className="w-5 h-5" />
+                              <div className="flex items-start sm:items-center gap-3 sm:gap-3.5 min-w-0">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-stodio-surface border border-stodio-border flex items-center justify-center text-stodio-red flex-shrink-0 mt-0.5 sm:mt-0">
+                                  <User className="w-4 h-4 sm:w-5 sm:h-5" />
                                 </div>
-                                <div className="space-y-1">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight">
+                                <div className="space-y-1 min-w-0">
+                                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                                    <h5 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight break-words">
                                       {inq.name}
                                     </h5>
                                     {inq.company && (
-                                      <span className="text-xs font-medium text-stodio-muted">
+                                      <span className="text-xs font-medium text-stodio-muted truncate max-w-[160px] sm:max-w-none">
                                         · {inq.company}
                                       </span>
                                     )}
-                                    <span className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border} font-semibold`}>
+                                    <span className={`text-[9px] sm:text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border} font-semibold shrink-0`}>
                                       {cfg.label}
                                     </span>
                                   </div>
 
-                                  <div className="flex flex-wrap items-center gap-3 text-xs text-stodio-muted font-mono">
-                                    <span>{inq.email}</span>
-                                    <span>·</span>
+                                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-stodio-muted font-mono">
+                                    <span className="truncate max-w-[180px] sm:max-w-none">{inq.email}</span>
+                                    <span className="hidden xs:inline">·</span>
                                     <span>{inq.phone}</span>
-                                    <span>·</span>
+                                    <span className="hidden sm:inline">·</span>
                                     <span className="text-stodio-subtle flex items-center gap-1">
-                                      <Clock className="w-3 h-3" />
+                                      <Clock className="w-3 h-3 flex-shrink-0" />
                                       {formatInquiryDate(inq.createdAt)}
                                     </span>
                                   </div>
@@ -2206,24 +2209,24 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                               </div>
 
                               {/* Right Controls */}
-                              <div className="flex items-center gap-3 self-end sm:self-auto">
-                                <span className="text-[11px] font-mono text-stodio-red font-medium">
-                                  {isExpanded ? 'Hide Full Brief' : 'View Full Inquiry'}
+                              <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-stodio-border/40">
+                                <span className="text-[10px] sm:text-[11px] font-mono text-stodio-red font-medium">
+                                  {isExpanded ? 'Hide Brief' : 'View Brief'}
                                 </span>
-                                <div className={`w-8 h-8 rounded-full border border-stodio-border flex items-center justify-center transition-transform duration-300 ${isExpanded ? 'rotate-180 bg-stodio-red text-white' : 'text-stodio-muted'}`}>
-                                  <ChevronDown className="w-4 h-4" />
+                                <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-stodio-border flex items-center justify-center transition-transform duration-300 ${isExpanded ? 'rotate-180 bg-stodio-red text-white' : 'text-stodio-muted'}`}>
+                                  <ChevronDown className="w-3.5 h-3.5" />
                                 </div>
                               </div>
                             </div>
 
                             {/* EXPANDED FULL INQUIRY DETAILS VIEW */}
                             {isExpanded && (
-                              <div className="p-5 sm:p-8 border-t border-stodio-border/80 bg-stodio-surface/20 space-y-6 animate-fadeIn">
+                              <div className="p-4 sm:p-6 md:p-8 border-t border-stodio-border/80 bg-stodio-surface/20 space-y-5 sm:space-y-6 animate-fadeIn">
                                 <div className="space-y-2">
-                                  <div className="flex items-center justify-between">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stodio-red font-bold">
-                                      <MessageSquare className="w-4 h-4 text-stodio-red" />
-                                      <span>Full Project Inquiry Message</span>
+                                      <MessageSquare className="w-4 h-4 text-stodio-red flex-shrink-0" />
+                                      <span>Project Inquiry Brief</span>
                                     </div>
                                     <button
                                       type="button"
@@ -2231,44 +2234,44 @@ export function AdminModal({ isOpen, onClose, initialTab = 'caseStudies' }: Admi
                                         e.stopPropagation();
                                         copyInquiryDetails(inq);
                                       }}
-                                      className="px-3 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[11px] font-mono text-stodio-muted hover:text-stodio-white flex items-center gap-1.5 cursor-pointer font-medium"
+                                      className="px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-[10px] sm:text-[11px] font-mono text-stodio-muted hover:text-stodio-white flex items-center gap-1.5 cursor-pointer font-medium"
                                     >
                                       <Copy className="w-3 h-3" />
                                       <span>Copy Lead Details</span>
                                     </button>
                                   </div>
 
-                                  <div className="p-5 rounded-2xl bg-stodio-surface/80 border border-stodio-border text-sm sm:text-base text-stodio-white leading-relaxed font-normal shadow-inner whitespace-pre-wrap">
+                                  <div className="p-4 sm:p-5 rounded-2xl bg-stodio-surface/80 border border-stodio-border text-xs sm:text-sm md:text-base text-stodio-white leading-relaxed font-normal shadow-inner whitespace-pre-wrap break-words">
                                     {inq.message || 'No project description was provided.'}
                                   </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border">
-                                  <div className="space-y-1">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-stodio-surface/50 border border-stodio-border">
+                                  <div className="space-y-0.5 sm:space-y-1">
                                     <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Contact Person</span>
-                                    <p className="text-sm font-semibold text-stodio-white">{inq.name}</p>
+                                    <p className="text-xs sm:text-sm font-semibold text-stodio-white break-words">{inq.name}</p>
                                   </div>
 
-                                  <div className="space-y-1">
+                                  <div className="space-y-0.5 sm:space-y-1">
                                     <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Company / Venture</span>
-                                    <p className="text-sm font-semibold text-stodio-white">{inq.company || 'Direct Inquiry'}</p>
+                                    <p className="text-xs sm:text-sm font-semibold text-stodio-white break-words">{inq.company || 'Direct Inquiry'}</p>
                                   </div>
 
-                                  <div className="space-y-1">
+                                  <div className="space-y-0.5 sm:space-y-1 min-w-0">
                                     <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Direct Email</span>
                                     <a
                                       href={`mailto:${inq.email}?subject=Re: Ārohana Consultation Brief — ${inq.company || inq.name}`}
-                                      className="text-xs font-mono text-stodio-red hover:underline block truncate"
+                                      className="text-xs font-mono text-stodio-red hover:underline block break-all"
                                     >
                                       {inq.email}
                                     </a>
                                   </div>
 
-                                  <div className="space-y-1">
+                                  <div className="space-y-0.5 sm:space-y-1 min-w-0">
                                     <span className="text-[10px] font-mono uppercase text-stodio-subtle tracking-wider block">Phone Number</span>
                                     <a
                                       href={`tel:${inq.phone}`}
-                                      className="text-xs font-mono text-stodio-red hover:underline block truncate"
+                                      className="text-xs font-mono text-stodio-red hover:underline block break-all"
                                     >
                                       {inq.phone}
                                     </a>

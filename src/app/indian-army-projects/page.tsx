@@ -744,23 +744,21 @@ export default function IndianArmyProjectsPage() {
       {/* ========================================================================= */}
       {/* 05. COMPACT KEY PROOF STRIP                                               */}
       {/* ========================================================================= */}
-      <section className="py-12 border-b border-stodio-dashed border-stodio-border bg-stodio-surface/40 text-left">
+      <section className="py-10 sm:py-12 border-b border-stodio-dashed border-stodio-border bg-stodio-surface/40 text-left">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-stodio-border">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             {ARMY_PAGE_PROOF_METRICS.map((metric, idx) => (
               <div
                 key={idx}
-                className={`space-y-1 text-left ${
-                  idx > 0 ? 'pt-4 sm:pt-0 sm:pl-6' : ''
-                }`}
+                className="p-3.5 sm:p-4 rounded-2xl bg-stodio-card/50 border border-stodio-border/60 space-y-1 text-left"
               >
-                <span className="text-2xl sm:text-4xl font-bold font-mono text-stodio-white tracking-tight">
+                <span className="text-xl sm:text-3xl md:text-4xl font-bold font-mono text-stodio-white tracking-tight block">
                   {metric.value}
                 </span>
-                <h4 className="text-xs font-mono text-stodio-red font-semibold uppercase">
+                <h4 className="text-[11px] sm:text-xs font-mono text-stodio-red font-semibold uppercase">
                   {metric.label}
                 </h4>
-                <p className="text-[11px] text-stodio-muted font-mono leading-tight">
+                <p className="text-[10px] sm:text-[11px] text-stodio-muted font-mono leading-tight">
                   {metric.detail}
                 </p>
               </div>

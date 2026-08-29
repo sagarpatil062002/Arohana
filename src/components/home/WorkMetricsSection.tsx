@@ -13,7 +13,7 @@ interface FlipDigitProps {
 
 function FlipDigit({ digit }: FlipDigitProps) {
   return (
-    <div className="relative inline-flex items-center justify-center min-w-[28px] sm:min-w-[36px] md:min-w-[42px] h-[48px] sm:h-[60px] md:h-[70px] bg-black text-white font-mono font-bold text-2xl sm:text-3xl md:text-4xl rounded-xl border border-white/10 shadow-md overflow-hidden select-none">
+    <div className="relative inline-flex items-center justify-center min-w-[24px] xs:min-w-[28px] sm:min-w-[36px] md:min-w-[42px] h-[42px] xs:h-[48px] sm:h-[60px] md:h-[70px] bg-black text-white font-mono font-bold text-xl xs:text-2xl sm:text-3xl md:text-4xl rounded-lg xs:rounded-xl border border-white/10 shadow-md overflow-hidden select-none">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={digit}
@@ -88,7 +88,7 @@ function FlipMetricCard({
   return (
     <div
       ref={ref}
-      className="p-5 sm:p-6 md:p-7 rounded-3xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-all duration-300 shadow-sm flex flex-col justify-between space-y-4 text-left group"
+      className="p-4 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-all duration-300 shadow-sm flex flex-col justify-between space-y-3 sm:space-y-4 text-left group"
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-mono text-stodio-red font-semibold">
@@ -100,9 +100,9 @@ function FlipMetricCard({
       </div>
 
       {/* Flipping Digits Container */}
-      <div className="flex items-center gap-1.5 pt-1">
+      <div className="flex items-center gap-1 sm:gap-1.5 pt-1 overflow-x-auto no-scrollbar">
         {prefix && (
-          <span className="font-mono text-2xl sm:text-3xl md:text-4xl font-bold text-stodio-white pr-1">
+          <span className="font-mono text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold text-stodio-white pr-0.5 sm:pr-1">
             {prefix}
           </span>
         )}
@@ -110,7 +110,7 @@ function FlipMetricCard({
           <FlipDigit key={i} digit={d} />
         ))}
         {suffix && (
-          <span className="font-mono text-2xl sm:text-3xl md:text-4xl font-bold text-stodio-red pl-1">
+          <span className="font-mono text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold text-stodio-red pl-0.5 sm:pl-1">
             {suffix}
           </span>
         )}

@@ -209,7 +209,7 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
               {/* CAROUSEL CONTROLS BAR */}
               <div className="pt-6 border-t border-stodio-border flex flex-col sm:flex-row items-center justify-between gap-4">
                 {/* Numeric Pill Selectors (01 - 06) */}
-                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
                   {studies.map((s, idx) => {
                     const isSelected = currentIndex === idx;
                     const studyName = s.title || s.clientName || `Case 0${idx + 1}`;
@@ -218,7 +218,7 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
                         key={s.slug || idx}
                         onClick={() => handleSelect(idx)}
                         title={studyName}
-                        className={`px-3 py-1.5 rounded-full text-xs font-mono font-semibold transition-all duration-300 ease-editorial cursor-pointer border ${
+                        className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-semibold transition-all duration-300 ease-editorial cursor-pointer border ${
                           isSelected
                             ? 'bg-stodio-red text-white border-stodio-red shadow-sm scale-105'
                             : 'bg-white text-stodio-muted border-stodio-border hover:border-stodio-muted hover:text-stodio-white'

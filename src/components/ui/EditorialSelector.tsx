@@ -225,7 +225,7 @@ export function EditorialAccordion({
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-6 pl-[3.25rem] pr-2">
+                  <div className="pb-6 pl-0 sm:pl-6 pr-0 sm:pr-2">
                     {children[idx]}
                   </div>
                 </motion.div>

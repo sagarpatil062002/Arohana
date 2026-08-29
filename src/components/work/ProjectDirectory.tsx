@@ -37,7 +37,7 @@ export function ProjectDirectory({ projects }: ProjectDirectoryProps) {
         </ScrollDrift>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mt-5 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mt-5 no-scrollbar scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
           <button
             onClick={() => setActiveFilter('all')}
             className={`px-3 py-1.5 rounded-full text-[10px] sm:text-xs font-mono font-medium whitespace-nowrap transition-all duration-300 ease-editorial cursor-pointer flex-shrink-0 ${

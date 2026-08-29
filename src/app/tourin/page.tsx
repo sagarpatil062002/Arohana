@@ -292,13 +292,13 @@ export default function TourinPage() {
       <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <ScrollDrift direction="up" distance={40} duration={1.2}>
-            <div className="text-center max-w-3xl mx-auto space-y-4">
+            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
               <span className="text-xs font-mono text-stodio-red font-semibold">[ 06 ]</span>
-              <div className="text-6xl sm:text-8xl md:text-9xl font-bold text-stodio-white tracking-tighter">
+              <div className="text-5xl sm:text-7xl md:text-9xl font-bold text-stodio-white tracking-tighter">
                 15+
               </div>
-              <p className="text-lg sm:text-xl font-semibold text-stodio-white">Curated Journeys Completed</p>
-              <p className="text-sm text-stodio-muted max-w-xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-xl font-semibold text-stodio-white">Curated Journeys Completed</p>
+              <p className="text-xs sm:text-sm text-stodio-muted max-w-xl mx-auto leading-relaxed">
                 {proof.paragraphs[0]}
               </p>
             </div>
@@ -400,9 +400,9 @@ export default function TourinPage() {
             </div>
             <div className="lg:col-span-7">
               <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
-                <div className="flex items-center gap-4 sm:gap-8">
+                <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
                   {/* Ārohana */}
-                  <div className="flex-1 p-6 rounded-2xl bg-stodio-card border border-stodio-border text-center space-y-3">
+                  <div className="w-full sm:flex-1 p-5 sm:p-6 rounded-2xl bg-stodio-card border border-stodio-border text-center space-y-3">
                     <span className="text-xs font-mono text-stodio-red font-semibold">ĀROHANA</span>
                     <div className="space-y-1 text-xs text-stodio-muted">
                       <p>Build Brands</p>
@@ -411,12 +411,12 @@ export default function TourinPage() {
                     </div>
                   </div>
                   {/* Arrow */}
-                  <div className="flex flex-col items-center gap-1">
-                    <ArrowRight className="w-6 h-6 text-stodio-red" />
+                  <div className="flex flex-col items-center gap-1 py-1 sm:py-0">
+                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 text-stodio-red rotate-90 sm:rotate-0 transition-transform" />
                     <span className="text-[9px] font-mono text-stodio-subtle uppercase">extends</span>
                   </div>
                   {/* Tourin */}
-                  <div className="flex-1 p-6 rounded-2xl bg-stodio-card border border-stodio-red/30 text-center space-y-3">
+                  <div className="w-full sm:flex-1 p-5 sm:p-6 rounded-2xl bg-stodio-card border border-stodio-red/30 text-center space-y-3">
                     <span className="text-xs font-mono text-stodio-red font-semibold">TOURIN</span>
                     <div className="space-y-1 text-xs text-stodio-muted">
                       <p>Build Journeys</p>
@@ -447,12 +447,12 @@ export default function TourinPage() {
 
           {/* Journey Navigation */}
           <div className="mt-8">
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center gap-2 sm:gap-4 mb-6 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
               {experiences.map((exp, idx) => (
                 <button
                   key={exp.id}
                   onClick={() => setActiveJourney(idx)}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-300 ${
+                  className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full text-xs font-mono shrink-0 transition-all duration-300 ${
                     activeJourney === idx
                       ? 'bg-stodio-red text-white'
                       : 'bg-transparent text-stodio-subtle hover:text-stodio-white border border-stodio-border'

@@ -241,6 +241,18 @@
     animation-play-state: paused;
   }
 
+  /* Universal Cross-Browser Hidden Scrollbar for Touch Swiping */
+  .no-scrollbar,
+  .scrollbar-none {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar,
+  .scrollbar-none::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
   /* Zero-G Floating Shadow */
   .shadow-zero-g {
     box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.08), 0 12px 24px -6px rgba(0, 0, 0, 0.03);
