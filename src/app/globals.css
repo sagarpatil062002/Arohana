@@ -258,7 +258,7 @@
     box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.08), 0 12px 24px -6px rgba(0, 0, 0, 0.03);
   }
 
-  /* Badge container styling for maximum legibility */
+  /* Badge styling without background/shadow pill container */
   .badge-item,
   .hero-badges .badge-item {
     color: #FFFFFF;
@@ -267,12 +267,15 @@
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    background-color: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 9999px;
-    padding: 6px 14px;
+    background: transparent;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    border-radius: 0;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

@@ -72,7 +72,7 @@ export function HeroSection({
       <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col justify-between flex-1 space-y-8 sm:space-y-10 my-auto">
         {/* Top Row: Floating High-Contrast Badges */}
         <ScrollDrift direction="up" distance={30} duration={1.1} delay={0.1}>
-          <div className="hero-badges flex flex-wrap items-center justify-start gap-2 sm:gap-3">
+          <div className="hero-badges flex flex-wrap items-center justify-start gap-4 sm:gap-6">
             <AntigravityFloat amplitude={3} duration={6} delay={0}>
               <span className="badge-item whitespace-nowrap text-[10px] sm:text-xs">
                 <svg
