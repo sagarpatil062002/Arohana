@@ -2,14 +2,12 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { useCmsStore } from '@/lib/cmsStore';
-import { SEED_HOME_PAGE, SEED_CLIENT_LOGOS } from '@/data/seed-cms';
+import { SEED_HOME_PAGE } from '@/data/seed-cms';
 import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
-import { AmbientTicker } from '@/components/motion/AmbientTicker';
 
 interface HeroSectionProps {
   poster?: string;
@@ -20,7 +18,7 @@ export function HeroSection({
   poster,
   videoSrc,
 }: HeroSectionProps = {}) {
-  const { home, clientLogos } = useCmsStore();
+  const { home } = useCmsStore();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -31,13 +29,8 @@ export function HeroSection({
   const activeVideoSrc = videoSrc || currentHome.heroVideoUrl || '/videos/hero-montage.mp4';
   const activePoster = poster || currentHome.heroFallbackImage || '/images/home/hero-poster.jpg';
 
-  // Approved client logos for transparent marquee
-  const logoList = Array.isArray(clientLogos) && clientLogos.length > 0 ? clientLogos : SEED_CLIENT_LOGOS;
-  const approvedLogos = logoList.filter((l) => l.isPublicApproved);
-  const displayLogos = approvedLogos.length > 0 ? approvedLogos : logoList;
-
   return (
-    <section className="hero-section relative w-full min-h-[92vh] md:min-h-[96vh] flex flex-col justify-between overflow-hidden border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left pt-20 sm:pt-24 md:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8">
+    <section className="hero-section relative w-full min-h-[92vh] md:min-h-[96vh] flex flex-col justify-between overflow-hidden border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20 px-4 sm:px-6 lg:px-8">
       {/* 1. Full-Screen Edge-to-Edge Background Video Layer extending beyond the content */}
       <ParallaxLayer speed={-0.12} className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
@@ -143,39 +136,7 @@ export function HeroSection({
           </ScrollDrift>
         </div>
 
-        {/* 3. TRANSPARENT BRANDS & ORGANISATIONS MARQUEE OVERLAID OVER THE HERO VIDEO */}
-        <ScrollDrift direction="up" distance={25} duration={1.1} delay={0.25}>
-          <div className="w-full rounded-2xl border border-white/20 bg-black/35 backdrop-blur-md py-4 sm:py-5 px-4 sm:px-6 shadow-lg overflow-hidden space-y-3">
-            {/* Small Editorial Label */}
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE322D]" />
-              <span className="text-[11px] font-[500] tracking-[0.12em] uppercase text-white/80 font-mono">
-                Brands and organisations we’ve worked with
-              </span>
-            </div>
-
-            {/* Seamless Infinite Marquee Stream */}
-            <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-              <AmbientTicker speed={60} pauseOnHover={true}>
-                {displayLogos.map((brand, idx) => (
-                  <div key={idx} className="flex items-center gap-3.5 group cursor-pointer">
-                    <span className="text-xs sm:text-sm font-medium tracking-tight text-white/90 group-hover:text-white transition-colors duration-200">
-                      {brand.brandName}
-                    </span>
-                    {brand.sector && (
-                      <span className="text-[9px] sm:text-[10px] font-mono text-white/70 uppercase px-2 py-0.5 rounded-full border border-white/20 bg-black/30 group-hover:border-[#DE322D]/60 transition-colors">
-                        {brand.sector}
-                      </span>
-                    )}
-                    <span className="text-[#DE322D] font-mono text-xs">/</span>
-                  </div>
-                ))}
-              </AmbientTicker>
-            </div>
-          </div>
-        </ScrollDrift>
-
-        {/* 4. MODERN EDITORIAL LOWER HERO TREATMENT (Areas & Visual Themes) */}
+        {/* 3. MODERN EDITORIAL LOWER HERO TREATMENT (Areas & Visual Themes) */}
         <ScrollDrift direction="up" distance={20} duration={1.1} delay={0.35}>
           <div className="pt-4 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-white/90 uppercase tracking-wider text-left">
             <div className="flex flex-wrap items-center gap-3 sm:gap-6">

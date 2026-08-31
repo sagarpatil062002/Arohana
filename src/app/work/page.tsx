@@ -53,38 +53,116 @@ export default function WorkPage() {
 
   return (
     <div className="space-y-0 text-stodio-white text-left">
-      {/* 1. COMPACT EDITORIAL HERO */}
-      <section className="pt-8 sm:pt-10 pb-10 sm:pb-14 md:pb-16 border-b border-stodio-dashed border-stodio-border text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-7 space-y-4">
-              <ScrollDrift direction="up" distance={20} duration={0.8} delay={0.05}>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 01 ]</span>
-                  <TagPill variant="red">Selected Proof & Case Studies</TagPill>
-                </div>
-              </ScrollDrift>
-              <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter text-stodio-white leading-[1.12] text-left w-full break-words">
-                  The work is the proof.
-                </h1>
-              </ScrollDrift>
+      {/* 1. EDITORIAL BANNER HERO & IMPRESSIVE STATS */}
+      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 border-b border-stodio-dashed border-stodio-border text-left overflow-hidden">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+          
+          {/* BANNER CONTAINER */}
+          <div className="relative rounded-3xl overflow-hidden bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 shadow-card">
+            {/* Banner Background Visual Anchor */}
+            <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
+              <div 
+                className="w-full h-full bg-cover bg-center grayscale"
+                style={{ backgroundImage: `url('/images/case-studies/raysons/neora-1.jpg')` }}
+              />
             </div>
-            <div className="lg:col-span-5 space-y-4">
-              <ScrollDrift direction="up" distance={25} duration={1} delay={0.25}>
-                <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed w-full text-left break-words">
-                  A selection of businesses and projects that show how Ārohana thinks, creates and executes across very different environments.
-                </p>
-              </ScrollDrift>
-              <ScrollDrift direction="up" distance={20} duration={1} delay={0.35}>
-                <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4">
-                  <Button href="/contact" variant="red" size="md" icon="arrow">
-                    Start a conversation
-                  </Button>
-                </div>
-              </ScrollDrift>
+
+            {/* Banner Content */}
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+              <div className="lg:col-span-8 space-y-6">
+                <ScrollDrift direction="up" distance={20} duration={0.8} delay={0.05}>
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <span className="text-xs font-mono font-bold text-white bg-stodio-red px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                      Proof of Work
+                    </span>
+                    <span className="text-xs font-mono text-stodio-muted border border-stodio-border bg-white px-3 py-1 rounded-full uppercase">
+                      2021 — 2026 Archive
+                    </span>
+                  </div>
+                </ScrollDrift>
+
+                <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
+                  <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stodio-white leading-[1.05] text-left w-full break-words">
+                    The work is the <span className="text-stodio-red">proof.</span>
+                  </h1>
+                </ScrollDrift>
+
+                <ScrollDrift direction="up" distance={25} duration={1} delay={0.25}>
+                  <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed w-full text-left max-w-2xl">
+                    Rigorous commercial strategy, identity architecture, and ground execution across hospitality, luxury retail, defence operations, and high-growth ventures.
+                  </p>
+                </ScrollDrift>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col justify-end space-y-4">
+                <ScrollDrift direction="up" distance={20} duration={1} delay={0.35}>
+                  <div className="p-5 rounded-2xl bg-white border border-stodio-border space-y-3 shadow-sm">
+                    <span className="text-[11px] font-mono text-stodio-red font-bold uppercase tracking-wider block">
+                      Execution Standard
+                    </span>
+                    <p className="text-xs text-stodio-muted leading-relaxed font-medium">
+                      Every project shown is delivered through direct founder engagement — no junior handoffs, no generic templates.
+                    </p>
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap items-center justify-start gap-3">
+                    <Button href="/contact" variant="red" size="md" icon="arrow">
+                      Start a conversation
+                    </Button>
+                  </div>
+                </ScrollDrift>
+              </div>
             </div>
           </div>
+
+          {/* IMPRESSIVE STATS / PROOF STRIP WITH SCULPTURAL NUMBERS */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            {[
+              {
+                number: '25+',
+                label: 'Projects Delivered',
+                detail: 'Across 6 diverse sectors with verified measurable impact.',
+              },
+              {
+                number: '06',
+                label: 'Core Sectors',
+                detail: 'Hospitality, Luxury, Defence, Lifestyle, Food & Beverage, Travel.',
+              },
+              {
+                number: '100%',
+                label: 'Ground Execution',
+                detail: 'Operational SOPs, physical fit-outs, and production delivery.',
+              },
+              {
+                number: '0',
+                label: 'Agency Layers',
+                detail: 'Direct leadership access and end-to-end partner accountability.',
+              },
+            ].map((stat, idx) => (
+              <ScrollDrift key={idx} direction="up" distance={20} duration={0.8} delay={0.1 * idx}>
+                <div className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-all duration-300 space-y-3 group hover:shadow-card">
+                  <div className="flex items-baseline justify-between border-b border-stodio-border pb-3">
+                    <span className="text-3xl sm:text-4xl md:text-5xl font-black font-mono tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors">
+                      {stat.number}
+                    </span>
+                    <span className="text-[10px] font-mono font-bold text-stodio-subtle uppercase px-2 py-0.5 rounded bg-white border border-stodio-border">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-bold text-stodio-white tracking-tight uppercase">
+                      {stat.label}
+                    </h4>
+                    <p className="text-[11px] sm:text-xs text-stodio-muted leading-relaxed mt-1">
+                      {stat.detail}
+                    </p>
+                  </div>
+                </div>
+              </ScrollDrift>
+            ))}
+          </div>
+
         </div>
       </section>
 

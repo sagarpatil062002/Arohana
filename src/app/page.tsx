@@ -79,10 +79,13 @@ export default function HomePage() {
 
   return (
     <div className="space-y-0 text-stodio-white">
-      {/* 1. HERO / VIDEO CAROUSEL (With Overlaid Transparent Marquee & Modern Focus Areas) */}
+      {/* 1. HERO / VIDEO SHOWCASE (Clean & Unobstructed with Key Focus Areas) */}
       <HeroSection />
 
-      {/* 2. SEE OUR WORK & FLIPPING PROJECT METRICS SECTION */}
+      {/* 2. DEDICATED HIGH-VISIBILITY BRANDS & ORGANISATIONS TRUST STRIP */}
+      <LogoStrip />
+
+      {/* 3. SEE OUR WORK & FLIPPING PROJECT METRICS SECTION */}
       <WorkMetricsSection />
 
       {/* 3. SECTION 3 — SPECIAL PROJECT EXPERIENCE (INDIAN ARMY PROJECTS — LOCKED & UNCHANGED) */}

@@ -87,72 +87,118 @@ export default function IndianArmyProjectsPage() {
   return (
     <main className="min-h-screen bg-stodio-bg text-stodio-white selection:bg-stodio-red selection:text-white">
       {/* ========================================================================= */}
-      {/* 01. COMPACT CINEMATIC HERO (70–85vh Desktop / ~75vh Mobile)             */}
+      {/* 01. EDITORIAL HERO BANNER WITH STRONG FONTS & PROOF                      */}
       {/* ========================================================================= */}
-      <section className="relative min-h-[75vh] md:min-h-[80vh] flex flex-col justify-between py-12 md:py-16 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden text-left">
-        {/* Background Visual Anchor with subtle overlay */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-20 md:opacity-25">
-          <Image
-            src={ARMY_HERO_DATA.backgroundImage}
-            alt="Indian Army Projects background anchor"
-            fill
-            priority
-            className="object-cover object-center grayscale contrast-125"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-stodio-bg/80 to-stodio-bg/40" />
-        </div>
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center">
-          <div className="max-w-4xl space-y-6 text-left">
-            {/* Eyebrows */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold tracking-wider">
-                [ {ARMY_HERO_DATA.sectionPill} ]
-              </span>
-              <TagPill variant="red">{ARMY_HERO_DATA.eyebrow}</TagPill>
-              <span className="text-xs font-mono text-stodio-muted border-l border-stodio-border pl-2 sm:pl-3">
-                {ARMY_HERO_DATA.brandContext}
-              </span>
+      <section className="relative pt-6 sm:pt-10 pb-12 sm:pb-16 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
+          
+          {/* BANNER CONTAINER */}
+          <div className="relative rounded-3xl overflow-hidden bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 shadow-card">
+            {/* Banner Background Visual Anchor */}
+            <div className="absolute inset-0 z-0 pointer-events-none opacity-25">
+              <Image
+                src={ARMY_HERO_DATA.backgroundImage}
+                alt="Indian Army Projects background anchor"
+                fill
+                priority
+                className="object-cover object-center grayscale contrast-125"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent z-10" />
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-stodio-white leading-[1.05] uppercase">
-              Indian Army <br />
-              <span className="text-stodio-muted font-normal">Projects</span>
-            </h1>
+            {/* Banner Content */}
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+              <div className="lg:col-span-8 space-y-6">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <span className="text-xs font-mono font-bold text-white bg-stodio-red px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                    DEFENCE ARCHIVE
+                  </span>
+                  <span className="text-xs font-mono font-bold text-stodio-muted border border-stodio-border bg-white px-3 py-1 rounded-full uppercase">
+                    AUTHENTICATED RECORD
+                  </span>
+                </div>
 
-            {/* Supporting Statement */}
-            <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed max-w-2xl">
-              {ARMY_HERO_DATA.supportingStatement}
-            </p>
+                <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stodio-white leading-[1.05] uppercase">
+                  Indian Army <br />
+                  <span className="text-stodio-red">Projects.</span>
+                </h1>
 
-            {/* Field Record Navigation CTA */}
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <a
-                href="#field-record"
-                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-stodio-red text-white text-xs font-mono font-semibold uppercase hover:bg-stodio-redHover transition-all shadow-glow cursor-pointer"
+                <p className="text-base sm:text-lg md:text-xl text-stodio-muted font-normal leading-relaxed max-w-2xl">
+                  {ARMY_HERO_DATA.supportingStatement}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col justify-end space-y-4">
+                <div className="p-5 rounded-2xl bg-white border border-stodio-border space-y-2 shadow-sm">
+                  <span className="text-[11px] font-mono text-stodio-red font-bold uppercase tracking-wider block">
+                    Protocol Clearance
+                  </span>
+                  <p className="text-xs text-stodio-muted font-mono leading-relaxed">
+                    Visual documentation executed under military clearance guidelines across 14 Corps, Fire & Fury Corps, and Western Command.
+                  </p>
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href="#field-record"
+                    className="inline-flex items-center justify-between w-full gap-4 px-6 py-3.5 rounded-full bg-stodio-red text-white text-xs font-mono font-bold uppercase hover:bg-stodio-redHover transition-all shadow-glow cursor-pointer"
+                  >
+                    <span>EXPLORE FIELD RECORD</span>
+                    <ArrowDown className="w-4 h-4 animate-bounce" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* IMPRESSIVE STATS / PROOF STRIP WITH SCULPTURAL NUMBERS */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            {[
+              {
+                number: '09',
+                label: 'Documented Engagements',
+                detail: 'HQ, formations & specialized corps operations.',
+              },
+              {
+                number: '14K+',
+                label: 'FT Elevation Theatres',
+                detail: 'Extreme high-altitude Himalayan logistics.',
+              },
+              {
+                number: '04',
+                label: 'Military Commands',
+                detail: 'Western Command, 14 Corps, Fire & Fury, Sadbhavana.',
+              },
+              {
+                number: '100%',
+                label: 'Clearance Protocol',
+                detail: 'Strict compliance with military security guidelines.',
+              },
+            ].map((stat, idx) => (
+              <div
+                key={idx}
+                className="p-6 rounded-2xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-all duration-300 space-y-3 group hover:shadow-card"
               >
-                <span>Explore Field Record</span>
-                <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-              </a>
-              <span className="text-xs font-mono text-stodio-muted hidden sm:inline-block">
-                9 Documented Engagements · Ladakh & High-Altitude Theatres
-              </span>
-            </div>
+                <div className="flex items-baseline justify-between border-b border-stodio-border pb-3">
+                  <span className="text-3xl sm:text-4xl md:text-5xl font-black font-mono tracking-tight text-stodio-white group-hover:text-stodio-red transition-colors">
+                    {stat.number}
+                  </span>
+                  <span className="text-[10px] font-mono font-bold text-stodio-subtle uppercase px-2 py-0.5 rounded bg-white border border-stodio-border">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-stodio-white tracking-tight uppercase">
+                    {stat.label}
+                  </h4>
+                  <p className="text-[11px] sm:text-xs text-stodio-muted leading-relaxed mt-1">
+                    {stat.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
 
-        {/* Hero Bottom Bar */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-6 border-t border-stodio-border/60 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-stodio-muted">
-          <div className="flex items-center gap-4">
-            <span>[ ARCHIVE REF: IND-ARMY-2026 ]</span>
-            <span className="hidden md:inline text-stodio-border">|</span>
-            <span className="hidden md:inline">CLASSIFICATION: EDITORIAL RECORD</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>AUTHENTICATED FIELD DOCUMENTATION</span>
-          </div>
         </div>
       </section>
 
@@ -741,31 +787,7 @@ export default function IndianArmyProjectsPage() {
         )}
       </AnimatePresence>
 
-      {/* ========================================================================= */}
-      {/* 05. COMPACT KEY PROOF STRIP                                               */}
-      {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 border-b border-stodio-dashed border-stodio-border bg-stodio-surface/40 text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {ARMY_PAGE_PROOF_METRICS.map((metric, idx) => (
-              <div
-                key={idx}
-                className="p-3.5 sm:p-4 rounded-2xl bg-stodio-card/50 border border-stodio-border/60 space-y-1 text-left"
-              >
-                <span className="text-xl sm:text-3xl md:text-4xl font-bold font-mono text-stodio-white tracking-tight block">
-                  {metric.value}
-                </span>
-                <h4 className="text-[11px] sm:text-xs font-mono text-stodio-red font-semibold uppercase">
-                  {metric.label}
-                </h4>
-                <p className="text-[10px] sm:text-[11px] text-stodio-muted font-mono leading-tight">
-                  {metric.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       {/* ========================================================================= */}
       {/* 06. CLOSING STATEMENT & CTA                                              */}

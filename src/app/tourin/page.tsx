@@ -4,631 +4,654 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Compass, Mountain, CheckCircle2, MapPin, Eye } from 'lucide-react';
+import {
+  Compass,
+  Mountain,
+  Calendar,
+  Clock,
+  MapPin,
+  CheckCircle2,
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+  Users,
+  ChevronRight,
+  Mail,
+  Phone,
+  ShieldCheck,
+  Send,
+  Star,
+  Quote,
+} from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
-import { TourinExperienceItem, TOURIN_CONTENT } from '@/data/tourin';
+import { TOURIN_CONTENT, TourinExperienceItem } from '@/data/tourin';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
 import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
 import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 
-const EXPERIENCE_CATEGORIES = [
-  { id: 'people', label: 'People', image: '/images/tourin/tourin-hero.jpg', caption: 'Unhurried morning conversations with local elders' },
-  { id: 'stays', label: 'Stays', image: '/images/tourin/tourin-1.jpg', caption: 'Heritage Ladakhi homes and boutique eco-lodges' },
-  { id: 'food', label: 'Food', image: '/images/tourin/tourin-gallery-2.jpg', caption: 'Traditional Ladakhi buckwheat cuisine and butter tea' },
-  { id: 'roads', label: 'Roads', image: '/images/tourin/tourin-gallery-3.jpg', caption: 'Slower mountain routes with time to breathe' },
-  { id: 'landscapes', label: 'Landscapes', image: '/images/tourin/tourin-2.jpg', caption: 'Silent high plateaus and vast skies' },
-  { id: 'culture', label: 'Culture', image: '/images/tourin/tourin-gallery-4.jpg', caption: 'Monastic quiet and centuries-old frescoes' },
-];
-
-const TRAVELLER_TYPES = [
-  { num: '01', title: 'Curious travellers', description: 'Those who are curious rather than purely checklist-driven.' },
-  { num: '02', title: 'Destination explorers', description: 'Explorers who want to understand a destination, not only photograph it.' },
-  { num: '03', title: 'Local experience seekers', description: 'People who value local experiences and thoughtful pacing.' },
-  { num: '04', title: 'Small groups & families', description: 'Small groups, couples, families or individual travellers looking for a more personal journey.' },
-  { num: '05', title: 'Independent travellers', description: 'Travellers who want professional planning without feeling like they are being moved through a fixed tourist circuit.' },
-];
-
 export default function TourinPage() {
   const experiences = TOURIN_CONTENT.experiences as TourinExperienceItem[];
-  const [activeCategory, setActiveCategory] = useState('people');
-  const [activeJourney, setActiveJourney] = useState(0);
+  const [activeExpIndex, setActiveExpIndex] = useState(0);
+  const [activeGalleryFilter, setActiveGalleryFilter] = useState<string>('all');
+
+  // Interactive Quick Concierge Selector State
+  const [selectedStyle, setSelectedStyle] = useState('Cultural Immersion');
+  const [selectedSeason, setSelectedSeason] = useState('Summer (June – Aug)');
+  const [selectedGroup, setSelectedGroup] = useState('Couple / Duo');
+  const [conciergeSent, setConciergeSent] = useState(false);
 
   const hero = TOURIN_CONTENT.hero;
-  const whyTourin = TOURIN_CONTENT.whyTourin;
-  const whatWeBelieve = TOURIN_CONTENT.whatWeBelieve;
-  const whyLadakh = TOURIN_CONTENT.whyLadakh;
-  const whoIsTourinFor = TOURIN_CONTENT.whoIsTourinFor;
-  const theExperience = TOURIN_CONTENT.theExperience;
+  const pillars = TOURIN_CONTENT.travelPillars;
   const proof = TOURIN_CONTENT.proof;
-  const fromArohanaToTourin = TOURIN_CONTENT.fromArohanaToTourin;
-  const theNextChapter = TOURIN_CONTENT.theNextChapter;
-  const closing = TOURIN_CONTENT.closing;
+  const reflections = TOURIN_CONTENT.reflections;
+  const activeExp = experiences[activeExpIndex] || experiences[0];
+
+  const galleryItems =
+    activeGalleryFilter === 'all'
+      ? proof.gallery
+      : proof.gallery.filter((g) => g.category.toLowerCase().includes(activeGalleryFilter.toLowerCase()));
+
+  const handleConciergeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setConciergeSent(true);
+  };
 
   return (
-    <div className="space-y-0 text-stodio-white text-left">
-      {/* 1. IMMERSIVE IMAGE-LED HERO */}
-      <section className="relative w-full h-[90vh] min-h-[650px] max-h-[950px] overflow-hidden bg-stodio-bg">
-        <ParallaxLayer speed={0.15}>
-          <Image
-            src={hero.heroVisual.image}
-            alt={hero.heroVisual.alt}
-            fill
-            priority
-            className="object-cover scale-105"
-          />
-        </ParallaxLayer>
-        <div className="absolute inset-0 bg-gradient-to-t from-stodio-bg via-stodio-bg/40 to-transparent" />
+    <div className="space-y-0 text-stodio-white bg-stodio-bg text-left selection:bg-stodio-red selection:text-white">
+      {/* ========================================================================= */}
+      {/* 1. CINEMATIC LUXURY TOURISM HERO BANNER                                    */}
+      {/* ========================================================================= */}
+      <section className="relative min-h-[85vh] md:min-h-[90vh] flex flex-col justify-between py-12 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-bg overflow-hidden text-left">
+        {/* Full-Bleed Atmospheric Background Anchor */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-30 md:opacity-35">
+          <ParallaxLayer speed={0.12}>
+            <Image
+              src={hero.heroVisual.image}
+              alt={hero.heroVisual.alt}
+              fill
+              priority
+              className="object-cover object-center scale-105"
+            />
+          </ParallaxLayer>
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
+        </div>
 
-        <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:p-16 lg:p-20">
-          <div className="max-w-7xl mx-auto w-full space-y-5">
-            <ScrollDrift direction="up" distance={30} duration={1.2}>
-              <div className="flex flex-wrap items-center gap-3">
-                <TagPill variant="red">Ārohana-Built Brand</TagPill>
-                <span className="text-xs font-mono text-white/70 uppercase tracking-wider">Experiential Travel · High Himalayas</span>
+        {/* Hero Top Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center space-y-8">
+          <div className="max-w-4xl space-y-6 text-left">
+            <ScrollDrift direction="up" distance={20} duration={0.8} delay={0.05}>
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                <span className="text-xs font-mono font-bold text-white bg-stodio-red px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5" />
+                  {hero.badge}
+                </span>
+                <span className="text-xs font-mono font-bold text-stodio-muted border border-stodio-border bg-white px-3 py-1 rounded-full uppercase">
+                  Curated Himalayan Expeditions
+                </span>
               </div>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={50} duration={1.4} delay={0.1}>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-stodio-white leading-[1.05] max-w-4xl">
-                {hero.headline}
+            <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-stodio-white leading-[1.03] text-left">
+                Travel Beyond <br />
+                <span className="text-stodio-red">The Ordinary.</span>
               </h1>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={35} duration={1.4} delay={0.2}>
-              <p className="text-lg sm:text-2xl text-white/90 font-medium max-w-2xl leading-snug">
+            <ScrollDrift direction="up" distance={25} duration={1} delay={0.25}>
+              <p className="text-base sm:text-xl md:text-2xl text-stodio-muted font-medium leading-relaxed max-w-3xl text-left">
                 {hero.subheadlineLead}
               </p>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={30} duration={1.4} delay={0.3}>
-              <p className="text-sm sm:text-base text-white/70 max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm md:text-base text-stodio-subtle font-normal leading-relaxed max-w-2xl mt-2 text-left">
                 {hero.subheadlineBody}
               </p>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={25} duration={1.4} delay={0.4}>
-              <div className="flex flex-wrap items-center gap-3 pt-4">
-                <Button href="#experiences" variant="red" size="lg" icon="arrow">
-                  {closing.primaryCta.text}
+            {/* Quick Action Navigation */}
+            <ScrollDrift direction="up" distance={20} duration={1} delay={0.35}>
+              <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+                <Button href="#journeys" variant="red" size="lg" icon="arrow">
+                  Explore Curated Journeys
                 </Button>
-                <Button href="/contact" variant="dark" size="lg" icon="upRight">
-                  {closing.secondaryCta.text}
+                <Button href="#concierge" variant="dark" size="lg" icon="upRight">
+                  Custom Itinerary Concierge
                 </Button>
               </div>
             </ScrollDrift>
           </div>
         </div>
 
-        {/* Floating badge */}
-        <div className="absolute top-24 right-6 sm:right-10">
-          <AntigravityFloat amplitude={6} duration={7}>
-            <span className="text-[10px] sm:text-xs font-mono text-white/90 bg-black/50 px-4 py-2 rounded-full border border-white/20 backdrop-blur-md">
-              15+ Curated Expeditions
-            </span>
-          </AntigravityFloat>
-        </div>
-      </section>
-
-      {/* 2. THE REALISATION */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-            <div className="lg:col-span-4 space-y-4">
-              <ScrollDrift direction="up" distance={30} duration={1}>
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 01 ]</span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stodio-white mt-2">{whyTourin.title}</h2>
-                <p className="text-xs font-mono text-stodio-subtle uppercase tracking-wider mt-2">{whyTourin.tag}</p>
-              </ScrollDrift>
-            </div>
-            <div className="lg:col-span-8 space-y-5">
-              <ScrollDrift direction="up" distance={30} duration={1} delay={0.1}>
-                <p className="text-lg sm:text-xl md:text-2xl text-stodio-white font-medium leading-snug">
-                  {whyTourin.paragraphs[1]}
-                </p>
-              </ScrollDrift>
-              <ScrollDrift direction="up" distance={25} duration={1} delay={0.2}>
-                <p className="text-sm sm:text-base text-stodio-muted leading-relaxed">
-                  {whyTourin.paragraphs[2]}
-                </p>
-              </ScrollDrift>
-              <ScrollDrift direction="up" distance={25} duration={1} delay={0.3}>
-                <p className="text-sm sm:text-base text-stodio-muted leading-relaxed">
-                  {whyTourin.paragraphs[3]}
-                </p>
-              </ScrollDrift>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. CORE BELIEF - MANIFESTO */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[120px] sm:text-[200px] font-bold font-mono text-stodio-white/[0.02] select-none pointer-events-none">
-          "
-        </div>
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollDrift direction="up" distance={40} duration={1.2}>
-            <div className="max-w-4xl mx-auto text-center space-y-6">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 02 ]</span>
-              <blockquote className="text-2xl sm:text-4xl md:text-5xl font-bold text-stodio-white leading-tight tracking-tight">
-                {whatWeBelieve.leadQuote}
-              </blockquote>
-              <p className="text-sm sm:text-base text-stodio-muted max-w-2xl mx-auto leading-relaxed">
-                {whatWeBelieve.paragraphs[0]}
-              </p>
-            </div>
-          </ScrollDrift>
-        </div>
-      </section>
-
-      {/* 4. WHY LADAKH - MAP INSPIRED */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5 space-y-4">
-              <ScrollDrift direction="up" distance={30} duration={1}>
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 03 ]</span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-stodio-white mt-2">{whyLadakh.title}</h2>
-                <p className="text-sm text-stodio-muted mt-4 leading-relaxed">
-                  {whyLadakh.paragraphs[0]}
-                </p>
-                <p className="text-sm text-stodio-muted mt-3 leading-relaxed">
-                  {whyLadakh.paragraphs[1]}
-                </p>
-              </ScrollDrift>
-            </div>
-            <div className="lg:col-span-7">
-              <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border">
-                  <Image
-                    src="/images/tourin/tourin-2.jpg"
-                    alt="Ladakh landscapes"
-                    fill
-                    className="object-cover"
-                  />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-                    <div className="space-y-1">
-                      <span className="text-xs font-mono text-stodio-red font-semibold">Ladakh</span>
-                      <p className="text-xs text-white/80">Exploration · Culture · Landscapes · Encounters</p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollDrift>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. TRAVELLER COMPASS */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollDrift direction="up" distance={30} duration={1}>
-            <div className="flex items-center gap-3 pb-6 border-b border-stodio-border">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 04 ]</span>
-              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">{whoIsTourinFor.tag}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stodio-white mt-4">{whoIsTourinFor.title}</h2>
-          </ScrollDrift>
-
-          {/* Compass Navigation */}
-          <div className="mt-8 space-y-2">
-            {TRAVELLER_TYPES.map((type, idx) => (
-              <CompassItem key={idx} number={type.num} title={type.title} description={type.description} />
+        {/* HERO PROOF STRIP WITH IMPRESSIVE NUMBERS */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 rounded-3xl bg-white/90 backdrop-blur-md border border-stodio-border shadow-card">
+            {hero.quickStats.map((stat, idx) => (
+              <div key={idx} className="space-y-1 border-r border-stodio-border/60 last:border-r-0 pr-2">
+                <span className="text-2xl sm:text-3xl md:text-4xl font-black font-mono tracking-tight text-stodio-red block">
+                  {stat.value}
+                </span>
+                <span className="text-[11px] sm:text-xs font-mono font-bold text-stodio-white uppercase block leading-tight">
+                  {stat.label}
+                </span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. THE EXPERIENCE - VISUAL COMPOSITION */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollDrift direction="up" distance={30} duration={1}>
-            <div className="flex items-center gap-3 pb-6 border-b border-stodio-border">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 05 ]</span>
-              <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">{theExperience.tag}</span>
+      {/* ========================================================================= */}
+      {/* 2. INTERACTIVE TRAVEL CONCIERGE & ROUTE SELECTOR                          */}
+      {/* ========================================================================= */}
+      <section id="concierge" className="py-12 sm:py-16 md:py-20 border-b border-stodio-dashed border-stodio-border bg-stodio-surface text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stodio-border">
+            <div className="space-y-2">
+              <span className="text-xs font-mono font-bold text-stodio-red uppercase tracking-wider block">
+                [ 01 / Travel Concierge ]
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-stodio-white tracking-tight">
+                Design Your Bespoke Journey
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stodio-white mt-4">{theExperience.title}</h2>
-            <p className="text-sm text-stodio-muted mt-3 max-w-2xl leading-relaxed">
-              {theExperience.paragraphs[0]}
+            <p className="text-xs font-mono text-stodio-muted max-w-md">
+              Select your travel preferences below. Our journey curators tailor each route to your pace and season.
             </p>
-          </ScrollDrift>
+          </div>
 
-          {/* Experience Categories - Horizontal Scroll */}
-          <div className="mt-8">
-            <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-none">
-              {EXPERIENCE_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`shrink-0 px-4 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 ${
-                    activeCategory === cat.id
-                      ? 'bg-stodio-red text-white'
-                      : 'bg-stodio-surface text-stodio-muted border border-stodio-border hover:border-stodio-red'
-                  }`}
+          {/* Concierge Interactive Options Bar */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stodio-border shadow-card space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* 1. Journey Style */}
+              <div className="space-y-2.5">
+                <label className="text-xs font-mono font-bold text-stodio-white uppercase flex items-center gap-1.5">
+                  <Mountain className="w-3.5 h-3.5 text-stodio-red" />
+                  1. Desired Journey Style
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {['Cultural Immersion', 'Dark Sky & Lakes', 'Zanskar Expedition', 'Custom Route'].map((style) => (
+                    <button
+                      key={style}
+                      type="button"
+                      onClick={() => setSelectedStyle(style)}
+                      className={`px-3 py-2 rounded-xl text-xs font-mono font-semibold text-left transition-all cursor-pointer border ${
+                        selectedStyle === style
+                          ? 'bg-stodio-red text-white border-stodio-red shadow-sm'
+                          : 'bg-stodio-surface text-stodio-muted border-stodio-border hover:border-stodio-white hover:text-stodio-white'
+                      }`}
+                    >
+                      {style}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 2. Travel Season */}
+              <div className="space-y-2.5">
+                <label className="text-xs font-mono font-bold text-stodio-white uppercase flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-stodio-red" />
+                  2. Preferred Season
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    'Spring (May)',
+                    'Summer (June – Aug)',
+                    'Autumn (Sept – Oct)',
+                    'Winter (Dec – Feb)',
+                  ].map((season) => (
+                    <button
+                      key={season}
+                      type="button"
+                      onClick={() => setSelectedSeason(season)}
+                      className={`px-3 py-2 rounded-xl text-xs font-mono font-semibold text-left transition-all cursor-pointer border ${
+                        selectedSeason === season
+                          ? 'bg-stodio-red text-white border-stodio-red shadow-sm'
+                          : 'bg-stodio-surface text-stodio-muted border-stodio-border hover:border-stodio-white hover:text-stodio-white'
+                      }`}
+                    >
+                      {season}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* 3. Group Size */}
+              <div className="space-y-2.5">
+                <label className="text-xs font-mono font-bold text-stodio-white uppercase flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-stodio-red" />
+                  3. Travel Party
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {['Solo Explorer', 'Couple / Duo', 'Small Group (3–6)', 'Expedition (7+)'].map((group) => (
+                    <button
+                      key={group}
+                      type="button"
+                      onClick={() => setSelectedGroup(group)}
+                      className={`px-3 py-2 rounded-xl text-xs font-mono font-semibold text-left transition-all cursor-pointer border ${
+                        selectedGroup === group
+                          ? 'bg-stodio-red text-white border-stodio-red shadow-sm'
+                          : 'bg-stodio-surface text-stodio-muted border-stodio-border hover:border-stodio-white hover:text-stodio-white'
+                      }`}
+                    >
+                      {group}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Inquire Action Row */}
+            <div className="pt-4 border-t border-stodio-border flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="text-xs font-mono text-stodio-muted">
+                Selected: <span className="font-bold text-stodio-red">{selectedStyle}</span> · <span className="font-bold text-stodio-white">{selectedSeason}</span> · <span className="font-bold text-stodio-white">{selectedGroup}</span>
+              </div>
+
+              <div className="flex items-center gap-3 w-full sm:w-auto">
+                <Button
+                  href={`/contact?subject=Tourin%20Inquiry%20-%20${encodeURIComponent(selectedStyle)}&season=${encodeURIComponent(selectedSeason)}&group=${encodeURIComponent(selectedGroup)}`}
+                  variant="red"
+                  size="md"
+                  icon="arrow"
                 >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Active Category Display */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="mt-4"
-              >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                  <div className="md:col-span-8">
-                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border">
-                      <Image
-                        src={EXPERIENCE_CATEGORIES.find(c => c.id === activeCategory)?.image || ''}
-                        alt=""
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-                  <div className="md:col-span-4 flex flex-col justify-center">
-                    <span className="text-xs font-mono text-stodio-red uppercase tracking-wider">
-                      {EXPERIENCE_CATEGORIES.find(c => c.id === activeCategory)?.label}
-                    </span>
-                    <p className="text-sm text-stodio-muted mt-3 leading-relaxed">
-                      {EXPERIENCE_CATEGORIES.find(c => c.id === activeCategory)?.caption}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PROOF - TYPOGRAPHIC MOMENT */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollDrift direction="up" distance={40} duration={1.2}>
-            <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-              <span className="text-xs font-mono text-stodio-red font-semibold">[ 06 ]</span>
-              <div className="text-5xl sm:text-7xl md:text-9xl font-bold text-stodio-white tracking-tighter">
-                15+
-              </div>
-              <p className="text-base sm:text-xl font-semibold text-stodio-white">Curated Journeys Completed</p>
-              <p className="text-xs sm:text-sm text-stodio-muted max-w-xl mx-auto leading-relaxed">
-                {proof.paragraphs[0]}
-              </p>
-            </div>
-          </ScrollDrift>
-        </div>
-      </section>
-
-      {/* 8. VISUAL FRAMES - MAGAZINE GRID */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollDrift direction="up" distance={30} duration={1}>
-            <div className="flex items-center justify-between pb-6 border-b border-stodio-border">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 07 ]</span>
-                <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">Visual Proof</span>
-              </div>
-              <span className="text-[10px] font-mono text-stodio-subtle uppercase">8 Curated Frames</span>
-            </div>
-          </ScrollDrift>
-
-          {/* Asymmetrical Magazine Grid */}
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
-            {/* Large top-left */}
-            <div className="col-span-2 row-span-2 relative aspect-square rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[0].src} alt={proof.gallery[0].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3">
-                <span className="text-[10px] font-mono text-stodio-red uppercase">{proof.gallery[0].category}</span>
-                <p className="text-xs text-white/90 mt-1 line-clamp-2">{proof.gallery[0].caption}</p>
-              </div>
-            </div>
-            {/* Top right */}
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[1].src} alt={proof.gallery[1].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[9px] font-mono text-stodio-red uppercase">{proof.gallery[1].category}</span>
-              </div>
-            </div>
-            {/* Top far right */}
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[2].src} alt={proof.gallery[2].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[9px] font-mono text-stodio-red uppercase">{proof.gallery[2].category}</span>
-              </div>
-            </div>
-            {/* Bottom right */}
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[3].src} alt={proof.gallery[3].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[9px] font-mono text-stodio-red uppercase">{proof.gallery[3].category}</span>
-              </div>
-            </div>
-            {/* Bottom far right */}
-            <div className="relative aspect-square rounded-xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[4].src} alt={proof.gallery[4].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[9px] font-mono text-stodio-red uppercase">{proof.gallery[4].category}</span>
-              </div>
-            </div>
-            {/* Bottom wide */}
-            <div className="col-span-2 relative aspect-[2/1] rounded-xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[5].src} alt={proof.gallery[5].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[9px] font-mono text-stodio-red uppercase">{proof.gallery[5].category}</span>
-              </div>
-            </div>
-            {/* Bottom wide right */}
-            <div className="col-span-2 relative aspect-[2/1] rounded-xl overflow-hidden bg-stodio-card border border-stodio-border group">
-              <Image src={proof.gallery[6].src} alt={proof.gallery[6].alt} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2">
-                <span className="text-[9px] font-mono text-stodio-red uppercase">{proof.gallery[6].category}</span>
+                  Request Customized Itinerary
+                </Button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. FROM ĀROHANA TO TOURIN */}
-      <section className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <ScrollDrift direction="up" distance={30} duration={1}>
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 08 ]</span>
-                <h2 className="text-xl sm:text-2xl font-bold text-stodio-white mt-2">{fromArohanaToTourin.title}</h2>
-                <p className="text-sm text-stodio-muted mt-3 leading-relaxed">
-                  {fromArohanaToTourin.paragraphs[0]}
-                </p>
-                <p className="text-sm text-stodio-muted mt-3 leading-relaxed">
-                  {fromArohanaToTourin.paragraphs[1]}
-                </p>
-              </ScrollDrift>
-            </div>
-            <div className="lg:col-span-7">
-              <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
-                <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
-                  {/* Ārohana */}
-                  <div className="w-full sm:flex-1 p-5 sm:p-6 rounded-2xl bg-stodio-card border border-stodio-border text-center space-y-3">
-                    <span className="text-xs font-mono text-stodio-red font-semibold">ĀROHANA</span>
-                    <div className="space-y-1 text-xs text-stodio-muted">
-                      <p>Build Brands</p>
-                      <p>Build Businesses</p>
-                      <p>Build Experiences</p>
-                    </div>
-                  </div>
-                  {/* Arrow */}
-                  <div className="flex flex-col items-center gap-1 py-1 sm:py-0">
-                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 text-stodio-red rotate-90 sm:rotate-0 transition-transform" />
-                    <span className="text-[9px] font-mono text-stodio-subtle uppercase">extends</span>
-                  </div>
-                  {/* Tourin */}
-                  <div className="w-full sm:flex-1 p-5 sm:p-6 rounded-2xl bg-stodio-card border border-stodio-red/30 text-center space-y-3">
-                    <span className="text-xs font-mono text-stodio-red font-semibold">TOURIN</span>
-                    <div className="space-y-1 text-xs text-stodio-muted">
-                      <p>Build Journeys</p>
-                      <p>Build Connection</p>
-                      <p>Build Memories</p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollDrift>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. JOURNEY DECK - STACKED CARDS */}
-      <section id="experiences" className="py-10 sm:py-14 md:py-18 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <ScrollDrift direction="up" distance={30} duration={1}>
-            <div className="flex items-center justify-between pb-6 border-b border-stodio-border">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 09 ]</span>
-                <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider">Curated Itineraries</span>
+      {/* ========================================================================= */}
+      {/* 3. FEATURED CURATED JOURNEYS (TRUE EXPEDITION ITINERARIES)               */}
+      {/* ========================================================================= */}
+      <section id="journeys" className="py-14 sm:py-20 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+          {/* Section Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+            <div className="space-y-2 text-left">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <span className="text-xs font-mono font-bold text-white bg-stodio-red px-2.5 py-0.5 rounded-full shadow-sm">
+                  02
+                </span>
+                <TagPill variant="red">EXPEDITION FRAMEWORKS</TagPill>
               </div>
-              <span className="text-[10px] font-mono text-stodio-subtle uppercase">Sample Journeys</span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-stodio-white tracking-tight leading-tight">
+                Curated Travel Journeys
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stodio-white mt-4">Sample Experiential Journeys</h2>
-          </ScrollDrift>
+            <p className="text-xs font-mono text-stodio-muted max-w-md">
+              Each journey is paced for acclimatization, authentic local encounters, and secluded landscapes.
+            </p>
+          </div>
 
-          {/* Journey Navigation */}
-          <div className="mt-8">
-            <div className="flex items-center gap-2 sm:gap-4 mb-6 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
-              {experiences.map((exp, idx) => (
+          {/* Journey Selector Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+            {experiences.map((exp, idx) => {
+              const isSelected = activeExpIndex === idx;
+              return (
                 <button
                   key={exp.id}
-                  onClick={() => setActiveJourney(idx)}
-                  className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full text-xs font-mono shrink-0 transition-all duration-300 ${
-                    activeJourney === idx
-                      ? 'bg-stodio-red text-white'
-                      : 'bg-transparent text-stodio-subtle hover:text-stodio-white border border-stodio-border'
+                  onClick={() => setActiveExpIndex(idx)}
+                  className={`px-5 py-3 rounded-2xl text-xs font-mono font-bold uppercase whitespace-nowrap transition-all duration-300 cursor-pointer flex items-center gap-2.5 border ${
+                    isSelected
+                      ? 'bg-stodio-red text-white border-stodio-red shadow-md scale-102'
+                      : 'bg-stodio-surface text-stodio-muted border-stodio-border hover:border-stodio-white hover:text-stodio-white'
                   }`}
                 >
                   <span>0{idx + 1}</span>
-                  <span className="hidden sm:inline">{exp.title.split(':')[0]}</span>
+                  <span>{exp.title.split(':')[0]}</span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
+          </div>
 
-            {/* Active Journey Display */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeJourney}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {experiences[activeJourney] && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div className="lg:col-span-7">
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border">
-                        <Image
-                          src={experiences[activeJourney].image}
-                          alt={experiences[activeJourney].title}
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="absolute top-4 left-4">
-                          <span className="text-xs font-mono text-stodio-red bg-stodio-card/90 px-3 py-1 rounded-full border border-stodio-border font-bold">
-                            {experiences[activeJourney].pacing}
-                          </span>
-                        </div>
-                      </div>
+          {/* ACTIVE EXPEDITION SHOWCASE STAGE */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeExp.id}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-12 shadow-card space-y-8"
+            >
+              {/* Top Meta Bar */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Left Visual Stage */}
+                <div className="lg:col-span-6 space-y-4">
+                  <div className="relative aspect-[16/11] rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border shadow-md group">
+                    <Image
+                      src={activeExp.image}
+                      alt={activeExp.title}
+                      fill
+                      priority
+                      className="object-cover transition-transform duration-700 group-hover:scale-103"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+
+                    {/* Top Badges */}
+                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                      <span className="text-xs font-mono font-bold px-3 py-1 rounded-xl bg-stodio-red text-white uppercase shadow-sm">
+                        {activeExp.duration}
+                      </span>
+                      <span className="text-xs font-mono font-bold px-3 py-1 rounded-xl bg-black/60 text-white backdrop-blur-md border border-white/20 uppercase">
+                        {activeExp.elevation}
+                      </span>
                     </div>
-                    <div className="lg:col-span-5 space-y-4">
-                      <div>
-                        <span className="text-[10px] font-mono text-stodio-subtle uppercase">0{activeJourney + 1} / 0{experiences.length}</span>
-                        <h3 className="text-xl sm:text-2xl font-bold text-stodio-white mt-2">{experiences[activeJourney].title}</h3>
-                        <p className="text-xs font-mono text-stodio-red mt-1">{experiences[activeJourney].subtitle}</p>
-                      </div>
-                      <p className="text-sm text-stodio-muted leading-relaxed">
-                        {experiences[activeJourney].overview}
-                      </p>
-                      <div className="space-y-2 pt-3 border-t border-stodio-border">
-                        <span className="text-[10px] font-mono text-stodio-subtle uppercase font-bold">Curated Highlights</span>
-                        {experiences[activeJourney].highlights.slice(0, 3).map((hl, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-stodio-white/90">
-                            <span className="text-stodio-red mt-0.5">•</span>
-                            <span>{hl}</span>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="pt-3">
-                        <Button href="/contact" variant="red" size="sm" icon="arrow">
-                          Request Journey Details
-                        </Button>
-                      </div>
+
+                    {/* Bottom Caption */}
+                    <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
+                      <span className="text-xs font-mono text-stodio-red font-bold uppercase tracking-wider block">
+                        {activeExp.pacing}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-bold leading-snug">
+                        {activeExp.title}
+                      </h3>
                     </div>
                   </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
 
-            {/* Navigation */}
-            <div className="flex items-center justify-between mt-6 pt-4 border-t border-stodio-border">
-              <span className="text-xs font-mono text-stodio-subtle">
-                0{activeJourney + 1} / 0{experiences.length}
+                  {/* Trip Spec Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white border border-stodio-border text-xs font-mono">
+                    <div>
+                      <span className="text-[10px] text-stodio-subtle uppercase block">Region</span>
+                      <span className="font-bold text-stodio-white truncate block">{activeExp.region.split('(')[0]}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-stodio-subtle uppercase block">Best Season</span>
+                      <span className="font-bold text-stodio-white block">{activeExp.bestSeason}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-stodio-subtle uppercase block">Party</span>
+                      <span className="font-bold text-stodio-white block">{activeExp.idealFor.split('&')[0]}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Details Column */}
+                <div className="lg:col-span-6 space-y-6">
+                  <div className="space-y-2">
+                    <span className="text-xs font-mono font-bold text-stodio-red uppercase tracking-wider block">
+                      {activeExp.subtitle}
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-stodio-white tracking-tight leading-tight">
+                      {activeExp.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-stodio-muted font-normal leading-relaxed">
+                      {activeExp.overview}
+                    </p>
+                  </div>
+
+                  {/* Curated Highlights */}
+                  <div className="space-y-2.5 pt-2 border-t border-stodio-border/60">
+                    <span className="text-xs font-mono font-bold text-stodio-white uppercase tracking-wider block">
+                      Curated Journey Highlights
+                    </span>
+                    <div className="space-y-2">
+                      {activeExp.highlights.map((hl, hIdx) => (
+                        <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-stodio-muted">
+                          <CheckCircle2 className="w-4 h-4 text-stodio-red shrink-0 mt-0.5" />
+                          <span>{hl}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Included Services */}
+                  <div className="p-4 rounded-2xl bg-white border border-stodio-border space-y-2">
+                    <span className="text-[11px] font-mono font-bold text-stodio-white uppercase tracking-wider block">
+                      Tourin Standard Inclusions
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-mono text-stodio-muted">
+                      {activeExp.includedFeatures.map((inc, iIdx) => (
+                        <div key={iIdx} className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-stodio-red shrink-0" />
+                          <span className="truncate">{inc}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Link */}
+                  <div className="pt-2 flex flex-wrap items-center gap-4">
+                    <Button
+                      href={`/contact?expedition=${encodeURIComponent(activeExp.title)}`}
+                      variant="red"
+                      size="md"
+                      icon="arrow"
+                    >
+                      Inquire About This Journey
+                    </Button>
+                    <span className="text-xs font-mono text-stodio-muted">
+                      {activeExp.sampleNotice}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Day-by-Day Journey Phases */}
+              <div className="pt-6 border-t border-stodio-border space-y-4">
+                <span className="text-xs font-mono font-bold text-stodio-white uppercase tracking-wider block">
+                  Sample Route & Progression
+                </span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {activeExp.itineraryPhases.map((phase, pIdx) => (
+                    <div
+                      key={pIdx}
+                      className="p-4 rounded-2xl bg-white border border-stodio-border space-y-2 text-left"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-mono font-bold text-white bg-stodio-red px-2.5 py-0.5 rounded-md">
+                          {phase.phase}
+                        </span>
+                        <span className="text-[10px] font-mono text-stodio-subtle uppercase">
+                          Phase 0{pIdx + 1}
+                        </span>
+                      </div>
+                      <h4 className="text-xs sm:text-sm font-bold text-stodio-white tracking-tight">
+                        {phase.title}
+                      </h4>
+                      <p className="text-xs text-stodio-muted leading-relaxed">
+                        {phase.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 4. THE 4 TRAVEL PILLARS (TOURISM PHILOSOPHY)                              */}
+      {/* ========================================================================= */}
+      <section className="py-14 sm:py-20 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+          <div className="space-y-3 max-w-3xl text-left">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono font-bold text-white bg-stodio-red px-2.5 py-0.5 rounded-full shadow-sm">
+                03
               </span>
-              <button
-                onClick={() => setActiveJourney((prev) => (prev + 1) % experiences.length)}
-                className="flex items-center gap-2 text-xs font-mono text-stodio-red hover:text-white transition-colors"
-              >
-                <span>Next Journey</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <TagPill variant="red">{pillars.tag}</TagPill>
             </div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-stodio-white tracking-tight leading-tight">
+              {pillars.title}
+            </h2>
+            <p className="text-base sm:text-lg text-stodio-muted font-normal leading-relaxed">
+              {pillars.subtitle}
+            </p>
+          </div>
+
+          {/* 4 Pillar Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {pillars.pillars.map((p, idx) => (
+              <ScrollDrift key={p.number} direction="up" distance={20} duration={0.8} delay={idx * 0.08}>
+                <div className="p-6 rounded-3xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/50 hover:bg-white transition-all duration-300 space-y-4 flex flex-col justify-between h-full group hover:shadow-card">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between border-b border-stodio-border pb-3">
+                      <span className="text-2xl font-black font-mono text-stodio-red">
+                        [ {p.number} ]
+                      </span>
+                      <span className="w-2 h-2 rounded-full bg-stodio-red" />
+                    </div>
+
+                    <h3 className="text-base font-bold text-stodio-white tracking-tight leading-snug">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs font-mono font-semibold text-stodio-red">
+                      {p.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
+                    {p.description}
+                  </p>
+                </div>
+              </ScrollDrift>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 11. FINAL CTA */}
-      <section className="py-10 sm:py-14 md:py-18 bg-stodio-bg relative overflow-hidden text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="w-full rounded-2xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 space-y-6 relative overflow-hidden shadow-card">
-            <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
-              <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <AntigravityFloat amplitude={4} duration={6}>
-                  <TagPill variant="red">Plan Your Experience</TagPill>
-                </AntigravityFloat>
+      {/* ========================================================================= */}
+      {/* 5. VISUAL DISPATCH GALLERY                                                */}
+      {/* ========================================================================= */}
+      <section className="py-14 sm:py-20 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-surface text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stodio-border text-left">
+            <div className="space-y-2 text-left">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <span className="text-xs font-mono font-bold text-white bg-stodio-red px-2.5 py-0.5 rounded-full shadow-sm">
+                  04
+                </span>
+                <TagPill variant="red">{proof.tag}</TagPill>
               </div>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-stodio-white leading-tight">
-                {closing.headline}
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-stodio-white tracking-tight leading-tight">
+                {proof.title}
               </h2>
-            </ScrollDrift>
+            </div>
+            <p className="text-xs font-mono text-stodio-muted max-w-md">
+              {proof.subtitle}
+            </p>
+          </div>
 
-            <ScrollDrift direction="up" distance={35} duration={1.2} delay={0.25}>
-              <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed">
-                {closing.subheadline}
-              </p>
-            </ScrollDrift>
+          {/* Magazine Gallery Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            {galleryItems.map((photo, idx) => {
+              const isLarge = idx === 0 || idx === 5;
+              return (
+                <div
+                  key={idx}
+                  className={`group relative rounded-2xl overflow-hidden bg-stodio-card border border-stodio-border shadow-sm hover:shadow-xl transition-all duration-300 ${
+                    isLarge ? 'col-span-2 row-span-2 aspect-[4/3] md:aspect-auto min-h-[300px]' : 'aspect-square'
+                  }`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
-            <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.35}>
-              <div className="pt-2 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
-                <Button href="#experiences" variant="red" size="lg" icon="arrow">
-                  {closing.primaryCta.text}
-                </Button>
-                <Button href={closing.secondaryCta.href} variant="dark" size="lg" icon="upRight">
-                  {closing.secondaryCta.text}
-                </Button>
-              </div>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={20} duration={1.2} delay={0.45}>
-              <div className="pt-4 border-t border-stodio-border flex flex-wrap items-center justify-start gap-3 sm:gap-6 text-[10px] sm:text-xs font-mono text-stodio-subtle uppercase">
-                <span>Direct Route Planning</span>
-                <span>·</span>
-                <span>Local Homestay Partnerships</span>
-                <span>·</span>
-                <span>Lived Experience</span>
-              </div>
-            </ScrollDrift>
+                  <div className="absolute bottom-0 inset-x-0 p-3 sm:p-4 text-white space-y-1">
+                    <span className="text-[10px] font-mono text-stodio-red font-bold uppercase tracking-wider block">
+                      {photo.category}
+                    </span>
+                    <p className="text-xs text-white/95 line-clamp-2 leading-relaxed">
+                      {photo.caption}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
-    </div>
-  );
-}
 
-// Compass Item Component
-function CompassItem({ number, title, description }: { number: string; title: string; description: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div className="border-b border-stodio-border/50">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center gap-4 py-4 text-left group cursor-pointer"
-      >
-        <span className={`text-[11px] font-mono font-semibold transition-colors duration-300 ${
-          isOpen ? 'text-stodio-red' : 'text-stodio-subtle'
-        }`}>
-          {number}
-        </span>
-        <span className={`flex-1 font-semibold transition-all duration-300 ${
-          isOpen ? 'text-white text-base' : 'text-stodio-muted text-sm'
-        }`}>
-          {title}
-        </span>
-        <motion.div animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: 0.3 }}>
-          <div className="relative w-4 h-4">
-            <div className="absolute top-1/2 left-0 w-4 h-px bg-stodio-red -translate-y-1/2" />
-            <div className={`absolute left-1/2 top-0 w-px h-4 bg-stodio-red -translate-x-1/2 transition-transform duration-300 ${isOpen ? 'scale-y-0' : 'scale-y-100'}`} />
-          </div>
-        </motion.div>
-      </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="pb-4 pl-10">
-              <p className="text-sm text-stodio-muted leading-relaxed">{description}</p>
+      {/* ========================================================================= */}
+      {/* 6. TRAVELER REFLECTIONS (GENUINE TESTIMONIALS)                             */}
+      {/* ========================================================================= */}
+      <section className="py-14 sm:py-20 md:py-24 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
+          <div className="space-y-3 max-w-3xl text-left">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="text-xs font-mono font-bold text-white bg-stodio-red px-2.5 py-0.5 rounded-full shadow-sm">
+                05
+              </span>
+              <TagPill variant="red">TRAVELER REFLECTIONS</TagPill>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stodio-white tracking-tight leading-tight">
+              A Traveler’s Perspective
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {reflections.map((ref, idx) => (
+              <ScrollDrift key={ref.id} direction="up" distance={20} duration={0.8} delay={idx * 0.1}>
+                <div className="p-6 sm:p-8 rounded-3xl bg-stodio-surface border border-stodio-border flex flex-col justify-between h-full space-y-6 shadow-sm hover:shadow-card transition-all">
+                  <div className="space-y-4">
+                    <Quote className="w-8 h-8 text-stodio-red opacity-80" />
+                    <p className="text-sm sm:text-base text-stodio-white font-normal leading-relaxed">
+                      "{ref.quote}"
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-stodio-border/60">
+                    <h4 className="text-sm font-bold text-stodio-white">
+                      {ref.author}
+                    </h4>
+                    <p className="text-xs font-mono text-stodio-red font-semibold">
+                      {ref.journeyType} · {ref.location}
+                    </p>
+                    <span className="text-[10px] font-mono text-stodio-subtle uppercase block mt-0.5">
+                      Completed in {ref.year}
+                    </span>
+                  </div>
+                </div>
+              </ScrollDrift>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 7. CLOSING INVITATION & DIRECT CONCIERGE                                 */}
+      {/* ========================================================================= */}
+      <section className="py-16 sm:py-24 md:py-32 bg-stodio-bg relative overflow-hidden text-left">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
+          <div className="rounded-3xl bg-stodio-surface border border-stodio-border p-8 sm:p-12 md:p-16 relative overflow-hidden shadow-card space-y-8">
+            <div className="max-w-3xl space-y-6 text-left relative z-10">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono font-bold text-white bg-stodio-red px-3 py-1 rounded-full uppercase tracking-wider">
+                  START YOUR EXPEDITION
+                </span>
+              </div>
+
+              <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-stodio-white leading-tight">
+                Come travel differently.
+              </h2>
+
+              <p className="text-base sm:text-xl text-stodio-muted font-normal leading-relaxed">
+                Whether you are seeking a slow cultural immersion with family, a high-altitude dark sky retreat, or a customized mountain expedition — talk directly with our journey architects.
+              </p>
+
+              <div className="pt-4 flex flex-wrap items-center gap-4">
+                <Button href="/contact?type=tourin" variant="red" size="lg" icon="arrow">
+                  Talk to a Journey Curator
+                </Button>
+                <a
+                  href="tel:+918380092241"
+                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-stodio-white hover:text-stodio-red transition-colors uppercase px-4 py-3 border border-stodio-border rounded-full bg-white shadow-sm"
+                >
+                  <Phone className="w-3.5 h-3.5 text-stodio-red" />
+                  <span>+91 8380092241</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

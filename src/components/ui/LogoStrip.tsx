@@ -13,8 +13,8 @@ export function LogoStrip() {
   const displayList = approvedLogos.length > 0 ? approvedLogos : list;
 
   return (
-    <div className="w-full py-6 md:py-8 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+    <div className="w-full py-10 sm:py-14 md:py-16 border-y border-stodio-dashed border-stodio-border bg-stodio-bg relative overflow-hidden text-left">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12">
         {/* Intro Ticker Lead with Rotating Star Icon */}
         <div className="flex items-center gap-3.5 flex-shrink-0 z-10 bg-stodio-bg pr-4">
           <div className="w-8 h-8 rounded-full border border-stodio-border bg-stodio-card flex items-center justify-center flex-shrink-0 shadow-sm">
@@ -30,25 +30,25 @@ export function LogoStrip() {
               />
             </svg>
           </div>
-          <span className="text-xs font-mono uppercase tracking-wider text-stodio-white font-semibold whitespace-nowrap">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-stodio-white font-semibold whitespace-nowrap">
             Brands and organisations we’ve worked with
           </span>
         </div>
 
         {/* Scrolling Ticker Stream with 70s linear infinite duration and soft glide on hover */}
-        <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="relative flex-1 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <AmbientTicker speed={70} pauseOnHover={true}>
             {displayList.map((brand, idx) => (
-              <div key={idx} className="flex items-center gap-4 group cursor-pointer">
-                <span className="text-sm font-medium tracking-tight text-stodio-muted group-hover:text-stodio-white transition-colors duration-300">
+              <div key={idx} className="flex items-center gap-4 group cursor-pointer flex-shrink-0">
+                <span className="text-sm font-medium tracking-tight text-stodio-muted group-hover:text-stodio-white transition-colors duration-300 whitespace-nowrap">
                   {brand.brandName}
                 </span>
                 {brand.sector && (
-                  <span className="text-[10px] font-mono text-stodio-subtle uppercase px-2 py-0.5 rounded-full border border-stodio-border group-hover:border-stodio-red/40 transition-colors">
+                  <span className="text-[10px] font-mono text-stodio-subtle uppercase px-2.5 py-0.5 rounded-full border border-stodio-border group-hover:border-stodio-red/40 group-hover:text-stodio-red transition-colors whitespace-nowrap">
                     {brand.sector}
                   </span>
                 )}
-                <span className="text-stodio-red font-mono text-xs">/</span>
+                <span className="text-stodio-red font-mono text-xs select-none">/</span>
               </div>
             ))}
           </AmbientTicker>
@@ -57,3 +57,5 @@ export function LogoStrip() {
     </div>
   );
 }
+
+

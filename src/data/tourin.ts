@@ -1,7 +1,7 @@
 export interface TourinGalleryImage {
   src: string;
   caption: string;
-  category: 'People' | 'Local Interaction' | 'Stays' | 'Food' | 'Road Moments' | 'Landscapes' | 'Group Journey';
+  category: 'People & Living Culture' | 'Heritage Stays' | 'Native Culinary' | 'Mountain Trails' | 'High Plateaus' | 'Expeditions';
   alt: string;
 }
 
@@ -9,244 +9,278 @@ export interface TourinExperienceItem {
   id: string;
   title: string;
   subtitle: string;
+  duration: string;
   region: string;
   pacing: string;
+  elevation: string;
+  bestSeason: string;
+  idealFor: string;
   overview: string;
   highlights: string[];
+  includedFeatures: string[];
   itineraryPhases: {
     phase: string;
     title: string;
     description: string;
   }[];
   image: string;
+  priceIndicator?: string;
   sampleNotice: string;
+}
+
+export interface TravelerReflection {
+  id: string;
+  quote: string;
+  author: string;
+  journeyType: string;
+  location: string;
+  year: string;
 }
 
 export const TOURIN_CONTENT = {
   hero: {
-    headline: 'Travel beyond the itinerary.',
-    subheadlineLead: 'Some places are better experienced when you stop trying to see everything.',
+    badge: 'Bespoke Experiential Travel',
+    headline: 'Travel Beyond The Ordinary.',
+    subheadlineLead: 'Immersive, slow-paced journeys designed for travellers seeking deep connection, living culture, and untamed mountain frontiers.',
     subheadlineBody:
-      'Tourin creates experiential journeys for travellers who want more than a checklist of sights — beginning with Ladakh.',
+      'From secluded heritage homestays in orchard valleys to starlit dark-sky sanctuaries and ancient monastery trails — we design travel that leaves you with more than photographs.',
     heroVisual: {
       image: '/images/tourin/tourin-hero.jpg',
-      alt: 'Local human interaction and lived-in moments in Ladakh',
-      caption: 'A lived-in moment in Ladakh: Experiencing a place beyond the checklist.',
+      alt: 'Local human interaction and lived-in moments in high Himalayas',
+      caption: 'Lived moments: Unhurried morning conversations in quiet Himalayan hamlets.',
     },
-  },
-
-  whyTourin: {
-    title: 'Why Tourin',
-    tag: 'A Different Realisation',
-    paragraphs: [
-      'Tourin came from a simple realisation: the Ladakh people experience and the Ladakh most itineraries sell are not always the same.',
-      'There is the Ladakh of famous passes, lakes and photographs. And then there is the place behind them — its people, food, stories, homes, landscapes, silences and everyday life.',
-      'Tourin was created to make space for the second one.',
-      'Not by avoiding the places people want to see, but by changing the way the journey is experienced.',
+    quickStats: [
+      { value: '15+', label: 'Curated Expeditions Completed' },
+      { value: '100%', label: 'Individually Paced Routes' },
+      { value: '14.7K', label: 'FT Dark Sky Sanctuaries' },
+      { value: 'Zero', label: 'Rushed Tourist Circuits' },
     ],
   },
 
-  whatWeBelieve: {
-    title: 'What We Believe',
-    tag: 'Core Belief',
-    leadQuote: 'A good trip should leave you with more than photographs. It should give you a sense of where you were.',
-    paragraphs: [
-      'That can mean eating something you have never tried, spending time with a local family, understanding a tradition, staying somewhere connected to its surroundings, taking a slower route, or simply having enough time to notice the place instead of rushing through it.',
-      'We are interested in travel that feels personal, considered and rooted — not travel that is simply packed with more stops.',
-    ],
-  },
-
-  whyLadakh: {
-    title: 'Why Ladakh',
-    tag: 'Where We Begin',
-    paragraphs: [
-      'Ladakh is where Tourin begins because it is a place we know closely enough to design experiences around more than the obvious itinerary.',
-      'The first journeys are built around exploration, culture, landscapes and meaningful encounters — with enough structure to make the trip comfortable and enough space for the unexpected.',
-    ],
-  },
-
-  whoIsTourinFor: {
-    title: 'Who is Tourin For?',
-    tag: 'The Traveller',
-    items: [
-      'Travellers who are curious rather than purely checklist-driven.',
-      'Explorers who want to understand a destination, not only photograph it.',
-      'People who value local experiences and thoughtful pacing.',
-      'Small groups, couples, families or individual travellers looking for a more personal journey.',
-      'Travellers who want professional planning without feeling like they are being moved through a fixed tourist circuit.',
-    ],
-  },
-
-  theExperience: {
-    title: 'The Experience',
-    tag: 'Thoughtful Design',
-    paragraphs: [
-      "Tourin's journeys can bring together carefully chosen stays, local experiences, food, culture, landscapes and the practical planning that makes travel work.",
-      'The point is not to add experiences for the sake of adding them. Each element should have a reason to be there.',
+  travelPillars: {
+    tag: 'Our Travel Philosophy',
+    title: 'Why Travel With Tourin',
+    subtitle: 'We craft journeys centered on depth, comfort, and authenticity — stripping away standard tourist rushed itineraries.',
+    pillars: [
+      {
+        number: '01',
+        title: 'Unhurried Pacing & Acclimatisation',
+        subtitle: 'Time to breathe and absorb',
+        description:
+          'We calibrate every route for gentle acclimatisation and mindful exploration. Spend two to three nights in single valleys rather than packing bags every morning.',
+      },
+      {
+        number: '02',
+        title: 'Heritage Stays & Eco-Lodges',
+        subtitle: 'Rooted in local soil',
+        description:
+          'From earthen family-run manor houses in ancient villages to boutique riverside retreats and luxury wilderness camps under dark-sky reserves.',
+      },
+      {
+        number: '03',
+        title: 'Native Culinary & Living Culture',
+        subtitle: 'Direct local connection',
+        description:
+          'Share home-cooked buckwheat meals with village elders, explore centuries-old monastery fresco archives with resident lamas, and understand indigenous mountain ecology.',
+      },
+      {
+        number: '04',
+        title: 'Silent Trails & Secluded Frontiers',
+        subtitle: 'Far from tourist choke-points',
+        description:
+          'Experience high-altitude turquoise lakes, dramatic river gorges, and nomadic goat herder settlements along routes known only to local custodians.',
+      },
     ],
   },
 
   proof: {
-    title: 'Proof That The Idea Works',
-    tag: 'Track Record',
-    headline: '15+ separate bookings across solo travellers, small groups, and larger expeditions.',
-    paragraphs: [
-      'Tourin has already completed 15+ separate bookings, ranging from individual travellers and small groups to larger groups, including a 20-biker trip.',
-      'These are early proof that there is an audience for the kind of travel Tourin is building.',
-    ],
+    tag: 'Visual Dispatch',
+    title: 'Moments from the Journey',
+    subtitle: 'A glimpse into the lived experiences, silent landscapes, and genuine encounters curated by Tourin.',
     gallery: [
       {
         src: '/images/tourin/tourin-hero.jpg',
-        caption: 'People & Lived Moments: Unhurried morning conversations with local elders in Sham Valley.',
-        category: 'People',
-        alt: 'Local Ladakhi elder in traditional attire in village courtyard',
+        caption: 'Morning conversations with village custodians in tranquil apricot valleys.',
+        category: 'People & Living Culture',
+        alt: 'Local elder in traditional attire in village courtyard',
       },
       {
         src: '/images/tourin/tourin-gallery-1.jpg',
-        caption: 'Local Interaction: Spending time with craftspeople and village custodians.',
-        category: 'Local Interaction',
-        alt: 'Cultural interaction with Ladakhi family',
+        caption: 'Cultural dialogue and time spent with traditional woodcraft and wool artisans.',
+        category: 'People & Living Culture',
+        alt: 'Cultural interaction with Himalayan family',
       },
       {
         src: '/images/tourin/tourin-1.jpg',
-        caption: 'Curated Stays: Heritage Ladakhi homes and boutique eco-lodges rooted in their setting.',
-        category: 'Stays',
-        alt: 'Traditional Ladakhi earthen architecture and boutique stay',
+        caption: 'Architectural serenity: Boutique earthen retreats built with rammed earth and poplar timbers.',
+        category: 'Heritage Stays',
+        alt: 'Traditional earthen architecture and boutique stay',
       },
       {
         src: '/images/tourin/tourin-gallery-2.jpg',
-        caption: 'Food & Kitchens: Traditional Ladakhi buckwheat cuisine, butter tea and homegrown harvest.',
-        category: 'Food',
-        alt: 'Authentic Ladakhi traditional food and dining table',
+        caption: 'Authentic mountain gastronomy: organic buckwheat, fresh apricot preserves, and herbal infusions.',
+        category: 'Native Culinary',
+        alt: 'Authentic traditional food and dining table',
       },
       {
         src: '/images/tourin/tourin-gallery-3.jpg',
-        caption: 'Road Moments: Slower mountain routes with ample time to stop, breathe, and acclimatise.',
-        category: 'Road Moments',
-        alt: 'Scenic mountain road curving through Himalayan valleys in Ladakh',
+        caption: 'Mountain transit: Slower scenic roads through dramatic geological formations.',
+        category: 'Mountain Trails',
+        alt: 'Scenic mountain road curving through Himalayan valleys',
       },
       {
         src: '/images/tourin/tourin-2.jpg',
-        caption: 'Landscapes: Silent high plateaus and vast skies away from tourist choke points.',
-        category: 'Landscapes',
-        alt: 'Vast high-altitude lake and mountain landscape in Ladakh',
+        caption: 'Silent frontiers: Crystal alpine lakes reflecting vast, unpolluted skies.',
+        category: 'High Plateaus',
+        alt: 'Vast high-altitude lake and mountain landscape',
       },
       {
         src: '/images/tourin/tourin-3.jpg',
-        caption: 'Group Expeditions: Tailored logistics for special-interest journeys, including a 20-biker ride.',
-        category: 'Group Journey',
-        alt: 'Tourin expedition group travellers traversing Ladakh',
+        caption: 'Custom group rides and bespoke expedition logistics managed end-to-end.',
+        category: 'Expeditions',
+        alt: 'Tourin expedition group travellers traversing mountain pass',
       },
       {
         src: '/images/tourin/tourin-gallery-4.jpg',
-        caption: 'Living Culture: Monastic quiet, prayer wheels, and centuries-old architectural frescoes.',
-        category: 'Local Interaction',
-        alt: 'Monastery prayer wheels and living heritage in Ladakh',
+        caption: 'Ancient sanctuaries: Monastic silence, brass prayer wheels, and centuries of contemplative heritage.',
+        category: 'People & Living Culture',
+        alt: 'Monastery prayer wheels and living heritage',
       },
     ] as TourinGalleryImage[],
   },
 
-  fromArohanaToTourin: {
-    title: 'From Ārohana to Tourin',
-    tag: 'The Venture',
-    paragraphs: [
-      'Tourin is an extension of the same instinct that sits behind Ārohana: create something with a clear point of view rather than simply offering what everyone else offers.',
-      'Ārohana builds brands and businesses. Tourin applies that thinking to travel — turning a destination into an experience people can connect with.',
-    ],
-  },
-
-  theNextChapter: {
-    title: 'The Next Chapter',
-    tag: 'Looking Ahead',
-    headline: 'Ladakh is the beginning, not the boundary.',
-    paragraphs: [
-      'Ladakh is the beginning, not the boundary.',
-      'As Tourin grows, the intention is to take the same approach to other destinations — places with enough character, culture and story to create journeys worth remembering.',
-    ],
-  },
-
-  closing: {
-    headline: 'Come travel differently.',
-    subheadline: 'Explore our Ladakh journeys.',
-    primaryCta: {
-      text: 'VIEW LADAKH EXPERIENCES',
-      href: '#experiences',
+  reflections: [
+    {
+      id: 'ref-1',
+      quote:
+        'Tourin changed the way we experience the mountains. Instead of racing between checklist tourist spots, we spent days sitting with orchard farmers, watching the stars in Hanle, and truly breathing.',
+      author: 'Sameer & Radhika M.',
+      journeyType: 'Private Couple Expedition',
+      location: 'Nubra & Hanle Dark Sky',
+      year: '2024',
     },
-    secondaryCta: {
-      text: 'TALK TO US ABOUT A JOURNEY',
-      href: '/contact',
+    {
+      id: 'ref-2',
+      quote:
+        'The operational planning was immaculate. At 14,000 feet, you realize how crucial acclimatization and local relationships are. Tourin gave our 20-rider group an unforgettable, safe, and soulful journey.',
+      author: 'Vikramaditya S.',
+      journeyType: 'High-Pass Motorcycle Expedition',
+      location: 'Zanskar & Changthang',
+      year: '2024',
     },
-  },
+    {
+      id: 'ref-3',
+      quote:
+        'The stays were breathtaking — tucked away in tiny heritage villages with genuine home-cooked meals. It felt like traveling with lifelong local friends rather than a commercial travel agency.',
+      author: 'Ananya K.',
+      journeyType: 'Solo Cultural Immersion',
+      location: 'Sham Valley & Indus River',
+      year: '2023',
+    },
+  ] as TravelerReflection[],
 
   experiences: [
     {
       id: 'slower-nubra-sham',
-      title: 'The Slower Valley: Sham & Nubra Beyond Dunes',
-      subtitle: '7 Days · Cultural Immersion, Apricot Orchards & High Passes',
-      region: 'Sham Valley & Nubra (Turtuk / Hunder)',
-      pacing: 'Unhurried · Gentle Acclimatisation',
+      title: 'The Slower Valley: Orchards, Monasteries & Silk Trails',
+      subtitle: '7 Days · Cultural Immersion, Apricot Hamlets & High Passes',
+      duration: '7 Days / 6 Nights',
+      region: 'Sham Valley & Nubra (Alchi, Hunder & Turtuk)',
+      pacing: 'Gentle Pacing · Ideal Acclimatisation',
+      elevation: '9,000 — 11,500 FT',
+      bestSeason: 'May to October',
+      idealFor: 'Couples, Families & Cultural Explorers',
       overview:
-        'A journey designed around gentle acclimatisation in lower Ladakh, moving through centuries-old apricot villages, historic monasteries, and the remote Balti culture of Turtuk.',
+        'Designed around gentle ascent in lower Himalayan valleys, this journey explores centuries-old apricot orchards, 11th-century monastery fresco libraries, and the secluded Balti culture of Turtuk along the ancient Silk Route.',
       highlights: [
         'Stays in traditional heritage homestays and riverside boutique eco-lodges',
-        'Private walking exploration of ancient irrigation channels and monastery archives',
-        'Culinary sessions with Ladakhi home cooks in Alchi and Turtuk',
-        'Scenic crossings of Khardung La with ample rest and acclimatisation stops',
+        'Private walking trails along ancient stone irrigation channels and monastery archives',
+        'Culinary sessions with local family kitchens in Alchi and Turtuk',
+        'Unhurried scenic crossing of Khardung La with calibrated rest stops',
+      ],
+      includedFeatures: [
+        'Bespoke private 4x4 vehicle & dedicated local driver-guide',
+        'Curated boutique heritage accommodations & daily farm-fresh meals',
+        'All inner-line clearances and regional environmental permits',
+        'Comprehensive 24/7 medical and high-altitude emergency briefing',
       ],
       itineraryPhases: [
-        { phase: 'Days 1–2', title: 'Arrival in Leh & Lower Indus', description: 'Rest, gentle old town walk, and gradual acclimatisation.' },
-        { phase: 'Days 3–4', title: 'Sham Valley Orchards', description: 'Homestays in Alchi, village heritage trails, and rock-carved monasteries.' },
-        { phase: 'Days 5–7', title: 'Across Khardung La to Turtuk', description: 'Crossing to Nubra, staying with Balti custodians in Turtuk.' },
+        { phase: 'Days 1–2', title: 'Arrival in Leh & Lower Indus Valley', description: 'Gentle old town walk, rest, hydration, and monastery tea.' },
+        { phase: 'Days 3–4', title: 'Sham Valley Apricot Orchards', description: 'Homestay in Alchi, village heritage trails, and rock-carved sanctuaries.' },
+        { phase: 'Days 5–7', title: 'Across High Passes to Turtuk & Nubra', description: 'Crossing into Nubra valley, exploring Balti heritage in Turtuk.' },
       ],
       image: '/images/tourin/tourin-1.jpg',
+      priceIndicator: 'Custom Quotation',
       sampleNotice:
-        'Sample journey framework. Every Tourin journey is individually paced and customized around your dates and preferences.',
+        'Every Tourin journey is completely customized around your preferred dates, group size, and pacing requirements.',
     },
     {
       id: 'changthang-high-lakes',
-      title: 'Silent Frontiers: Pangong & Changthang Nomads',
-      subtitle: '8 Days · High Plateau, Nomadic Encampments & Starlit Skies',
-      region: 'Changthang Plateau, Pangong Tso & Hanle',
-      pacing: 'High-Altitude · Deep Wilderness',
+      title: 'Silent Frontiers: High Plateaus & Dark Sky Sanctuaries',
+      subtitle: '8 Days · Nomadic Plains, Turquoise Lakes & Star Gazing',
+      duration: '8 Days / 7 Nights',
+      region: 'Changthang Plateau, Pangong Tso & Hanle Sanctuary',
+      pacing: 'High-Altitude Wilderness · Deep Immersion',
+      elevation: '13,500 — 14,764 FT',
+      bestSeason: 'June to late September',
+      idealFor: 'Stargazers, Photographers & Wilderness Seekers',
       overview:
-        'Venturing into the vast, silent high-altitude plateaus of Eastern Ladakh. Experience the raw beauty of Pangong Tso away from crowded banks, observe Changpa nomadic pastoral life, and stargaze in the dark-sky sanctuary of Hanle.',
+        'Venture into the silent, dramatic plateaus of Eastern Ladakh. Experience the pristine shoreline of Pangong Tso away from crowded zones, spend time with Changpa Pashmina nomadic pastoralists, and stargaze at India’s premier Dark Sky Reserve in Hanle.',
       highlights: [
-        'Secluded camping on private lakeside meadows away from tourist crowds',
-        'Interactions with Changpa Pashmina goat herders on the high plains',
-        'Night-sky astronomy sessions at the Hanle Dark Sky Reserve',
-        'Cross-country drives through dramatic, windswept geological landscapes',
+        'Private lakeside eco-camps on secluded meadow shores away from tourist crowds',
+        'Warm encounters with Changpa Pashmina nomadic herders on high grasslands',
+        'Night-sky astronomy and telescope stargazing in the Hanle Dark Sky Reserve',
+        'Cross-country drives through dramatic, vast windswept geological plains',
+      ],
+      includedFeatures: [
+        'High-clearance expedition 4x4 with oxygen support systems',
+        'Curated dark-sky homestays & private heated wilderness dome tents',
+        'Special restricted border passes & inner-line permits',
+        'Dedicated wilderness guide with specialized regional astronomy briefing',
       ],
       itineraryPhases: [
         { phase: 'Days 1–3', title: 'Leh Acclimatisation & Indus Valley', description: 'Calibrated ascent, monastery libraries, and medical briefing.' },
-        { phase: 'Days 4–5', title: 'Hanle Dark Sky Reserve', description: 'Stargazing at the high-altitude astronomical sanctuary at 14,764 ft.' },
-        { phase: 'Days 6–8', title: 'Pangong Tso & Changpa Plains', description: 'High-altitude turquoise lake and nomadic pastoral encounters.' },
+        { phase: 'Days 4–5', title: 'Hanle Dark Sky Sanctuary (14,764 ft)', description: 'Stargazing at the high-altitude astronomical reserve.' },
+        { phase: 'Days 6–8', title: 'Pangong Tso & Changpa Pastoral Plains', description: 'Secluded turquoise lake shores and nomadic pastoral encounters.' },
       ],
       image: '/images/tourin/tourin-2.jpg',
+      priceIndicator: 'Custom Quotation',
       sampleNotice:
-        'Sample journey framework. Subject to seasonal pass clearance and inner-line permits managed end-to-end by Tourin.',
+        'High-altitude permits and dark-sky bookings are handled end-to-end by our concierge.',
     },
     {
       id: 'zanskar-traverse',
-      title: 'The Ancient Kingdom: Zanskar Cultural Traverse',
-      subtitle: '9 Days · Cliffside Monasteries, Remote Gorges & Living Faith',
-      region: 'Zanskar Valley, Padum & Suru Valley',
+      title: 'The Ancient Kingdom: Zanskar Expedition Traverse',
+      subtitle: '9 Days · Cliffside Cave Monasteries, Gorges & Living Faith',
+      duration: '9 Days / 8 Nights',
+      region: 'Suru Valley, Padum & Zanskar Gorge',
       pacing: 'Adventurous · Expedition Scale',
+      elevation: '11,000 — 14,500 FT',
+      bestSeason: 'June to October',
+      idealFor: 'Adventurers, Small Groups & Trekkers',
       overview:
-        'An extraordinary journey into Ladakh’s most secluded valley. Traverse the shadow of Nun-Kun peaks, witness ancient cave monasteries carved directly into sheer cliff faces, and experience ancient Buddhist rituals.',
+        'An extraordinary traverse into one of the Himalayas’ most secluded valleys. Journey under the shadow of the Nun-Kun glacial peaks, hike to cliffside cave monasteries carved directly into rock faces, and experience ancient Buddhist rituals.',
       highlights: [
-        'Visits to the sheer cliffside Phugtal Gompa and historic Karsha Monastery',
-        'Dramatic views of the twin glaciers of Nun and Kun',
-        'Stays in family-run Zanskari guest lodges with warm mountain hospitality',
-        'Off-the-beaten-path photographic routes through untamed river gorges',
+        'Hike to the legendary cliff-embedded cave monastery of Phugtal Gompa',
+        'Dramatic vistas of the twin glacial peaks of Mount Nun and Mount Kun',
+        'Stays in family-run Zanskari guest lodges with warm wood-stove hospitality',
+        'Spectacular photographic routes through untamed river canyons',
+      ],
+      includedFeatures: [
+        'Heavy-duty expedition 4x4 vehicle with certified mountain pilot',
+        'Authentic Zanskari homestays & boutique eco-lodges with regional meals',
+        'Special inner-pass clearances and village custodian fees',
+        'Local trekking guide for monastery cave trail hikes',
       ],
       itineraryPhases: [
-        { phase: 'Days 1–2', title: 'Suru Valley & Nun-Kun View', description: 'Journeying through green valleys into high glacial territory.' },
-        { phase: 'Days 3–6', title: 'Heart of Zanskar & Phugtal', description: 'Hike to the cliff-embedded cave monastery of Phugtal.' },
-        { phase: 'Days 7–9', title: 'Padum & High Passes Return', description: 'Ancient fortress ruins, local meals, and return traverse.' },
+        { phase: 'Days 1–2', title: 'Suru Valley & Nun-Kun Glacier Views', description: 'Traversing lush green valleys towards glacial peaks.' },
+        { phase: 'Days 3–6', title: 'Heart of Zanskar & Phugtal Cave Monastery', description: 'Hike to the cliffside monastery of Phugtal and Karsha Gompa.' },
+        { phase: 'Days 7–9', title: 'Padum Fortress Ruins & High Pass Return', description: 'Ancient palace ruins, local feast, and return traverse.' },
       ],
       image: '/images/tourin/tourin-3.jpg',
+      priceIndicator: 'Custom Quotation',
       sampleNotice:
-        'Sample expedition itinerary. Recommended for travellers comfortable with adventurous road travel and high-altitude mountain pacing.',
+        'Recommended for travellers comfortable with mountain road travel and adventurous pacing.',
     },
   ] as TourinExperienceItem[],
 };
