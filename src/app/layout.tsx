@@ -5,6 +5,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { AdminFloatingTrigger } from '@/components/admin/AdminFloatingTrigger';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
+import { CustomCursor } from '@/components/ui/CustomCursor';
+import { KreovixLoader } from '@/components/motion/KreovixLoader';
 import { SITE_METADATA } from '@/data/navigation';
 
 const poppins = Poppins({
@@ -58,6 +60,8 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-stodio-bg text-stodio-white font-sans flex flex-col justify-between selection:bg-stodio-red selection:text-white">
         <SmoothScrollProvider>
+          <KreovixLoader />
+          <CustomCursor />
           <Header />
           <main className="flex-grow pt-24 md:pt-28">{children}</main>
           <Footer />

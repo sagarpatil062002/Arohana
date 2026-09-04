@@ -88,10 +88,10 @@ export function TheStandardInteractive() {
           </div>
         </ScrollDrift>
 
-        {/* DESKTOP SPLIT INTERACTIVE (Hidden on small mobile) */}
-        <div className="hidden lg:grid grid-cols-12 gap-8 items-stretch">
-          {/* Left Column: Interactive Principle Navigation List */}
-          <div className="col-span-5 flex flex-col justify-between space-y-2 pr-2">
+        {/* DESKTOP SPLIT INTERACTIVE WITH STICKY STORYTELLING */}
+        <div className="hidden lg:grid grid-cols-12 gap-8 items-start relative">
+          {/* Left Column: Interactive Principle Navigation List (Sticky during scroll) */}
+          <div className="col-span-5 sticky top-28 flex flex-col justify-between space-y-2 pr-2">
             <div className="space-y-2">
               {PRINCIPLES.map((item, idx) => {
                 const isSelected = selectedIndex === idx;
@@ -100,9 +100,9 @@ export function TheStandardInteractive() {
                     key={item.number}
                     onClick={() => setSelectedIndex(idx)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full text-left p-4 rounded-2xl transition-all duration-300 ease-editorial flex items-center justify-between group relative cursor-pointer border ${
+                    className={`w-full text-left p-4 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-between group relative cursor-pointer border ${
                       isSelected
-                        ? 'bg-stodio-surface border-stodio-red shadow-sm'
+                        ? 'bg-stodio-surface border-stodio-red shadow-sm translate-x-1'
                         : 'bg-transparent border-transparent hover:bg-stodio-surface/60 hover:border-stodio-border'
                     }`}
                   >
@@ -161,10 +161,10 @@ export function TheStandardInteractive() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.number}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -16, scale: 0.98 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   className="space-y-6 flex-1 flex flex-col justify-between relative z-10"
                 >
                   <div className="space-y-5">

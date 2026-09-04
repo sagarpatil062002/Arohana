@@ -34,17 +34,18 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       return;
     }
 
-    // Initialize Lenis with high inertia, soft damping weightless floating curve
+    // Initialize Lenis with refined, responsive momentum
     const lenis = new Lenis({
-      duration: 2.0,
-      lerp: 0.04,
-      wheelMultiplier: 0.7,
+      duration: 1.1,
+      lerp: 0.08,
+      wheelMultiplier: 1.0,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.2,
       infinite: false,
+      syncTouch: false,
     });
 
     setLenisInstance(lenis);

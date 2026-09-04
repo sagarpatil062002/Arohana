@@ -51,7 +51,7 @@ export function ScrollReveal({
   const getInitialTransform = (): string => {
     switch (variant) {
       case 'slide-up':
-        return 'translate3d(0, 36px, 0)';
+        return 'translate3d(0, 25px, 0)';
       case 'scale-up':
         return 'scale3d(0.96, 0.96, 1) translate3d(0, 20px, 0)';
       case 'slide-left':

@@ -30,10 +30,10 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ease-editorial ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isScrolled
-            ? 'py-2.5 sm:py-3 bg-white/92 backdrop-blur-xl border-b border-stodio-border shadow-sm'
-            : 'py-4 sm:py-5 md:py-6 bg-white/70 backdrop-blur-md'
+            ? 'py-2.5 sm:py-3 bg-white/90 backdrop-blur-xl border-b border-stodio-border/80 shadow-sm'
+            : 'py-4 sm:py-6 bg-transparent'
         }`}
       >
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center justify-between min-h-[42px] sm:min-h-[46px]">
@@ -54,24 +54,34 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Desktop Navigation - Centered Precisely on Screen */}
-          <nav className="hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 items-center space-x-0.5 xl:space-x-1 border border-stodio-border bg-white/90 backdrop-blur-md px-2.5 xl:px-4 py-1.5 rounded-full shadow-sm z-20 whitespace-nowrap">
+          {/* Desktop Navigation - Centered Precisely on Screen with Animated Underline Micro-interaction */}
+          <nav className="hidden lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 items-center space-x-0.5 xl:space-x-1 border border-stodio-border/80 bg-white/85 backdrop-blur-md px-3 xl:px-4 py-1.5 rounded-full shadow-sm z-20 whitespace-nowrap">
             {MAIN_NAVIGATION.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[11px] xl:text-xs font-medium tracking-tight transition-all duration-250 ease-editorial flex items-center gap-1 select-none ${
+                  className={`group relative px-3 xl:px-3.5 py-1 xl:py-1.5 rounded-full text-[11px] xl:text-xs font-medium tracking-tight transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center gap-1.5 select-none ${
                     isActive
-                      ? 'bg-stodio-surface text-stodio-white font-semibold border border-stodio-border shadow-sm'
-                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/70'
+                      ? 'bg-stodio-surface text-stodio-white font-semibold border border-stodio-border shadow-xs'
+                      : 'text-stodio-muted hover:text-stodio-white hover:bg-stodio-surface/60'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="relative py-0.5 inline-block">
+                    {item.label}
+                    {/* Animated Underline: WORK ──── */}
+                    <span
+                      className={`absolute left-0 bottom-0 h-[1.5px] bg-stodio-red transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        isActive
+                          ? 'w-full opacity-100'
+                          : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'
+                      }`}
+                    />
+                  </span>
 
                   {item.number && (
-                    <span className="text-[9px] xl:text-[10px] font-mono text-stodio-red font-semibold">
+                    <span className="text-[9px] xl:text-[10px] font-mono text-stodio-red font-semibold transition-transform duration-300 group-hover:translate-x-0.5">
                       [{item.number}]
                     </span>
                   )}

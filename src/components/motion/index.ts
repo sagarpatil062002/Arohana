@@ -11,7 +11,7 @@ export type { ZeroGHoverCardProps } from './ZeroGHoverCard';
 export { AmbientTicker } from './AmbientTicker';
 export type { AmbientTickerProps } from './AmbientTicker';
 
-// Legacy & Utility Motion Exports
+export { RevealText } from './RevealText';
 export { ScrollReveal } from './ScrollReveal';
 export type { RevealVariant } from './ScrollReveal';
 export { StaggerContainer, StaggerItem } from './StaggerContainer';
@@ -19,6 +19,7 @@ export { ImageReveal } from './ImageReveal';
 export { AnimatedCounter } from './AnimatedCounter';
 export { ParallaxImage } from './ParallaxImage';
 export { ScrollProgressBar } from './ScrollProgressBar';
+export { StaggerReveal, StaggerRevealHeadline, StaggerRevealItem } from './StaggerReveal';
 
 // Reusable Hooks
 export { useAntigravityFloat } from '@/hooks/useAntigravityFloat';

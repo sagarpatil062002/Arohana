@@ -21,6 +21,9 @@ import { ScrollDrift } from '@/components/motion/ScrollDrift';
 import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
 import { ZeroGHoverCard } from '@/components/motion/ZeroGHoverCard';
+import { RevealText } from '@/components/motion/RevealText';
+import { CollinsSpecialProjectsCarousel } from '@/components/home/CollinsSpecialProjectsCarousel';
+import { RollingTextButton } from '@/components/motion/RollingTextButton';
 
 export default function HomePage() {
   const { home, caseStudies } = useCmsStore();
@@ -94,9 +97,9 @@ export default function HomePage() {
           <div className="w-full rounded-[28px] bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-[40px] lg:p-[56px] relative overflow-hidden shadow-card text-left">
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-[46%_54%] gap-8 lg:gap-[32px] items-start text-left relative z-10">
-              {/* LEFT COLUMN: Editorial Information (46% width on desktop) */}
-              <div className="text-left flex flex-col justify-start">
+            <div className="grid grid-cols-1 lg:grid-cols-[45%_55%] gap-8 lg:gap-[40px] items-start text-left relative z-10">
+              {/* LEFT COLUMN: Editorial Information (isolated z-20 so it never gets obscured) */}
+              <div className="text-left flex flex-col justify-start relative z-20">
                 <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
                   {/* [ 06 ] SPECIAL PROJECT EXPERIENCE */}
                   <div className="flex items-center gap-2 mb-[28px]">
@@ -124,15 +127,18 @@ export default function HomePage() {
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={20} duration={1.2} delay={0.35}>
-                  {/* CTA Button */}
+                  {/* CTA Button with Motion UI Staggered Rolling Text */}
                   <div className="mt-[36px]">
-                    <Link
+                    <RollingTextButton
                       href="/indian-army-projects"
-                      className="h-[44px] px-[22px] rounded-full text-[13px] font-[600] inline-flex items-center gap-2 bg-[#DE322D] hover:bg-[#C5221E] text-white shadow-glow hover:shadow-lg transition-all duration-300 ease-editorial active:scale-95 border border-white/20"
+                      variant="red"
+                      size="md"
+                      staggerCharacters={true}
+                      direction="down"
+                      icon="arrow"
                     >
-                      <span>Explore Selected Projects</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                      Explore Selected Projects
+                    </RollingTextButton>
                   </div>
 
                   {/* Understated Metadata */}
@@ -142,80 +148,21 @@ export default function HomePage() {
                 </ScrollDrift>
               </div>
 
-              {/* RIGHT COLUMN: Project Showcase (54% width on desktop) */}
-              <div className="text-left">
+              {/* RIGHT COLUMN: Collins 3D Carousel Showcase */}
+              <div className="text-left w-full relative z-10">
                 {/* Large Background/Editorial Heading: INDIAN ARMY PROJECTS */}
                 <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
-                  <h3 className="text-[32px] sm:text-[40px] lg:text-[52px] font-[700] leading-[0.95] tracking-[-0.035em] uppercase text-[#a5a7ad] mb-[16px] whitespace-normal lg:whitespace-nowrap">
-                    INDIAN ARMY PROJECTS
-                  </h3>
+                  <div className="mb-3 sm:mb-4">
+                    <h3 className="text-[28px] sm:text-[36px] lg:text-[44px] font-[700] leading-[0.95] tracking-[-0.035em] uppercase text-[#a5a7ad] whitespace-normal lg:whitespace-nowrap">
+                      INDIAN ARMY PROJECTS
+                    </h3>
+                  </div>
                 </ScrollDrift>
 
-                {/* 3 Project Cards in One Horizontal Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-[16px] sm:gap-[12px] lg:gap-[16px] items-stretch">
-                  {/* Card 01: SHE LADAKH */}
-                  <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.15}>
-                    <ZeroGHoverCard hoverScale={1.03} hoverY={-4} className="w-full h-[220px] sm:h-[180px] lg:h-[208px]">
-                      <div className="relative w-full h-full rounded-[16px] overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
-                        <Image
-                          src="/images/case-studies/she-hero.jpg"
-                          alt="SHE Community Health Initiative in Ladakh"
-                          fill
-                          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 200px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <div className="absolute bottom-3 left-2.5 right-2.5 text-center">
-                          <span className="text-[10px] font-[600] tracking-[0.04em] uppercase text-white block bg-black/75 backdrop-blur-md py-1 px-2 rounded-full border border-white/20 truncate">
-                            SHE LADAKH
-                          </span>
-                        </div>
-                      </div>
-                    </ZeroGHoverCard>
-                  </ScrollDrift>
-
-                  {/* Card 02: FIELD TRAINING */}
-                  <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.25}>
-                    <ZeroGHoverCard hoverScale={1.03} hoverY={-4} className="w-full h-[220px] sm:h-[180px] lg:h-[208px]">
-                      <div className="relative w-full h-full rounded-[16px] overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
-                        <Image
-                          src="/images/tourin/tourin-2.jpg"
-                          alt="Operation Sampark / Remote Homestay Training"
-                          fill
-                          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 200px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <div className="absolute bottom-3 left-2.5 right-2.5 text-center">
-                          <span className="text-[10px] font-[600] tracking-[0.04em] uppercase text-white block bg-black/75 backdrop-blur-md py-1 px-2 rounded-full border border-white/20 truncate">
-                            FIELD TRAINING
-                          </span>
-                        </div>
-                      </div>
-                    </ZeroGHoverCard>
-                  </ScrollDrift>
-
-                  {/* Card 03: ARMY FILM */}
-                  <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.35}>
-                    <ZeroGHoverCard hoverScale={1.03} hoverY={-4} className="w-full h-[220px] sm:h-[180px] lg:h-[208px]">
-                      <div className="relative w-full h-full rounded-[16px] overflow-hidden border border-stodio-border shadow-sm group bg-stodio-card">
-                        <Image
-                          src="/images/army/western-command-1.jpg"
-                          alt="Western Command Indian Army Film Still"
-                          fill
-                          className="object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 200px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <div className="absolute bottom-3 left-2.5 right-2.5 text-center">
-                          <span className="text-[10px] font-[600] tracking-[0.04em] uppercase text-white block bg-black/75 backdrop-blur-md py-1 px-2 rounded-full border border-white/20 truncate">
-                            ARMY FILM
-                          </span>
-                        </div>
-                      </div>
-                    </ZeroGHoverCard>
-                  </ScrollDrift>
-                </div>
+                {/* Collins 3D Perspective Carousel */}
+                <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.15}>
+                  <CollinsSpecialProjectsCarousel autoPlay={true} interval={2200} />
+                </ScrollDrift>
               </div>
             </div>
           </div>
@@ -236,16 +183,20 @@ export default function HomePage() {
               </div>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
+            <div className="space-y-4 text-left">
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stodio-white leading-tight text-balance text-left w-full break-words">
-                Some businesses need better marketing. Others need a better way of thinking about the business itself.
+                <RevealText as="span" mode="words" stagger={0.03} duration={0.65}>
+                  Some businesses need better marketing. Others need a better way of thinking about the business itself.
+                </RevealText>
               </h2>
-            </ScrollDrift>
+            </div>
 
-            <ScrollDrift direction="up" distance={35} duration={1.2} delay={0.25}>
+            <ScrollDrift direction="up" distance={30} duration={1.1} delay={0.2}>
               <div className="space-y-4 sm:space-y-6 text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed text-left w-full break-words">
                 <p className="text-stodio-white/90 font-medium text-left">
-                  Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.
+                  <RevealText as="span" mode="words" stagger={0.015} delay={0.15}>
+                    Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.
+                  </RevealText>
                 </p>
                 <p className="text-left">
                   Depending on the brief, that can mean building a digital brand, running an ongoing social ecosystem, creating a film, fixing a restaurant&apos;s menu and operating systems, or taking a project from an idea to on-ground execution.
@@ -408,23 +359,32 @@ export default function HomePage() {
               </div>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
+            <div className="space-y-2">
               <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-stodio-white leading-[1.12] sm:leading-[1.05] text-left w-full break-words">
-                If you’re building something serious, let’s talk about what it actually needs.
+                <RevealText as="span" mode="words" stagger={0.03} duration={0.7}>
+                  If you’re building something serious, let’s talk about what it actually needs.
+                </RevealText>
               </h2>
-            </ScrollDrift>
+            </div>
 
-            <ScrollDrift direction="up" distance={35} duration={1.2} delay={0.25}>
+            <ScrollDrift direction="up" distance={30} duration={1.1} delay={0.25}>
               <p className="text-sm sm:text-base md:text-lg lg:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left break-words">
                 Let’s start with what you’re trying to solve or build, not a cookie-cutter agency proposal.
               </p>
             </ScrollDrift>
 
-            <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.35}>
+            <ScrollDrift direction="up" distance={25} duration={1.1} delay={0.35}>
               <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4 pt-2">
-                <Button href="/contact" variant="red" size="lg" icon="arrow">
-                  Start a conversation
-                </Button>
+                <Link
+                  href="/contact"
+                  data-cursor="open"
+                  className="group relative inline-flex items-center gap-3 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#DE322D] hover:bg-[#C5221E] text-white font-medium text-xs sm:text-sm md:text-base tracking-tight shadow-glow hover:shadow-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] active:scale-95 border border-white/20"
+                >
+                  <span>Start a conversation</span>
+                  <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                    <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-300 group-hover:rotate-[-45deg]" />
+                  </div>
+                </Link>
                 <Button
                   href="mailto:founder@byarohana.com"
                   variant="dark"

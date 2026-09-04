@@ -103,3 +103,6 @@ export function Button({
     </button>
   );
 }
+
+export { RollingTextButton } from '@/components/motion/RollingTextButton';
+

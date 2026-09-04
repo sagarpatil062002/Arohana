@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useInView } from '@/hooks/useInView';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
 
@@ -60,12 +60,19 @@ function FlipMetricCard({
   });
   const [currentValue, setCurrentValue] = useState(0);
 
+  const prefersReduced = useReducedMotion();
+
   useEffect(() => {
+    if (prefersReduced) {
+      setCurrentValue(targetValue);
+      return;
+    }
+
     if (!inView) return;
 
     let start = 0;
-    const duration = 1400; // ms
-    const incrementTime = 40;
+    const duration = 1200; // ms
+    const incrementTime = 35;
     const totalSteps = duration / incrementTime;
     const stepValue = targetValue / totalSteps;
 
@@ -80,7 +87,7 @@ function FlipMetricCard({
     }, incrementTime);
 
     return () => clearInterval(timer);
-  }, [inView, targetValue]);
+  }, [inView, targetValue, prefersReduced]);
 
   const numStr = padZero && currentValue < 10 ? `0${currentValue}` : `${currentValue}`;
   const digits = numStr.split('');
