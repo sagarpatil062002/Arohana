@@ -101,8 +101,8 @@ export function ThreeWaysWeWork() {
         >
           <div className="space-y-2 max-w-2xl text-left">
             <div className="flex items-center gap-2 sm:gap-3">
-              <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap">
-                [ 03 ]
+              <span className="text-xs font-mono text-stodio-red font-bold whitespace-nowrap">
+                03
               </span>
               <TagPill>Three Ways We Work</TagPill>
             </div>

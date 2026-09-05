@@ -112,7 +112,7 @@ export function TourinShowreelSection() {
           {/* Top Header Row */}
           <div className="relative z-10 flex items-center justify-between w-full max-w-7xl mx-auto pb-4 border-b border-white/20">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-[#DE322D] font-bold">[ 09 ]</span>
+              <span className="text-xs font-mono text-[#DE322D] font-bold">09</span>
               <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-mono uppercase tracking-wider text-white">
                 Tourin · Showreel Experience
               </span>
@@ -224,7 +224,7 @@ export function TourinShowreelSection() {
       <div className="md:hidden py-14 px-4 sm:px-6 space-y-8 relative">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#DE322D] font-semibold">[ 09 ]</span>
+            <span className="text-xs font-mono text-[#DE322D] font-bold">09</span>
             <TagPill variant="red">Experiential Travel</TagPill>
           </div>
           <h2 className="text-3xl font-bold text-white">And then there is Tourin.</h2>

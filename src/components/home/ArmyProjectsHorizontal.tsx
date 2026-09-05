@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Shield } from 'lucide-react';
+import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { TagPill } from '@/components/ui/TagPill';
-import { Button } from '@/components/ui/Button';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface ArmyProject {
@@ -29,7 +28,7 @@ const ARMY_PROJECTS: ArmyProject[] = [
     location: '14 CORPS · REMOTE BORDER VALLEYS',
     image: '/images/case-studies/she-hero.jpg',
     description:
-      'From remote-community women’s health initiatives in Ladakh to on-ground hygiene distribution across high-altitude border villages.',
+      'From remote-community women's health initiatives in Ladakh to on-ground hygiene distribution across high-altitude border villages.',
     link: '/work/she',
   },
   {
@@ -59,6 +58,7 @@ const ARMY_PROJECTS: ArmyProject[] = [
 export function ArmyProjectsHorizontal() {
   const targetRef = useRef<HTMLDivElement>(null);
   const prefersReduced = usePrefersReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
 
   // Track scroll across this section
   const { scrollYProgress } = useScroll({
@@ -69,6 +69,17 @@ export function ArmyProjectsHorizontal() {
   // Transform vertical scroll into horizontal translation for the 3 slides
   // Translate from 0% to -66.6% so project 01, then 02, then 03 pan into view
   const x = useTransform(scrollYProgress, [0.05, 0.95], ['0%', '-66.6%']);
+
+  // Derive which project is active based on scroll progress
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const idx = Math.min(
+      ARMY_PROJECTS.length - 1,
+      Math.floor(latest * ARMY_PROJECTS.length)
+    );
+    setActiveIndex(Math.max(0, idx));
+  });
+
+  const activeProject = ARMY_PROJECTS[activeIndex];
 
   return (
     <section
@@ -81,14 +92,32 @@ export function ArmyProjectsHorizontal() {
           {/* Header Bar */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stodio-border">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-stodio-red font-semibold">[ 06 ]</span>
+              <div className="flex items-center gap-3">
+                {/* Flipping scroll counter — no box, just raw number */}
+                <div className="relative h-8 overflow-hidden flex items-center">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={activeProject.number}
+                      initial={{ y: 24, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -24, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                      className="text-2xl font-mono font-bold text-stodio-red leading-none"
+                    >
+                      {activeProject.number}
+                    </motion.span>
+                  </AnimatePresence>
+                  <span className="text-2xl font-mono font-bold text-stodio-red/30 leading-none ml-1">
+                    /{String(ARMY_PROJECTS.length).padStart(2, '0')}
+                  </span>
+                </div>
+
                 <span className="text-xs font-[600] tracking-[0.12em] uppercase text-stodio-red bg-stodio-red/10 border border-stodio-red/30 px-3 py-0.5 rounded-full">
                   Special Project Experience
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stodio-white">
-                Work that doesn’t fit a standard agency box.
+                Work that doesn't fit a standard agency box.
               </h2>
             </div>
 
@@ -117,9 +146,10 @@ export function ArmyProjectsHorizontal() {
                   <div className="grid grid-cols-12 gap-8 items-center rounded-3xl bg-stodio-surface border border-stodio-border p-6 lg:p-8 shadow-card">
                     {/* Left details */}
                     <div className="col-span-5 space-y-4 text-left">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl lg:text-3xl font-mono font-bold text-stodio-red">
-                          [ {project.number} ]
+                      <div className="flex items-center gap-3">
+                        {/* Direct number — no bracket box */}
+                        <span className="text-5xl lg:text-6xl font-mono font-bold text-stodio-red leading-none">
+                          {project.number}
                         </span>
                         <span className="text-xs font-mono uppercase tracking-wider text-stodio-subtle">
                           {project.location}
@@ -190,11 +220,12 @@ export function ArmyProjectsHorizontal() {
       <div className="md:hidden py-12 px-4 sm:px-6 space-y-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-stodio-red font-semibold">[ 06 ]</span>
+            <span className="text-2xl font-mono font-bold text-stodio-red">01</span>
+            <span className="text-stodio-red/40 text-xl font-mono font-bold">/03</span>
             <TagPill variant="red">Special Project Experience</TagPill>
           </div>
           <h2 className="text-2xl font-bold text-stodio-white">
-            Work that doesn’t fit a standard agency box.
+            Work that doesn't fit a standard agency box.
           </h2>
         </div>
 
@@ -213,7 +244,8 @@ export function ArmyProjectsHorizontal() {
                 />
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-stodio-red">[ {project.number} ]</span>
+                {/* Direct number — no box */}
+                <span className="text-3xl font-mono font-bold text-stodio-red">{project.number}</span>
                 <span className="text-[10px] font-mono text-stodio-subtle uppercase">{project.location}</span>
               </div>
               <h3 className="text-lg font-bold text-stodio-white">{project.title}</h3>

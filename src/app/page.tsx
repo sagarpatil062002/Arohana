@@ -101,10 +101,10 @@ export default function HomePage() {
               {/* LEFT COLUMN: Editorial Information (isolated z-20 so it never gets obscured) */}
               <div className="text-left flex flex-col justify-start relative z-20">
                 <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
-                  {/* [ 06 ] SPECIAL PROJECT EXPERIENCE */}
+                  {/* 06 SPECIAL PROJECT EXPERIENCE */}
                   <div className="flex items-center gap-2 mb-4 sm:mb-[28px]">
-                    <span className="text-[12px] font-mono text-stodio-red font-[600] tracking-[0.12em] leading-[1.2] uppercase whitespace-nowrap">
-                      [ 06 ]
+                    <span className="text-[12px] font-mono text-stodio-red font-bold tracking-[0.12em] leading-[1.2] uppercase whitespace-nowrap">
+                      06
                     </span>
                     <span className="text-[12px] font-[600] tracking-[0.12em] leading-[1.2] uppercase text-stodio-red/90 bg-stodio-red/10 border border-stodio-red/30 px-3 py-1 rounded-full">
                       Special Project Experience
@@ -176,8 +176,8 @@ export default function HomePage() {
           <div className="space-y-6 sm:space-y-8 text-left">
             <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
-                  [ 04 ]
+                <span className="text-xs font-mono text-stodio-red font-bold whitespace-nowrap shrink-0">
+                  04
                 </span>
                 <TagPill>Positioning & Philosophy</TagPill>
               </div>
@@ -271,8 +271,8 @@ export default function HomePage() {
           <div className="space-y-4 sm:space-y-6 text-left">
             <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
               <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
-                  [ 07 ]
+                <span className="text-xs font-mono text-stodio-red font-bold whitespace-nowrap shrink-0">
+                  07
                 </span>
                 <TagPill>Experiential Travel</TagPill>
               </div>

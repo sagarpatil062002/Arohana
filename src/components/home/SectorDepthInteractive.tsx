@@ -92,8 +92,8 @@ export function SectorDepthInteractive() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stodio-border">
             <div className="space-y-2 max-w-2xl text-left">
               <div className="flex items-center gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap">
-                  [ 05 ]
+                <span className="text-xs font-mono text-stodio-red font-bold whitespace-nowrap">
+                  05
                 </span>
                 <TagPill>Sector Depth</TagPill>
               </div>
@@ -165,9 +165,15 @@ export function SectorDepthInteractive() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-mono text-stodio-red font-bold px-3 py-1 rounded-full bg-white border border-stodio-border inline-block shadow-sm">
-                        SECTOR [{active.number}]
-                      </span>
+                      {/* Direct Unboxed Sector Number */}
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl font-mono text-stodio-red font-extrabold leading-none">
+                          {active.number}
+                        </span>
+                        <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider font-semibold">
+                          · SECTOR
+                        </span>
+                      </div>
                       <span className="text-xs font-mono text-stodio-white font-semibold uppercase px-3 py-1 rounded-full bg-white border border-stodio-border shadow-sm">
                         {active.count}
                       </span>

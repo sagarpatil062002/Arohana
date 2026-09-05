@@ -153,17 +153,17 @@ export function DetailedCaseStudyCarousel({ studies }: DetailedCaseStudyCarousel
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                    {/* Impressive Large Top Number Badge */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-stodio-red text-white backdrop-blur-md border border-white/20 uppercase shadow-md">
-                          CASE 0{currentIndex + 1}
+                    {/* Direct Unboxed Top Number Display */}
+                    <div className="absolute top-4 left-5 right-5 flex items-center justify-between pointer-events-none z-10">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-2xl sm:text-3xl font-mono font-bold text-white tracking-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                          0{currentIndex + 1}
                         </span>
-                        <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-black/70 text-white/90 backdrop-blur-md border border-white/15 uppercase">
-                          OF 0{studies.length}
+                        <span className="text-xs sm:text-sm font-mono font-bold text-white/60 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                          /0{studies.length}
                         </span>
                       </div>
-                      <span className="text-[11px] font-mono font-semibold text-white/95 uppercase bg-black/60 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/15">
+                      <span className="text-[11px] font-mono font-semibold text-white/90 uppercase tracking-wider drop-shadow-md">
                         Scroll to explore
                       </span>
                     </div>
@@ -184,7 +184,7 @@ export function DetailedCaseStudyCarousel({ studies }: DetailedCaseStudyCarousel
                 </AnimatePresence>
               </div>
 
-              {/* RIGHT: Project Information with Impressive Large Numbers */}
+              {/* RIGHT: Project Information with Direct Flipping Numbers */}
               <div className="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 p-5 sm:p-7 md:p-8 shadow-card space-y-4">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -195,14 +195,25 @@ export function DetailedCaseStudyCarousel({ studies }: DetailedCaseStudyCarousel
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     className="flex-1 flex flex-col justify-between space-y-4"
                   >
-                    {/* Header Meta with Large Sculptural Number */}
+                    {/* Header Meta with Direct Flipping Number */}
                     <div className="space-y-3">
                       <div className="flex items-baseline justify-between border-b border-stodio-border pb-3">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-3xl sm:text-4xl font-black font-mono tracking-tight text-stodio-red">
-                            0{currentIndex + 1}
-                          </span>
-                          <span className="text-xs font-mono text-stodio-muted uppercase tracking-wider font-semibold">
+                        <div className="flex items-baseline gap-1">
+                          <div className="relative h-9 overflow-hidden flex items-baseline">
+                            <AnimatePresence mode="wait">
+                              <motion.span
+                                key={currentIndex}
+                                initial={{ y: 24, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
+                                exit={{ y: -24, opacity: 0 }}
+                                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                                className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-stodio-red leading-none"
+                              >
+                                0{currentIndex + 1}
+                              </motion.span>
+                            </AnimatePresence>
+                          </div>
+                          <span className="text-sm font-mono text-stodio-muted uppercase tracking-wider font-bold ml-1">
                             / 0{studies.length}
                           </span>
                         </div>

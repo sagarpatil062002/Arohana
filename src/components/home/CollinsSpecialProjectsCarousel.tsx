@@ -270,10 +270,10 @@ export function CollinsSpecialProjectsCarousel({
                   {/* Gradient Lighting */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
 
-                  {/* Top Badge: Number & Status */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-                    <span className="font-mono text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white">
-                      [ {item.number} ]
+                  {/* Top: Direct Number & Status — No box */}
+                  <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between pointer-events-none">
+                    <span className="font-mono text-base sm:text-lg font-bold text-white tracking-wider drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                      {item.number}
                     </span>
                     {isCenter && (
                       <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#DE322D] text-white font-mono text-[9px] sm:text-[10px] tracking-wider uppercase shadow-sm">
@@ -304,7 +304,7 @@ export function CollinsSpecialProjectsCarousel({
 
       {/* High-Contrast Project Info & Controls Bar — Situated Directly Below Carousel */}
       <div className="w-full mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-stodio-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-20">
-        {/* Active Item high-contrast visible label */}
+        {/* Active Item high-contrast visible label with Direct Flipping Counter */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProject.id}
@@ -315,9 +315,23 @@ export function CollinsSpecialProjectsCarousel({
             className="flex flex-col min-w-0 pr-2"
           >
             <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-mono text-stodio-red font-bold shrink-0">
-                {activeProject.number}
-              </span>
+              <div className="relative h-5 overflow-hidden flex items-center">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={activeProject.number}
+                    initial={{ y: 14, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -14, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="text-xs sm:text-sm font-mono text-stodio-red font-bold shrink-0 leading-none"
+                  >
+                    {activeProject.number}
+                  </motion.span>
+                </AnimatePresence>
+                <span className="text-xs sm:text-sm font-mono text-stodio-red/40 font-bold shrink-0 leading-none ml-0.5">
+                  /0{items.length}
+                </span>
+              </div>
               <span className="text-xs sm:text-sm font-bold text-neutral-900 uppercase tracking-wide truncate">
                 {activeProject.title}
               </span>

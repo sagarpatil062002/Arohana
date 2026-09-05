@@ -73,8 +73,8 @@ export function TheStandardInteractive() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stodio-border">
             <div className="space-y-2 max-w-2xl text-left">
               <div className="flex items-center gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap">
-                  [ 02 ]
+                <span className="text-xs font-mono text-stodio-red font-bold whitespace-nowrap">
+                  02
                 </span>
                 <TagPill>The Standard</TagPill>
               </div>
@@ -100,7 +100,7 @@ export function TheStandardInteractive() {
                     key={item.number}
                     onClick={() => setSelectedIndex(idx)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full text-left p-4 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-between group relative cursor-pointer border ${
+                    className={`w-full text-left p-4 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center justify-between group cursor-pointer border ${
                       isSelected
                         ? 'bg-stodio-surface border-stodio-red shadow-sm translate-x-1'
                         : 'bg-transparent border-transparent hover:bg-stodio-surface/60 hover:border-stodio-border'
@@ -169,9 +169,15 @@ export function TheStandardInteractive() {
                 >
                   <div className="space-y-5">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="text-xs font-mono text-stodio-red font-bold px-3 py-1 rounded-full bg-white border border-stodio-border inline-block shadow-sm">
-                        PRINCIPLE [{active.number}]
-                      </span>
+                      {/* Direct Unboxed Principle Number */}
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl font-mono text-stodio-red font-extrabold leading-none">
+                          {active.number}
+                        </span>
+                        <span className="text-xs font-mono text-stodio-subtle uppercase tracking-wider font-semibold">
+                          · PRINCIPLE
+                        </span>
+                      </div>
                       {active.shortTag && (
                         <span className="text-[11px] font-mono text-stodio-muted uppercase px-2.5 py-0.5 rounded-full border border-stodio-border bg-white/70">
                           {active.shortTag}

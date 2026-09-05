@@ -263,8 +263,8 @@ export function SelectedWork({ studies }: SelectedWorkProps) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stodio-border">
             <div className="space-y-2 max-w-3xl text-left">
               <div className="flex items-center gap-2 sm:gap-3">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap">
-                  [ 07 ]
+                <span className="text-xs font-mono text-stodio-red font-bold whitespace-nowrap">
+                  07
                 </span>
                 <TagPill>Selected Work</TagPill>
               </div>

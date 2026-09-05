@@ -13,25 +13,23 @@ interface FlipDigitProps {
 
 function FlipDigit({ digit }: FlipDigitProps) {
   return (
-    <div className="relative inline-flex items-center justify-center min-w-[24px] xs:min-w-[28px] sm:min-w-[36px] md:min-w-[42px] h-[42px] xs:h-[48px] sm:h-[60px] md:h-[70px] bg-black text-white font-mono font-bold text-xl xs:text-2xl sm:text-3xl md:text-4xl rounded-lg xs:rounded-xl border border-white/10 shadow-md overflow-hidden select-none">
+    <span className="relative inline-block overflow-hidden h-[1.12em] leading-[1.12] tabular-nums select-none">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={digit}
-          initial={{ y: '100%', opacity: 0, rotateX: -90 }}
-          animate={{ y: '0%', opacity: 1, rotateX: 0 }}
-          exit={{ y: '-100%', opacity: 0, rotateX: 90 }}
+          initial={{ y: '90%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          exit={{ y: '-90%', opacity: 0 }}
           transition={{
-            duration: 0.6,
+            duration: 0.45,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="block tabular-nums"
+          className="block font-mono font-bold"
         >
           {digit}
         </motion.span>
       </AnimatePresence>
-      {/* Mechanical Split Line */}
-      <div className="absolute inset-x-0 top-1/2 h-[1px] bg-black/80 z-10 pointer-events-none shadow-sm" />
-    </div>
+    </span>
   );
 }
 
@@ -95,36 +93,38 @@ function FlipMetricCard({
   return (
     <div
       ref={ref}
-      className="p-4 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-all duration-300 shadow-sm flex flex-col justify-between space-y-3 sm:space-y-4 text-left group"
+      className="p-5 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border hover:border-stodio-red/40 transition-all duration-300 shadow-sm flex flex-col justify-between space-y-4 text-left group"
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-mono text-stodio-red font-semibold">
-          [ 0{index + 1} ]
+        <span className="text-xs font-mono text-stodio-red font-bold">
+          0{index + 1}
         </span>
         <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider">
           Verified Impact
         </span>
       </div>
 
-      {/* Flipping Digits Container */}
-      <div className="flex items-center gap-1 sm:gap-1.5 pt-1 overflow-x-auto no-scrollbar">
+      {/* Direct Typographic Counting Numbers — Unboxed & Fluid */}
+      <div className="flex items-baseline gap-0.5 pt-1 text-4xl sm:text-5xl lg:text-6xl font-bold font-mono text-stodio-white tracking-tight">
         {prefix && (
-          <span className="font-mono text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold text-stodio-white pr-0.5 sm:pr-1">
+          <span className="text-stodio-white font-mono pr-0.5">
             {prefix}
           </span>
         )}
-        {digits.map((d, i) => (
-          <FlipDigit key={i} digit={d} />
-        ))}
+        <div className="flex items-baseline">
+          {digits.map((d, i) => (
+            <FlipDigit key={i} digit={d} />
+          ))}
+        </div>
         {suffix && (
-          <span className="font-mono text-xl xs:text-2xl sm:text-3xl md:text-4xl font-bold text-stodio-red pl-0.5 sm:pl-1">
+          <span className="text-stodio-red font-mono pl-1 text-3xl sm:text-4xl lg:text-5xl font-bold">
             {suffix}
           </span>
         )}
       </div>
 
       {/* Metric Labels */}
-      <div className="space-y-1 pt-1 border-t border-stodio-border/60">
+      <div className="space-y-1 pt-3 border-t border-stodio-border/60">
         <h4 className="text-sm sm:text-base font-bold text-stodio-white tracking-tight group-hover:text-stodio-red transition-colors">
           {label}
         </h4>
@@ -145,8 +145,8 @@ export function WorkMetricsSection() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-stodio-border">
             <div className="space-y-2 max-w-2xl text-left">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
-                  [ PROOF OF WORK ]
+                <span className="text-xs font-mono text-stodio-red font-bold uppercase tracking-wider whitespace-nowrap shrink-0">
+                  03 · PROOF OF WORK
                 </span>
                 <span className="text-xs font-mono uppercase tracking-wider text-stodio-subtle">
                   Commercial & Sector Impact
@@ -172,7 +172,7 @@ export function WorkMetricsSection() {
           </div>
         </ScrollDrift>
 
-        {/* 4 Authentic Project Metrics with Mechanical Flip Numbers */}
+        {/* 4 Authentic Project Metrics with Direct Counting Numbers */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
           <FlipMetricCard
             index={0}
