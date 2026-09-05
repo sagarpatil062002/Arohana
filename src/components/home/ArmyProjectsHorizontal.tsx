@@ -28,7 +28,7 @@ const ARMY_PROJECTS: ArmyProject[] = [
     location: '14 CORPS · REMOTE BORDER VALLEYS',
     image: '/images/case-studies/she-hero.jpg',
     description:
-      'From remote-community women's health initiatives in Ladakh to on-ground hygiene distribution across high-altitude border villages.',
+      "From remote-community women's health initiatives in Ladakh to on-ground hygiene distribution across high-altitude border villages.",
     link: '/work/she',
   },
   {
@@ -117,7 +117,7 @@ export function ArmyProjectsHorizontal() {
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stodio-white">
-                Work that doesn't fit a standard agency box.
+                Work that doesn&apos;t fit a standard agency box.
               </h2>
             </div>
 
@@ -225,7 +225,7 @@ export function ArmyProjectsHorizontal() {
             <TagPill variant="red">Special Project Experience</TagPill>
           </div>
           <h2 className="text-2xl font-bold text-stodio-white">
-            Work that doesn't fit a standard agency box.
+            Work that doesn&apos;t fit a standard agency box.
           </h2>
         </div>
 
