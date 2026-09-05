@@ -30,7 +30,7 @@ export function LogoStrip() {
               />
             </svg>
           </div>
-          <span className="text-xs font-mono uppercase tracking-[0.14em] text-stodio-white font-semibold whitespace-nowrap">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-stodio-white font-semibold whitespace-normal sm:whitespace-nowrap">
             Brands and organisations we’ve worked with
           </span>
         </div>

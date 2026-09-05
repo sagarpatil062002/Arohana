@@ -26,7 +26,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: EASE_PREMIUM }}
-          className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white/98 backdrop-blur-2xl"
+          className="fixed inset-0 h-[100dvh] z-50 lg:hidden flex flex-col bg-white/98 backdrop-blur-2xl overflow-hidden"
         >
           {/* Header Bar */}
           <div className="p-6 flex items-center justify-between border-b border-stodio-border">

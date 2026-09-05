@@ -94,7 +94,7 @@ export default function HomePage() {
       {/* 3. SECTION 3 — SPECIAL PROJECT EXPERIENCE (INDIAN ARMY PROJECTS — LOCKED & UNCHANGED) */}
       <section className="py-8 sm:py-10 md:py-12 lg:py-14 border-b border-stodio-dashed border-stodio-border bg-stodio-bg relative text-left overflow-hidden">
         <div className="w-full max-w-[1184px] mx-auto px-4 sm:px-6 lg:px-0 text-left">
-          <div className="w-full rounded-[28px] bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-[40px] lg:p-[56px] relative overflow-hidden shadow-card text-left">
+          <div className="w-full rounded-[24px] sm:rounded-[28px] bg-stodio-surface border border-stodio-border p-4 sm:p-8 md:p-[40px] lg:p-[56px] relative overflow-hidden shadow-card text-left">
             <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-stodio-red/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-[45%_55%] gap-8 lg:gap-[40px] items-start text-left relative z-10">
@@ -102,7 +102,7 @@ export default function HomePage() {
               <div className="text-left flex flex-col justify-start relative z-20">
                 <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
                   {/* [ 06 ] SPECIAL PROJECT EXPERIENCE */}
-                  <div className="flex items-center gap-2 mb-[28px]">
+                  <div className="flex items-center gap-2 mb-4 sm:mb-[28px]">
                     <span className="text-[12px] font-mono text-stodio-red font-[600] tracking-[0.12em] leading-[1.2] uppercase whitespace-nowrap">
                       [ 06 ]
                     </span>
@@ -114,21 +114,21 @@ export default function HomePage() {
 
                 <ScrollDrift direction="up" distance={30} duration={1.2} delay={0.15}>
                   {/* Main Left Heading */}
-                  <h2 className="text-[36px] sm:text-[40px] lg:text-[48px] font-[600] leading-[0.98] tracking-[-0.035em] text-stodio-white text-left w-full max-w-[500px] break-words">
+                  <h2 className="text-[26px] sm:text-[36px] lg:text-[48px] font-[600] leading-[1.08] sm:leading-[0.98] tracking-[-0.035em] text-stodio-white text-left w-full max-w-[500px] break-words">
                     Work that doesn’t fit a standard agency box.
                   </h2>
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.25}>
                   {/* Left Description */}
-                  <p className="text-[15px] sm:text-[16px] font-[400] leading-[1.65] text-stodio-muted text-left w-full max-w-[500px] mt-[28px] break-words">
+                  <p className="text-[14px] sm:text-[16px] font-[400] leading-[1.65] text-stodio-muted text-left w-full max-w-[500px] mt-4 sm:mt-[28px] break-words">
                     From remote-community initiatives in Ladakh to films and communication projects for the Indian Army, Ārohana has also worked on briefs where the environment, audience and responsibility demanded a different level of preparation.
                   </p>
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={20} duration={1.2} delay={0.35}>
                   {/* CTA Button with Motion UI Staggered Rolling Text */}
-                  <div className="mt-[36px]">
+                  <div className="mt-6 sm:mt-[36px]">
                     <RollingTextButton
                       href="/indian-army-projects"
                       variant="red"
@@ -142,7 +142,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Understated Metadata */}
-                  <div className="mt-[28px] text-[10px] font-[500] tracking-[0.12em] leading-[1.4] uppercase text-stodio-subtle">
+                  <div className="mt-4 sm:mt-[28px] text-[10px] font-[500] tracking-[0.12em] leading-[1.4] uppercase text-stodio-subtle">
                     WESTERN COMMAND · 14 CORPS · LADAKH
                   </div>
                 </ScrollDrift>
@@ -152,8 +152,8 @@ export default function HomePage() {
               <div className="text-left w-full relative z-10">
                 {/* Large Background/Editorial Heading: INDIAN ARMY PROJECTS */}
                 <ScrollDrift direction="up" distance={20} duration={1} delay={0.05}>
-                  <div className="mb-3 sm:mb-4">
-                    <h3 className="text-[28px] sm:text-[36px] lg:text-[44px] font-[700] leading-[0.95] tracking-[-0.035em] uppercase text-[#a5a7ad] whitespace-normal lg:whitespace-nowrap">
+                  <div className="mb-2 sm:mb-4">
+                    <h3 className="text-[22px] sm:text-[32px] lg:text-[40px] font-[700] leading-[1.0] sm:leading-[0.95] tracking-[-0.035em] uppercase text-[#a5a7ad] whitespace-normal lg:whitespace-nowrap">
                       INDIAN ARMY PROJECTS
                     </h3>
                   </div>

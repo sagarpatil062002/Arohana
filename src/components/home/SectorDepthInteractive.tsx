@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Layers, Compass, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Layers, Compass, ChevronDown, Plus, Minus } from 'lucide-react';
 import { TagPill } from '@/components/ui/TagPill';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
 
@@ -215,40 +215,57 @@ export function SectorDepthInteractive() {
           </div>
         </div>
 
-        {/* MOBILE COMPACT ACCORDION (Screens < lg) */}
-        <div className="lg:hidden divide-y divide-stodio-border border-t border-b border-stodio-border">
+        {/* MOBILE ELEVATED ACCORDION (Screens < lg) */}
+        <div className="lg:hidden space-y-3.5">
           {SECTORS.map((sector, idx) => {
             const isExpanded = selectedIndex === idx;
             return (
               <div
                 key={sector.id}
-                className="py-1 transition-colors duration-300"
+                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                  isExpanded
+                    ? 'bg-stodio-surface border-stodio-red/40 shadow-sm ring-1 ring-stodio-red/15'
+                    : 'bg-white border-stodio-border hover:border-stodio-border/80 shadow-2xs'
+                }`}
               >
                 <button
+                  type="button"
                   onClick={() => setSelectedIndex(isExpanded ? -1 : idx)}
-                  className="w-full py-5 flex items-center justify-between text-left gap-3 focus:outline-none cursor-pointer"
+                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-3 focus:outline-none cursor-pointer group"
+                  aria-expanded={isExpanded}
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3">
                     <span
-                      className={`text-xs font-mono font-bold transition-colors ${isExpanded ? 'text-stodio-red' : 'text-stodio-subtle'
-                        }`}
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border transition-colors ${
+                        isExpanded
+                          ? 'bg-stodio-red text-white border-stodio-red shadow-2xs'
+                          : 'bg-stodio-surface text-stodio-red border-stodio-red/20'
+                      }`}
                     >
                       {sector.number}
                     </span>
-                    <span className={`text-base font-bold tracking-tight transition-colors ${isExpanded ? 'text-stodio-red' : 'text-stodio-white'
-                      }`}>
-                      {sector.title}
-                    </span>
+                    <div>
+                      <h3
+                        className={`text-base sm:text-lg font-bold tracking-tight transition-colors ${
+                          isExpanded ? 'text-stodio-white' : 'text-stodio-white group-hover:text-stodio-red'
+                        }`}
+                      >
+                        {sector.title}
+                      </h3>
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                        {sector.count}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full bg-white border border-stodio-border">
-                      {sector.count.split(' ')[0]}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? 'rotate-180 text-stodio-red' : 'text-stodio-subtle'
-                        }`}
-                    />
+                  <div
+                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 shrink-0 ${
+                      isExpanded
+                        ? 'bg-stodio-red text-white border-stodio-red shadow-glow'
+                        : 'bg-stodio-surface text-stodio-muted border-stodio-border group-hover:text-black group-hover:border-black'
+                    }`}
+                  >
+                    {isExpanded ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                   </div>
                 </button>
 
@@ -258,31 +275,46 @@ export function SectorDepthInteractive() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
+                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <div className="pb-5 pt-1 space-y-4 pr-4">
-                        <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
+                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 space-y-4 border-t border-stodio-border/60 pt-4">
+                        <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
                           {sector.description}
                         </p>
 
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {sector.capabilities.map((cap, cIdx) => (
-                            <span
-                              key={cIdx}
-                              className="text-[10px] font-mono text-stodio-muted px-2.5 py-1 rounded-full bg-white border border-stodio-border"
-                            >
-                              {cap}
+                        {sector.keyClients && sector.keyClients.length > 0 && (
+                          <div className="p-2.5 rounded-xl bg-white border border-stodio-border text-xs text-stodio-muted flex flex-wrap items-center gap-1.5 shadow-2xs">
+                            <span className="font-bold text-stodio-red text-[10px] font-mono uppercase tracking-wider">
+                              Key Engagements:
                             </span>
-                          ))}
+                            <span className="text-stodio-white font-medium text-[11px]">
+                              {sector.keyClients.join(' · ')}
+                            </span>
+                          </div>
+                        )}
+
+                        <div className="space-y-2 pt-1">
+                          <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                            Specialized Capabilities:
+                          </span>
+                          <div className="flex flex-wrap gap-1.5">
+                            {sector.capabilities.map((cap, cIdx) => (
+                              <span
+                                key={cIdx}
+                                className="text-[10px] font-mono text-stodio-muted uppercase px-2.5 py-1 rounded-full bg-white border border-stodio-border shadow-2xs"
+                              >
+                                {cap}
+                              </span>
+                            ))}
+                          </div>
                         </div>
 
                         <div className="pt-2">
                           <Link
                             href={`/work#${sector.id}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-stodio-red uppercase tracking-wider"
+                            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-stodio-red hover:text-black uppercase tracking-wider transition-colors"
                           >
-                            <span>View Sector Case Studies</span>
+                            <span>Explore {sector.title} Projects</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>

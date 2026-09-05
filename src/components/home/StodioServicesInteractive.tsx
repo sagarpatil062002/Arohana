@@ -243,7 +243,7 @@ export function StodioServicesInteractive() {
         </div>
 
         {/* MOBILE ACCORDION INTERACTION (Screens < md) */}
-        <div className="md:hidden space-y-3">
+        <div className="md:hidden space-y-3.5">
           {EDITORIAL_SERVICES.map((service, idx) => {
             const isExpanded = mobileExpanded === idx;
 
@@ -252,35 +252,49 @@ export function StodioServicesInteractive() {
                 key={service.id}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isExpanded
-                    ? 'bg-stodio-surface border-stodio-border shadow-sm'
-                    : 'bg-white border-stodio-border'
+                    ? 'bg-stodio-surface border-stodio-red/40 shadow-sm ring-1 ring-stodio-red/15'
+                    : 'bg-white border-stodio-border hover:border-stodio-border/80 shadow-2xs'
                 }`}
               >
                 {/* Header Row */}
                 <button
                   type="button"
                   onClick={() => handleMobileToggle(idx)}
-                  className="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left focus:outline-none"
+                  className="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left focus:outline-none cursor-pointer group"
                   aria-expanded={isExpanded}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono text-stodio-red font-bold">
-                      [{service.number}]
+                    <span
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border transition-colors ${
+                        isExpanded
+                          ? 'bg-stodio-red text-white border-stodio-red shadow-2xs'
+                          : 'bg-stodio-surface text-stodio-red border-stodio-red/20'
+                      }`}
+                    >
+                      {service.number}
                     </span>
                     <div>
-                      <h3 className="text-base sm:text-lg font-bold text-stodio-white tracking-tight">
+                      <h3
+                        className={`text-base sm:text-lg font-bold tracking-tight transition-colors ${
+                          isExpanded ? 'text-stodio-white' : 'text-stodio-white group-hover:text-stodio-red'
+                        }`}
+                      >
                         {service.title}
                       </h3>
-                      <span className="text-[10px] font-mono text-stodio-subtle uppercase">
+                      <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
                         {service.category}
                       </span>
                     </div>
                   </div>
 
-                  <div className={`w-8 h-8 rounded-full border border-stodio-border flex items-center justify-center transition-colors ${
-                    isExpanded ? 'bg-stodio-red text-white border-stodio-red' : 'bg-white text-stodio-white'
-                  }`}>
-                    {isExpanded ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  <div
+                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 shrink-0 ${
+                      isExpanded
+                        ? 'bg-stodio-red text-white border-stodio-red shadow-glow'
+                        : 'bg-stodio-surface text-stodio-muted border-stodio-border group-hover:text-black group-hover:border-black'
+                    }`}
+                  >
+                    {isExpanded ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                   </div>
                 </button>
 
@@ -294,8 +308,8 @@ export function StodioServicesInteractive() {
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <div className="px-4 pb-5 sm:px-5 sm:pb-6 space-y-4 border-t border-stodio-border/60 pt-4">
-                        {/* Service Thumbnail */}
-                        <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-stodio-border bg-stodio-card">
+                        {/* Service Thumbnail with Pill */}
+                        <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-stodio-border bg-stodio-card shadow-2xs">
                           <Image
                             src={service.image}
                             alt={service.title}
@@ -303,7 +317,21 @@ export function StodioServicesInteractive() {
                             className="object-cover"
                             sizes="(max-width: 768px) 100vw, 50vw"
                           />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                            <span className="text-[10px] font-mono uppercase text-white bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/20 font-medium">
+                              Practice Pillar {service.number}
+                            </span>
+                            <span className="text-[10px] font-mono uppercase text-white/90 bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/20">
+                              Ārohana Core
+                            </span>
+                          </div>
                         </div>
+
+                        {/* Tagline */}
+                        <p className="text-xs font-semibold text-stodio-white/90">
+                          {service.tagline}
+                        </p>
 
                         {/* Description */}
                         <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
@@ -311,15 +339,15 @@ export function StodioServicesInteractive() {
                         </p>
 
                         {/* Capabilities */}
-                        <div className="space-y-1.5 pt-1">
+                        <div className="space-y-2 pt-1">
                           <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                            Capabilities:
+                            Core Capabilities:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {service.capabilities.map((cap, cIdx) => (
                               <span
                                 key={cIdx}
-                                className="text-[10px] font-mono text-stodio-muted uppercase px-2 py-0.5 rounded-full bg-white border border-stodio-border"
+                                className="text-[10px] font-mono text-stodio-muted uppercase px-2.5 py-1 rounded-full bg-white border border-stodio-border shadow-2xs"
                               >
                                 {cap}
                               </span>
@@ -327,16 +355,16 @@ export function StodioServicesInteractive() {
                           </div>
                         </div>
 
-                        {/* Link Button */}
+                        {/* Action Link Button */}
                         <div className="pt-2">
                           <Button
                             href={`/services#${service.id}`}
                             variant="dark"
                             size="sm"
-                            icon="arrow"
-                            className="w-full justify-center"
+                            icon="upRight"
+                            className="w-full justify-center text-xs"
                           >
-                            Explore {service.title}
+                            Explore Full {service.title} Practice
                           </Button>
                         </div>
                       </div>

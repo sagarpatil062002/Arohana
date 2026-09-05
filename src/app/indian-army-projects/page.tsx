@@ -93,7 +93,7 @@ export default function IndianArmyProjectsPage() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
           
           {/* BANNER CONTAINER */}
-          <div className="relative rounded-3xl overflow-hidden bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 shadow-card">
+          <div className="relative rounded-3xl overflow-hidden bg-stodio-surface border border-stodio-border p-5 sm:p-10 md:p-14 lg:p-16 shadow-card">
             {/* Banner Background Visual Anchor */}
             <div className="absolute inset-0 z-0 pointer-events-none opacity-25">
               <Image
@@ -118,7 +118,7 @@ export default function IndianArmyProjectsPage() {
                   </span>
                 </div>
 
-                <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stodio-white leading-[1.05] uppercase">
+                <h1 className="text-3xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stodio-white leading-[1.08] sm:leading-[1.05] uppercase">
                   Indian Army <br />
                   <span className="text-stodio-red">Projects.</span>
                 </h1>

@@ -2,7 +2,7 @@
 
 import React, { useState, ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Plus, Minus } from 'lucide-react';
 
 export interface EditorialSelectorItem {
   number: string;
@@ -159,60 +159,52 @@ export function EditorialAccordion({
   children,
 }: EditorialAccordionProps) {
   return (
-    <div className="lg:hidden">
+    <div className="lg:hidden space-y-3.5">
       {items.map((item, idx) => {
         const isExpanded = activeIndex === idx;
 
         return (
           <div
             key={item.number}
-            className="border-b border-stodio-border last:border-b-0"
+            className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+              isExpanded
+                ? 'bg-stodio-surface border-stodio-red/40 shadow-sm ring-1 ring-stodio-red/15'
+                : 'bg-white border-stodio-border hover:border-stodio-border/80 shadow-2xs'
+            }`}
           >
             <button
+              type="button"
               onClick={() => onSelect(isExpanded ? -1 : idx)}
-              className="w-full py-5 flex items-start text-left gap-4 focus:outline-none cursor-pointer"
+              className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-3 focus:outline-none cursor-pointer group"
+              aria-expanded={isExpanded}
             >
-              {/* Number */}
-              <motion.span
-                className="text-[11px] font-mono font-semibold pt-2 shrink-0"
-                initial={false}
-                animate={{ color: isExpanded ? '#DE322D' : '#6b7280' }}
-                transition={{ duration: 0.3 }}
-              >
-                {item.number}
-              </motion.span>
+              <div className="flex items-center gap-3">
+                <span
+                  className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border transition-colors ${
+                    isExpanded
+                      ? 'bg-stodio-red text-white border-stodio-red shadow-2xs'
+                      : 'bg-stodio-surface text-stodio-red border-stodio-red/20'
+                  }`}
+                >
+                  {item.number}
+                </span>
+                <span
+                  className={`text-base sm:text-lg font-bold tracking-tight transition-colors ${
+                    isExpanded ? 'text-stodio-white' : 'text-stodio-white group-hover:text-stodio-red'
+                  }`}
+                >
+                  {item.title}
+                </span>
+              </div>
 
-              {/* Title */}
-              <motion.span
-                className="flex-1 font-semibold tracking-tight"
-                initial={false}
-                animate={{
-                  color: isExpanded ? '#ffffff' : '#9ca3af',
-                  fontSize: isExpanded ? '1.25rem' : '1.1rem',
-                }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              <div
+                className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 shrink-0 ${
+                  isExpanded
+                    ? 'bg-stodio-red text-white border-stodio-red shadow-glow'
+                    : 'bg-stodio-surface text-stodio-muted border-stodio-border group-hover:text-black group-hover:border-black'
+                }`}
               >
-                {item.title}
-              </motion.span>
-
-              {/* Plus/Minus indicator */}
-              <div className="pt-1.5 shrink-0">
-                <div className="relative w-4 h-4">
-                  <motion.div
-                    className="absolute top-1/2 left-0 w-4 h-0.5 bg-stodio-red -translate-y-1/2"
-                    initial={false}
-                    animate={{ opacity: isExpanded ? 1 : 0.5 }}
-                  />
-                  <motion.div
-                    className="absolute left-1/2 top-0 w-0.5 h-4 bg-stodio-red -translate-x-1/2"
-                    initial={false}
-                    animate={{
-                      scaleY: isExpanded ? 0 : 1,
-                      opacity: isExpanded ? 1 : 0.5,
-                    }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
+                {isExpanded ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
               </div>
             </button>
 
@@ -223,9 +215,8 @@ export function EditorialAccordion({
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
                 >
-                  <div className="pb-6 pl-0 sm:pl-6 pr-0 sm:pr-2">
+                  <div className="px-4 pb-5 sm:px-5 sm:pb-6 space-y-4 border-t border-stodio-border/60 pt-4">
                     {children[idx]}
                   </div>
                 </motion.div>

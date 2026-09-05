@@ -138,16 +138,43 @@ export function CollinsSpecialProjectsCarousel({
 
   const activeProject = items[activeIndex];
 
+  // Touch swipe support for mobile
+  const touchStartX = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+    const distance = touchStartX.current - touchEndX.current;
+    if (distance > 45) {
+      next();
+    } else if (distance < -45) {
+      prev();
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
   return (
     <div
       className={`collins-carousel-wrapper flex flex-col w-full select-none ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
     >
-      {/* 3D Perspective Stage: Centered Container */}
+      {/* 3D Perspective Stage: Snug Container Matching Card Height */}
       <div
         ref={containerRef}
-        className="relative w-full h-[370px] sm:h-[410px] md:h-[450px] flex items-center justify-center overflow-visible mx-auto my-2"
+        className="relative w-full h-[285px] sm:h-[325px] md:h-[360px] flex items-center justify-center overflow-visible mx-auto my-0"
         style={{
           perspective: '1200px',
           transformStyle: 'preserve-3d',
@@ -275,9 +302,9 @@ export function CollinsSpecialProjectsCarousel({
         </div>
       </div>
 
-      {/* Minimal Dot Indicators & Arrow Controls — clean, no auto label */}
-      <div className="w-full mt-5 pt-4 border-t border-white/10 flex items-center justify-between relative z-20">
-        {/* Active Item compact label */}
+      {/* High-Contrast Project Info & Controls Bar — Situated Directly Below Carousel */}
+      <div className="w-full mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-stodio-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-20">
+        {/* Active Item high-contrast visible label */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProject.id}
@@ -285,44 +312,57 @@ export function CollinsSpecialProjectsCarousel({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 6 }}
             transition={{ duration: 0.3, ease: EASE_PREMIUM }}
-            className="flex items-center gap-2"
+            className="flex flex-col min-w-0 pr-2"
           >
-            <span className="text-xs font-mono text-[#DE322D] font-bold">{activeProject.number}</span>
-            <span className="text-xs font-bold text-white/80 uppercase tracking-wide line-clamp-1">{activeProject.title}</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs sm:text-sm font-mono text-stodio-red font-bold shrink-0">
+                {activeProject.number}
+              </span>
+              <span className="text-xs sm:text-sm font-bold text-neutral-900 uppercase tracking-wide truncate">
+                {activeProject.title}
+              </span>
+            </div>
+            <span className="text-[10px] sm:text-[11px] font-mono text-neutral-500 uppercase tracking-wider truncate mt-0.5">
+              {activeProject.category} · {activeProject.location}
+            </span>
           </motion.div>
         </AnimatePresence>
 
-        {/* Controls */}
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <div className="flex items-center gap-1 mr-1">
+        {/* High-Visibility Navigation Controls */}
+        <div className="flex items-center justify-between sm:justify-end gap-3 flex-shrink-0">
+          <div className="flex items-center gap-1.5 mr-1">
             {items.map((_, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => setActiveIndex(i)}
                 aria-label={`Slide ${i + 1}`}
-                className={`transition-all duration-300 rounded-full h-1 ${
-                  i === activeIndex ? 'w-5 bg-[#DE322D]' : 'w-1 bg-white/20 hover:bg-white/40'
+                className={`transition-all duration-300 rounded-full h-1.5 ${
+                  i === activeIndex
+                    ? 'w-6 bg-[#DE322D]'
+                    : 'w-1.5 bg-neutral-300 hover:bg-neutral-400'
                 }`}
               />
             ))}
           </div>
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Previous"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white transition-all duration-200"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white transition-all duration-200"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous Project"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-neutral-100 border border-stodio-border flex items-center justify-center text-neutral-800 shadow-xs active:scale-95 transition-all duration-200"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-neutral-800" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next Project"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white hover:bg-neutral-100 border border-stodio-border flex items-center justify-center text-neutral-800 shadow-xs active:scale-95 transition-all duration-200"
+            >
+              <ArrowRight className="w-3.5 h-3.5 text-neutral-800" />
+            </button>
+          </div>
         </div>
       </div>
     </div>

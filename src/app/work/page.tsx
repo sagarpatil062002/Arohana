@@ -58,7 +58,7 @@ export default function WorkPage() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-12">
           
           {/* BANNER CONTAINER */}
-          <div className="relative rounded-3xl overflow-hidden bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 shadow-card">
+          <div className="relative rounded-3xl overflow-hidden bg-stodio-surface border border-stodio-border p-5 sm:p-10 md:p-14 lg:p-16 shadow-card">
             {/* Banner Background Visual Anchor */}
             <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
               <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
@@ -83,7 +83,7 @@ export default function WorkPage() {
                 </ScrollDrift>
 
                 <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
-                  <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stodio-white leading-[1.05] text-left w-full break-words">
+                  <h1 className="text-3xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stodio-white leading-[1.08] sm:leading-[1.05] text-left w-full break-words">
                     The work is the <span className="text-stodio-red">proof.</span>
                   </h1>
                 </ScrollDrift>

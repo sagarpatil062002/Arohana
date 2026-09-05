@@ -133,7 +133,7 @@ export function Footer() {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5">
             <Link href="/about" className="hover:text-stodio-white transition-colors duration-200">
               About
             </Link>
@@ -146,7 +146,7 @@ export function Footer() {
               Work
             </Link>
             <span>/</span>
-            <Link href="/army-projects" className="hover:text-stodio-white transition-colors duration-200">
+            <Link href="/indian-army-projects" className="hover:text-stodio-white transition-colors duration-200">
               Army Work
             </Link>
             <span>/</span>

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, ArrowRight, ChevronDown } from 'lucide-react';
+import { CheckCircle2, ArrowRight, ChevronDown, Plus, Minus } from 'lucide-react';
 import { TagPill } from '@/components/ui/TagPill';
 import { ScrollDrift } from '@/components/motion/ScrollDrift';
 
@@ -205,39 +205,60 @@ export function TheStandardInteractive() {
           </div>
         </div>
 
-        {/* MOBILE COMPACT ACCORDION (Visible on screens < lg) */}
-        <div className="lg:hidden divide-y divide-stodio-border border-t border-b border-stodio-border">
+        {/* MOBILE ELEVATED ACCORDION (Visible on screens < lg) */}
+        <div className="lg:hidden space-y-3.5">
           {PRINCIPLES.map((item, idx) => {
             const isExpanded = selectedIndex === idx;
             return (
               <div
                 key={item.number}
-                className="py-1 transition-colors duration-300"
+                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                  isExpanded
+                    ? 'bg-stodio-surface border-stodio-red/40 shadow-sm ring-1 ring-stodio-red/15'
+                    : 'bg-white border-stodio-border hover:border-stodio-border/80 shadow-2xs'
+                }`}
               >
                 <button
+                  type="button"
                   onClick={() => setSelectedIndex(isExpanded ? -1 : idx)}
-                  className="w-full py-5 flex items-center justify-between text-left gap-3 focus:outline-none cursor-pointer"
+                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-3 focus:outline-none cursor-pointer group"
+                  aria-expanded={isExpanded}
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3">
                     <span
-                      className={`text-xs font-mono font-bold transition-colors ${
-                        isExpanded ? 'text-stodio-red' : 'text-stodio-subtle'
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border transition-colors ${
+                        isExpanded
+                          ? 'bg-stodio-red text-white border-stodio-red shadow-2xs'
+                          : 'bg-stodio-surface text-stodio-red border-stodio-red/20'
                       }`}
                     >
                       {item.number}
                     </span>
-                    <span className={`text-base font-bold tracking-tight transition-colors ${
-                      isExpanded ? 'text-stodio-red' : 'text-stodio-white'
-                    }`}>
-                      {item.title}
-                    </span>
+                    <div>
+                      <h3
+                        className={`text-base sm:text-lg font-bold tracking-tight transition-colors ${
+                          isExpanded ? 'text-stodio-white' : 'text-stodio-white group-hover:text-stodio-red'
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      {item.shortTag && (
+                        <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
+                          {item.shortTag}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      isExpanded ? 'rotate-180 text-stodio-red' : 'text-stodio-subtle'
+                  <div
+                    className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 shrink-0 ${
+                      isExpanded
+                        ? 'bg-stodio-red text-white border-stodio-red shadow-glow'
+                        : 'bg-stodio-surface text-stodio-muted border-stodio-border group-hover:text-black group-hover:border-black'
                     }`}
-                  />
+                  >
+                    {isExpanded ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                  </div>
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -246,17 +267,16 @@ export function TheStandardInteractive() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
+                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <div className="pb-5 pt-1 space-y-4 pr-4">
-                        <p className="text-sm text-stodio-muted leading-relaxed">
+                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 space-y-4 border-t border-stodio-border/60 pt-4">
+                        <p className="text-xs sm:text-sm text-stodio-muted font-normal leading-relaxed">
                           {item.description}
                         </p>
-                        <div className="flex items-center gap-2 text-[10px] font-mono text-stodio-subtle uppercase">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red" />
+                        <div className="flex items-center gap-2 text-[10px] font-mono uppercase p-2.5 rounded-xl bg-white border border-stodio-border text-stodio-subtle shadow-2xs">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red shrink-0" />
                           <span className="text-stodio-white font-semibold">
-                            Ārohana Principle
+                            Ārohana Foundation Principle
                           </span>
                         </div>
                       </div>

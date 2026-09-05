@@ -8,6 +8,7 @@ import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-reac
 import { TagPill } from '@/components/ui/TagPill';
 import { Button } from '@/components/ui/Button';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useLenis } from '@/components/motion/SmoothScrollProvider';
 
 export interface CaseStudyItem {
   slug: string;
@@ -49,6 +50,7 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
   const isProgrammatic = useRef(false);
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
   const prefersReduced = usePrefersReducedMotion();
+  const { lenis } = useLenis();
 
   const total = studies?.length || 0;
 
@@ -61,6 +63,7 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (isProgrammatic.current || total === 0) return;
     const step = 1 / total;
+    // Calculate target index with clamped boundary
     const targetIdx = Math.min(Math.max(Math.floor(latest / step), 0), total - 1);
     if (targetIdx !== currentIndex) {
       setDirection(targetIdx > currentIndex ? 1 : -1);
@@ -79,7 +82,8 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
 
   const navigateToCase = (targetIdx: number) => {
     if (targetIdx === currentIndex) return;
-    setDirection(targetIdx > currentIndex ? 1 : -1);
+    const newDir = targetIdx > currentIndex ? 1 : -1;
+    setDirection(newDir);
     setCurrentIndex(targetIdx);
 
     if (containerRef.current && typeof window !== 'undefined') {
@@ -91,10 +95,17 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
 
       if (scrollDistance > 0) {
         const targetScrollY = containerTop + ((targetIdx + 0.3) / total) * scrollDistance;
-        window.scrollTo({
-          top: targetScrollY,
-          behavior: 'smooth',
-        });
+        if (lenis) {
+          lenis.scrollTo(targetScrollY, {
+            duration: 1.1,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          });
+        } else {
+          window.scrollTo({
+            top: targetScrollY,
+            behavior: 'smooth',
+          });
+        }
       }
 
       if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
@@ -102,6 +113,18 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
         isProgrammatic.current = false;
       }, 700);
     }
+  };
+
+  const handleNext = () => {
+    const nextIdx = currentIndex === total - 1 ? 0 : currentIndex + 1;
+    setDirection(1);
+    setCurrentIndex(nextIdx);
+  };
+
+  const handlePrev = () => {
+    const prevIdx = currentIndex === 0 ? total - 1 : currentIndex - 1;
+    setDirection(-1);
+    setCurrentIndex(prevIdx);
   };
 
   return (
@@ -318,7 +341,7 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
       </div>
 
       {/* MOBILE TOUCH-FRIENDLY CASE STUDY PRESENTATION (< md) */}
-      <div className="md:hidden py-12 px-4 sm:px-6 space-y-6">
+      <div className="md:hidden py-10 sm:py-14 px-4 sm:px-6 space-y-6 pb-12">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -327,87 +350,131 @@ export function CaseStudyCarousel({ studies }: CaseStudyCarouselProps) {
             </div>
             <h2 className="text-2xl font-bold text-stodio-white">Featured Case Studies</h2>
           </div>
-          <span className="text-xs font-mono text-stodio-subtle">
+          <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-stodio-surface border border-stodio-border text-stodio-muted">
             {(currentIndex + 1).toString().padStart(2, '0')} / {total.toString().padStart(2, '0')}
           </span>
         </div>
 
         {/* Swipeable / Navigable Single Case Card on Mobile */}
-        <div className="rounded-3xl border border-stodio-border bg-stodio-surface overflow-hidden shadow-card">
-          <div className="relative aspect-[16/11] w-full">
-            <Image
-              src={imageSrc}
-              alt={title}
-              fill
-              className="object-cover"
-            />
-            <div className="absolute top-3 left-3">
-              <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[10px] font-mono uppercase">
-                {sector}
-              </span>
-            </div>
-          </div>
-
-          <div className="p-5 space-y-3 text-left">
-            <h3 className="text-xl font-bold text-stodio-white">{title}</h3>
-            <p className="text-xs text-stodio-muted leading-relaxed line-clamp-3">
-              {subtitle}
-            </p>
-
-            {coreOutcome && (
-              <div className="p-2.5 rounded-xl bg-white border border-stodio-border text-[11px] text-stodio-muted">
-                <span className="font-bold text-stodio-red block text-[10px] uppercase font-mono">
-                  Outcome:
-                </span>
-                {coreOutcome}
+        <div className="relative overflow-hidden">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={active.slug}
+              custom={direction}
+              initial={{ opacity: 0, x: direction > 0 ? 40 : -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction > 0 ? -40 : 40 }}
+              transition={{ duration: prefersReduced ? 0.15 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -35 || info.velocity.x < -250) {
+                  handleNext();
+                } else if (info.offset.x > 35 || info.velocity.x > 250) {
+                  handlePrev();
+                }
+              }}
+              className="touch-pan-y rounded-3xl border border-stodio-border bg-stodio-surface overflow-hidden shadow-card"
+            >
+              <div className="relative aspect-[16/10] sm:aspect-[16/11] w-full bg-stodio-card">
+                <Image
+                  src={imageSrc}
+                  alt={title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                  <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md text-white text-[10px] font-mono uppercase tracking-wider font-semibold shadow-sm border border-white/15 truncate max-w-full">
+                    {sector}
+                  </span>
+                </div>
               </div>
-            )}
 
-            <div className="pt-2 flex items-center justify-between">
-              <Link
-                href={`/work/${active.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-stodio-red"
-              >
-                <span>Full Case Study</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="p-5 sm:p-6 space-y-4 text-left">
+                <div className="space-y-1">
+                  <span className="text-[11px] font-mono text-stodio-red font-bold uppercase tracking-wider block">
+                    Case {(currentIndex + 1).toString().padStart(2, '0')}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-stodio-white tracking-tight leading-snug">
+                    {title}
+                  </h3>
+                </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex((prev) => (prev === 0 ? total - 1 : prev - 1))}
-                  className="p-2 rounded-full border border-stodio-border bg-white text-black text-xs"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex((prev) => (prev === total - 1 ? 0 : prev + 1))}
-                  className="p-2 rounded-full border border-stodio-border bg-white text-black text-xs"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed line-clamp-3">
+                  {subtitle}
+                </p>
+
+                {coreOutcome && (
+                  <div className="p-3.5 rounded-2xl bg-white border border-stodio-border text-xs text-stodio-muted border-l-4 border-l-stodio-red shadow-2xs">
+                    <span className="font-bold text-stodio-red block text-[10px] uppercase font-mono tracking-wider mb-1">
+                      Verified Outcome:
+                    </span>
+                    <p className="leading-relaxed">{coreOutcome}</p>
+                  </div>
+                )}
+
+                <div className="pt-2 flex items-center justify-between gap-3">
+                  <Link
+                    href={`/work/${active.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-stodio-red hover:text-black transition-colors"
+                  >
+                    <span>Full Case Study</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous case study"
+                      className="w-10 h-10 rounded-full border border-stodio-border bg-white text-black flex items-center justify-center hover:border-black active:scale-95 transition-all shadow-2xs cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next case study"
+                      className="w-10 h-10 rounded-full border border-stodio-border bg-white text-black flex items-center justify-center hover:border-black active:scale-95 transition-all shadow-2xs cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Direct quick jumps for mobile */}
-        <div className="flex items-center justify-center gap-1.5 pt-2">
-          {studies.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setCurrentIndex(idx)}
-              className={`w-7 h-7 rounded-full text-[11px] font-mono font-medium transition-all ${
-                currentIndex === idx
-                  ? 'bg-stodio-red text-white font-bold'
-                  : 'bg-stodio-surface text-stodio-muted border border-stodio-border'
-              }`}
-            >
-              {idx + 1}
-            </button>
-          ))}
+        {/* Direct quick jumps for mobile with generous clearance */}
+        <div className="pt-4 pb-2 flex flex-col items-center gap-3">
+          <div className="flex items-center justify-center gap-2">
+            {studies.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => {
+                  setDirection(idx > currentIndex ? 1 : -1);
+                  setCurrentIndex(idx);
+                }}
+                aria-label={`Jump to case study ${idx + 1}`}
+                className={`w-8 h-8 rounded-full text-xs font-mono font-semibold transition-all duration-300 flex items-center justify-center cursor-pointer ${
+                  currentIndex === idx
+                    ? 'bg-stodio-red text-white font-bold shadow-sm scale-105 ring-2 ring-stodio-red/30'
+                    : 'bg-stodio-surface text-stodio-muted border border-stodio-border hover:text-black hover:border-black'
+                }`}
+              >
+                {idx + 1}
+              </button>
+            ))}
+          </div>
+          <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider">
+            Swipe horizontally or tap numbers to navigate
+          </span>
         </div>
       </div>
     </div>
