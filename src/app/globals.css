@@ -381,3 +381,16 @@ html.lenis body {
   border-color: #DE322D !important;
 }
 
+/* ─── Services Section: Mobile sticky override ───────────────────────────── */
+/* Desktop: cards are position:sticky with large paddingBottom for stacking.  */
+/* Mobile: reset to normal flow so no huge dead-space gaps appear.            */
+@media (max-width: 1023px) {
+  .services-stacking-card {
+    position: relative !important;
+    top: auto !important;
+    padding-bottom: 2rem !important;
+  }
+  .services-stacking-card:last-child {
+    padding-bottom: 0.5rem !important;
+  }
+}

@@ -144,8 +144,8 @@ export function WorkMetricsSection() {
         <ScrollDrift direction="up" distance={25} duration={1}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-stodio-border">
             <div className="space-y-2 max-w-2xl text-left">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-stodio-red font-semibold">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">
                   [ PROOF OF WORK ]
                 </span>
                 <span className="text-xs font-mono uppercase tracking-wider text-stodio-subtle">
