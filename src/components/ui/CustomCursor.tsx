@@ -29,7 +29,6 @@ export function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
 
       // Check hovered element
       const target = e.target as HTMLElement | null;
@@ -38,11 +37,18 @@ export function CustomCursor() {
       const cursorTarget = target.closest('[data-cursor]') as HTMLElement | null;
       if (cursorTarget) {
         const val = cursorTarget.getAttribute('data-cursor');
+        if (val === 'none' || val === 'hidden') {
+          setIsVisible(false);
+          return;
+        }
         if (val === 'view' || val === 'open' || val === 'explore' || val === 'cta') {
+          if (!isVisible) setIsVisible(true);
           setCursorType(val);
           return;
         }
       }
+
+      if (!isVisible) setIsVisible(true);
 
       // Check if hovering interactive link or button without explicit data-cursor
       const isInteractive = target.closest('a, button, [role="button"]');
@@ -58,11 +64,28 @@ export function CustomCursor() {
       setIsVisible(false);
     };
 
+    const handleScroll = () => {
+      if (typeof document === 'undefined') return;
+      const el = document.elementFromPoint(mouseX.get(), mouseY.get()) as HTMLElement | null;
+      if (!el) return;
+      const cursorTarget = el.closest('[data-cursor]') as HTMLElement | null;
+      if (cursorTarget) {
+        const val = cursorTarget.getAttribute('data-cursor');
+        if (val === 'none' || val === 'hidden') {
+          setIsVisible(false);
+          return;
+        }
+      }
+      setIsVisible(true);
+    };
+
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
   }, [mouseX, mouseY, isVisible, prefersReduced]);

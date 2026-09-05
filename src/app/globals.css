@@ -349,3 +349,35 @@ html.lenis body {
     animation: none !important;
   }
 }
+
+/* Button Texts Slider Effect (.button-texts-slider) */
+.button-texts-slider {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+  position: relative;
+}
+
+.button-texts-slider-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .button-texts-slider-inner,
+.btn-slider:hover .button-texts-slider-inner {
+  transform: translateY(-50%);
+}
+
+/* Capability Tags Micro-Interactions */
+.capability-tag-pill {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.capability-tag-pill:hover {
+  transform: translateY(-2px);
+  border-color: #DE322D !important;
+}
+

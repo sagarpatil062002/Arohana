@@ -58,7 +58,16 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
     rafHandleRef.current = requestAnimationFrame(raf);
 
+    // Sync Lenis with GSAP ScrollTrigger
+    const handleScroll = () => {
+      if (typeof window !== 'undefined' && (window as any).ScrollTrigger) {
+        (window as any).ScrollTrigger.update();
+      }
+    };
+    lenis.on('scroll', handleScroll);
+
     return () => {
+      lenis.off('scroll', handleScroll);
       if (rafHandleRef.current) {
         cancelAnimationFrame(rafHandleRef.current);
       }

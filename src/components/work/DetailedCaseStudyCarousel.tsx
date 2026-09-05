@@ -168,13 +168,16 @@ export function DetailedCaseStudyCarousel({ studies }: DetailedCaseStudyCarousel
                       </span>
                     </div>
 
-                    {/* Bottom caption */}
-                    <div className="absolute bottom-4 left-4 right-4 text-white z-10 space-y-1">
-                      <div className="text-xs font-mono text-stodio-red font-bold uppercase tracking-wider">
-                        {sector}
+                    {/* Bottom-Left Card Badge with active glowing status dot (#f3350c) and title pill blurred against underlying artwork */}
+                    <div className="absolute bottom-4 left-4 text-white z-10 space-y-2">
+                      <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-black/60 border border-white/15 shadow-md">
+                        <span className="w-2 h-2 rounded-full bg-[#f3350c] shadow-[0_0_8px_#f3350c] animate-pulse" />
+                        <span className="text-xs font-mono font-medium text-white/95 uppercase tracking-wider">
+                          {title}
+                        </span>
                       </div>
-                      <div className="text-base sm:text-lg font-bold text-white leading-tight">
-                        {title}
+                      <div className="text-xs font-mono text-stodio-red font-bold uppercase tracking-wider pl-1">
+                        {sector}
                       </div>
                     </div>
                   </motion.div>

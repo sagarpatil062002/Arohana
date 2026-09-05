@@ -10,9 +10,9 @@ import { LogoStrip } from '@/components/ui/LogoStrip';
 import { TagPill } from '@/components/ui/TagPill';
 import { HeroSection } from '@/components/home/HeroSection';
 import { WorkMetricsSection } from '@/components/home/WorkMetricsSection';
-import { StodioServicesInteractive } from '@/components/home/StodioServicesInteractive';
+import { ServicesSection } from '@/components/home/ServicesSection';
 import { TheStandardInteractive } from '@/components/home/TheStandardInteractive';
-import { CaseStudyCarousel } from '@/components/home/CaseStudyCarousel';
+import { SelectedWork } from '@/components/home/SelectedWork';
 import { SectorDepthInteractive } from '@/components/home/SectorDepthInteractive';
 import { CASE_STUDIES } from '@/data/case-studies';
 import { SEED_CASE_STUDIES, SEED_HOME_PAGE } from '@/data/seed-cms';
@@ -252,14 +252,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SECTION 5 — STODIO-STYLE INTERACTIVE EDITORIAL SERVICES */}
-      <StodioServicesInteractive />
+      {/* 5. SECTION 5 — SERVICES & PRACTICE AREAS (STICKY CARD STACKING & PARALLAX) */}
+      <ServicesSection />
 
       {/* 6. SECTION 6 — THE STANDARD (SPLIT INTERACTIVE ON DESKTOP, ACCORDION ON MOBILE) */}
       <TheStandardInteractive />
 
-      {/* 7. SECTION 7 — SELECTED WORK (EDITORIAL CASE STUDY CAROUSEL FOR ALL 6 STUDIES) */}
-      <CaseStudyCarousel studies={displayStudies} />
+      {/* 7. SECTION 7 — SELECTED WORK (3D PERSPECTIVE SCROLL TILT & CURSOR FOLLOWER PILL) */}
+      <SelectedWork studies={displayStudies} />
 
       {/* 8. SECTION 8 — SECTOR DEPTH (COMPACT INTERACTIVE EXPLORER) */}
       <SectorDepthInteractive />

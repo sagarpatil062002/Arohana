@@ -152,7 +152,6 @@ export function ArmyProjectsHorizontal() {
                     {/* Right large cinematic image */}
                     <div className="col-span-7 relative">
                       <div
-                        data-cursor="view"
                         className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-stodio-border shadow-sm group"
                       >
                         <Image

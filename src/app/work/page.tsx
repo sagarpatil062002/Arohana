@@ -6,6 +6,7 @@ import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
 import { Button } from '@/components/ui/Button';
 import { TagPill } from '@/components/ui/TagPill';
 import { DetailedCaseStudyCarousel } from '@/components/work/DetailedCaseStudyCarousel';
+import { SelectedWork } from '@/components/home/SelectedWork';
 import { ProjectDirectory } from '@/components/work/ProjectDirectory';
 import { CASE_STUDIES } from '@/data/case-studies';
 import { useCmsStore } from '@/lib/cmsStore';
@@ -166,8 +167,8 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* 2. DETAILED CASE STUDY CAROUSEL */}
-      <DetailedCaseStudyCarousel studies={orderedStudies} />
+      {/* 2. SELECTED WORK (3D PERSPECTIVE SCROLL TILT & CURSOR FOLLOWER PILL) */}
+      <SelectedWork studies={orderedStudies} />
 
       {/* 3. PROJECT DIRECTORY */}
       <ProjectDirectory projects={listDirectory} />
