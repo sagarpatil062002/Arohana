@@ -439,7 +439,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         /* Natural page scrolling with sticky preview on desktop */
         .admin-split-grid {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) 420px;
+          grid-template-columns: 1.08fr 0.92fr;
           gap: 1.5rem;
           align-items: start;
           width: 100%;

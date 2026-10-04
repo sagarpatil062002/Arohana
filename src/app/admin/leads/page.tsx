@@ -19,7 +19,6 @@ import {
   Download,
   Filter,
 } from 'lucide-react';
-import LivePreviewPanel from '@/components/admin/LivePreviewPanel';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
 
 interface Lead {
@@ -291,10 +290,8 @@ export default function AdminLeadsPage() {
         </div>
       </div>
 
-      {/* Main split grid: Inquiries list + Live Preview of /contact */}
-      <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.75fr', gap: '1.5rem', alignItems: 'start', padding: '1rem' }}>
-        {/* Left Column: Leads cards & details */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      {/* Inquiries list full-width container */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '1rem 0' }}>
           {/* Search Bar */}
           <div
             style={{
@@ -480,12 +477,6 @@ export default function AdminLeadsPage() {
             </div>
           )}
         </div>
-
-        {/* Right Sticky Preview: Live Contact Page */}
-        <div className="admin-preview-sticky">
-          <LivePreviewPanel previewUrl="/contact" title="Contact Us Page Preview" />
-        </div>
-      </div>
 
       {/* Delete Confirmation */}
       <ConfirmDialog

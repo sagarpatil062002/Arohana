@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Monitor,
   Tablet,
@@ -9,7 +10,6 @@ import {
   ExternalLink,
   Maximize2,
   Minimize2,
-  Sliders,
   X,
 } from 'lucide-react';
 
@@ -19,12 +19,22 @@ interface LivePreviewPanelProps {
 }
 
 export default function LivePreviewPanel({ previewUrl = '/', title }: LivePreviewPanelProps) {
-  const [device, setDevice] = useState<'desktop' | 'tablet' | 'mobile'>('mobile');
+  const [device, setDevice] = useState<'tablet' | 'mobile'>('mobile');
+  const [isDesktopModalOpen, setIsDesktopModalOpen] = useState(false);
   const [key, setKey] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [containerDim, setContainerDim] = useState({ width: 600, height: 700 });
+  const [desktopDim, setDesktopDim] = useState({ width: 1100, height: 620 });
+  const [mounted, setMounted] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const desktopFrameRef = useRef<HTMLDivElement>(null);
+  const desktopIframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Effortlessly scroll the preview iframe when mouse wheel scrolls anywhere on the black preview panel
   const handleWheel = (e: React.WheelEvent) => {
@@ -89,16 +99,44 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
     };
   }, [isFullscreen]);
 
-  // Escape key closes desktop popup and returns to mobile view
+  // Measure desktop modal frame dimensions
+  useEffect(() => {
+    const updateDesktopDim = () => {
+      if (desktopFrameRef.current) {
+        const { clientWidth, clientHeight } = desktopFrameRef.current;
+        if (clientWidth > 0 && clientHeight > 0) {
+          setDesktopDim({ width: clientWidth, height: clientHeight });
+        }
+      }
+    };
+
+    updateDesktopDim();
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateDesktopDim)
+      : null;
+
+    if (desktopFrameRef.current && resizeObserver) {
+      resizeObserver.observe(desktopFrameRef.current);
+    }
+    window.addEventListener('resize', updateDesktopDim);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', updateDesktopDim);
+    };
+  }, [mounted, isDesktopModalOpen]);
+
+  // Escape key closes desktop popup modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && device === 'desktop') {
-        setDevice('mobile');
+      if (e.key === 'Escape' && isDesktopModalOpen) {
+        setIsDesktopModalOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [device]);
+  }, [isDesktopModalOpen]);
 
   // Ensure normalized URL always carries preview=true so CmsProvider loads Centralized Draft Store
   const normalizedPreviewUrl = useMemo(() => {
@@ -108,33 +146,18 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
   }, [previewUrl]);
 
   // Viewport definitions
-  const DESKTOP_TARGET_WIDTH = 1280;
   const TABLET_TARGET_WIDTH = 768;
   const MOBILE_TARGET_WIDTH = 375;
+  const DESKTOP_MODAL_WIDTH = 1280;
 
-  // Compute scaling factor and dimensions based on device mode
+  // Compute scaling factor and dimensions for inline preview (Mobile & Tablet)
   const { targetWidth, scale, iframeHeight, wrapperStyle, frameBorder } = useMemo(() => {
     const cw = containerDim.width || 600;
     const ch = containerDim.height || 700;
 
-    if (device === 'desktop') {
-      const s = Math.min(1, Math.max(0.25, cw / DESKTOP_TARGET_WIDTH));
-      const effHeight = Math.round(ch / s);
-      return {
-        targetWidth: DESKTOP_TARGET_WIDTH,
-        scale: s,
-        iframeHeight: effHeight,
-        wrapperStyle: {
-          width: `${DESKTOP_TARGET_WIDTH}px`,
-          height: `${effHeight}px`,
-          transform: `scale(${s})`,
-          transformOrigin: 'top left',
-        },
-        frameBorder: 'none',
-      };
-    } else if (device === 'tablet') {
+    if (device === 'tablet') {
       if (cw < TABLET_TARGET_WIDTH) {
-        const s = Math.min(1, Math.max(0.3, cw / TABLET_TARGET_WIDTH));
+        const s = Math.min(1, Math.max(0.35, cw / TABLET_TARGET_WIDTH));
         const effHeight = Math.round(ch / s);
         return {
           targetWidth: TABLET_TARGET_WIDTH,
@@ -144,9 +167,9 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
             width: `${TABLET_TARGET_WIDTH}px`,
             height: `${effHeight}px`,
             transform: `scale(${s})`,
-            transformOrigin: 'top left',
+            transformOrigin: 'top center',
           },
-          frameBorder: '2px solid #33333A',
+          frameBorder: '6px solid #282830',
         };
       } else {
         return {
@@ -181,7 +204,20 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
     }
   }, [device, containerDim]);
 
-  const scalePercent = Math.round(scale * 100);
+  // Compute scale for true 1280px desktop resolution inside popup modal
+  const desktopScale = useMemo(() => {
+    const w = desktopDim.width || 1100;
+    return Math.min(1, Math.max(0.3, w / DESKTOP_MODAL_WIDTH));
+  }, [desktopDim.width]);
+
+  const desktopIframeHeight = useMemo(() => {
+    const h = desktopDim.height || 620;
+    return Math.round(h / desktopScale);
+  }, [desktopDim.height, desktopScale]);
+
+  const handleCloseModal = () => {
+    setIsDesktopModalOpen(false);
+  };
 
   return (
     <div
@@ -239,7 +275,7 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
               fontFamily: 'monospace',
             }}
           >
-            {device === 'desktop' ? `1280px · ${scalePercent}% fit` : device === 'tablet' ? '768px · Tablet' : '375px · Mobile'}
+            {device === 'tablet' ? '768px · Tablet' : '375px · Mobile'}
           </span>
         </div>
 
@@ -254,10 +290,11 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
             gap: '2px',
           }}
         >
+          {/* Desktop Button: Opens Desktop Popup Modal */}
           <button
             type="button"
-            onClick={() => setDevice('desktop')}
-            title="Desktop Mode (True 1280px Breakpoint)"
+            onClick={() => setIsDesktopModalOpen(true)}
+            title="Open Desktop Live Preview Modal (1280px Scale)"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -265,8 +302,8 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
               padding: '0.3rem 0.75rem',
               borderRadius: '9999px',
               border: 'none',
-              backgroundColor: device === 'desktop' ? '#FFFFFF' : 'transparent',
-              color: device === 'desktop' ? '#111113' : '#A1A1AA',
+              backgroundColor: isDesktopModalOpen ? '#FFFFFF' : 'transparent',
+              color: isDesktopModalOpen ? '#111113' : '#A1A1AA',
               fontSize: '0.72rem',
               fontWeight: 650,
               cursor: 'pointer',
@@ -276,6 +313,8 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
             <Monitor size={13} />
             Desktop
           </button>
+
+          {/* Tablet Button */}
           <button
             type="button"
             onClick={() => setDevice('tablet')}
@@ -287,8 +326,8 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
               padding: '0.3rem 0.75rem',
               borderRadius: '9999px',
               border: 'none',
-              backgroundColor: device === 'tablet' ? '#FFFFFF' : 'transparent',
-              color: device === 'tablet' ? '#111113' : '#A1A1AA',
+              backgroundColor: device === 'tablet' && !isDesktopModalOpen ? '#FFFFFF' : 'transparent',
+              color: device === 'tablet' && !isDesktopModalOpen ? '#111113' : '#A1A1AA',
               fontSize: '0.72rem',
               fontWeight: 650,
               cursor: 'pointer',
@@ -298,6 +337,8 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
             <Tablet size={13} />
             Tablet
           </button>
+
+          {/* Mobile Button */}
           <button
             type="button"
             onClick={() => setDevice('mobile')}
@@ -309,8 +350,8 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
               padding: '0.3rem 0.75rem',
               borderRadius: '9999px',
               border: 'none',
-              backgroundColor: device === 'mobile' ? '#FFFFFF' : 'transparent',
-              color: device === 'mobile' ? '#111113' : '#A1A1AA',
+              backgroundColor: device === 'mobile' && !isDesktopModalOpen ? '#FFFFFF' : 'transparent',
+              color: device === 'mobile' && !isDesktopModalOpen ? '#111113' : '#A1A1AA',
               fontSize: '0.72rem',
               fontWeight: 650,
               cursor: 'pointer',
@@ -390,8 +431,8 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
           flex: 1,
           display: 'flex',
           justifyContent: 'center',
-          alignItems: device === 'desktop' ? 'flex-start' : 'center',
-          padding: device === 'desktop' ? '0' : '1.25rem 1rem',
+          alignItems: 'center',
+          padding: '1.25rem 1rem',
           overflow: 'hidden',
           backgroundColor: '#0F0F12',
           position: 'relative',
@@ -401,9 +442,9 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
           style={{
             ...wrapperStyle,
             backgroundColor: '#F5F5F3',
-            borderRadius: device === 'desktop' ? '0' : '18px',
+            borderRadius: '18px',
             overflow: 'hidden',
-            boxShadow: device === 'desktop' ? 'none' : '0 24px 60px rgba(0, 0, 0, 0.7)',
+            boxShadow: '0 24px 60px rgba(0, 0, 0, 0.7)',
             border: frameBorder,
             transition: 'width 0.25s ease, transform 0.25s ease',
             position: 'relative',
@@ -411,7 +452,7 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
         >
           <iframe
             ref={iframeRef}
-            key={key}
+            key={`inline-${key}`}
             src={normalizedPreviewUrl}
             title="Ārohana Draft Website Preview"
             style={{
@@ -425,9 +466,10 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
         </div>
       </div>
 
-      {/* ─── Desktop Fullscreen Popup Modal ─── */}
-      {device === 'desktop' && (
+      {/* ─── Desktop Preview Popup Modal (Instant Pre-loaded, 1280px True Desktop View) ─── */}
+      {mounted && createPortal(
         <div
+          onClick={handleCloseModal}
           style={{
             position: 'fixed',
             top: 0,
@@ -436,181 +478,176 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
             bottom: 0,
             width: '100vw',
             height: '100vh',
-            backgroundColor: 'rgba(9, 9, 11, 0.92)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            zIndex: 999999,
+            backgroundColor: 'rgba(0, 0, 0, 0.65)',
+            backdropFilter: 'blur(5px)',
+            WebkitBackdropFilter: 'blur(5px)',
+            zIndex: 9999999,
             display: 'flex',
-            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.25rem',
+            boxSizing: 'border-box',
+            visibility: isDesktopModalOpen ? 'visible' : 'hidden',
+            opacity: isDesktopModalOpen ? 1 : 0,
+            pointerEvents: isDesktopModalOpen ? 'auto' : 'none',
+            transition: 'opacity 0.18s ease, visibility 0.18s ease',
           }}
         >
-          {/* Desktop Popup Top Bar */}
           <div
+            onClick={(e) => e.stopPropagation()}
             style={{
+              backgroundColor: '#FFFFFF',
+              borderRadius: '16px',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.08)',
+              width: '100%',
+              maxWidth: '1180px',
+              height: '88vh',
+              maxHeight: '920px',
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '0.75rem 1.75rem',
-              backgroundColor: '#111114',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
-              color: '#FFFFFF',
-              flexShrink: 0,
-              boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
+              flexDirection: 'column',
+              overflow: 'hidden',
+              transform: isDesktopModalOpen ? 'scale(1)' : 'scale(0.97)',
+              transition: 'transform 0.18s ease',
             }}
           >
-            {/* Left: Indicator & Title */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <span
-                style={{
-                  width: '9px',
-                  height: '9px',
-                  borderRadius: '50%',
-                  backgroundColor: '#22C55E',
-                  boxShadow: '0 0 10px rgba(34, 197, 94, 0.8)',
-                }}
-              />
-              <span style={{ fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0.04em', color: '#F4F4F5' }}>
-                {title || 'CRM LIVE PREVIEW'}
-              </span>
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                  color: '#E4E4E7',
-                  padding: '3px 10px',
-                  borderRadius: '9999px',
-                  fontFamily: 'monospace',
-                  fontWeight: 600,
-                }}
-              >
-                DESKTOP FULL VIEW (100% SCALE)
-              </span>
-            </div>
-
-            {/* Center: Live URL Route */}
+            {/* Modal Top Header */}
             <div
               style={{
+                padding: '1rem 1.5rem',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.5rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                padding: '0.35rem 1.1rem',
-                borderRadius: '9999px',
-                fontSize: '0.75rem',
-                color: '#A1A1AA',
-                fontFamily: 'monospace',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
+                justifyContent: 'space-between',
+                borderBottom: '1px solid #F1F5F9',
+                backgroundColor: '#FFFFFF',
+                flexShrink: 0,
               }}
             >
-              <span style={{ color: '#DE322D', fontWeight: 700 }}>Ārohana CRM</span>
-              <span>›</span>
-              <span style={{ color: '#FFFFFF' }}>{previewUrl}</span>
-            </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                <div
+                  style={{
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: '8px',
+                    backgroundColor: '#EFF6FF',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#2563EB',
+                  }}
+                >
+                  <Monitor size={20} strokeWidth={2.2} />
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0F172A' }}>
+                    Live Preview
+                  </h3>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.8rem', color: '#64748B' }}>
+                    This is how your page will look on the website.
+                  </p>
+                </div>
+              </div>
 
-            {/* Right: Actions and CLOSE BUTTON */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <button
                 type="button"
-                onClick={() => setKey((k) => k + 1)}
-                title="Reload Preview Frame"
+                onClick={handleCloseModal}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
+                  background: 'transparent',
                   border: 'none',
-                  color: '#FFFFFF',
+                  color: '#64748B',
                   cursor: 'pointer',
-                  padding: '6px 12px',
+                  padding: '6px',
+                  borderRadius: '6px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem',
-                  borderRadius: '8px',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
+                  justifyContent: 'center',
+                  transition: 'color 0.15s ease',
                 }}
+                title="Close Preview (Esc)"
               >
-                <RotateCcw size={13} />
-                <span>Reload</span>
-              </button>
-
-              <a
-                href={normalizedPreviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Open in New Tab"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: 'none',
-                  color: '#FFFFFF',
-                  cursor: 'pointer',
-                  padding: '6px 12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  borderRadius: '8px',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                <ExternalLink size={13} />
-                <span>New Tab</span>
-              </a>
-
-              {/* Close Button: Reverts back to Mobile Mode */}
-              <button
-                type="button"
-                onClick={() => setDevice('mobile')}
-                title="Close Desktop Popup & Return to Mobile Mode"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.45rem 1.15rem',
-                  borderRadius: '9999px',
-                  border: 'none',
-                  backgroundColor: '#DE322D',
-                  color: '#FFFFFF',
-                  fontSize: '0.8rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 14px rgba(222, 50, 45, 0.45)',
-                  transition: 'all 0.15s ease',
-                }}
-              >
-                <X size={15} />
-                <span>Close to Mobile View</span>
+                <X size={20} />
               </button>
             </div>
-          </div>
 
-          {/* Desktop Iframe Frame (Full 100% desktop scale) */}
-          <div
-            style={{
-              flex: 1,
-              width: '100%',
-              height: 'calc(100vh - 60px)',
-              backgroundColor: '#0A0A0C',
-              position: 'relative',
-              overflow: 'hidden',
-              display: 'flex',
-              justifyContent: 'center',
-            }}
-          >
-            <iframe
-              key={key}
-              src={normalizedPreviewUrl}
-              title="Ārohana Desktop Website Preview"
+            {/* Modal Body / Framed True 1280px Desktop View */}
+            <div
               style={{
-                width: '100%',
-                maxWidth: '1600px',
-                height: '100%',
-                border: 'none',
-                backgroundColor: '#FFFFFF',
-                boxShadow: '0 0 50px rgba(0,0,0,0.5)',
-                display: 'block',
+                padding: '1rem 1.5rem',
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                backgroundColor: '#F8FAFC',
+                minHeight: 0,
+                overflow: 'hidden',
               }}
-            />
+            >
+              <div
+                ref={desktopFrameRef}
+                style={{
+                  flex: 1,
+                  width: '100%',
+                  height: '100%',
+                  minHeight: '440px',
+                  borderRadius: '10px',
+                  overflow: 'hidden',
+                  border: '1px solid #E2E8F0',
+                  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.05)',
+                  backgroundColor: '#FFFFFF',
+                  position: 'relative',
+                }}
+              >
+                <iframe
+                  ref={desktopIframeRef}
+                  key={`desktop-${key}`}
+                  src={normalizedPreviewUrl}
+                  loading="eager"
+                  title="Desktop Live Preview"
+                  style={{
+                    width: `${DESKTOP_MODAL_WIDTH}px`,
+                    height: `${desktopIframeHeight}px`,
+                    transform: `scale(${desktopScale})`,
+                    transformOrigin: 'top left',
+                    border: 'none',
+                    display: 'block',
+                    backgroundColor: '#FFFFFF',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Modal Bottom Footer */}
+            <div
+              style={{
+                padding: '0.75rem 1.5rem',
+                display: 'flex',
+                justifyContent: 'flex-end',
+                alignItems: 'center',
+                borderTop: '1px solid #F1F5F9',
+                backgroundColor: '#FFFFFF',
+                flexShrink: 0,
+              }}
+            >
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                style={{
+                  padding: '0.45rem 1.5rem',
+                  borderRadius: '8px',
+                  border: '1px solid #D1D5DB',
+                  backgroundColor: '#FFFFFF',
+                  color: '#334155',
+                  fontSize: '0.875rem',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
+                  transition: 'background-color 0.15s ease',
+                }}
+              >
+                Close
+              </button>
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
