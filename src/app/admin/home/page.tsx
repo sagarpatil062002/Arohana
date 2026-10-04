@@ -38,6 +38,7 @@ export default function AdminHomePage() {
   const [heroSlideIndex, setHeroSlideIndex] = useState<number | null>(null);
   const [draftSavedStatus, setDraftSavedStatus] = useState(false);
   const [publishedStatus, setPublishedStatus] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
   const [toastMessage, setToastMessage] = useState<string>('');
   const editorScrollRef = useRef<HTMLDivElement>(null);
 
@@ -70,6 +71,7 @@ export default function AdminHomePage() {
     }
     current[path[path.length - 1]] = val;
     setHomeData(updated);
+    setIsDirty(true);
     updateDraftInMemory('home', updated);
   };
 
@@ -249,8 +251,9 @@ export default function AdminHomePage() {
   const handleSaveDraft = async () => {
     const ok = await saveDraft('home', homeData);
     if (ok) {
+      setIsDirty(false);
       setDraftSavedStatus(true);
-      setToastMessage('✓ Draft saved to Admin CRM! Click "Publish Live" to make changes live on the website.');
+      setToastMessage('✓ Homepage draft saved to Central CRM Store! Live website remains unchanged.');
       setTimeout(() => setDraftSavedStatus(false), 2400);
       setTimeout(() => setToastMessage(''), 5000);
     }
@@ -259,8 +262,9 @@ export default function AdminHomePage() {
   const handlePublishLive = async () => {
     const ok = await publishSection('home', homeData);
     if (ok) {
+      setIsDirty(false);
       setPublishedStatus(true);
-      setToastMessage('🚀 Homepage Published Live! Changes are now live on the website.');
+      setToastMessage('🚀 Homepage published live! Other page drafts remain intact.');
       setTimeout(() => setPublishedStatus(false), 2400);
       setTimeout(() => setToastMessage(''), 5000);
     }
@@ -304,34 +308,42 @@ export default function AdminHomePage() {
             backgroundColor: '#FAFAFA',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 650, margin: 0, color: '#111113' }}>
+                <h2 style={{ fontSize: '1.05rem', fontWeight: 650, margin: 0, color: '#111113' }}>
                   Homepage Section Editor
                 </h2>
-                <span style={{ fontSize: '0.72rem', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', color: '#047857', fontWeight: 600 }}>
-                  7 Live Sections
-                </span>
+                {isDirty ? (
+                  <span style={{ fontSize: '0.72rem', backgroundColor: '#FEF3C7', padding: '2px 8px', borderRadius: '6px', color: '#D97706', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#D97706' }} />
+                    Unsaved Changes
+                  </span>
+                ) : (
+                  <span style={{ fontSize: '0.72rem', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', color: '#047857', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#047857' }} />
+                    Draft Saved
+                  </span>
+                )}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#71717A', marginTop: '0.15rem' }}>
-                Select any section to edit copy, sharp metric numbers, images, and brand logos in real-time.
+              <div style={{ fontSize: '0.73rem', color: '#71717A', marginTop: '0.15rem' }}>
+                Save Draft updates the centralized CRM Draft Store. Publish publishes live.
               </div>
             </div>
 
             {/* Quick Section Dropdown Selector */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
+              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
               <select
                 value={activeSectionId}
                 onChange={(e) => setActiveSectionId(e.target.value)}
                 style={{
-                  padding: '0.4rem 0.75rem',
+                  padding: '0.35rem 0.65rem',
                   borderRadius: '6px',
                   border: '1px solid rgba(0, 0, 0, 0.15)',
                   backgroundColor: '#FFFFFF',
                   color: '#111113',
-                  fontSize: '0.78rem',
+                  fontSize: '0.76rem',
                   fontWeight: 600,
                   cursor: 'pointer',
                   outline: 'none',
@@ -347,22 +359,22 @@ export default function AdminHomePage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            {/* Save Draft Button (Saves to Admin CRM side) */}
+            {/* Save Draft Button (Saves to Centralized CRM Draft Store) */}
             <button
               type="button"
               onClick={handleSaveDraft}
-              title="Save draft to Admin CRM without pushing live"
+              title="Save changes to Centralized CRM Draft Store without pushing live"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
-                padding: '0.5rem 1rem',
+                padding: '0.45rem 0.95rem',
                 borderRadius: '9999px',
-                border: '1px solid rgba(0, 0, 0, 0.15)',
-                backgroundColor: draftSavedStatus ? '#F0FDF4' : '#FFFFFF',
-                color: draftSavedStatus ? '#16A34A' : '#18181B',
-                fontSize: '0.8rem',
-                fontWeight: 600,
+                border: isDirty ? '1px solid #D97706' : '1px solid rgba(0, 0, 0, 0.15)',
+                backgroundColor: isDirty ? '#FEF3C7' : (draftSavedStatus ? '#F0FDF4' : '#FFFFFF'),
+                color: isDirty ? '#92400E' : (draftSavedStatus ? '#16A34A' : '#18181B'),
+                fontSize: '0.78rem',
+                fontWeight: 650,
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
@@ -372,29 +384,29 @@ export default function AdminHomePage() {
               {draftSavedStatus ? 'Draft Saved' : 'Save Draft'}
             </button>
 
-            {/* Publish Live Button (Makes changes live on website) */}
+            {/* Publish Page Live Button (Publishes ONLY Homepage to website) */}
             <button
               type="button"
               onClick={handlePublishLive}
-              title="Publish all changes live to the website"
+              title="Publish ONLY the Homepage live to website"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
-                padding: '0.5rem 1.25rem',
+                padding: '0.45rem 1.15rem',
                 borderRadius: '9999px',
                 border: 'none',
                 backgroundColor: publishedStatus ? '#16A34A' : '#DE322D',
                 color: '#FFFFFF',
-                fontSize: '0.82rem',
+                fontSize: '0.8rem',
                 fontWeight: 650,
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
                 boxShadow: '0 2px 8px rgba(222, 50, 45, 0.25)',
               }}
             >
-              {publishedStatus ? <Check size={15} /> : <Upload size={15} />}
-              {publishedStatus ? 'Published Live!' : 'Publish Live'}
+              {publishedStatus ? <Check size={14} /> : <Upload size={14} />}
+              {publishedStatus ? 'Homepage Live!' : 'Publish This Page'}
             </button>
           </div>
         </div>
@@ -497,7 +509,7 @@ export default function AdminHomePage() {
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: '1.4rem 1.6rem 6rem 1.6rem',
+            padding: '1.25rem 1.4rem 2.5rem 1.4rem',
             scrollBehavior: 'smooth',
             overscrollBehavior: 'contain',
           }}
@@ -3815,9 +3827,9 @@ export default function AdminHomePage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   {(() => {
                     const defaultStats = [
-                      { id: 'commercial', target: 25, suffix: '+', title: 'Commercial Engagements', desc: 'Hospitality, enterprise & consumer brands', enabled: true },
-                      { id: 'sectors', target: 6, suffix: '', title: 'Industry Sectors', desc: 'Hospitality, Real Estate, Healthcare, Media, Travel & Defence', enabled: true },
-                      { id: 'expeditions', target: 15, suffix: '+', title: 'Himalayan Expeditions', desc: 'Curated mountain journeys and border initiatives', enabled: true },
+                      { id: 'commercial', target: 25, suffix: '+', title: 'Commercial Engagements', label: 'Commercial Engagements', desc: 'Hospitality, enterprise & consumer brands', detail: 'Hospitality, enterprise & consumer brands', enabled: true },
+                      { id: 'sectors', target: 10, suffix: '+', title: 'Industry Sectors', label: 'Industry Sectors', desc: 'Hospitality, Real Estate, Healthcare, Media, Travel & Defence', detail: 'Hospitality, Real Estate, Healthcare, Media, Travel & Defence', enabled: true },
+                      { id: 'expeditions', target: 15, suffix: '+', title: 'Himalayan Expeditions', label: 'Himalayan Expeditions', desc: 'Curated mountain journeys and border initiatives', detail: 'Curated mountain journeys and border initiatives', enabled: true },
                     ];
                     const rawList = homeData.impactStats?.counters && homeData.impactStats.counters.length > 0
                       ? homeData.impactStats.counters
@@ -3967,10 +3979,17 @@ export default function AdminHomePage() {
                             </div>
                             <input
                               type="number"
-                              value={cnt.target ?? 0}
+                              value={cnt.target !== undefined && cnt.target !== null ? cnt.target : (cnt.value !== undefined ? cnt.value : 0)}
                               onChange={(e) => {
+                                const valStr = e.target.value;
+                                const parsed = valStr === '' ? 0 : (isNaN(Number(valStr)) ? 0 : Number(valStr));
                                 const counters = [...list];
-                                counters[idx] = { ...counters[idx], target: parseInt(e.target.value) || 0 };
+                                counters[idx] = {
+                                  ...counters[idx],
+                                  target: parsed,
+                                  value: parsed,
+                                  number: parsed,
+                                };
                                 updateField(['impactStats', 'counters'], counters);
                               }}
                               style={{ ...inputStyle, padding: '0.35rem 0.55rem' }}

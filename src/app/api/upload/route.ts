@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { readContentFileAsync, writeContentFileAsync } from '@/lib/cms/content-manager';
+import { readContentFile, writeContentFile } from '@/lib/cms/content-manager';
+import { put } from '@vercel/blob';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,20 +23,16 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(bytes);
 
     let publicUrl = '';
-    const token = process.env.BLOB_READ_WRITE_TOKEN || process.env.VERCEL_BLOB_READ_WRITE_TOKEN;
 
     // 1. If Vercel Blob token is configured, upload directly to Vercel Blob CDN
-    if (token) {
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
       try {
-        const { put } = await import('@vercel/blob');
-        const blob = await put(`uploads/${filename}`, buffer, {
+        const blob = await put(`uploads/${filename}`, file, {
           access: 'public',
-          contentType: file.type || 'application/octet-stream',
-          token,
         });
         publicUrl = blob.url;
       } catch (blobErr) {
-        console.error('Vercel Blob upload failed:', blobErr);
+        console.error('Vercel Blob upload failed, trying local/base64 fallback:', blobErr);
       }
     }
 
@@ -50,44 +47,41 @@ export async function POST(req: NextRequest) {
         fs.writeFileSync(filePath, buffer);
         publicUrl = `/uploads/${filename}`;
       } catch (fsErr) {
-        // 3. Fallback on read-only filesystem without Blob token
-        console.warn('Read-only filesystem detected on Vercel without Blob token. Using Base64 Data URL fallback:', fsErr);
+        // 3. Filesystem is read-only (e.g. Vercel Serverless environment without Blob token)
+        console.warn('Read-only filesystem detected on Vercel. Using Base64 Data URL fallback:', fsErr);
         const mimeType = file.type || 'image/jpeg';
         publicUrl = `data:${mimeType};base64,${buffer.toString('base64')}`;
       }
     }
 
-    const isVideo = file.type.startsWith('video/') || filename.match(/\.(mp4|webm|mov|mkv)$/i);
-    const isPdf = file.type === 'application/pdf' || filename.toLowerCase().endsWith('.pdf');
+    const isVideo = file.type.startsWith('video/') || filename.match(/\.(mp4|webm|mov)$/i);
     const sizeInKb = Math.round(buffer.length / 1024);
     const formattedSize = sizeInKb > 1024 ? `${(sizeInKb / 1024).toFixed(1)} MB` : `${sizeInKb} KB`;
 
-    // Append to media.json registry
+    // Append to content/media.json if possible
     const newAsset = {
       id: `asset-${timestamp}`,
       name: file.name,
       url: publicUrl,
-      type: isVideo ? 'video' : isPdf ? 'pdf' : 'image',
+      type: isVideo ? 'video' : 'image',
       size: formattedSize,
-      dimensions: isVideo ? 'Video Clip' : isPdf ? 'Document' : 'Standard',
+      dimensions: isVideo ? 'Video Clip' : 'Standard',
       uploadedAt: new Date().toISOString(),
       usedIn: category,
     };
 
     try {
-      const mediaRegistry = (await readContentFileAsync<{ assets: any[] }>('media.json')) || { assets: [] };
-      const currentAssets = Array.isArray(mediaRegistry.assets) ? mediaRegistry.assets : [];
-      mediaRegistry.assets = [newAsset, ...currentAssets.filter((a: any) => a.url !== publicUrl)];
-      await writeContentFileAsync('media.json', mediaRegistry);
+      const mediaRegistry = readContentFile<{ assets: any[] }>('media.json') || { assets: [] };
+      mediaRegistry.assets.unshift(newAsset);
+      writeContentFile('media.json', mediaRegistry);
     } catch (e) {
-      console.warn('Could not write to media.json:', e);
+      console.warn('Could not write to media.json on read-only filesystem:', e);
     }
 
     return NextResponse.json({
       success: true,
       asset: newAsset,
       url: publicUrl,
-      storage: token ? 'vercel-blob' : publicUrl.startsWith('data:') ? 'base64-fallback' : 'local-disk',
     });
   } catch (error: any) {
     console.error('Upload error:', error);

@@ -5,36 +5,31 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
-export interface ParallaxImageProps {
-  src?: string;
-  alt?: string;
+interface ParallaxImageProps {
+  src: string;
+  alt: string;
   aspectRatio?: string;
   borderRadius?: string;
   style?: React.CSSProperties;
   className?: string;
   priority?: boolean;
-  speed?: number; // percentage shift or decimal
-  maxOffset?: number;
-  children?: React.ReactNode;
+  speed?: number; // percentage shift, e.g. 10
 }
 
-export function ParallaxImage({
+export default function ParallaxImage({
   src,
-  alt = '',
-  aspectRatio,
-  borderRadius,
+  alt,
+  aspectRatio = '16/10',
+  borderRadius = '24px',
   style = {},
   className = '',
   priority = false,
   speed = 10,
-  maxOffset,
-  children,
 }: ParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
     gsap.registerPlugin(ScrollTrigger);
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,13 +39,11 @@ export function ParallaxImage({
     const imgEl = imageRef.current;
     if (!container || !imgEl) return;
 
-    const shiftAmount = maxOffset !== undefined ? maxOffset : (speed < 1 ? speed * 100 : speed);
-
     gsap.fromTo(
       imgEl,
-      { yPercent: -shiftAmount },
+      { yPercent: -speed },
       {
-        yPercent: shiftAmount,
+        yPercent: speed,
         ease: 'none',
         scrollTrigger: {
           trigger: container,
@@ -60,33 +53,7 @@ export function ParallaxImage({
         },
       }
     );
-  }, [speed, maxOffset]);
-
-  if (children) {
-    return (
-      <div
-        ref={containerRef}
-        style={{
-          position: 'relative',
-          width: '100%',
-          overflow: 'hidden',
-          ...style,
-        }}
-        className={className}
-      >
-        <div
-          ref={imageRef}
-          style={{
-            position: 'relative',
-            width: '100%',
-            willChange: 'transform',
-          }}
-        >
-          {children}
-        </div>
-      </div>
-    );
-  }
+  }, [speed]);
 
   return (
     <div
@@ -94,8 +61,8 @@ export function ParallaxImage({
       style={{
         position: 'relative',
         width: '100%',
-        aspectRatio: aspectRatio || '16/10',
-        borderRadius: borderRadius || '24px',
+        aspectRatio,
+        borderRadius,
         overflow: 'hidden',
         ...style,
       }}
@@ -111,18 +78,14 @@ export function ParallaxImage({
           willChange: 'transform',
         }}
       >
-        {src && (
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority={priority}
-            style={{ objectFit: 'cover' }}
-          />
-        )}
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          style={{ objectFit: 'cover' }}
+        />
       </div>
     </div>
   );
 }
-
-export default ParallaxImage;

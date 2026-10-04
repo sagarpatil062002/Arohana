@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 
 export default function AdminAboutPage() {
-  const { content, saveDraft, updateDraftInMemory, publishAll } = useCmsContent();
+  const { content, saveDraft, updateDraftInMemory, publishSection } = useCmsContent();
   const [aboutData, setAboutData] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'hero' | 'chapters' | 'team' | 'cta'>('hero');
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
@@ -65,7 +65,7 @@ export default function AdminAboutPage() {
     const ok = await saveDraft('about', aboutData);
     if (ok) {
       setSavedStatus(true);
-      showToast('About draft saved to CRM!', 'success');
+      showToast('About draft saved to Central CRM Store!', 'success');
       setTimeout(() => setSavedStatus(false), 2000);
     } else {
       showToast('Failed to save draft', 'error');
@@ -73,9 +73,8 @@ export default function AdminAboutPage() {
   };
 
   const handlePublishLive = async () => {
-    // Save draft first then publish
     await saveDraft('about', aboutData);
-    const ok = await publishAll();
+    const ok = await publishSection('about', aboutData);
     if (ok) {
       setPublishedStatus(true);
       showToast('About page published live to website!', 'success');

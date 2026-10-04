@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 
 export default function AdminServicesPage() {
-  const { content, saveDraft, updateDraftInMemory, publishAll } = useCmsContent();
+  const { content, saveDraft, updateDraftInMemory, publishSection } = useCmsContent();
   const [servicesData, setServicesData] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'services' | 'team' | 'cta'>('services');
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>('digital-marketing');
@@ -187,9 +187,9 @@ export default function AdminServicesPage() {
   const handlePublishLive = async () => {
     setIsPublishing(true);
     await saveDraft('services', servicesData);
-    const res = await publishAll();
+    const ok = await publishSection('services', servicesData);
     setIsPublishing(false);
-    if (res && res.success) {
+    if (ok) {
       setSavedStatus(true);
       setPreviewKey((k) => k + 1);
       showToast('Services page published live to website!', 'success');

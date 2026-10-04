@@ -39,21 +39,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [isPublishDialogOpen, setIsPublishDialogOpen] = useState(false);
   const [saveToast, setSaveToast] = useState(false);
-  const [storageInfo, setStorageInfo] = useState<{
-    status: 'healthy' | 'warning' | 'local';
-    hasBlobToken: boolean;
-    isVercel: boolean;
-    message: string;
-    instructions: string[];
-  } | null>(null);
-  const [showStorageModal, setShowStorageModal] = useState(false);
-
-  useEffect(() => {
-    fetch('/api/admin/storage-status')
-      .then((r) => r.json())
-      .then((data) => setStorageInfo(data))
-      .catch(() => {});
-  }, []);
 
   // Close mobile nav on route change
   useEffect(() => {
@@ -291,91 +276,37 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <div style={{ fontSize: '0.9rem', fontWeight: 600, color: '#111113' }}>
               Ārohana Content Control Panel
             </div>
-            {storageInfo && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (storageInfo.status === 'warning') setShowStorageModal(true);
-                }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.28rem 0.68rem',
-                  borderRadius: '9999px',
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                  cursor: storageInfo.status === 'warning' ? 'pointer' : 'default',
-                  backgroundColor:
-                    storageInfo.status === 'healthy'
-                      ? '#ECFDF5'
-                      : storageInfo.status === 'warning'
-                      ? '#FEF3C7'
-                      : '#F3F4F6',
-                  color:
-                    storageInfo.status === 'healthy'
-                      ? '#059669'
-                      : storageInfo.status === 'warning'
-                      ? '#D97706'
-                      : '#4B5563',
-                  border: `1px solid ${
-                    storageInfo.status === 'healthy'
-                      ? '#A7F3D0'
-                      : storageInfo.status === 'warning'
-                      ? '#FDE68A'
-                      : '#E5E7EB'
-                  }`,
-                }}
-                title={storageInfo.message}
-              >
-                <span
-                  style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    backgroundColor:
-                      storageInfo.status === 'healthy'
-                        ? '#10B981'
-                        : storageInfo.status === 'warning'
-                        ? '#F59E0B'
-                        : '#9CA3AF',
-                  }}
-                />
-                {storageInfo.status === 'healthy'
-                  ? 'Vercel Blob Active'
-                  : storageInfo.status === 'warning'
-                  ? '⚠️ Connect Vercel Blob'
-                  : 'Local Storage'}
-              </button>
-            )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <button
               type="button"
               onClick={handleTopSave}
+              title="Save current page changes into Centralized CRM Draft Store (does NOT publish to live)"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
                 padding: '0.5rem 1rem',
                 borderRadius: '9999px',
-                border: '1px solid rgba(0, 0, 0, 0.12)',
+                border: '1px solid rgba(0, 0, 0, 0.15)',
                 backgroundColor: '#FFFFFF',
                 color: '#111113',
                 fontSize: '0.8rem',
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
               }}
             >
               <Save size={14} />
-              Save Changes
+              Save Draft
             </button>
 
             <button
               type="button"
               onClick={() => setIsPublishDialogOpen(true)}
+              title="Publish all saved draft changes across the entire website to live"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -386,14 +317,14 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 backgroundColor: '#DE322D',
                 color: '#FFFFFF',
                 fontSize: '0.8rem',
-                fontWeight: 600,
+                fontWeight: 650,
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(222, 50, 45, 0.25)',
+                boxShadow: '0 4px 14px rgba(222, 50, 45, 0.28)',
                 transition: 'all 0.2s ease',
               }}
             >
               <UploadCloud size={15} />
-              Publish
+              Publish All Changes
             </button>
           </div>
         </header>
@@ -446,100 +377,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         >
           <Check size={16} color="#22C55E" />
           Draft saved &amp; ready to preview!
-        </div>
-      )}
-
-      {/* Vercel Blob Connection Instructions Modal */}
-      {showStorageModal && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.65)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 999999,
-            padding: '1.5rem',
-          }}
-          onClick={() => setShowStorageModal(false)}
-        >
-          <div
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '20px',
-              padding: '2rem',
-              maxWidth: '540px',
-              width: '100%',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.3)',
-              position: 'relative',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <span style={{ fontSize: '1.4rem' }}>⚡</span>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#111113' }}>
-                  Enable Persistent Storage on Vercel
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowStorageModal(false)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: '#71717A',
-                  padding: '4px',
-                }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <p style={{ fontSize: '0.86rem', color: '#52525B', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              Vercel uses serverless environments with read-only file systems. To ensure images, videos, PDFs, and content edits persist forever on your live site, connect a <strong>free Vercel Blob Store</strong> (takes ~30 seconds):
-            </p>
-
-            <ol style={{ paddingLeft: '1.25rem', margin: 0, fontSize: '0.84rem', color: '#27272A', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              <li>
-                Go to your project dashboard on <strong><a href="https://vercel.com/dashboard" target="_blank" rel="noreferrer" style={{ color: '#DE322D' }}>vercel.com</a></strong>.
-              </li>
-              <li>
-                Click on the <strong>Storage</strong> tab in the top navigation bar.
-              </li>
-              <li>
-                Click <strong>Create Database</strong> → select <strong>Blob</strong> → click <strong>Continue</strong>.
-              </li>
-              <li>
-                Connect the Blob store to this project. Vercel will automatically assign the <code>BLOB_READ_WRITE_TOKEN</code> environment variable.
-              </li>
-              <li>
-                Redeploy your project or click <em>Redeploy</em> in Vercel to activate it.
-              </li>
-            </ol>
-
-            <div style={{ marginTop: '1.75rem', display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
-              <button
-                type="button"
-                onClick={() => setShowStorageModal(false)}
-                style={{
-                  padding: '0.6rem 1.4rem',
-                  borderRadius: '9999px',
-                  backgroundColor: '#111113',
-                  color: '#FFFFFF',
-                  border: 'none',
-                  fontWeight: 600,
-                  fontSize: '0.84rem',
-                  cursor: 'pointer',
-                }}
-              >
-                Got It
-              </button>
-            </div>
-          </div>
         </div>
       )}
 

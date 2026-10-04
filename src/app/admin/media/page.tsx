@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Upload, Film, Trash2, Copy, Check, Search, Filter, Loader2, Sparkles, Link as LinkIcon, Plus } from 'lucide-react';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
-import { uploadFileClient } from '@/lib/cms/upload-client';
 
 export default function AdminMediaPage() {
   const [assets, setAssets] = useState<any[]>([]);
@@ -21,24 +20,12 @@ export default function AdminMediaPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const loadMedia = () => {
-    fetch('/api/content/media')
+    fetch('/content/media.json')
       .then((r) => r.json())
-      .then((res) => {
-        const list = res?.data?.assets || res?.assets;
-        if (Array.isArray(list)) {
-          setAssets(list);
-        } else {
-          throw new Error('Not array');
-        }
+      .then((data) => {
+        if (data.assets) setAssets(data.assets);
       })
-      .catch(() => {
-        fetch('/content/media.json')
-          .then((r) => r.json())
-          .then((data) => {
-            if (data.assets) setAssets(data.assets);
-          })
-          .catch((err) => console.error(err));
-      });
+      .catch((err) => console.error(err));
   };
 
   useEffect(() => {
@@ -51,7 +38,7 @@ export default function AdminMediaPage() {
       await fetch('/api/content/media', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'publish', data: { assets: newAssets } }),
+        body: JSON.stringify({ data: { assets: newAssets } }),
       });
     } catch (err) {
       console.error('Error saving assets registry:', err);
@@ -61,9 +48,17 @@ export default function AdminMediaPage() {
   const handleFileUpload = async (file: File) => {
     setIsUploading(true);
     try {
-      const data = await uploadFileClient(file, 'Media Library');
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('category', 'Media Library');
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
       if (data.success && data.asset) {
-        setAssets((prev) => [data.asset, ...prev.filter((p) => p.id !== data.asset.id)]);
+        setAssets((prev) => [data.asset, ...prev]);
       }
     } catch (err) {
       console.error('Upload error:', err);

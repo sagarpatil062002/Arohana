@@ -30,26 +30,21 @@ export const metadata: Metadata = {
   },
 };
 
-import { getSectionContentAsync } from '@/lib/cms/content-manager';
+import { getSectionContent } from '@/lib/cms/content-manager';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const sections = ['home', 'work', 'services', 'army-projects', 'tourin', 'about', 'partners', 'contact', 'footer', 'settings'];
   const initialContent: Record<string, any> = {};
-  await Promise.all(
-    sections.map(async (s) => {
-      try {
-        const val = await getSectionContentAsync(s, false);
-        if (val) initialContent[s] = val;
-      } catch (e) {}
-    })
-  );
+  for (const s of sections) {
+    try {
+      const val = getSectionContent(s, false);
+      if (val) initialContent[s] = val;
+    } catch (e) {}
+  }
 
   return (
     <html lang="en">

@@ -82,7 +82,7 @@ const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export function SelectedWork({ studies }: { studies?: any[] } = {}) {
+export default function SelectedWork() {
   const { content } = useCmsContent();
   const workCms = content?.home?.selectedWork;
   const activeEyebrow = workCms?.eyebrow || 'SELECTED WORK';
@@ -1160,5 +1160,3 @@ export function SelectedWork({ studies }: { studies?: any[] } = {}) {
     </section>
   );
 }
-
-export default SelectedWork;

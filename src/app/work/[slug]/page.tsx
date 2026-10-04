@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound, redirect } from 'next/navigation';
 import { CASE_STUDIES, getCaseStudyBySlug } from '@/data/case-studies';
-import { getSectionContentAsync } from '@/lib/cms/content-manager';
+import { getSectionContent } from '@/lib/cms/content-manager';
 import CaseStudyDetailView from '@/components/work/CaseStudyDetailView';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +19,7 @@ export async function generateStaticParams() {
   return params;
 }
 
-export default async function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
+export default function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
   if (params.slug === 'indian-army' || params.slug === 'indian-army-projects') {
     redirect('/indian-army-projects');
   }
@@ -28,7 +28,7 @@ export default async function CaseStudyDetailPage({ params }: { params: { slug: 
   const targetSlug = params.slug === 'raysons' ? 'raysons-group' : params.slug === 'the-she-project' ? 'she' : params.slug;
 
   // 1. Fetch CMS content
-  const workCms = await getSectionContentAsync<any>('work');
+  const workCms = getSectionContent<any>('work');
   const cmsStudy = workCms?.caseStudies?.find(
     (c: any) =>
       c.slug === targetSlug ||

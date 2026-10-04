@@ -16,7 +16,6 @@ import {
   Play,
   RotateCcw,
 } from 'lucide-react';
-import { uploadFileClient } from '@/lib/cms/upload-client';
 
 interface MediaPickerModalProps {
   isOpen: boolean;
@@ -98,17 +97,23 @@ export default function MediaPickerModal({
   const handleFileUpload = async (file: File) => {
     setIsUploading(true);
     try {
-      const data = await uploadFileClient(file, 'Media Library');
-      if (data.success && data.url) {
-        if (data.asset) {
-          setAssets((prev) => {
-            const updated = [data.asset, ...prev.filter((p) => p.id !== data.asset.id)];
-            try {
-              localStorage.setItem('arohana_cms_media_assets', JSON.stringify(updated));
-            } catch (e) {}
-            return updated;
-          });
-        }
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('category', 'Media Library');
+
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success && data.asset) {
+        setAssets((prev) => {
+          const updated = [data.asset, ...prev.filter((p) => p.id !== data.asset.id)];
+          try {
+            localStorage.setItem('arohana_cms_media_assets', JSON.stringify(updated));
+          } catch (e) {}
+          return updated;
+        });
         setSelectedUrl(data.url);
         setUrlInput(data.url);
         onSelect(data.url);
