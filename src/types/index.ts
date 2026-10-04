@@ -27,7 +27,16 @@ export interface CaseStudyGalleryItem {
   alt: string;
 }
 
+export interface CaseStudyMediaLink {
+  title: string;
+  url: string;
+  type: 'reel' | 'video' | 'post' | 'drive' | 'youtube' | 'tweet';
+  caption?: string;
+  thumbnail?: string;
+}
+
 export interface CaseStudy {
+  id?: string;
   slug: string;
   title: string;
   subtitle: string;
@@ -35,6 +44,10 @@ export interface CaseStudy {
   heroImageCaption: string;
   sector: string;
   tags: string[];
+  challenge?: string;
+  whatWeDid?: string;
+  theResult?: string;
+  stillsSubtitle?: string;
   snapshot: CaseStudySnapshot;
   situation: string[];
   realChallenge: string[];
@@ -45,6 +58,8 @@ export interface CaseStudy {
     metricsNote?: string;
   };
   gallery: CaseStudyGalleryItem[];
+  videos?: CaseStudyMediaLink[];
+  mediaLinks?: CaseStudyMediaLink[];
   closingQuote: string;
   closingText: string;
 }
@@ -57,6 +72,8 @@ export interface ProjectDirectoryItem {
   description: string;
   image: string;
   caseStudySlug?: string;
+  videoUrl?: string;
+  socialUrl?: string;
 }
 
 export interface ServicePillar {

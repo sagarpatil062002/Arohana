@@ -1,32 +1,44 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center text-center px-6 py-24 bg-stodio-bg text-stodio-white">
-      <div className="max-w-md mx-auto space-y-6">
-        <span className="text-xs font-mono text-stodio-red font-semibold uppercase px-3 py-1 rounded-full bg-stodio-surface border border-stodio-border">
-          404 · Page Not Found
-        </span>
-
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-stodio-white">
-          Page Not Found
-        </h1>
-
-        <p className="text-sm text-stodio-muted leading-relaxed font-normal">
-          The page you are looking for does not exist or has been moved.
-        </p>
-
-        <div className="pt-2">
-          <Button href="/" variant="red" size="md" icon="arrow">
-            Back to Homepage
-          </Button>
-        </div>
+    <div
+      className="section-light"
+      style={{
+        minHeight: '80vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        padding: '2rem',
+      }}
+    >
+      <div className="tag-mono" style={{ color: '#ff3b30', marginBottom: '1rem' }}>
+        404 • PAGE NOT FOUND
       </div>
+      <h1
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: 'clamp(3rem, 7vw, 6rem)',
+          fontWeight: 500,
+          marginBottom: '1.5rem',
+        }}
+      >
+        Lost in Context.
+      </h1>
+      <p style={{ color: '#666', maxWidth: '440px', lineHeight: 1.6, marginBottom: '2.5rem' }}>
+        The page or case study you requested could not be located.
+      </p>
+      <Link href="/" className="button-editorial button-editorial-dark" style={{ height: '48px', padding: '0 1.75rem' }}>
+        <div className="button-texts-slider">
+          <span className="button-text-item">Return to Home</span>
+          <span className="button-text-item">Return to Home</span>
+        </div>
+        <ArrowLeft size={16} />
+      </Link>
     </div>
   );
 }

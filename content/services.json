@@ -1,0 +1,78 @@
+{
+  "eyebrow": "",
+  "headline": "What We Do",
+  "sectionLabel": "Three core practice areas.",
+  "description": "We help businesses build stronger brands, communicate better and grow through digitally. Our work spans digital brand growth, hospitality consulting and content & brand production — bringing strategy, creativity and execution together to meet the needs of each business.",
+  "heroImage": "/uploads/1790913499091-hero--what-we-do-collage.png",
+  "services": [
+    {
+      "id": "digital-growth",
+      "num": "01",
+      "title": "Digital Brand Growth",
+      "shortTitle": "Digital Brand Growth",
+      "tagline": "RELEVANT · CONSISTENT · CONNECTED",
+      "description": "Digital presence that helps brands stay relevant, consistent and connected with their audiences while resulting in business growth.",
+      "capabilities": [
+        "Social Media Management",
+        "Brand Strategy & Positioning",
+        "Social relevant Monthly Calendars",
+        "Creative Direction",
+        "Copywriting & Scripting",
+        "Photography & Videography",
+        "Video Production & Editing",
+        "Campaign Development",
+        "Meta & Google Advertising",
+        "SEO",
+        "Website Strategy & Design",
+        "Lead Generation activities",
+        "Website launch"
+      ],
+      "bestFor": "Brands seeking scalable digital authority, engaged audiences, and tangible commercial growth.",
+      "image": "/uploads/1790914566864-digital-brand-growth.png",
+      "published": true
+    },
+    {
+      "id": "hospitality-consulting",
+      "num": "02",
+      "title": "Hospitality Consulting",
+      "shortTitle": "Hospitality Consulting",
+      "tagline": "PRE-LAUNCH · REPOSITIONING · TURNAROUND · OPERATIONS",
+      "description": "Built from over a decade of real hospitality experience — connecting on-ground kitchen systems with the guest-facing brand.",
+      "capabilities": [
+        "Hospitality Consulting & Concept Development",
+        "Menu Engineering & Food Cost Control",
+        "Kitchen Systems & Standard Operating Procedures",
+        "Staff Training & Service Standards",
+        "Revenue Optimisation & Table Flow",
+        "Culinary Content & Social Media"
+      ],
+      "bestFor": "F&B founders, hotel owners, and investors launching new properties or reviving existing venues.",
+      "image": "/uploads/1790913265172-hospitality---experience.png",
+      "published": true
+    },
+    {
+      "id": "content-brand-production",
+      "num": "03",
+      "title": "Content & Brand Production",
+      "shortTitle": "Content & Brand Production",
+      "tagline": "CONCEPT · SCRIPTING · PRODUCTION · POST",
+      "description": "Taking Brand stories from concept and scripting to production and communication.",
+      "capabilities": [
+        "Social Media Content Creation",
+        "Corporate Films",
+        "Brand Films",
+        "Documentaries",
+        "Institutional Films",
+        "Scripting",
+        "Voice-over/Audiobooks",
+        "Photography & Videography",
+        "Editing",
+        "Sound & Post-Production",
+        "UGC content execution"
+      ],
+      "bestFor": "Institutions, corporations, and bold brands needing cinematic execution and editorial discipline.",
+      "image": "/uploads/1790913249447-content-production.png",
+      "published": true
+    }
+  ]
+}

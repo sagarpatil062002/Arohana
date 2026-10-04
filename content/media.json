@@ -1,0 +1,954 @@
+{
+  "assets": [
+    {
+      "id": "asset-1790938520176",
+      "name": "DTK Card Work Proof.jpg.jpeg",
+      "url": "/uploads/1790938520176-dtk-card-work-proof.jpg.jpeg",
+      "type": "image",
+      "size": "98 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T10:55:20.183Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790932989359",
+      "name": "SHE.JPG",
+      "url": "/uploads/1790932989359-she.jpg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T09:23:09.367Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790932859612",
+      "name": "DTK Card Work Proof.jpg.jpeg",
+      "url": "/uploads/1790932859612-dtk-card-work-proof.jpg.jpeg",
+      "type": "image",
+      "size": "98 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T09:20:59.619Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790930731017",
+      "name": "SHE.JPG",
+      "url": "/uploads/1790930731017-she.jpg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T08:45:31.023Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790924074560",
+      "name": "SHE.JPG",
+      "url": "/uploads/1790924074560-she.jpg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T06:54:34.568Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790923632546",
+      "name": "DTK Card Work Proof.jpg.jpeg",
+      "url": "/uploads/1790923632546-dtk-card-work-proof.jpg.jpeg",
+      "type": "image",
+      "size": "98 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T06:47:12.552Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790923522446",
+      "name": "Rezang La War Memorial.pdf",
+      "url": "/uploads/1790923522446-rezang-la-war-memorial.pdf",
+      "type": "image",
+      "size": "98.5 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T06:45:23.206Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790923450984",
+      "name": "69 armoured regimet .pdf",
+      "url": "/uploads/1790923450984-69-armoured-regimet-.pdf",
+      "type": "image",
+      "size": "367.2 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T06:44:17.516Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790914566864",
+      "name": "Digital Brand Growth.png",
+      "url": "/uploads/1790914566864-digital-brand-growth.png",
+      "type": "image",
+      "size": "1.6 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T04:16:06.872Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790914513686",
+      "name": "SHE.JPG",
+      "url": "/uploads/1790914513686-she.jpg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T04:15:13.689Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790914503136",
+      "name": "SHE.JPG",
+      "url": "/uploads/1790914503136-she.jpg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T04:15:03.143Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790913673166",
+      "name": "HERO Ever Wondered About a Pangong Proposal.png",
+      "url": "/uploads/1790913673166-hero-ever-wondered-about-a-pangong-proposal.png",
+      "type": "image",
+      "size": "2.2 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T04:01:13.173Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790913662698",
+      "name": "Vertical Hero Tourin.png",
+      "url": "/uploads/1790913662698-vertical-hero-tourin.png",
+      "type": "image",
+      "size": "1.9 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T04:01:02.706Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790913499091",
+      "name": "HERO- What We Do Collage.png",
+      "url": "/uploads/1790913499091-hero--what-we-do-collage.png",
+      "type": "image",
+      "size": "1.9 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:58:19.098Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790913392964",
+      "name": "SHE.JPG",
+      "url": "/uploads/1790913392964-she.jpg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:56:32.966Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790913377769",
+      "name": "MISU Ribandar.jfif",
+      "url": "/uploads/1790913377769-misu-ribandar.jfif",
+      "type": "image",
+      "size": "29 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:56:17.771Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790913265172",
+      "name": "Hospitality & Experience.png",
+      "url": "/uploads/1790913265172-hospitality---experience.png",
+      "type": "image",
+      "size": "1.5 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:54:25.183Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790913249447",
+      "name": "Content Production.png",
+      "url": "/uploads/1790913249447-content-production.png",
+      "type": "image",
+      "size": "1.3 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:54:09.459Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790912051772",
+      "name": "Digital Brand Growth.png",
+      "url": "/uploads/1790912051772-digital-brand-growth.png",
+      "type": "image",
+      "size": "1.6 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:34:11.782Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790911717309",
+      "name": "3. Ideas to Impact_ Growth in Motion.png",
+      "url": "/uploads/1790911717309-3.-ideas-to-impact--growth-in-motion.png",
+      "type": "image",
+      "size": "1.6 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:28:37.316Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790911704026",
+      "name": "2. Climbing Toward Ideas.png",
+      "url": "/uploads/1790911704026-2.-climbing-toward-ideas.png",
+      "type": "image",
+      "size": "2.1 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:28:24.032Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790911663159",
+      "name": "1. Hero Image Home Page.png",
+      "url": "/uploads/1790911663159-1.-hero-image-home-page.png",
+      "type": "image",
+      "size": "1.7 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-02T03:27:43.169Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790846901692",
+      "name": "madhura-editorial.jpg",
+      "url": "/uploads/1790846901692-madhura-editorial.jpg",
+      "type": "image",
+      "size": "83 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-01T09:28:21.696Z",
+      "usedIn": "Hero Artwork"
+    },
+    {
+      "id": "asset-1790846891950",
+      "name": "Jeena Mutha.jpg",
+      "url": "/uploads/1790846891950-jeena-mutha.jpg",
+      "type": "image",
+      "size": "4.9 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-10-01T09:28:12.000Z",
+      "usedIn": "Hero Artwork"
+    },
+    {
+      "id": "asset-1790712682532",
+      "name": "hero-poster.jpg",
+      "url": "/uploads/1790712682532-hero-poster.jpg",
+      "type": "image",
+      "size": "386 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-29T20:11:22.541Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790521096761",
+      "name": "rrskin logo.jpg",
+      "url": "/uploads/1790521096761-rrskin-logo.jpg",
+      "type": "image",
+      "size": "53 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:58:16.767Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790518977249",
+      "name": "raysons.3jpg.jpg",
+      "url": "/uploads/1790518977249-raysons.3jpg.jpg",
+      "type": "image",
+      "size": "45 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:22:57.252Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518970031",
+      "name": "raysons2.jpg",
+      "url": "/uploads/1790518970031-raysons2.jpg",
+      "type": "image",
+      "size": "43 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:22:50.033Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518964024",
+      "name": "raysons1.jpg",
+      "url": "/uploads/1790518964024-raysons1.jpg",
+      "type": "image",
+      "size": "44 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:22:44.027Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518947373",
+      "name": "raysonslogo.webp",
+      "url": "/uploads/1790518947373-raysonslogo.webp",
+      "type": "image",
+      "size": "13 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:22:27.378Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518934406",
+      "name": "raysonslogo.webp",
+      "url": "/uploads/1790518934406-raysonslogo.webp",
+      "type": "image",
+      "size": "13 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:22:14.413Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518484610",
+      "name": "SaveClip.App_759348934_1614244810269746_217923987201805645_n.jpg",
+      "url": "/uploads/1790518484610-saveclip.app-759348934-1614244810269746-217923987201805645-n.jpg",
+      "type": "image",
+      "size": "75 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:14:44.612Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518461764",
+      "name": "rrskins3.jpg",
+      "url": "/uploads/1790518461764-rrskins3.jpg",
+      "type": "image",
+      "size": "374 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:14:21.768Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518453806",
+      "name": "rrskin2.jpg",
+      "url": "/uploads/1790518453806-rrskin2.jpg",
+      "type": "image",
+      "size": "30 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:14:13.810Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518446224",
+      "name": "rrskins1.jpg",
+      "url": "/uploads/1790518446224-rrskins1.jpg",
+      "type": "image",
+      "size": "145 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:14:06.227Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518423080",
+      "name": "rrskin2.jpg",
+      "url": "/uploads/1790518423080-rrskin2.jpg",
+      "type": "image",
+      "size": "30 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:13:43.084Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790518243617",
+      "name": "SaveClip.App_759348934_1614244810269746_217923987201805645_n.jpg",
+      "url": "/uploads/1790518243617-saveclip.app-759348934-1614244810269746-217923987201805645-n.jpg",
+      "type": "image",
+      "size": "75 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:10:43.622Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517896817",
+      "name": "picturetime.jpg",
+      "url": "/uploads/1790517896817-picturetime.jpg",
+      "type": "image",
+      "size": "80 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:04:56.819Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517885265",
+      "name": "picturetime.1jpg.jpg",
+      "url": "/uploads/1790517885265-picturetime.1jpg.jpg",
+      "type": "image",
+      "size": "2.4 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:04:45.271Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517872955",
+      "name": "picturetime2.jpg.jpg",
+      "url": "/uploads/1790517872955-picturetime2.jpg.jpg",
+      "type": "image",
+      "size": "1.9 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:04:32.968Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517864531",
+      "name": "picturetime2.jpg.jpg",
+      "url": "/uploads/1790517864531-picturetime2.jpg.jpg",
+      "type": "image",
+      "size": "1.9 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:04:24.537Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517852949",
+      "name": "picturetime.1jpg.jpg",
+      "url": "/uploads/1790517852949-picturetime.1jpg.jpg",
+      "type": "image",
+      "size": "2.4 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:04:12.957Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517840476",
+      "name": "picture time hero.png",
+      "url": "/uploads/1790517840476-picture-time-hero.png",
+      "type": "image",
+      "size": "271 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:04:00.482Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517831148",
+      "name": "picturetime.jpg",
+      "url": "/uploads/1790517831148-picturetime.jpg",
+      "type": "image",
+      "size": "80 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:03:51.151Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517819970",
+      "name": "picture time hero.png",
+      "url": "/uploads/1790517819970-picture-time-hero.png",
+      "type": "image",
+      "size": "271 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T14:03:39.977Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517412468",
+      "name": "SaveClip.App_775941849_18112144205074670_3910853429921122765_n.jpg",
+      "url": "/uploads/1790517412468-saveclip.app-775941849-18112144205074670-3910853429921122765-n.jpg",
+      "type": "image",
+      "size": "103 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:56:52.472Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517401118",
+      "name": "SaveClip.App_779200914_18112144223074670_6707268318767954884_n.jpg",
+      "url": "/uploads/1790517401118-saveclip.app-779200914-18112144223074670-6707268318767954884-n.jpg",
+      "type": "image",
+      "size": "132 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:56:41.121Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517384968",
+      "name": "SaveClip.App_777023813_18112144214074670_2529229158853679223_n.jpg",
+      "url": "/uploads/1790517384968-saveclip.app-777023813-18112144214074670-2529229158853679223-n.jpg",
+      "type": "image",
+      "size": "189 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:56:24.971Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517373574",
+      "name": "SaveClip.App_775871629_18112144196074670_7650007278374473102_n.jpg",
+      "url": "/uploads/1790517373574-saveclip.app-775871629-18112144196074670-7650007278374473102-n.jpg",
+      "type": "image",
+      "size": "133 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:56:13.581Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517364089",
+      "name": "SaveClip.App_772792357_18111362132074670_551563829676862215_n.jpg",
+      "url": "/uploads/1790517364089-saveclip.app-772792357-18111362132074670-551563829676862215-n.jpg",
+      "type": "image",
+      "size": "97 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:56:04.092Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517352199",
+      "name": "SaveClip.App_768615357_18111362150074670_564991585947582552_n.jpg",
+      "url": "/uploads/1790517352199-saveclip.app-768615357-18111362150074670-564991585947582552-n.jpg",
+      "type": "image",
+      "size": "118 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:55:52.203Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790517317971",
+      "name": "loomcrafts hero.jpg",
+      "url": "/uploads/1790517317971-loomcrafts-hero.jpg",
+      "type": "image",
+      "size": "209 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:55:17.975Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790516827847",
+      "name": "Rezang_La_Memorial.jpg",
+      "url": "/uploads/1790516827847-rezang-la-memorial.jpg",
+      "type": "image",
+      "size": "321 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:47:07.852Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516737581",
+      "name": "rezangla.jpg",
+      "url": "/uploads/1790516737581-rezangla.jpg",
+      "type": "image",
+      "size": "95 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:45:37.586Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516555239",
+      "name": "community 3.jpg",
+      "url": "/uploads/1790516555239-community-3.jpg",
+      "type": "image",
+      "size": "60 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:42:35.241Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516546127",
+      "name": "community 2.jpg",
+      "url": "/uploads/1790516546127-community-2.jpg",
+      "type": "image",
+      "size": "169 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:42:26.130Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516538989",
+      "name": "communtiy.jpg",
+      "url": "/uploads/1790516538989-communtiy.jpg",
+      "type": "image",
+      "size": "141 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:42:18.992Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516429258",
+      "name": "SaveClip.App_768615357_18111362150074670_564991585947582552_n.jpg",
+      "url": "/uploads/1790516429258-saveclip.app-768615357-18111362150074670-564991585947582552-n.jpg",
+      "type": "image",
+      "size": "118 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:40:29.263Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516406802",
+      "name": "SaveClip.App_736448950_18097935023602953_2055829731026205957_n.jpg",
+      "url": "/uploads/1790516406802-saveclip.app-736448950-18097935023602953-2055829731026205957-n.jpg",
+      "type": "image",
+      "size": "60 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:40:06.806Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516388343",
+      "name": "firefury2.jpg",
+      "url": "/uploads/1790516388343-firefury2.jpg",
+      "type": "image",
+      "size": "33 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:39:48.348Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790516375474",
+      "name": "firefury1.jpg",
+      "url": "/uploads/1790516375474-firefury1.jpg",
+      "type": "image",
+      "size": "99 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:39:35.479Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790515846174",
+      "name": "highlatude 3.jpg",
+      "url": "/uploads/1790515846174-highlatude-3.jpg",
+      "type": "image",
+      "size": "32 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:30:46.177Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790515835167",
+      "name": "high altitude 2.jpg",
+      "url": "/uploads/1790515835167-high-altitude-2.jpg",
+      "type": "image",
+      "size": "38 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:30:35.171Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790515822524",
+      "name": "high altitude 2.jpg",
+      "url": "/uploads/1790515822524-high-altitude-2.jpg",
+      "type": "image",
+      "size": "38 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:30:22.526Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790515799187",
+      "name": "high alltitude 1.jpg",
+      "url": "/uploads/1790515799187-high-alltitude-1.jpg",
+      "type": "image",
+      "size": "151 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:29:59.194Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790515780664",
+      "name": "high altitude.jpg",
+      "url": "/uploads/1790515780664-high-altitude.jpg",
+      "type": "image",
+      "size": "142 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T13:29:40.675Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790510371487",
+      "name": "SaveClip.App_779200914_18112144223074670_6707268318767954884_n.jpg",
+      "url": "/uploads/1790510371487-saveclip.app-779200914-18112144223074670-6707268318767954884-n.jpg",
+      "type": "image",
+      "size": "132 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T11:59:31.489Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790510364282",
+      "name": "SaveClip.App_775871629_18112144196074670_7650007278374473102_n.jpg",
+      "url": "/uploads/1790510364282-saveclip.app-775871629-18112144196074670-7650007278374473102-n.jpg",
+      "type": "image",
+      "size": "133 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T11:59:24.292Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790510352031",
+      "name": "SaveClip.App_772792357_18111362132074670_551563829676862215_n.jpg",
+      "url": "/uploads/1790510352031-saveclip.app-772792357-18111362132074670-551563829676862215-n.jpg",
+      "type": "image",
+      "size": "97 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T11:59:12.037Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790510345121",
+      "name": "SaveClip.App_768615357_18111362150074670_564991585947582552_n.jpg",
+      "url": "/uploads/1790510345121-saveclip.app-768615357-18111362150074670-564991585947582552-n.jpg",
+      "type": "image",
+      "size": "118 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T11:59:05.127Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790510325714",
+      "name": "SaveClip.App_767268679_18111362180074670_2619111724991034875_n.jpg",
+      "url": "/uploads/1790510325714-saveclip.app-767268679-18111362180074670-2619111724991034875-n.jpg",
+      "type": "image",
+      "size": "142 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T11:58:45.715Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790510284214",
+      "name": "loomcrafts hero.jpg",
+      "url": "/uploads/1790510284214-loomcrafts-hero.jpg",
+      "type": "image",
+      "size": "209 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T11:58:04.220Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790495564237",
+      "name": "looms craft.png",
+      "url": "/uploads/1790495564237-looms-craft.png",
+      "type": "image",
+      "size": "5 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:52:44.240Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790495501815",
+      "name": "amgoc.png",
+      "url": "/uploads/1790495501815-amgoc.png",
+      "type": "image",
+      "size": "6 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:51:41.818Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790495487525",
+      "name": "shelkang cafe.png",
+      "url": "/uploads/1790495487525-shelkang-cafe.png",
+      "type": "image",
+      "size": "13 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:51:27.532Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790493255876",
+      "name": "sharada-exotica-nagala-park.webp",
+      "url": "/uploads/1790493255876-sharada-exotica-nagala-park.webp",
+      "type": "image",
+      "size": "22 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:14:15.893Z",
+      "usedIn": "general"
+    },
+    {
+      "id": "asset-1790493040874",
+      "name": "SHE LOGO-04.png",
+      "url": "/uploads/1790493040874-she-logo-04.png",
+      "type": "image",
+      "size": "803 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:10:40.877Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790493031037",
+      "name": "INDIAN ARMY LOGO-05.png",
+      "url": "/uploads/1790493031037-indian-army-logo-05.png",
+      "type": "image",
+      "size": "431 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:10:31.043Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790492948209",
+      "name": "loomcraft.png",
+      "url": "/uploads/1790492948209-loomcraft.png",
+      "type": "image",
+      "size": "101 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T07:09:08.213Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790492224271",
+      "name": "dk kharekar saraf.png",
+      "url": "/uploads/1790492224271-dk-kharekar-saraf.png",
+      "type": "image",
+      "size": "4 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T06:57:04.275Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790488557207",
+      "name": "Misu.png",
+      "url": "/uploads/1790488557207-misu.png",
+      "type": "image",
+      "size": "6 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:55:57.211Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790488524999",
+      "name": "khau gully.png",
+      "url": "/uploads/1790488524999-khau-gully.png",
+      "type": "image",
+      "size": "38 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:55:25.007Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790487614238",
+      "name": "raysons.jpg",
+      "url": "/uploads/1790487614238-raysons.jpg",
+      "type": "image",
+      "size": "14 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:40:14.240Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790487452655",
+      "name": "raysons.jpg",
+      "url": "/uploads/1790487452655-raysons.jpg",
+      "type": "image",
+      "size": "14 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:37:32.668Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790485494840",
+      "name": "Jagruthi.jpeg",
+      "url": "/uploads/1790485494840-jagruthi.jpeg",
+      "type": "image",
+      "size": "123 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:04:54.865Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790485471306",
+      "name": "Jeena Mutha.jpg",
+      "url": "/uploads/1790485471306-jeena-mutha.jpg",
+      "type": "image",
+      "size": "4.9 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:04:31.327Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790485445998",
+      "name": "Jeena Mutha.HEIC",
+      "url": "/uploads/1790485445998-jeena-mutha.heic",
+      "type": "image",
+      "size": "3.6 MB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:04:06.014Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790485416766",
+      "name": "Abijitha.jpg",
+      "url": "/uploads/1790485416766-abijitha.jpg",
+      "type": "image",
+      "size": "112 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:03:36.769Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790485344352",
+      "name": "Sarika.jpeg",
+      "url": "/uploads/1790485344352-sarika.jpeg",
+      "type": "image",
+      "size": "282 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:02:24.363Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1790485327129",
+      "name": "Neha Mehta.jpeg",
+      "url": "/uploads/1790485327129-neha-mehta.jpeg",
+      "type": "image",
+      "size": "169 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-27T05:02:07.139Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1788787864077",
+      "name": "arohana-logo.png",
+      "url": "/uploads/1788787864077-arohana-logo.png",
+      "type": "image",
+      "size": "33 KB",
+      "dimensions": "Standard",
+      "uploadedAt": "2026-09-07T13:31:04.087Z",
+      "usedIn": "Media Library"
+    },
+    {
+      "id": "asset-1",
+      "name": "hero-montage.mp4",
+      "url": "/videos/hero-montage.mp4",
+      "type": "video",
+      "size": "12.4 MB",
+      "dimensions": "1920x1080",
+      "uploadedAt": "2026-03-01T10:00:00Z",
+      "usedIn": "Homepage Hero"
+    },
+    {
+      "id": "asset-2",
+      "name": "neora-1.jpg",
+      "url": "/images/case-studies/raysons/neora-1.jpg",
+      "type": "image",
+      "size": "840 KB",
+      "dimensions": "1600x1000",
+      "uploadedAt": "2026-03-02T11:30:00Z",
+      "usedIn": "Raysons Group Case Study"
+    },
+    {
+      "id": "asset-3",
+      "name": "western-command-1.jpg",
+      "url": "/images/army/western-command-1.jpg",
+      "type": "image",
+      "size": "650 KB",
+      "dimensions": "1400x900",
+      "uploadedAt": "2026-03-03T14:15:00Z",
+      "usedIn": "Army Projects — Investiture Ceremony"
+    },
+    {
+      "id": "asset-4",
+      "name": "hero-mountain-sky.png",
+      "url": "/images/home/hero-mountain-sky.png",
+      "type": "image",
+      "size": "1.2 MB",
+      "dimensions": "1920x1080",
+      "uploadedAt": "2026-03-04T09:20:00Z",
+      "usedIn": "Tourin & Global Backdrop"
+    }
+  ]
+}

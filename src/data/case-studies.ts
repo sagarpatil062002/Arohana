@@ -3,12 +3,16 @@ import { CaseStudy } from '@/types';
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'raysons-group',
-    title: 'Raysons Group',
-    subtitle: 'One relationship. Three very different businesses.',
+    title: 'Raysons Group — Neora Deck',
+    subtitle: 'Experiential Dining & Rooftop Hospitality',
     heroImage: '/images/case-studies/raysons/neora-1.jpg',
     heroImageCaption: 'Neora Deck rooftop hospitality & on-ground execution — the origin of Ārohana’s partnership with Raysons Group.',
     sector: 'Hospitality, Real Estate & Industrial Casting',
     tags: ['Relationship-Led Strategy', 'Hospitality Ecosystem', 'Real Estate Communication', 'Industrial Film Production'],
+    challenge: 'Neora Deck had a physical experience worth discovering — but the digital presence needed to translate its space, food and hospitality into a brand people could experience before they walked through the doors.',
+    whatWeDid: 'We built Neora Deck’s digital communication around the experience of being there. From content concepts and creative direction to shoots, reels, food and space storytelling, we created a visual language that brought the venue to life online.',
+    theResult: 'Neora Deck’s social presence evolved into an extension of the venue itself — showcasing not just what it serves, but the mood, moments and experience that make the space distinctive.',
+    stillsSubtitle: 'Experience-led Content · Food & Space Shoots · Visual Storytelling · Ongoing Property shoots',
     snapshot: {
       sector: 'Multi-Entity Group (Hospitality, Real Estate & Casting)',
       location: 'Kolhapur & Western Maharashtra',
@@ -83,14 +87,79 @@ export const CASE_STUDIES: CaseStudy[] = [
         alt: 'Neora Deck rooftop space and guest ambiance',
       },
       {
+        image: '/images/case-studies/raysons/neora-2.jpg',
+        caption: 'Neora Deck: Curated culinary craft, bar ambiance and guest experience.',
+        alt: 'Neora Deck dining room and evening lighting',
+      },
+      {
         image: '/images/case-studies/raysons/realestate-1.jpg',
         caption: 'Raysons Real Estate: Architectural scale and project credibility.',
         alt: 'Raysons Real Estate architectural development',
       },
       {
+        image: '/images/case-studies/raysons/realestate-2.jpg',
+        caption: 'Raysons Real Estate: On-ground construction and engineering execution.',
+        alt: 'Raysons Real Estate site development and construction progress',
+      },
+      {
         image: '/images/case-studies/raysons/casting-hero.jpg',
         caption: 'Casting Film: Molten casting and foundry floor cinematography.',
         alt: 'Raysons casting facility and industrial production',
+      },
+      {
+        image: '/images/case-studies/raysons/casting-1.jpg',
+        caption: 'Industrial Film: High-precision engineering and manufacturing operations.',
+        alt: 'Raysons industrial plant floor and casting machinery',
+      },
+    ],
+    videos: [
+      {
+        title: 'Raysons Real Estate — Video Showcase',
+        url: 'https://www.instagram.com/reel/DdWTH3nCcWE/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Architectural walkthrough & project development showcase.',
+      },
+      {
+        title: 'Raysons Industrial & Corporate Reel',
+        url: 'https://www.instagram.com/reel/Dbx4lNICAyh/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Industrial capabilities, casting operations & engineering precision.',
+      },
+      {
+        title: 'Raysons Real Estate — Brand Film',
+        url: 'https://www.instagram.com/reel/DVJET2yDMnO/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Commercial & residential real estate development communication.',
+      },
+      {
+        title: 'Raysons Project Walkthrough',
+        url: 'https://www.instagram.com/reel/DdoXm82iUN3/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'On-ground development progress and site aesthetics.',
+      },
+      {
+        title: 'Founder-Led Communication',
+        url: 'https://www.instagram.com/reel/DcLpnUsihzX/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Leadership perspective and corporate vision narrative.',
+      },
+      {
+        title: 'Neora Deck — Rooftop Hospitality Reel',
+        url: 'https://www.instagram.com/reel/C-HO9zcIAsj/?utm_source=ig_web_copy_link&stkn=NTc4MTIwNjQ2YQ==',
+        type: 'reel',
+        caption: 'Experiential hospitality storytelling for Neora Deck.',
+      },
+      {
+        title: 'Neora Deck — Lifestyle & Dining Atmosphere',
+        url: 'https://www.instagram.com/reel/DYXFlHzsYvc/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Dining ambiance, culinary craft, and guest experience.',
+      },
+      {
+        title: 'Raysons Real Estate — Campaign Creative',
+        url: 'https://www.instagram.com/p/Da-WplEstQb/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Static brand architectural showcase and key project announcements.',
       },
     ],
     closingQuote:
@@ -100,12 +169,16 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'loom-crafts',
-    title: 'Loom Crafts',
-    subtitle: 'One brand. Two businesses. A communication system built around how people actually buy.',
+    title: 'Loom Crafts — Case Study',
+    subtitle: 'Luxury Outdoor Furniture & Prefab Architectural Living',
     heroImage: '/images/case-studies/loom/loom-hero.jpg',
     heroImageCaption: 'Loom Crafts dual ecosystem — outdoor luxury furniture & high-performance prefab modular architecture.',
     sector: 'Furniture · Prefab / Modular Homes',
     tags: ['Category Education', 'Dual-Journey Architecture', 'On-Site Projects', 'Event Expansion'],
+    challenge: 'Loom Crafts operates across two very different categories — premium furniture and prefab/modular homes. The challenge was to communicate both effectively without confusing audiences or diluting either brand.',
+    whatWeDid: 'We built a two-track content system for the brand: one focused on craftsmanship, luxury and lifestyle for the furniture line, and the other focused on engineering, design and possibilities for the prefab architectural vertical. This was supported by process-led factory shoots, architectural documentation, and strategic exhibition coverage at D-ARC.',
+    theResult: 'Loom Crafts moved beyond product-led communication towards a more informative, design-forward brand presence that clearly separates yet elevates both lines of business.',
+    stillsSubtitle: 'Furniture Storytelling · Prefab Education · Factory & Process Content · D-ARC',
     snapshot: {
       sector: 'Luxury Outdoor Furniture & Modular Prefab Living',
       location: 'Delhi NCR, Bangalore & Pan-India',
@@ -216,6 +289,62 @@ export const CASE_STUDIES: CaseStudy[] = [
         alt: 'Loom Prefab Raipur open house walkthrough',
       },
     ],
+    videos: [
+      {
+        title: 'Loom Crafts Furniture — Luxury Outdoor Collection',
+        url: 'https://www.instagram.com/reel/DdtjcrJvqkN/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Craftsmanship, weather-proof engineering, and architectural integration.',
+      },
+      {
+        title: 'Loom Crafts Furniture — Design & Space Styling',
+        url: 'https://www.instagram.com/reel/DafmclZPtq4/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Tactile materiality and living space lifestyle presentation.',
+      },
+      {
+        title: 'Loom Crafts Prefab — Modular Pod Walkthrough',
+        url: 'https://www.instagram.com/reel/DbnpPPSKwDT/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Rapid installation, high-performance structural engineering, and finished living pods.',
+      },
+      {
+        title: 'Loom Crafts Furniture — Tactile Collection',
+        url: 'https://www.instagram.com/p/DcOP9fuCOaV/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Outdoor furniture aesthetics showcasing materials without overlaid text.',
+      },
+      {
+        title: 'Loom Crafts Furniture — Living Spaces',
+        url: 'https://www.instagram.com/p/Db8RMkaCBcJ/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Residential veranda and garden spatial arrangement.',
+      },
+      {
+        title: 'Loom Crafts Furniture — Weave Detail',
+        url: 'https://www.instagram.com/p/DbnrEt0iHmj/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Intricate hand-woven texture and premium all-weather durability.',
+      },
+      {
+        title: 'Loom Prefab — Structural Assembly',
+        url: 'https://www.instagram.com/p/DblJkadDG4-/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Precision engineered modular framing and swift on-site installation.',
+      },
+      {
+        title: 'Loom Prefab — Pod Design',
+        url: 'https://www.instagram.com/p/DcysVe_k2Yu/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Architectural modular homes built for diverse terrains.',
+      },
+      {
+        title: 'Loom Prefab — Modular Living Pod',
+        url: 'https://www.instagram.com/p/DcJL7KwjO4L/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'Interior and exterior finishes of complete turnkey prefabricated spaces.',
+      },
+    ],
     closingQuote:
       'When you communicate two businesses under one brand, you cannot force one generic catalogue. Clarity comes from honoring how each customer actually buys.',
     closingText:
@@ -223,12 +352,16 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'picturetime',
-    title: 'PictureTime',
-    subtitle: 'From promoting cinema to building a broader story around what PictureTime is building.',
+    title: 'PictureTime — Case Study',
+    subtitle: 'Cinema Network & Cultural Distribution',
     heroImage: '/images/case-studies/picturetime/picturetime-hero.jpg',
     heroImageCaption: 'PictureTime mobile digital cinema deployed at flagship film festivals and remote cultural hubs.',
     sector: 'Entertainment · Cinema · Media',
     tags: ['Brand Narrative', 'Festival Communication', 'On-Ground Direction', 'Investor Storytelling'],
+    challenge: 'PictureTime needed a more consistent digital presence and a stronger brand narrative—one that could engage cinema audiences while also communicating its larger business vision.',
+    whatWeDid: 'Ārohana managed PictureTime’s digital communication across Instagram, Facebook and LinkedIn, covering strategy, content calendars, creative direction, campaigns and platform execution. Major initiatives included IFFI and DIFF festival communication, on ground filmmaker interviews, 120 Bahadur promotions, reels, social creatives and LinkedIn/founder-led communication.',
+    theResult: 'PictureTime evolved from primarily promoting individual films and theatre moments to communicating a more structured, distinctive and business-conscious brand story, supported by consistent digital content and high-value cultural and industry-led opportunities.',
+    stillsSubtitle: 'Social Media Management | Content Strategy | IFFI | DIFF | Filmmaker Interviews | On ground Content',
     snapshot: {
       sector: 'Mobile Cinema, Cultural Infrastructure & Media',
       location: 'Ladakh, Goa (IFFI), Pan-India',
@@ -332,6 +465,44 @@ export const CASE_STUDIES: CaseStudy[] = [
         image: '/images/case-studies/picturetime/bahadur-1.jpg',
         caption: '120 Bahadur: Dedicated theatrical promotion assets and film announcement creatives.',
         alt: '120 Bahadur theatrical campaign creative',
+      },
+    ],
+    videos: [
+      {
+        title: 'PictureTime — Flagship Production Reel',
+        url: 'https://www.instagram.com/reel/DQMS9CxjHn-/?stkn=b2t2dnlyYzE5d3o5',
+        type: 'reel',
+        caption: 'Mobile digital cinema network across India and premier cultural festivals.',
+      },
+      {
+        title: 'PictureTime — IFFI / DIFF Film Showcase',
+        url: 'https://www.instagram.com/reel/DctLC8-NT7f/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'On-ground presence at premier international film festivals in Goa and Dharamshala.',
+      },
+      {
+        title: 'PictureTime — Himalayan Theatre Experience',
+        url: 'https://www.instagram.com/reel/DbDgpuEtHvs/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'High-altitude cinema deployment in Ladakh bringing theatrical releases to remote regions.',
+      },
+      {
+        title: 'PictureTime — Founder-Led Story & Vision',
+        url: 'https://www.instagram.com/reel/DdWRHxIti1V/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Strategic business model and scalable cinema infrastructure vision.',
+      },
+      {
+        title: 'PictureTime — Master Work & Media Drive',
+        url: 'https://drive.google.com/file/d/1xHVRMHxHqWjXok8kRVIhVzgVQuD1rkm-/view?usp=drive_link',
+        type: 'drive',
+        caption: 'High-definition master video showcase and festival broadcast reel.',
+      },
+      {
+        title: 'PictureTime — IFFI Goa Event & Screenings',
+        url: 'https://www.instagram.com/p/DWTM-BSkWl2/?stkn=NHd3Y3Zqd3o1YW9j',
+        type: 'post',
+        caption: 'Live screening infrastructure and festival delegate engagement.',
       },
     ],
     closingQuote:
@@ -452,6 +623,32 @@ export const CASE_STUDIES: CaseStudy[] = [
         alt: 'Indian Army social platform adoption of SHE documentary',
       },
     ],
+    videos: [
+      {
+        title: 'SHE — Community Health Empowerment Documentary',
+        url: 'https://youtu.be/Ki6c7vRhbtA?si=EyZ7o6lAxOc1rXmf',
+        type: 'youtube',
+        caption: 'Documentary chronicling the sustainable health & hygiene campaign across 8 Ladakhi border villages under Operation Sadbhavana.',
+      },
+      {
+        title: 'SHE — Village Workshop & Outreach Reel',
+        url: 'https://www.instagram.com/reel/C4Qdu0uRnnB/?igsh=a3UydmJ4NGNvbDU=',
+        type: 'reel',
+        caption: 'Interactive workshops with local women and village leaders in remote border communities.',
+      },
+      {
+        title: 'SHE — Field Documentation Reel',
+        url: 'https://www.instagram.com/reel/DD_U5eeyHEd/?igsh=MWQ1MTNxa3V6Y2Vsdw==',
+        type: 'reel',
+        caption: 'On-ground field facilitation and health awareness delivery in Himalayan settlements.',
+      },
+      {
+        title: 'SHE — Comprehensive Documentation Drive',
+        url: 'https://drive.google.com/drive/folders/14h3gbddcftc-sw1dvJk4enywxb4GPD4j?usp=drive_link',
+        type: 'drive',
+        caption: 'Complete photographic archive and campaign collateral documentation.',
+      },
+    ],
     closingQuote:
       'Sensitive community communication succeeds when you listen first, speak with respect, and leave behind tools that genuinely belong to the people.',
     closingText:
@@ -459,12 +656,16 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'misu',
-    title: 'Misu',
-    subtitle: 'Turning a restaurant from a collection of moving parts into a more considered hospitality business.',
+    title: 'MISU — Case Study',
+    subtitle: 'Pan-Asian Dining & Hospitality Turnaround',
     heroImage: '/images/case-studies/misu/misu-hero.jpg',
     heroImageCaption: 'Misu Pan-Asian dining experience: interior ambiance, culinary craft, and service choreography.',
     sector: 'Hospitality · Restaurant · Goa',
     tags: ['Hospitality Consulting', 'Food Cost Control', 'Kitchen SOPs', 'Revenue Optimisation'],
+    challenge: 'Misu’s challenges went beyond marketing: the brand required operational structure, menu engineering, food-cost control, and consistent guest communication to build a commercially resilient restaurant model.',
+    whatWeDid: 'Ārohana worked inside the business for nearly two years, partnering on hospitality consulting, menu re-engineering, food-cost discipline, kitchen systems, staff service SOPs, and culinary social media content.',
+    theResult: 'Helped Misu move towards a more structured and commercially focused hospitality operation, aligning back-of-house cost controls with an elevated front-of-house dining experience and consistent digital presence.',
+    stillsSubtitle: 'Hospitality Consulting · Menu Engineering · Food Cost Control · Concept Development · SOPs setup · Social Media · Content Production',
     snapshot: {
       sector: 'Contemporary Pan-Asian Restaurant & Bar',
       location: 'Goa & Regional Expansion',
@@ -568,6 +769,20 @@ export const CASE_STUDIES: CaseStudy[] = [
         image: '/images/case-studies/misu/closing-1.jpg',
         caption: 'Guest experience: A vibrant, profitable dining room backed by solid operational fundamentals.',
         alt: 'Misu guests dining in restaurant',
+      },
+    ],
+    videos: [
+      {
+        title: 'Misu — Culinary Storytelling & Dining Reel',
+        url: 'https://www.instagram.com/reel/C-HO9zcIAsj/?utm_source=ig_web_copy_link&stkn=NTc4MTIwNjQ2YQ==',
+        type: 'reel',
+        caption: 'High-energy dining room ambiance, wok craftsmanship, and cocktail artistry.',
+      },
+      {
+        title: 'Misu — Operational & Brand Archive',
+        url: 'https://drive.google.com/drive/folders/1kF3ARx6OsycX6lpIxXZ9qOqjZ192dZcC?usp=drive_link',
+        type: 'drive',
+        caption: 'Hospitality brand documentation and culinary production assets.',
       },
     ],
     closingQuote:
@@ -683,13 +898,460 @@ export const CASE_STUDIES: CaseStudy[] = [
         alt: 'RR Skins clinic interior and treatment rooms',
       },
     ],
+    videos: [
+      {
+        title: 'RR Skins — Clinical Video & Treatment Explainer',
+        url: 'https://www.instagram.com/reel/DcK68hoPIYf/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Doctor-led educational video explaining evidence-based clinical dermatology treatments.',
+      },
+      {
+        title: 'RR Skins — Clinic Walkthrough & Patient Care',
+        url: 'https://www.instagram.com/reel/DbIkGvYvoEO/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Visuals of clinic environment, patient consultation, and medical standards.',
+      },
+      {
+        title: 'RR Skins — Doctor & Team Consultation',
+        url: 'https://www.instagram.com/reel/DakT-y1vcET/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'reel',
+        caption: 'Physician interaction and reassuring patient guidance.',
+      },
+      {
+        title: 'RR Skins — Skincare Science Carousel',
+        url: 'https://www.instagram.com/p/DZ9-d0DFK7H/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+        type: 'post',
+        caption: 'In-depth patient educational guide breaking down skin health and routine care.',
+      },
+    ],
     closingQuote:
       'In healthcare, trust is not won by loud promises. It is built when a doctor takes the time to explain the truth clearly and calmly.',
     closingText:
       'Have a similar business challenge? Let’s start with the context, not a template.',
   },
+  {
+    slug: 'la-confidence',
+    title: 'La Confidence Derma Clinic — Case Study',
+    subtitle: 'Doctor-Led Clinical Dermatological Care',
+    heroImage: '/uploads/1790518446224-rrskins1.jpg',
+    heroImageCaption: 'La Confidence Derma Clinic consultation and patient-focused healthcare storytelling.',
+    sector: 'Healthcare · Clinical Dermatology',
+    tags: ['Doctor-led Content', 'Educational Reels', 'Skin & Hair Education', 'Content Production'],
+    challenge: 'Dermatology is an expertise-led category where patients often have questions, hesitations and misinformation, requiring credible, trust-building communication rather than aggressive retail sales tactics.',
+    whatWeDid: 'Built social content around doctor-led education and patient-focused storytelling. We created clear video formats explaining treatments, skin health science, and clinical procedures in an approachable and reassuring voice.',
+    theResult: 'Evolved into a knowledge-led digital extension of the clinic that addresses real patient concerns, demystifies clinical procedures, and establishes enduring authority and patient confidence.',
+    stillsSubtitle: 'Doctor-led Content · Educational Reels · Skin & Hair Education · Content Production',
+    snapshot: {
+      sector: 'Specialised Clinical Dermatology & Aesthetic Healthcare',
+      location: 'Leh, Ladakh',
+      engagementType: 'Ongoing Digital Partnership',
+      duration: 'Ongoing Strategic Retainer',
+      coreCapabilities: [
+        'Doctor-led Content',
+        'Educational Reels',
+        'Skin & Hair Education',
+        'Content Production',
+      ],
+    },
+    situation: [
+      'Dermatology is an expertise-led category where patients often have questions before they have a treatment decision. La Confidence needed a digital presence that could educate, build credibility and make specialised dermatology more approachable without feeling like conventional clinic advertising.',
+    ],
+    realChallenge: [
+      'Dermatology is an expertise-led category where patients often have questions before they have a treatment decision. La Confidence needed a digital presence that could educate, build credibility and make specialised dermatology more approachable without feeling like conventional clinic advertising.',
+    ],
+    thinking: [
+      'We built the social content around doctor-led education and patient-focused storytelling — translating complex dermatology topics into accessible Reels and visual content. The communication covered skin, hair, nails and aesthetic dermatology, alongside treatment explainers, FAQs, technology, patient experiences and clinic-led content.',
+    ],
+    work: [
+      {
+        title: 'Doctor-Led Education & Treatment Explainers',
+        description:
+          'Translating complex dermatology topics into accessible Reels and visual content covering skin, hair, nails, and aesthetic dermatology.',
+        bullets: [
+          'Doctor-led educational video series',
+          'Treatment explainers, FAQs, and technology clarity',
+          'Patient experiences and clinic-led content',
+        ],
+      },
+      {
+        title: 'High-Trust Content Production',
+        description:
+          'Dignified, clinical-standard video production and educational reels building medical credibility.',
+        bullets: [
+          'Doctor-led consultation explainers',
+          'Skin & hair care advice',
+          'Authentic, human clinic interactions',
+        ],
+      },
+    ],
+    proof: {
+      verifiedText:
+        'La Confidence’s social presence evolved into a knowledge-led digital extension of the clinic, giving prospective patients a clearer understanding of treatments, technologies and dermatological concerns while strengthening the doctor and clinic’s credibility online.',
+    },
+    gallery: [
+      {
+        image: '/uploads/1790518446224-rrskins1.jpg',
+        caption: 'Doctor consultation and patient-first medical communication.',
+        alt: 'La Confidence consultation',
+      },
+      {
+        image: '/uploads/1790518423080-rrskin2.jpg',
+        caption: 'Specialized clinical dermatology and aesthetic technology.',
+        alt: 'La Confidence clinical technology',
+      },
+      {
+        image: '/uploads/1790518461764-rrskins3.jpg',
+        caption: 'Clean, sophisticated clinic environment in Ladakh.',
+        alt: 'La Confidence clinic',
+      },
+    ],
+    videos: [
+      {
+        title: 'La Confidence — Reels Showcase',
+        url: 'https://www.instagram.com/la_confidence_derma_clinic/reels/?hl=en',
+        type: 'reel',
+        caption: 'Doctor-led educational Reels on clinical skincare and aesthetic dermatology.',
+      },
+    ],
+    closingQuote:
+      'In healthcare, trust is not won by loud advertising. It is built when patients are given clear, doctor-led understanding.',
+    closingText:
+      'Want to make specialized expertise approachable and trusted? Let’s talk.',
+  },
+  {
+    slug: 'ladakh-football-association',
+    title: 'Ladakh Football Association — Case Study',
+    subtitle: 'High-Altitude Sporting Community & Tournaments',
+    heroImage: '/images/army/army-hero.jpg',
+    heroImageCaption: 'Ladakh Football Association high-altitude matches and grassroots sporting community.',
+    sector: 'Institutional · Sports & Community',
+    tags: ['Social Media Videos', 'Match-Day Communication', 'On-Ground Coverage', 'Graphic Design'],
+    challenge: 'With multiple leagues, tournaments, fixtures and community initiatives across high-altitude regions, the challenge was to create a digital presence that kept players, fans and institutions informed and inspired.',
+    whatWeDid: 'Built a structured content system around the full football calendar — covering match-day graphics, live tournament updates, player stories, on-ground video production, and institutional communication.',
+    theResult: 'Became a central digital touchpoint for football in Ladakh, amplifying local sporting talent, building strong community pride, and engaging audiences across the region and beyond.',
+    stillsSubtitle: 'Social Media Videos · Match-Day Communication · On-Ground Coverage · Graphic Design · Community Communication',
+    snapshot: {
+      sector: 'Sports Association & Regional Youth Development',
+      location: 'Ladakh',
+      engagementType: 'Strategic Communication & Media Partner',
+      duration: 'Ongoing',
+      coreCapabilities: [
+        'Social Media Videos',
+        'Match-Day Communication',
+        'On-Ground Coverage',
+        'Graphic Design',
+        'Community Communication',
+      ],
+    },
+    situation: [
+      'With multiple leagues, tournaments, fixtures and football development initiatives happening across Ladakh, the challenge was to create a digital presence that could keep the football community informed while giving the association a stronger, more professional identity.',
+    ],
+    realChallenge: [
+      'With multiple leagues, tournaments, fixtures and football development initiatives happening across Ladakh, the challenge was to create a digital presence that could keep the football community informed while giving the association a stronger, more professional identity.',
+    ],
+    thinking: [
+      'We built a structured content system around the full football calendar — from match-day communication, fixtures and results to points tables, tournament promotions, team stories and on-ground moments. Content was designed to make the association’s ongoing activity easier to follow while giving different competitions and initiatives their own visibility.',
+    ],
+    work: [
+      {
+        title: 'Match-Day & Tournament Communication',
+        description:
+          'Structured graphic design and instant updates keeping players, fans, and regional supporters connected.',
+        bullets: [
+          'Fixtures, results, and league tables',
+          'Tournament announcements and promotion',
+          'Professional sports branding standards',
+        ],
+      },
+      {
+        title: 'On-Ground Coverage & Highlight Videos',
+        description:
+          'On-location filming capturing match highlights, player stories, and mountain football culture.',
+        bullets: [
+          'On-ground match video coverage and reels',
+          'Team stories and grassroots player spotlights',
+          'Tournament atmosphere and tourist interest amplification',
+        ],
+      },
+    ],
+    proof: {
+      verifiedText:
+        'The association’s social channels became a central digital touchpoint for football in Ladakh, bringing together competitions, match updates, teams and community activity in a consistent communication system. Leading to follower growth and tourist interests.',
+    },
+    gallery: [
+      {
+        image: '/images/army/army-hero.jpg',
+        caption: 'High-altitude football matches surrounded by the Himalayan mountains.',
+        alt: 'Ladakh Football Association match',
+      },
+      {
+        image: '/images/army/western-command.jpg',
+        caption: 'Grassroots tournament and youth sports community engagement.',
+        alt: 'Ladakh football community',
+      },
+    ],
+    videos: [
+      {
+        title: 'Ladakh Football Association — Reels',
+        url: 'https://www.instagram.com/ladakhfootball_association/?hl=en',
+        type: 'reel',
+        caption: 'Tournament coverage, highlights, and community stories.',
+      },
+    ],
+    closingQuote:
+      'Sport in Ladakh is more than competition — it is an identity, a community, and a shared pride.',
+    closingText:
+      'Looking to build a digital home for an active institution or community? Let’s talk.',
+  },
+  {
+    slug: 'save-changthang',
+    title: 'Save Changthang — Case Study',
+    subtitle: 'High-Altitude Community Empowerment & Nomadic Heritage',
+    heroImage: '/uploads/1790516538989-communtiy.jpg',
+    heroImageCaption: 'Youth initiatives, educational workshops, and community events across the Changthang plateau.',
+    sector: 'Community · Youth Development',
+    tags: ['Community Storytelling', 'Visual Art Direction', 'Sports & Tournaments', 'Education Content'],
+    challenge: 'Brings together a wide range of initiatives — from sports and youth education to career opportunities and nomadic heritage preservation. The challenge was communicating these diverse programmes under one unified, impactful voice.',
+    whatWeDid: 'Developed content around the people, programmes and possibilities — documenting community sports, youth training camps, vocational initiatives, and cultural heritage across the remote Changthang plateau.',
+    theResult: "Evolved into an inspiring window into the organisation's work and the aspirations of its community, connecting local youth with broader opportunities and institutional support.",
+    stillsSubtitle: 'Community Storytelling · Visual Art Direction · Sports & Tournament Communication · Education & Training Content',
+    snapshot: {
+      sector: 'Grassroots Community & Youth Development',
+      location: 'Changthang, Ladakh',
+      engagementType: 'Community Storytelling & Media Partner',
+      duration: 'Ongoing',
+      coreCapabilities: [
+        'Community Storytelling',
+        'Visual Art Direction',
+        'Sports & Tournament Communication',
+        'Education & Training Content',
+      ],
+    },
+    situation: [
+      'Save Changthang brings together a wide range of initiatives — from sports and education to career opportunities, cultural activities and youth development. The challenge was to give these diverse efforts a clear and consistent digital voice while making the work and its impact easier for the wider community to discover.',
+    ],
+    realChallenge: [
+      'Save Changthang brings together a wide range of initiatives — from sports and education to career opportunities, cultural activities and youth development. The challenge was to give these diverse efforts a clear and consistent digital voice while making the work and its impact easier for the wider community to discover.',
+    ],
+    thinking: [
+      'We developed content around the people, programmes and possibilities shaping Changthang’s next generation. From football tournaments and community initiatives to career opportunities, guest lectures, training programmes and cultural moments, the content turned individual activities into a larger, connected story.',
+    ],
+    work: [
+      {
+        title: 'People & Possibility Storytelling',
+        description:
+          'Human-centered content documenting student opportunities, youth aspirations, and local change-makers.',
+        bullets: [
+          'Documenting youth career opportunities and training',
+          'Educational guest lectures and skill-building sessions',
+          'Cultural preservation and community pride',
+        ],
+      },
+      {
+        title: 'Sports & Event Communication',
+        description:
+          'Tournament visual direction and live coverage connecting remote settlements into a unified story.',
+        bullets: [
+          'Football tournaments and community sports communication',
+          'Visual art direction for grassroots events',
+          'Connecting individual activities into an inspiring collective movement',
+        ],
+      },
+    ],
+    proof: {
+      verifiedText:
+        'Save Changthang’s digital presence evolved into a window into the organisation’s work and the aspirations of its community — documenting opportunities, celebrating participation and bringing greater visibility to initiatives happening across Changthang.',
+    },
+    gallery: [
+      {
+        image: '/uploads/1790516538989-communtiy.jpg',
+        caption: 'Educational workshops and community development sessions in Changthang.',
+        alt: 'Save Changthang workshop',
+      },
+      {
+        image: '/uploads/1790516546127-community-2.jpg',
+        caption: 'Sports tournaments and youth events bringing villages together.',
+        alt: 'Save Changthang sports',
+      },
+      {
+        image: '/uploads/1790516555239-community-3.jpg',
+        caption: 'Grassroots community dialogue and future possibilities.',
+        alt: 'Save Changthang community',
+      },
+    ],
+    videos: [],
+    closingQuote:
+      'When you give voice to community aspirations, individual efforts turn into a movement with purpose.',
+    closingText:
+      'Working on impactful social or community storytelling? Let’s talk.',
+  },
+  {
+    slug: 'she',
+    title: 'SHE Initiative — Case Study',
+    subtitle: 'Self Help Empower · Ladakh Border Villages · Operation Sadbhavana',
+    heroImage: '/images/case-studies/she/she-hero.jpg',
+    heroImageCaption: 'SHE Initiative — connecting Ladakh border village women through education, entrepreneurship, and documentary storytelling.',
+    sector: 'Institutions · Social Impact · Community Development',
+    tags: ['Documentary', 'Field Communication', 'Identity Design', 'Social Impact'],
+    challenge: 'The SHE Initiative needed to communicate its work across border villages in Ladakh — translating the on-ground reality of women-led development programmes into a compelling, credible digital story for funders, government partners and wider audiences.',
+    whatWeDid: 'Ārohana designed the SHE Initiative brand identity, produced the field documentary capturing lives and stories across remote Ladakh border villages, and developed communication assets for Operation Sadbhavana-linked programmes under 14 Corps.',
+    theResult: 'A coherent brand identity and documentary record now represent the SHE Initiative’s work authentically — giving the organisation a credible communication foundation for institutional outreach, programme documentation, and storytelling at scale.',
+    stillsSubtitle: 'Identity Design · Documentary Production · Field Communication · Institutional Outreach',
+    snapshot: {
+      sector: 'Community Development · Women Empowerment · Institutional',
+      location: 'Ladakh Border Villages',
+      engagementType: 'Identity Design + Documentary Production + Field Communication',
+      duration: 'Project-Based Engagement',
+      coreCapabilities: [
+        'Brand Identity Design',
+        'Documentary Production & Storytelling',
+        'Field Cinematography',
+        'Institutional Communication',
+        'Operation Sadbhavana Documentation',
+      ],
+    },
+    situation: [
+      'The SHE Initiative operates across remote Ladakh border villages, connecting women to education, skill development and entrepreneurship opportunities through Operation Sadbhavana-linked programmes.',
+      'The organisation had meaningful work on the ground but lacked a coherent brand identity and documented communication assets to represent that work to institutional funders, government partners and wider audiences.',
+    ],
+    realChallenge: [
+      'Communicating the reality of life and development programmes across high-altitude border villages requires on-ground presence, not remote production. The stories exist but needed careful documentation and narrative structure.',
+      'The identity had to feel both institutionally credible and human — reflecting the dignity of the women and communities being served.',
+    ],
+    thinking: [
+      'Begin with identity: a visual and verbal foundation that could anchor all communication.',
+      'Documentary as the primary medium: field shoots across border villages to capture real stories, participation, skills, and life.',
+      'Institutional alignment: all assets built to serve Operation Sadbhavana programmes and be useful in government and funder-facing outreach.',
+    ],
+    work: [
+      {
+        title: 'Brand Identity Design',
+        description: 'Complete visual identity for the SHE Initiative — logo, colour system, typography and brand guidelines created to function across print, digital and institutional formats.',
+        bullets: ['Logo concept and mark development', 'Visual identity system and colour palette', 'Brand guidelines for institutional use', 'Print and digital identity applications'],
+      },
+      {
+        title: 'Field Documentary Production',
+        description: 'On-ground documentary production across remote Ladakh border villages — capturing programme participation, community stories and the real texture of the SHE Initiative’s work.',
+        bullets: ['High-altitude border village field shoots', 'Community participation and skills documentation', 'Participant storytelling and interview direction', 'End-to-end post-production and film delivery'],
+      },
+      {
+        title: 'Institutional Communication Assets',
+        description: 'Documentation and communication materials aligned with Operation Sadbhavana programmes under 14 Corps.',
+        bullets: ['Operation Sadbhavana-aligned programme documentation', 'Institutional outreach communication assets', '14 Corps programme reporting support', 'Digital and print formats for partner presentations'],
+      },
+    ],
+    proof: {
+      verifiedText: 'The SHE Initiative now has a defined visual identity and a documented record of its field work — giving the organisation a credible foundation to communicate its impact, engage institutional partners, and build sustained visibility for the women and communities it serves.',
+      metricsNote: 'Identity design, field documentary, and institutional assets delivered for Operation Sadbhavana-linked programmes in Ladakh border villages.',
+    },
+    gallery: [
+      { image: '/images/case-studies/she/she-hero.jpg', caption: 'SHE Initiative: High-altitude border village field documentation and community engagement.', alt: 'SHE Initiative Ladakh border villages' },
+      { image: '/images/case-studies/she/field-1.jpg', caption: 'Field documentation: Women participation and skills development programme in Ladakh.', alt: 'SHE Initiative field programme Ladakh' },
+      { image: '/images/case-studies/she/field-2.jpg', caption: 'On-ground community storytelling across remote border village settlements.', alt: 'SHE Initiative border village community' },
+      { image: '/images/case-studies/she/film-1.jpg', caption: 'Documentary production: Capturing participant stories and programme reality.', alt: 'SHE Initiative documentary film' },
+      { image: '/images/case-studies/she/film-2.jpg', caption: 'Field cinematography across Ladakh — high-altitude, ground-level storytelling.', alt: 'SHE Initiative field cinematography' },
+      { image: '/images/case-studies/she/identity-1.jpg', caption: 'SHE Initiative brand identity — visual system for institutional and digital use.', alt: 'SHE Initiative brand identity design' },
+    ],
+    videos: [],
+    closingQuote: 'Authentic storytelling about communities requires the same precision and care as any brand brief — perhaps more, because the people in the frame deserve it.',
+    closingText: 'Working on institutional communication or community documentation? Let’s talk.',
+  },
 ];
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
-  return CASE_STUDIES.find((cs) => cs.slug === slug);
+  if (!slug) return undefined;
+  const normalized = slug.toLowerCase();
+  let base: CaseStudy | undefined;
+  if (normalized === 'raysons' || normalized === 'raysons-group') {
+    base = CASE_STUDIES.find((cs) => cs.slug === 'raysons-group' || cs.slug === 'raysons');
+  } else if (normalized === 'she' || normalized === 'the-she-project') {
+    base = CASE_STUDIES.find((cs) => cs.slug === 'she' || cs.slug === 'the-she-project');
+  } else if (normalized === 'rr-skins' || normalized === 'la-confidence' || normalized === 'la-confidence-derma-clinic') {
+    base = CASE_STUDIES.find((cs) => cs.slug === 'la-confidence' || cs.slug === 'rr-skins');
+  } else {
+    base = CASE_STUDIES.find(
+      (cs) =>
+        cs.slug === normalized ||
+        cs.slug === `${normalized}-group` ||
+        cs.slug === `the-${normalized}-project`
+    );
+  }
+
+  if (typeof window === 'undefined') {
+    try {
+      // Dynamic import / require of getSectionContent to ensure compatibility
+      // with both server environment and static evaluation
+      const { getSectionContent } = require('@/lib/cms/content-manager');
+      const workCms = getSectionContent('work', true);
+      if (workCms?.caseStudies && Array.isArray(workCms.caseStudies)) {
+        const cmsItem = workCms.caseStudies.find(
+          (c: any) =>
+            c.id === base?.slug ||
+            c.slug === base?.slug ||
+            c.id === normalized ||
+            c.slug === normalized ||
+            (base?.slug === 'raysons-group' && (c.id === 'raysons-group' || c.slug === 'raysons')) ||
+            (base?.slug === 'she' && (c.id === 'the-she-project' || c.slug === 'the-she-project'))
+        );
+
+        if (cmsItem) {
+          // If explicitly disabled in CMS, return undefined
+          if (cmsItem.enabled === false || cmsItem.published === false) {
+            return undefined;
+          }
+
+          return {
+            id: cmsItem.id || base?.id || base?.slug || normalized,
+            slug: cmsItem.slug || base?.slug || normalized,
+            title: cmsItem.title || base?.title || 'Case Study',
+            subtitle: cmsItem.subtitle || cmsItem.desc || base?.subtitle || '',
+            sector: cmsItem.sector || cmsItem.category || base?.sector || 'Case Study',
+            heroImage: cmsItem.heroImage || cmsItem.image || base?.heroImage || '/images/case-studies/raysons/neora-1.jpg',
+            heroImageCaption: cmsItem.heroImageCaption !== undefined ? cmsItem.heroImageCaption : (base?.heroImageCaption || ''),
+            tags: Array.isArray(cmsItem.tags) && cmsItem.tags.length > 0 ? cmsItem.tags : (base?.tags || []),
+            snapshot: {
+              sector: cmsItem.snapshot?.sector || cmsItem.sector || cmsItem.category || base?.snapshot?.sector || 'Brand & Creative Strategy',
+              location: cmsItem.snapshot?.location || base?.snapshot?.location || '',
+              engagementType: cmsItem.snapshot?.engagementType || base?.snapshot?.engagementType || '',
+              duration: cmsItem.snapshot?.duration || base?.snapshot?.duration || '',
+              coreCapabilities:
+                Array.isArray(cmsItem.snapshot?.coreCapabilities) && cmsItem.snapshot.coreCapabilities.length > 0
+                  ? cmsItem.snapshot.coreCapabilities
+                  : (base?.snapshot?.coreCapabilities || []),
+            },
+            situation:
+              Array.isArray(cmsItem.situation) && cmsItem.situation.length > 0
+                ? cmsItem.situation
+                : (typeof cmsItem.situation === 'string' ? [cmsItem.situation] : (base?.situation || [])),
+            realChallenge:
+              Array.isArray(cmsItem.realChallenge) && cmsItem.realChallenge.length > 0
+                ? cmsItem.realChallenge
+                : (typeof cmsItem.realChallenge === 'string' ? [cmsItem.realChallenge] : (base?.realChallenge || [])),
+            thinking:
+              Array.isArray(cmsItem.thinking) && cmsItem.thinking.length > 0
+                ? cmsItem.thinking
+                : (typeof cmsItem.thinking === 'string' ? [cmsItem.thinking] : (base?.thinking || [])),
+            work:
+              Array.isArray(cmsItem.work) && cmsItem.work.length > 0
+                ? cmsItem.work
+                : (base?.work || []),
+            gallery:
+              Array.isArray(cmsItem.gallery) && cmsItem.gallery.length > 0
+                ? cmsItem.gallery
+                : (base?.gallery || []),
+            proof: cmsItem.proof ? { ...(base?.proof || {}), ...cmsItem.proof } : (base?.proof || { verifiedText: '', metricsNote: '' }),
+            closingQuote: cmsItem.closingQuote !== undefined ? cmsItem.closingQuote : (base?.closingQuote || ''),
+            closingText: cmsItem.closingText !== undefined ? cmsItem.closingText : (base?.closingText || ''),
+            videos: Array.isArray(cmsItem.videos) ? cmsItem.videos : (base?.videos || []),
+          } as unknown as CaseStudy;
+        }
+      }
+    } catch (err) {
+      // If running in an environment without direct fs access, fallback to base
+    }
+  }
+
+  return base;
 }
+
+

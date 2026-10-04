@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { SelectedWork } from './SelectedWork';
+import SelectedWork from './SelectedWork';
 
 export interface CaseStudyItem {
   slug: string;

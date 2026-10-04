@@ -15,6 +15,7 @@ import {
 } from '@/types/crm';
 import {
   DEFAULT_HERO_CONTENT,
+  DEFAULT_HERO_SLIDES,
   DEFAULT_POV_CONTENT,
   DEFAULT_OFFERINGS_CONTENT,
   DEFAULT_PROOF_CONTENT,
@@ -35,6 +36,7 @@ class CrmRepository {
   constructor() {
     this.state = {
       hero: { ...DEFAULT_HERO_CONTENT },
+      heroSlides: [...DEFAULT_HERO_SLIDES],
       pov: { ...DEFAULT_POV_CONTENT },
       offerings: { ...DEFAULT_OFFERINGS_CONTENT },
       proof: { ...DEFAULT_PROOF_CONTENT },
@@ -62,6 +64,7 @@ class CrmRepository {
           if (parsed && Array.isArray(parsed.inquiries)) {
             this.state = {
               hero: { ...DEFAULT_HERO_CONTENT, ...(parsed.hero || {}) },
+              heroSlides: parsed.heroSlides || [...DEFAULT_HERO_SLIDES],
               pov: { ...DEFAULT_POV_CONTENT, ...(parsed.pov || {}) },
               offerings: { ...DEFAULT_OFFERINGS_CONTENT, ...(parsed.offerings || {}) },
               proof: { ...DEFAULT_PROOF_CONTENT, ...(parsed.proof || {}) },
@@ -93,6 +96,7 @@ class CrmRepository {
         if (parsed && Array.isArray(parsed.inquiries)) {
           this.state = {
             hero: { ...DEFAULT_HERO_CONTENT, ...(parsed.hero || {}) },
+            heroSlides: parsed.heroSlides || [...DEFAULT_HERO_SLIDES],
             pov: { ...DEFAULT_POV_CONTENT, ...(parsed.pov || {}) },
             offerings: { ...DEFAULT_OFFERINGS_CONTENT, ...(parsed.offerings || {}) },
             proof: { ...DEFAULT_PROOF_CONTENT, ...(parsed.proof || {}) },
@@ -269,6 +273,7 @@ class CrmRepository {
   public resetToDefaults(): void {
     this.state = {
       hero: { ...DEFAULT_HERO_CONTENT },
+      heroSlides: [...DEFAULT_HERO_SLIDES],
       pov: { ...DEFAULT_POV_CONTENT },
       offerings: { ...DEFAULT_OFFERINGS_CONTENT },
       proof: { ...DEFAULT_PROOF_CONTENT },
@@ -316,6 +321,7 @@ export function useCrmStore() {
     crmStore.getSnapshot,
     () => ({
       hero: DEFAULT_HERO_CONTENT,
+      heroSlides: DEFAULT_HERO_SLIDES,
       pov: DEFAULT_POV_CONTENT,
       offerings: DEFAULT_OFFERINGS_CONTENT,
       proof: DEFAULT_PROOF_CONTENT,

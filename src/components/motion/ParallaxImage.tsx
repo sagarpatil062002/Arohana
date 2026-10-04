@@ -1,85 +1,128 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import React, { useRef, useEffect } from 'react';
+import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
-interface ParallaxImageProps {
-  children: React.ReactNode;
-  speed?: number; // Subtle parallax multiplier, e.g. 0.08 to 0.15 (positive = moves slower than scroll)
-  maxOffset?: number; // Max pixel offset (default 30px)
+export interface ParallaxImageProps {
+  src?: string;
+  alt?: string;
+  aspectRatio?: string;
+  borderRadius?: string;
+  style?: React.CSSProperties;
   className?: string;
+  priority?: boolean;
+  speed?: number; // percentage shift or decimal
+  maxOffset?: number;
+  children?: React.ReactNode;
 }
 
 export function ParallaxImage({
-  children,
-  speed = 0.1,
-  maxOffset = 30,
+  src,
+  alt = '',
+  aspectRatio,
+  borderRadius,
+  style = {},
   className = '',
+  priority = false,
+  speed = 10,
+  maxOffset,
+  children,
 }: ParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [offsetY, setOffsetY] = useState(0);
-  const prefersReduced = usePrefersReducedMotion();
+  const imageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReduced) return;
     if (typeof window === 'undefined') return;
+    gsap.registerPlugin(ScrollTrigger);
 
-    // Check if mobile screen (width < 768) - disable or reduce parallax
-    const isMobile = window.innerWidth < 768;
-    if (isMobile) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
 
-    let ticking = false;
+    const container = containerRef.current;
+    const imgEl = imageRef.current;
+    if (!container || !imgEl) return;
 
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (!containerRef.current) {
-            ticking = false;
-            return;
-          }
+    const shiftAmount = maxOffset !== undefined ? maxOffset : (speed < 1 ? speed * 100 : speed);
 
-          const rect = containerRef.current.getBoundingClientRect();
-          const windowHeight = window.innerHeight;
-
-          // Only calculate when element is in viewport range
-          if (rect.top < windowHeight && rect.bottom > 0) {
-            const elementCenter = rect.top + rect.height / 2;
-            const screenCenter = windowHeight / 2;
-            const distanceFromCenter = elementCenter - screenCenter;
-            const calculatedOffset = Math.max(-maxOffset, Math.min(maxOffset, distanceFromCenter * speed));
-            setOffsetY(calculatedOffset);
-          }
-
-          ticking = false;
-        });
-
-        ticking = true;
+    gsap.fromTo(
+      imgEl,
+      { yPercent: -shiftAmount },
+      {
+        yPercent: shiftAmount,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
       }
-    };
+    );
+  }, [speed, maxOffset]);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [speed, maxOffset, prefersReduced]);
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+  if (children) {
+    return (
+      <div
+        ref={containerRef}
+        style={{
+          position: 'relative',
+          width: '100%',
+          overflow: 'hidden',
+          ...style,
+        }}
+        className={className}
+      >
+        <div
+          ref={imageRef}
+          style={{
+            position: 'relative',
+            width: '100%',
+            willChange: 'transform',
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div ref={containerRef} className={`overflow-hidden ${className}`}>
+    <div
+      ref={containerRef}
+      style={{
+        position: 'relative',
+        width: '100%',
+        aspectRatio: aspectRatio || '16/10',
+        borderRadius: borderRadius || '24px',
+        overflow: 'hidden',
+        ...style,
+      }}
+      className={className}
+    >
       <div
+        ref={imageRef}
         style={{
-          transform: `translate3d(0, ${offsetY}px, 0)`,
-          transition: 'transform 0.1s cubic-bezier(0.16, 1, 0.3, 1)',
+          position: 'absolute',
+          inset: '-10% 0',
+          width: '100%',
+          height: '120%',
           willChange: 'transform',
         }}
       >
-        {children}
+        {src && (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority={priority}
+            style={{ objectFit: 'cover' }}
+          />
+        )}
       </div>
     </div>
   );
 }
+
+export default ParallaxImage;

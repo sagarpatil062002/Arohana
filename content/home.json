@@ -1,0 +1,688 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "name": "01: Main Banner - We build brands businesses...",
+      "visible": true,
+      "type": "hero"
+    },
+    {
+      "id": "pov",
+      "name": "02: What We Do",
+      "visible": true,
+      "type": "philosophy"
+    },
+    {
+      "id": "work",
+      "name": "03: Work Proof",
+      "visible": true,
+      "type": "showcase"
+    },
+    {
+      "id": "services",
+      "name": "04: Practice Areas and Scope (Digital Growth, Content, Hospitality)",
+      "visible": true,
+      "type": "services"
+    },
+    {
+      "id": "brands",
+      "name": "05: Trusted by Brands & Institutions",
+      "visible": true,
+      "type": "brands"
+    },
+    {
+      "id": "army",
+      "name": "06: Army Section",
+      "visible": true,
+      "type": "spotlight"
+    },
+    {
+      "id": "cta",
+      "name": "07: Interactive CTA",
+      "visible": true,
+      "type": "cta"
+    }
+  ],
+  "hero": {
+    "badge": "STRATEGY · COMMUNICATION · EXECUTION",
+    "headline": "We build brands,\nbusinesses &\nexperiences.",
+    "subheadline": "Ārohana brings together business thinking, creative communication and execution across sectors.",
+    "bannerImage": "/images/home/hero-mountain-sky.png",
+    "posterImage": "/uploads/1790911663159-1.-hero-image-home-page.png",
+    "bannerImages": [
+      {
+        "id": "banner-1",
+        "image": "/images/home/hero-mountain-sky.png",
+        "caption": "Brand Strategy & Strategic Landscapes",
+        "badge": "STRATEGY · COMMUNICATION · EXECUTION",
+        "eyebrow": "STRATEGY · COMMUNICATION · EXECUTION",
+        "badgeEnabled": true,
+        "eyebrowEnabled": true,
+        "headline": "We build brands,\nbusinesses &\nexperiences.",
+        "headlineEnabled": true,
+        "subheadline": "Ārohana brings together business thinking, creative communication and execution across sectors.",
+        "subheadlineEnabled": true,
+        "clickableUrl": "/work",
+        "isImageClickable": true,
+        "buttonLabel": "Explore Our Work",
+        "buttonUrl": "/work",
+        "buttonEnabled": true,
+        "imageEnabled": true,
+        "enabled": true
+      },
+      {
+        "id": "banner-2",
+        "image": "/uploads/1790911704026-2.-climbing-toward-ideas.png",
+        "caption": "High-Impact Commercial Production",
+        "badge": "STRATEGY · COMMUNICATION · EXECUTION",
+        "eyebrow": "STRATEGY · COMMUNICATION · EXECUTION",
+        "badgeEnabled": true,
+        "eyebrowEnabled": true,
+        "headline": "Commercial thinking.\nCreative clarity &\nmeasurable scale.",
+        "headlineEnabled": true,
+        "subheadline": "Directing multi-entity commercial initiatives and high-caliber brand transformations.",
+        "subheadlineEnabled": true,
+        "clickableUrl": "/work",
+        "isImageClickable": true,
+        "buttonLabel": "View Featured Projects",
+        "buttonUrl": "/work",
+        "buttonEnabled": true,
+        "imageEnabled": true,
+        "enabled": true
+      },
+      {
+        "id": "banner-3",
+        "image": "/uploads/1790911717309-3.-ideas-to-impact--growth-in-motion.png",
+        "caption": "Multidisciplinary Creative Execution",
+        "badge": "STRATEGY · COMMUNICATION · EXECUTION",
+        "eyebrow": "STRATEGY · COMMUNICATION · EXECUTION",
+        "badgeEnabled": true,
+        "eyebrowEnabled": true,
+        "headline": "From boardroom strategy\nto rigorous on-ground\nexecution.",
+        "headlineEnabled": true,
+        "subheadline": "Operating across hospitality, enterprise, defence, luxury spaces and consumer retail.",
+        "subheadlineEnabled": true,
+        "clickableUrl": "/services",
+        "isImageClickable": true,
+        "buttonLabel": "Explore Capabilities",
+        "buttonUrl": "/services",
+        "buttonEnabled": true,
+        "imageEnabled": true,
+        "enabled": true
+      }
+    ],
+    "carouselInterval": 5000,
+    "bannerClarity": "clear",
+    "videoUrl": "",
+    "showVideoCard": false,
+    "videoCard": {
+      "enabled": false,
+      "videoUrl": "",
+      "posterImage": "/images/case-studies/raysons/neora-1.jpg",
+      "badge": "PRODUCTION · 4K FILM",
+      "title": "Raysons Group · Neora Deck",
+      "subtitle": "Multi-Entity Commercial Film & Social Retainers"
+    },
+    "showSecondaryCard": false,
+    "secondaryCard": {
+      "image": "/images/reels/misu-reel.jpg",
+      "badge": "DIGITAL GROWTH",
+      "title": "Misu Pan-Asian",
+      "subtitle": "Social Growth & Dining"
+    },
+    "buttons": [
+      {
+        "id": "btn-1",
+        "label": "Explore Our Work",
+        "url": "/work",
+        "variant": "primary"
+      }
+    ],
+    "ctaLabel": "Explore Our Work",
+    "ctaLink": "/work",
+    "secondaryCtaLabel": "",
+    "secondaryCtaLink": "",
+    "eyebrowEnabled": true,
+    "subheadlineEnabled": true
+  },
+  "brands": {
+    "eyebrow": "",
+    "heading": "Trusted by Brands & Institutions",
+    "list": [
+      {
+        "id": "raysons",
+        "name": "Raysons Group",
+        "monogram": "RG",
+        "logo": "/uploads/1790487614238-raysons.jpg",
+        "badgeBg": "#0066B3",
+        "badgeColor": "#ffffff",
+        "link": "/work/raysons-group"
+      },
+      {
+        "id": "picturetime",
+        "name": "PictureTime",
+        "monogram": "PT",
+        "logo": "/uploads/1790517819970-picture-time-hero.png",
+        "badgeBg": "linear-gradient(135deg, #E50914 0%, #831010 100%)",
+        "badgeColor": "#ffffff",
+        "link": "/work/picturetime"
+      },
+      {
+        "id": "khau-gully",
+        "name": "Khau Gully",
+        "monogram": "KG",
+        "logo": "/uploads/1790488524999-khau-gully.png",
+        "badgeBg": "#E65100",
+        "badgeColor": "#ffffff",
+        "link": "/work"
+      },
+      {
+        "id": "loomcrafts",
+        "name": "Loom Crafts",
+        "monogram": "LC",
+        "badgeBg": "#2A3439",
+        "badgeColor": "#ffffff",
+        "link": "/work/loom-crafts",
+        "logo": "/uploads/1790495564237-looms-craft.png"
+      },
+      {
+        "id": "rr-skins",
+        "name": "RR Skins",
+        "monogram": "RR",
+        "logo": "/uploads/1790521096761-rrskin-logo.jpg",
+        "badgeBg": "linear-gradient(135deg, #104E5B 0%, #082930 100%)",
+        "badgeColor": "#ffffff",
+        "link": "/work/rr-skins"
+      },
+      {
+        "id": "she-project",
+        "name": "SHE Project",
+        "monogram": "SHE",
+        "logo": "/uploads/1790493040874-she-logo-04.png",
+        "badgeBg": "linear-gradient(135deg, #DE322D 0%, #B22222 100%)",
+        "badgeColor": "#ffffff",
+        "link": "/work/she"
+      },
+      {
+        "id": "dtk",
+        "name": "DTK Jewellery",
+        "monogram": "DTK",
+        "logo": "/uploads/1790492224271-dk-kharekar-saraf.png",
+        "badgeBg": "#1B4F72",
+        "badgeColor": "#ffffff",
+        "link": "/work"
+      },
+      {
+        "id": "shelkang-cafe",
+        "name": "Shelkang Cafe",
+        "monogram": "SC",
+        "badgeBg": "#4A3B32",
+        "badgeColor": "#ffffff",
+        "link": "/work",
+        "logo": "/uploads/1790495487525-shelkang-cafe.png"
+      },
+      {
+        "id": "amgoc",
+        "name": "Amgoc",
+        "monogram": "AMG",
+        "badgeBg": "#2C3E50",
+        "badgeColor": "#ffffff",
+        "link": "/work",
+        "logo": "/uploads/1790495501815-amgoc.png"
+      },
+      {
+        "id": "misu",
+        "name": "Misu",
+        "monogram": "MISU",
+        "logo": "/uploads/1790488557207-misu.png",
+        "badgeBg": "#881337",
+        "badgeColor": "#ffffff",
+        "link": "/work/misu"
+      },
+      {
+        "id": "indian-army",
+        "name": "Indian Army",
+        "monogram": "IA",
+        "badgeBg": "linear-gradient(135deg, #1C3119 0%, #0D180B 100%)",
+        "badgeColor": "#ffffff",
+        "link": "/indian-army-projects",
+        "logo": "/uploads/1790493031037-indian-army-logo-05.png"
+      },
+      {
+        "id": "residency",
+        "name": "Residency Club Kolhapur",
+        "monogram": "RC",
+        "logo": "/images/clients/residency-club.png",
+        "badgeBg": "#ffffff",
+        "badgeColor": "#1B4D3E",
+        "link": "/work"
+      },
+      {
+        "id": "genesis",
+        "name": "Genesis Clinic",
+        "monogram": "GSC",
+        "logo": "/images/clients/genesis.png",
+        "badgeBg": "#ffffff",
+        "badgeColor": "#00838F",
+        "link": "/work"
+      },
+      {
+        "id": "vital-wellness",
+        "name": "Vital Wellness",
+        "monogram": "VW",
+        "logo": "/images/clients/vital-wellness.png",
+        "badgeBg": "#ffffff",
+        "badgeColor": "#2B2B52",
+        "link": "/work"
+      },
+      {
+        "id": "manchen",
+        "name": "Manchen Restaurant",
+        "monogram": "MR",
+        "logo": "/images/clients/manchen.png",
+        "badgeBg": "#094AA8",
+        "badgeColor": "#ffffff",
+        "link": "/work"
+      }
+    ]
+  },
+  "impactStats": {
+    "counters": [
+      {
+        "id": "commercial",
+        "target": 25,
+        "suffix": "+",
+        "title": "Commercial Engagements",
+        "label": "Commercial Engagements",
+        "desc": "Hospitality, enterprise & consumer brands",
+        "detail": "Hospitality, enterprise & consumer brands",
+        "enabled": true
+      },
+      {
+        "id": "sectors",
+        "target": 10,
+        "suffix": "+",
+        "title": "Industry Sectors",
+        "label": "Industry Sectors",
+        "desc": "Hospitality, Real Estate, Healthcare, Media, Travel & Defence",
+        "detail": "Hospitality, Real Estate, Healthcare, Media, Travel & Defence",
+        "enabled": true
+      },
+      {
+        "id": "expeditions",
+        "target": 15,
+        "suffix": "+",
+        "title": "Himalayan Expeditions",
+        "label": "Himalayan Expeditions",
+        "desc": "Curated mountain journeys and border initiatives",
+        "detail": "Curated mountain journeys and border initiatives",
+        "enabled": true
+      }
+    ]
+  },
+  "armySpotlight": {
+    "eyebrow": "BRANDING & COMMUNICATION - INSTITUTIONAL",
+    "title": "Making institutional\nstories matter\ndigitally",
+    "description": "Social media content shoot, brand communication, on-ground storytelling designed for defence and institutional organizations",
+    "badge": "INSTITUTIONAL BRIEFS",
+    "ctaText": "Explore All Army Projects",
+    "ctaLink": "/indian-army-projects",
+    "cards": [
+      {
+        "id": "investiture-ceremony",
+        "index": "",
+        "category": "Shoot · Production · Post-production",
+        "title": "Investiture Ceremony",
+        "location": "WESTERN COMMAND",
+        "image": "/images/army/western-command-1.jpg",
+        "link": "/indian-army-projects"
+      },
+      {
+        "id": "14-corps-hq",
+        "index": "",
+        "category": "Design · Scripting · films",
+        "title": "14 CORPS HEADQUARTERS",
+        "location": "LEH, LADAKH",
+        "image": "/uploads/1790515799187-high-alltitude-1.jpg",
+        "link": "/indian-army-projects"
+      },
+      {
+        "id": "rezang-la-memorial",
+        "index": "",
+        "category": "Collateral designing | Content production",
+        "title": "Rezang La War Memorial",
+        "location": "CHUSHUL SECTOR, LADAKH",
+        "image": "/uploads/1790516827847-rezang-la-memorial.jpg",
+        "link": "/indian-army-projects"
+      },
+      {
+        "id": "69-armoured-regiment",
+        "index": "",
+        "category": "Collateral designing | Content creation",
+        "title": "69 Armoured Regiment",
+        "location": "LADAKH",
+        "image": "/images/army/69armoured-t90.jpg",
+        "link": "/indian-army-projects"
+      }
+    ]
+  },
+  "pov": {
+    "eyebrow": "",
+    "headline": "Some businesses need better marketing. Others need a better way of thinking about the business itself.",
+    "highlightPhrase": "the business itself.",
+    "paragraph1": "Ārohana works with businesses where communication cannot be separated from the business itself. We combine commercial thinking, sector experience and creative execution to help brands become clearer, more credible and more relevant to the people they need to reach.",
+    "paragraph2": "Depending on the brief, that can mean building a digital brand, running an ongoing social ecosystem, creating a film, fixing a restaurant's menu and operating systems, or taking a project from an idea to on-ground execution.",
+    "founderImage": "/images/home/madhura-editorial.jpg",
+    "founderName": "MADHURA HAWAL",
+    "founderRole": "FOUNDER",
+    "founderDesc": "Madhura Hawal on-ground directing projects across Ladakh and regional commercial hubs.",
+    "founderLink": "/about",
+    "triadWords": "IDEAS · BRANDS · PEOPLE · PROGRESS"
+  },
+  "selectedWork": {
+    "eyebrow": "WORK PROOF",
+    "title": "The work is the proof.",
+    "ctaText": "View All Case Studies",
+    "ctaLink": "/work",
+    "projects": [
+      {
+        "id": "raysons-group",
+        "index": "01",
+        "title": "Raysons (Neora Deck)",
+        "category": "Industrial & Real Estate",
+        "tags": [
+          "Corporate Branding",
+          "Industrial Film",
+          "Real Estate"
+        ],
+        "image": "/images/case-studies/raysons/neora-1.jpg",
+        "link": "/work/raysons-group"
+      },
+      {
+        "id": "misu",
+        "index": "02",
+        "title": "Misu",
+        "category": "Hospitality & Dining",
+        "tags": [
+          "Hospitality Consulting",
+          "Menu Engineering",
+          "Social Media"
+        ],
+        "image": "/uploads/1790913377769-misu-ribandar.jfif",
+        "link": "/work/misu"
+      },
+      {
+        "id": "loom-crafts",
+        "index": "03",
+        "title": "Loom Crafts",
+        "category": "Luxury Furniture & Prefab",
+        "tags": [
+          "Furniture Storytelling",
+          "Prefab Education",
+          "Process Content"
+        ],
+        "image": "/uploads/1790517401118-saveclip.app-779200914-18112144223074670-6707268318767954884-n.jpg",
+        "link": "/work/loom-crafts"
+      },
+      {
+        "id": "picturetime",
+        "index": "04",
+        "title": "Picture Time",
+        "category": "Entertainment & Cinema",
+        "tags": [
+          "Social Media Management",
+          "Content Strategy",
+          "Festival Campaigns"
+        ],
+        "image": "/uploads/1790517872955-picturetime2.jpg.jpg",
+        "link": "/work/picturetime"
+      },
+      {
+        "id": "rr-skins",
+        "index": "05",
+        "title": "RR Skins",
+        "category": "Clinical Healthcare",
+        "tags": [
+          "Doctor-led Content",
+          "Educational Reels",
+          "Content Production"
+        ],
+        "image": "/uploads/1790518461764-rrskins3.jpg",
+        "link": "/work/rr-skins"
+      },
+      {
+        "id": "she",
+        "index": "06",
+        "title": "SHE",
+        "category": "Institutional & Community",
+        "tags": [
+          "Campaign Identity",
+          "Documentary",
+          "Community Storytelling"
+        ],
+        "image": "/uploads/1790913392964-she.jpg",
+        "link": "/work/she"
+      },
+      {
+        "id": "dtk",
+        "index": "07",
+        "title": "DTK",
+        "category": "Heritage Retail",
+        "tags": [
+          "Brand Communication",
+          "Social Media",
+          "Content Production"
+        ],
+        "image": "/uploads/1790938520176-dtk-card-work-proof.jpg.jpeg",
+        "link": "/work"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "PRACTICE AREAS & SCOPE",
+    "title": "Three distinct capabilities. One strategic spine.",
+    "description": "We adapt our engagement model to what the client's business actually demands.",
+    "items": [
+      {
+        "num": "1",
+        "title": "Digital Brand Growth",
+        "tags": [
+          "Content strategy",
+          "Social Media Management",
+          "Performance Marketing",
+          "Digital production",
+          "Website management and branding"
+        ],
+        "image": "/uploads/1790912051772-digital-brand-growth.png",
+        "description": "Content strategy | Social Media Management | Performance Marketing | Digital production | Website management and branding",
+        "href": "/services#digital-growth"
+      },
+      {
+        "num": "2",
+        "title": "Content Production",
+        "tags": [
+          "Content Ideation",
+          "Scripting",
+          "Shoot",
+          "Post-production",
+          "Art Direction",
+          "Photography",
+          "Influencer & UGC content",
+          "AI content"
+        ],
+        "image": "/uploads/1790913249447-content-production.png",
+        "description": "Content Ideation | Scripting | Shoot | Post-production | Art Direction | Photography | Influencer & UGC content | AI content",
+        "href": "/services#content-production"
+      },
+      {
+        "num": "3",
+        "title": "Hospitality & Experience",
+        "tags": [
+          "Concept & Menu",
+          "Food & Space Shoots",
+          "Operating Systems",
+          "Revenue Optimisation",
+          "Guest Journeys"
+        ],
+        "image": "/uploads/1790913265172-hospitality---experience.png",
+        "description": "Menu creation, operational systems, staff training, revenue optimisation and digital marketing — built from actual hospitality experience.",
+        "href": "/services#hospitality-consulting"
+      }
+    ]
+  },
+  "sectorsMontage": {
+    "eyebrow": "SECTOR DEPTH",
+    "title": "Where our experience sits.",
+    "sectors": [
+      {
+        "id": "hospitality",
+        "number": "01",
+        "title": "Hospitality & F&B",
+        "subtitle": "MENU CREATION, OPERATING SYSTEMS & REPEAT GUEST VISITS",
+        "description": "Hands-on advisory across experiential dining, boutique resorts, and beverage concepts. We work on menu engineering, guest retention, and operational unit economics.",
+        "cornerTag": "GREAT FOOD BETTER EXPERIENCES",
+        "bottomTag": "PEOPLE FOOD EXPERIENCES",
+        "image": "/images/sectors/01-hospitality.jpg",
+        "link": "/work#hospitality"
+      },
+      {
+        "id": "real-estate",
+        "number": "02",
+        "title": "Real Estate & Built Environment",
+        "subtitle": "INDUSTRIAL FOUNDRIES, PREFAB & LUXURY MODULAR LIVING",
+        "description": "Translating complex technical capabilities and high-end living spaces into cohesive commercial brands across foundries, luxury composite decking, and modular architecture.",
+        "cornerTag": "PRECISION DESIGN BUILT SPACES",
+        "bottomTag": "SPACES FOR A BETTER TOMORROW",
+        "image": "/images/sectors/02-realestate.jpg",
+        "link": "/work#real-estate"
+      },
+      {
+        "id": "healthcare",
+        "number": "03",
+        "title": "Healthcare",
+        "subtitle": "CLINICAL AUTHORITY, PATIENT EDUCATION & DEEP TRUST",
+        "description": "Elevating patient trust and clinical authority through evidence-based health and dermatological education rather than superficial promises.",
+        "cornerTag": "CLINICAL AUTHORITY & INTEGRITY",
+        "bottomTag": "PEOPLE HEALTH POSSIBILITIES",
+        "image": "/images/sectors/03-healthcare.jpg",
+        "link": "/work#healthcare"
+      },
+      {
+        "id": "lifestyle",
+        "number": "04",
+        "title": "Lifestyle & Consumer Brands",
+        "subtitle": "DISTINCTIVE VISUAL IDENTITY & COMMERCIAL MOMENTUM",
+        "description": "Building sustainable brand positioning, content velocity, digital storefronts, and paid acquisition systems for businesses that need a stronger market presence.",
+        "cornerTag": "DISTINCTIVE MODERN LIVING",
+        "bottomTag": "BRANDS FOR BRIGHTER TOMORROWS",
+        "image": "/images/sectors/04-lifestyle.jpg",
+        "link": "/work#lifestyle"
+      },
+      {
+        "id": "entertainment",
+        "number": "05",
+        "title": "Entertainment & Media",
+        "subtitle": "CULTURAL EVENTS, DIGITAL DISTRIBUTION & ON-GROUND CONTENT",
+        "description": "Cinematic media production, festival campaigns, and on-ground digital coverage tailored to culturally engaged audiences.",
+        "cornerTag": "CINEMATIC CULTURAL STORIES",
+        "bottomTag": "STORIES THAT MOVE PEOPLE",
+        "image": "/images/sectors/05-entertainment.jpg",
+        "link": "/work#entertainment"
+      },
+      {
+        "id": "travel",
+        "number": "06",
+        "title": "Travel & Tourism",
+        "subtitle": "EXPERIENTIAL HIGH-ALTITUDE JOURNEYS & CULTURAL ROOTS",
+        "description": "Thoughtfully planned travel experiences connecting travellers with genuine local cultures, heritage homestays, and remote landscapes.",
+        "cornerTag": "JOURNEYS THAT TRANSFORM",
+        "bottomTag": "JOURNEYS BEYOND BOUNDARIES",
+        "image": "/images/sectors/06-travel.jpg",
+        "link": "/tourin"
+      }
+    ]
+  },
+  "tourinSpotlight": {
+    "tag": "TOURIN EXPERIENTIAL TRAVEL",
+    "title": "And then there is Tourin.",
+    "description": "Curated Himalayan routes, community homestays,\nand high-altitude logistics planned directly by\npeople who know the mountain terrain intimately.",
+    "ctaText": "Explore Tourin Expeditions",
+    "ctaLink": "/tourin",
+    "categories": [
+      {
+        "id": "trekking",
+        "name": "Trekking",
+        "tagline": "High-Altitude Himalayan Trails",
+        "image": "/images/tourin/thumb-trekking.jpg",
+        "heroImage": "/images/tourin/tourin-hiker-hero.jpg"
+      },
+      {
+        "id": "homestays",
+        "name": "Homestays",
+        "tagline": "Heritage Community Living",
+        "image": "/images/tourin/thumb-homestay.jpg",
+        "heroImage": "/images/tourin/thumb-homestay.jpg"
+      },
+      {
+        "id": "experiences",
+        "name": "Experiences",
+        "tagline": "Glacial Passes & Bespoke Expeditions",
+        "image": "/images/tourin/thumb-experience.jpg",
+        "heroImage": "/images/tourin/thumb-experience.jpg"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "START A CONVERSATION",
+    "headline": "If you're building something serious, let's talk about what it actually needs.",
+    "description": "Let's start with what you're trying to solve or build, not a cookie-cutter agency proposal.",
+    "buttonLabel": "Start a conversation",
+    "buttonLink": "/contact",
+    "email": "founder@byarohana.com",
+    "hoverImagesEnabled": true,
+    "hoverImages": [
+      {
+        "id": "1",
+        "image": "/images/case-studies/raysons/casting-hero.jpg",
+        "title": "Raysons Group",
+        "enabled": true
+      },
+      {
+        "id": "2",
+        "image": "/images/case-studies/loom/loom-hero.jpg",
+        "title": "Loom Crafts",
+        "enabled": true
+      },
+      {
+        "id": "3",
+        "image": "/images/case-studies/picturetime/picturetime-hero.jpg",
+        "title": "PictureTime",
+        "enabled": true
+      },
+      {
+        "id": "4",
+        "image": "/images/case-studies/she/she-hero.jpg",
+        "title": "Project SHE",
+        "enabled": true
+      },
+      {
+        "id": "5",
+        "image": "/images/case-studies/misu/misu-hero.jpg",
+        "title": "Misu Dining",
+        "enabled": true
+      },
+      {
+        "id": "6",
+        "image": "/images/case-studies/rrskins/rrskins-hero.jpg",
+        "title": "RR Skins",
+        "enabled": true
+      },
+      {
+        "id": "7",
+        "image": "/images/tourin/tourin-hero.jpg",
+        "title": "Tourin Expeditions",
+        "enabled": true
+      }
+    ]
+  }
+}

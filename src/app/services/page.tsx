@@ -1,701 +1,1018 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { TagPill } from '@/components/ui/TagPill';
-import { EditorialSelector, EditorialAccordion } from '@/components/ui/EditorialSelector';
-import { SERVICE_PILLARS, ENGAGEMENT_MODELS } from '@/data/services';
-import { ScrollDrift } from '@/components/motion/ScrollDrift';
-import { AntigravityFloat } from '@/components/motion/AntigravityFloat';
+import { ArrowRight, ArrowDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCmsContent } from '@/lib/cms/content-context';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+/* ═══════════════════════════════════════════════════════════════════
+   SERVICES — Practice Areas & Capabilities
+   Pixel-perfect replication of design reference:
+   01 Hero (Three ways we work.) + Architectural Mountain Collage
+   02 Digital Brand Growth (01) + Deliverables List
+   03 Hospitality Consulting (02) — Full-Width Dark Section
+   04 Content & Brand Production (03) + Deliverables List
+   05 How Engagements Work (01, 02, 03 Columns)
+   06 Team Structure (Assembled around the brief. + Radial Hub Diagram)
+   07 Bottom Banner (Don't start with a service. Start with the problem.)
+   08 Services Footer
+   ═══════════════════════════════════════════════════════════════════ */
 
-// Type definitions matching data/services
-interface CapabilityCategory {
-  title: string;
-  items: string[];
-}
+const RED = '#DE322D';
+const DARK = '#111113';
+const BG_PAGE = '#FBF9F5';
+const BODY_TEXT = '#4A4A52';
+const MUTED = '#71717A';
+const FAINT = '#A1A1AA';
+const BORDER = '1px solid rgba(0, 0, 0, 0.08)';
+
+const DIGITAL_DELIVERABLES = [
+  { num: '01', title: 'Social Media Management' },
+  { num: '02', title: 'Brand Strategy & Positioning' },
+  { num: '03', title: 'Social relevant Monthly Calendars' },
+  { num: '04', title: 'Creative Direction' },
+  { num: '05', title: 'Copywriting & Scripting' },
+  { num: '06', title: 'Photography & Videography' },
+  { num: '07', title: 'Video Production & Editing' },
+  { num: '08', title: 'Campaign Development' },
+  { num: '09', title: 'Meta & Google Advertising' },
+  { num: '10', title: 'SEO' },
+  { num: '11', title: 'Website Strategy & Design' },
+  { num: '12', title: 'Lead Generation activities' },
+  { num: '13', title: 'Website launch' },
+];
+
+const HOSPITALITY_DELIVERABLES = [
+  { num: '01', title: 'Hospitality Consulting & Concept Development' },
+  { num: '02', title: 'Menu Engineering & Margin Architecture' },
+  { num: '03', title: 'Kitchen Systems & Standard Operating Procedures' },
+  { num: '04', title: 'Staff Training & Service Standards' },
+  { num: '05', title: 'Revenue Optimisation & Floor Systems' },
+  { num: '06', title: 'Culinary Content & Social Media Storytelling' },
+];
+
+const PRODUCTION_DELIVERABLES = [
+  { num: '01', title: 'Social Media Content Creation' },
+  { num: '02', title: 'Corporate Films' },
+  { num: '03', title: 'Brand Films' },
+  { num: '04', title: 'Documentaries' },
+  { num: '05', title: 'Institutional Films' },
+  { num: '06', title: 'Scripting' },
+  { num: '07', title: 'Voice-over / Audiobooks' },
+  { num: '08', title: 'Photography & Videography' },
+  { num: '09', title: 'Editing' },
+  { num: '10', title: 'Sound & Post-Production' },
+  { num: '11', title: 'UGC content execution' },
+];
 
 export default function ServicesPage() {
-  const [activeModelIdx, setActiveModelIdx] = useState(0);
-  const activeModel = ENGAGEMENT_MODELS[activeModelIdx >= 0 ? activeModelIdx : 0];
+  const { content } = useCmsContent();
+  const servicesCms = content?.services;
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Pillar container & card refs for GSAP 3D perspective animations
-  const pillarsContainerRef = useRef<HTMLDivElement>(null);
-  const pillarCardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const pillarImageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const practiceAreasEnabled = servicesCms?.practiceAreasEnabled !== false;
+  const servicesList = (servicesCms?.services || []).filter((s: any) => s && s.published !== false && s.enabled !== false);
+  const digitalService = servicesList.find((s: any) => s.id === 'digital-marketing' || s.id?.includes('digital') || s.num === '01') || (servicesList.length > 0 ? servicesList[0] : null);
+  const hospitalityService = servicesList.find((s: any) => s.id === 'hospitality' || s.num === '02') || (servicesList.length > 1 ? servicesList[1] : null);
+  const productionService = servicesList.find((s: any) => s.id === 'production' || s.id?.includes('production') || s.id?.includes('content') || s.num === '03') || (servicesList.length > 2 ? servicesList[2] : null);
 
-  // Follower pill & ambient glow refs
-  const followerPillRef = useRef<HTMLDivElement>(null);
-  const ambientGlowRef = useRef<HTMLDivElement>(null);
-  const mousePos = useRef({ x: -200, y: -200 });
-  const pillPos = useRef({ x: -200, y: -200 });
-  const glowPos = useRef({ x: -200, y: -200 });
-  const [followerText, setFollowerText] = useState('EXPLORE DIGITAL BRAND GROWTH');
-  const [isPillActive, setIsPillActive] = useState(false);
-
-  // Helper to categorize capabilities into compact grids
-  const getPillarCategories = (pillarNum: string): CapabilityCategory[] => {
-    if (pillarNum === '01') {
-      return [
-        {
-          title: 'Brand Strategy',
-          items: ['Brand strategy and positioning', 'Strategic communication'],
-        },
-        {
-          title: 'Content & Copy',
-          items: ['Content strategy and monthly calendars', 'Copywriting and scripting'],
-        },
-        {
-          title: 'Creative Direction',
-          items: ['Creative direction', 'Graphic design', 'Photography and videography', 'Video production and editing', 'Campaign development'],
-        },
-        {
-          title: 'Digital Systems',
-          items: ['Meta advertising', 'Google advertising', 'SEO', 'Website strategy/design', 'Lead generation', 'Social media management'],
-        },
-      ];
-    } else if (pillarNum === '02') {
-      return [
-        {
-          title: 'Menu & Food Costing',
-          items: ['Menu creation and menu engineering', 'Recipe and product development', 'Pricing and food-cost control'],
-        },
-        {
-          title: 'Kitchen & Operations',
-          items: ['Restaurant / café concept development', 'Kitchen and operational systems', 'SOPs', 'Staff training', 'Service systems'],
-        },
-        {
-          title: 'Distribution & Revenue',
-          items: ['Revenue optimisation', 'OTA consulting and digital distribution', 'Operational setup and handover', 'Social-media and digital marketing', 'Zomato / Swiggy management where required'],
-        },
-      ];
-    } else {
-      return [
-        {
-          title: 'Film Formats',
-          items: ['Corporate films', 'Brand films', 'Documentaries', 'Institutional films', 'Campaign films', 'Promotional films and reels'],
-        },
-        {
-          title: 'Narrative & Script',
-          items: ['Scripting', 'Voice-over'],
-        },
-        {
-          title: 'Production & Edit',
-          items: ['Shoot direction', 'Editing', 'Sound and post-production'],
-        },
-      ];
-    }
-  };
-
-  const getHoverFollowerLabel = (pillarNum: string) => {
-    if (pillarNum === '01') return 'EXPLORE DIGITAL BRAND GROWTH';
-    if (pillarNum === '02') return 'EXPLORE HOSPITALITY CONSULTING';
-    return 'EXPLORE CONTENT & BRAND PRODUCTION';
-  };
-
+  /* GSAP scroll reveal animations */
   useEffect(() => {
-    let rafId: number;
-    const pill = followerPillRef.current;
-    const glow = ambientGlowRef.current;
+    gsap.registerPlugin(ScrollTrigger);
 
-    const isOverApplicablePillarCard = (x: number, y: number) => {
-      if (typeof window === 'undefined' || x < 0 || y < 0) return false;
-      if (x > window.innerWidth || y > window.innerHeight) return false;
-      for (const card of pillarCardRefs.current) {
-        if (card) {
-          const rect = card.getBoundingClientRect();
-          if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
-            return true;
-          }
-        }
-      }
-      return false;
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mousePos.current.x = e.clientX;
-      mousePos.current.y = e.clientY;
-
-      if (isOverApplicablePillarCard(e.clientX, e.clientY)) {
-        if (followerPillRef.current && !isPillActive) {
-          gsap.to(followerPillRef.current, {
-            scale: 1,
-            opacity: 1,
-            duration: 0.3,
-            ease: 'back.out(1.5)',
-          });
-          setIsPillActive(true);
-        }
-      } else {
-        if (followerPillRef.current && isPillActive) {
-          gsap.to(followerPillRef.current, {
-            scale: 0.75,
-            opacity: 0,
-            duration: 0.25,
-            ease: 'power2.in',
-          });
-          setIsPillActive(false);
-        }
-      }
-    };
-
-    const handleScroll = () => {
-      if (!isOverApplicablePillarCard(mousePos.current.x, mousePos.current.y)) {
-        if (followerPillRef.current) {
-          gsap.to(followerPillRef.current, {
-            scale: 0.75,
-            opacity: 0,
-            duration: 0.25,
-            ease: 'power2.in',
-          });
-        }
-        setIsPillActive(false);
-      }
-    };
-
-    const handleMouseLeaveDoc = () => {
-      mousePos.current.x = -1000;
-      mousePos.current.y = -1000;
-      if (followerPillRef.current) {
-        gsap.to(followerPillRef.current, {
-          scale: 0.75,
-          opacity: 0,
-          duration: 0.25,
-          ease: 'power2.in',
-        });
-      }
-      setIsPillActive(false);
-    };
-
-    // Smooth Lerp Loop at 60 FPS
-    const loop = () => {
-      pillPos.current.x += (mousePos.current.x - pillPos.current.x) * 0.18;
-      pillPos.current.y += (mousePos.current.y - pillPos.current.y) * 0.18;
-
-      glowPos.current.x += (mousePos.current.x - glowPos.current.x) * 0.08;
-      glowPos.current.y += (mousePos.current.y - glowPos.current.y) * 0.08;
-
-      if (pill) {
-        gsap.set(pill, {
-          x: pillPos.current.x,
-          y: pillPos.current.y,
-        });
-      }
-
-      if (glow) {
-        gsap.set(glow, {
-          x: glowPos.current.x,
-          y: glowPos.current.y,
-        });
-      }
-
-      rafId = requestAnimationFrame(loop);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeaveDoc);
-    window.addEventListener('blur', handleMouseLeaveDoc);
-    rafId = requestAnimationFrame(loop);
-
-    // Guard: Observer on pillarsContainerRef
-    let observer: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== 'undefined' && pillarsContainerRef.current) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              if (followerPillRef.current) {
-                gsap.to(followerPillRef.current, {
-                  scale: 0.75,
-                  opacity: 0,
-                  duration: 0.25,
-                  ease: 'power2.in',
-                });
-              }
-              setIsPillActive(false);
-            }
-          });
-        },
-        { threshold: 0 }
-      );
-      observer.observe(pillarsContainerRef.current);
-    }
-
-    // GSAP Scroll Animations
     const ctx = gsap.context(() => {
-      // D. Services Page 3D Perspective Card Tilt
-      pillarCardRefs.current.forEach((card) => {
-        if (!card) return;
-        gsap.fromTo(
-          card,
-          {
-            y: '20vh',
-            rotateX: 28,
-            scale: 1.04,
-            transformOrigin: '50% 100%',
-          },
-          {
-            y: '0vh',
-            rotateX: 0,
-            scale: 1.0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 88%',
-            },
-          }
-        );
-      });
+      gsap.fromTo(
+        '.svc-anim-fade',
+        { y: 32, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: containerRef.current, start: 'top 85%', once: true },
+        }
+      );
+    }, containerRef);
 
-      // B. Image Parallax Scale Scrub
-      pillarImageRefs.current.forEach((imgWrapper) => {
-        if (!imgWrapper) return;
-        const img = imgWrapper.querySelector('img');
-        if (!img) return;
-
-        gsap.fromTo(
-          img,
-          { scale: 1 },
-          {
-            scale: 1.08,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: imgWrapper,
-              start: 'top 85%',
-              end: 'bottom 15%',
-              scrub: 0.6,
-            },
-          }
-        );
-      });
-    }, pillarsContainerRef);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('scroll', handleScroll);
-      document.removeEventListener('mouseleave', handleMouseLeaveDoc);
-      window.removeEventListener('blur', handleMouseLeaveDoc);
-      if (observer) observer.disconnect();
-      cancelAnimationFrame(rafId);
-      ctx.revert();
-    };
-  }, [isPillActive]);
-
-  const handleCardMouseEnter = (pillarNumber: string) => {
-    setFollowerText(getHoverFollowerLabel(pillarNumber));
-    setIsPillActive(true);
-    if (followerPillRef.current) {
-      gsap.to(followerPillRef.current, {
-        scale: 1,
-        opacity: 1,
-        duration: 0.3,
-        ease: 'back.out(1.5)',
-      });
-    }
-  };
-
-  const handleCardMouseLeave = () => {
-    setIsPillActive(false);
-    if (followerPillRef.current) {
-      gsap.to(followerPillRef.current, {
-        scale: 0.75,
-        opacity: 0,
-        duration: 0.25,
-        ease: 'power2.in',
-      });
-    }
-  };
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="space-y-0 text-stodio-white text-left bg-stodio-bg relative">
-      {/* Contextual Red Follower Pill (Fixed Overlay) */}
-      <div
-        ref={followerPillRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] transform -translate-x-1/2 -translate-y-1/2 hidden md:flex items-center gap-2.5 px-4 py-2 rounded-full opacity-0 scale-75 shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
-        style={{
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          backgroundColor: 'rgba(15, 15, 15, 0.85)',
-          border: '1px solid rgba(222, 50, 45, 0.4)',
-          boxShadow: '0 0 20px rgba(222, 50, 45, 0.35)',
-        }}
-      >
-        <span className="w-2 h-2 rounded-full bg-[#f3350c] shadow-[0_0_8px_#f3350c] animate-pulse" />
-        <span className="text-[11px] font-mono font-bold tracking-wider text-white uppercase whitespace-nowrap">
-          {followerText}
-        </span>
-        <ArrowUpRight className="w-3.5 h-3.5 text-stodio-red" />
+    <div
+      ref={containerRef}
+      style={{
+        backgroundColor: BG_PAGE,
+        color: DARK,
+        minHeight: '100vh',
+        overflowX: 'hidden',
+        fontFamily: 'var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)',
+      }}
+    >
+      <div className="padding-global" style={{ maxWidth: '1440px', margin: '0 auto' }}>
+        {/* ═══════════════════════════════════════════════════════════════════
+            SECTION 1: HERO SECTION
+            ═══════════════════════════════════════════════════════════════════ */}
+        {servicesCms?.heroEnabled !== false && (
+          <section
+            style={{
+              minHeight: 'calc(100vh - 76px)',
+              paddingTop: 'clamp(5.5rem, 8vw, 7.5rem)',
+              paddingBottom: 'clamp(3rem, 5vw, 5rem)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+            }}
+          >
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))',
+                gap: 'clamp(2.5rem, 5vw, 5rem)',
+                alignItems: 'center',
+              }}
+            >
+              {/* Left Column: Heading & Narrative */}
+              <div>
+                {/* Main Headline */}
+                {servicesCms?.showHeadline !== false && (
+                  <h1
+                    style={{
+                      fontSize: 'clamp(2.8rem, 5.8vw, 5.8rem)',
+                      lineHeight: 1.04,
+                      letterSpacing: '-0.04em',
+                      fontWeight: 650,
+                      color: DARK,
+                      marginBottom: 'clamp(1.5rem, 2.5vw, 2.25rem)',
+                    }}
+                  >
+                    {servicesCms?.headline || (
+                      <>
+                        What
+                        <br />
+                        We Do<span style={{ color: RED }}>.</span>
+                      </>
+                    )}
+                  </h1>
+                )}
+
+                {/* Paragraph */}
+                {servicesCms?.showDescription !== false && (
+                  <p
+                    style={{
+                      maxWidth: '540px',
+                      fontSize: 'clamp(0.98rem, 1.25vw, 1.15rem)',
+                      lineHeight: 1.65,
+                      color: BODY_TEXT,
+                      fontWeight: 450,
+                    }}
+                  >
+                    {servicesCms?.description || (
+                      <>
+                        We help businesses build stronger brands, communicate better and grow through digitally.
+                        <br /><br />
+                        Our work spans digital brand growth, hospitality consulting and content & brand production — bringing strategy, creativity and execution together to meet the needs of each business.
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
+
+              {/* Right Column: Architectural Mountain Collage */}
+              {servicesCms?.showHeroImage !== false && (
+                <div
+                  style={{
+                    position: 'relative',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    width: '100%',
+                  }}
+                >
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: '100%',
+                      maxWidth: '520px',
+                      aspectRatio: '223 / 180',
+                      boxShadow: '0 20px 45px -10px rgba(0, 0, 0, 0.12)',
+                      borderRadius: '6px',
+                      overflow: 'hidden',
+                      transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.transform = 'translateY(-4px)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.transform = 'translateY(0)';
+                    }}
+                  >
+                    <Image
+                      src={servicesCms?.heroImage || '/images/services/services-hero-collage.png'}
+                      alt="Arohana practice areas — Strategy, Creative, Execution"
+                      fill
+                      priority
+                      style={{ objectFit: 'contain' }}
+                      sizes="(max-width: 768px) 92vw, 520px"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* ═══════════════════════════════════════════════════════════════════
+            SECTION 2: DIGITAL BRAND GROWTH (01)
+            ═══════════════════════════════════════════════════════════════════ */}
+        {practiceAreasEnabled && digitalService && (
+          <section
+            id="digital-growth"
+            style={{
+              paddingTop: 'clamp(4rem, 6.5vw, 6.5rem)',
+              paddingBottom: 'clamp(4rem, 6.5vw, 6.5rem)',
+              borderTop: BORDER,
+            }}
+          >
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+                gap: 'clamp(2.5rem, 5vw, 5rem)',
+                alignItems: 'start',
+              }}
+            >
+              {/* Left Column: Title & Image */}
+              <div>
+                {/* Category Tag */}
+                <div
+                  className="tag-mono"
+                  style={{
+                    fontSize: '0.65rem',
+                    letterSpacing: '0.18em',
+                    color: RED,
+                    fontWeight: 700,
+                    marginBottom: '0.85rem',
+                  }}
+                >
+                  {digitalService.shortTitle?.toUpperCase() || 'DIGITAL BRAND GROWTH'}
+                </div>
+
+                {/* Headline: FULL PRACTICE TITLE (Bigger) */}
+                <h2
+                  style={{
+                    fontSize: 'clamp(2.2rem, 3.4vw, 3.2rem)',
+                    lineHeight: 1.1,
+                    letterSpacing: '-0.03em',
+                    fontWeight: 700,
+                    color: DARK,
+                    marginBottom: '0.75rem',
+                    maxWidth: '24ch',
+                  }}
+                >
+                  {digitalService.title || 'Digital Brand Growth'}
+                </h2>
+
+                {/* PRACTICE DESCRIPTION (Smaller) */}
+                <p
+                  style={{
+                    fontSize: 'clamp(0.92rem, 1.1vw, 1.05rem)',
+                    lineHeight: 1.6,
+                    color: '#52525B',
+                    marginBottom: 'clamp(1.5rem, 2.5vw, 2.25rem)',
+                    maxWidth: '48ch',
+                  }}
+                >
+                  {digitalService.description || 'Digital presence that helps brands stay relevant, consistent and connected with their audiences while resulting in business growth.'}
+                </p>
+
+                {/* Rectangular Image */}
+                <div
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    aspectRatio: '16 / 9',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(0, 0, 0, 0.08)',
+                    overflow: 'hidden',
+                    boxShadow: '0 12px 32px -8px rgba(0, 0, 0, 0.08)',
+                  }}
+                >
+                  <Image
+                    src={digitalService.image || '/uploads/1790518970031-raysons2.jpg'}
+                    alt={digitalService.title || 'Digital brand growth & social media management'}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 520px"
+                    style={{ objectFit: 'cover', objectPosition: 'center 45%' }}
+                  />
+                </div>
+              </div>
+
+              {/* Right Column: Deliverables List */}
+              <div style={{ paddingTop: 'clamp(0.5rem, 2vw, 2rem)' }}>
+                <div
+                  className="tag-mono"
+                  style={{
+                    fontSize: '0.65rem',
+                    letterSpacing: '0.2em',
+                    color: MUTED,
+                    fontWeight: 700,
+                    marginBottom: '1.25rem',
+                    paddingBottom: '0.75rem',
+                  }}
+                >
+                  WHAT WE DELIVER
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  {(digitalService.capabilities && digitalService.capabilities.length > 0 ? digitalService.capabilities : DIGITAL_DELIVERABLES.map((d: any) => d.title)).map((item: any, idx: number) => {
+                    const itemTitle = typeof item === 'string' ? item : item.title;
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: '26px 1fr',
+                          alignItems: 'center',
+                          padding: 'clamp(0.85rem, 1.25vw, 1.15rem) 0',
+                          borderTop: '1px solid rgba(0, 0, 0, 0.07)',
+                          transition: 'all 0.25s ease',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.paddingLeft = '8px';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.paddingLeft = '0';
+                        }}
+                      >
+                        <span style={{ fontSize: '0.85rem', color: RED, display: 'inline-flex', alignItems: 'center' }}>
+                          ●
+                        </span>
+                        <span style={{ fontSize: 'clamp(0.92rem, 1.15vw, 1.05rem)', fontWeight: 500, color: '#222225' }}>
+                          {itemTitle}
+                        </span>
+                      </div>
+                    );
+                  })}
+                  <div style={{ borderTop: '1px solid rgba(0, 0, 0, 0.07)' }} />
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
       </div>
 
-      {/* 1. HERO SECTION */}
-      <section className="py-12 sm:py-16 md:py-24 border-b border-stodio-dashed border-stodio-border relative overflow-hidden text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          {/* Left Column */}
-          <div className="space-y-6 text-left">
-            <ScrollDrift direction="up" distance={20} duration={0.8} delay={0.05}>
-              <div className="flex flex-wrap items-center justify-start gap-2">
-                <span className="text-xs font-mono text-stodio-red font-semibold whitespace-nowrap shrink-0">[ 01 ]</span>
-                <TagPill variant="red">Capabilities & How We Work</TagPill>
-              </div>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={30} duration={1} delay={0.15}>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-stodio-white leading-[1.12] text-left w-full break-words">
-                What we do depends on what the business actually needs.
-              </h1>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={25} duration={1} delay={0.25}>
-              <p className="text-sm sm:text-base md:text-lg text-stodio-muted font-normal leading-relaxed w-full text-left break-words">
-                Ārohana can come in as an ongoing digital partner, a hospitality consultant, a content/production partner or a combination of these.
-              </p>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={20} duration={1} delay={0.35}>
-              <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4">
-                <Button href="/contact" variant="red" size="md" icon="arrow">
-                  Start A Conversation
-                </Button>
-                <Button href="/work" variant="dark" size="md" icon="upRight">
-                  See Our Work
-                </Button>
-              </div>
-            </ScrollDrift>
-          </div>
-
-          {/* Right Column: Statement-based visual note */}
-          <div className="text-left space-y-4 lg:pl-8">
-            <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.2}>
-              <div className="p-6 sm:p-8 rounded-2xl bg-stodio-surface border border-stodio-border space-y-3">
-                <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
-                  Practice Framework
-                </span>
-                <p className="text-base sm:text-lg text-stodio-white font-medium leading-relaxed">
-                  We reject standardized template packages. Strategy is mapped directly from business metrics, menu analysis, production protocols, and on-ground deployment parameters.
-                </p>
-              </div>
-            </ScrollDrift>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. THE THREE MAIN CAPABILITY PILLARS (3D PERSPECTIVE CARD TILT) */}
-      <section
-        ref={pillarsContainerRef}
-        className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left relative overflow-hidden"
-      >
-        {/* Ambient Lighting Glow: soft red radial blur blob */}
-        <div
-          ref={ambientGlowRef}
-          className="fixed top-0 left-0 w-[500px] h-[500px] rounded-full pointer-events-none z-0 transform -translate-x-1/2 -translate-y-1/2 hidden md:block"
+      {/* ═══════════════════════════════════════════════════════════════════
+          SECTION 3: HOSPITALITY CONSULTING (02) — FULL-WIDTH DARK BAND
+          ═══════════════════════════════════════════════════════════════════ */}
+      {practiceAreasEnabled && hospitalityService && (
+        <section
+          id="hospitality-consulting"
           style={{
-            backgroundColor: 'rgba(222, 50, 45, 0.04)',
-            filter: 'blur(140px)',
+            backgroundColor: '#111113',
+            color: '#ffffff',
+            paddingTop: 'clamp(4.5rem, 7.5vw, 7.5rem)',
+            paddingBottom: 'clamp(4.5rem, 7.5vw, 7.5rem)',
+            position: 'relative',
+          }}
+        >
+          <div className="padding-global" style={{ maxWidth: '1440px', margin: '0 auto' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+                gap: 'clamp(2.5rem, 5vw, 5rem)',
+                alignItems: 'center',
+              }}
+            >
+              {/* Left Column: Title & Deliverables */}
+              <div>
+                {/* Category Tag */}
+                <div
+                  className="tag-mono"
+                  style={{
+                    fontSize: '0.65rem',
+                    letterSpacing: '0.18em',
+                    color: RED,
+                    fontWeight: 700,
+                    marginBottom: '0.85rem',
+                  }}
+                >
+                  {hospitalityService.shortTitle?.toUpperCase() || 'HOSPITALITY CONSULTING'}
+                </div>
+
+                {/* Headline: FULL PRACTICE TITLE (Bigger) */}
+                <h2
+                  style={{
+                    fontSize: 'clamp(2.2rem, 3.4vw, 3.2rem)',
+                    lineHeight: 1.1,
+                    letterSpacing: '-0.03em',
+                    fontWeight: 700,
+                    color: '#ffffff',
+                    marginBottom: '0.75rem',
+                    maxWidth: '22ch',
+                  }}
+                >
+                  {hospitalityService.title || 'Hospitality Consulting'}
+                </h2>
+
+                {/* PRACTICE DESCRIPTION (Smaller) */}
+                <p
+                  style={{
+                    fontSize: 'clamp(0.92rem, 1.1vw, 1.05rem)',
+                    lineHeight: 1.6,
+                    color: 'rgba(255, 255, 255, 0.7)',
+                    marginBottom: 'clamp(1.5rem, 2.5vw, 2.25rem)',
+                    maxWidth: '48ch',
+                  }}
+                >
+                  {hospitalityService.description || hospitalityService.tagline || 'Restaurant fundamentals, guest experience & repeat visits.'}
+                </p>
+
+                {/* Deliverables List on Dark */}
+                <div>
+                  <div
+                    className="tag-mono"
+                    style={{
+                      fontSize: '0.65rem',
+                      letterSpacing: '0.2em',
+                      color: 'rgba(255, 255, 255, 0.45)',
+                      fontWeight: 700,
+                      marginBottom: '1rem',
+                    }}
+                  >
+                    WHAT WE DELIVER
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    {(hospitalityService.capabilities && hospitalityService.capabilities.length > 0 ? hospitalityService.capabilities : HOSPITALITY_DELIVERABLES.map((d: any) => d.title)).map((item: any, idx: number) => {
+                      const itemTitle = typeof item === 'string' ? item : item.title;
+                      return (
+                        <div
+                          key={idx}
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: '26px 1fr',
+                            alignItems: 'center',
+                            padding: 'clamp(0.85rem, 1.25vw, 1.15rem) 0',
+                            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                            transition: 'all 0.25s ease',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.paddingLeft = '8px';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.paddingLeft = '0';
+                          }}
+                        >
+                          <span style={{ fontSize: '0.85rem', color: RED, display: 'inline-flex', alignItems: 'center' }}>
+                            ●
+                          </span>
+                          <span style={{ fontSize: 'clamp(0.92rem, 1.15vw, 1.05rem)', fontWeight: 450, color: 'rgba(255, 255, 255, 0.92)' }}>
+                            {itemTitle}
+                          </span>
+                        </div>
+                      );
+                    })}
+                    <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)' }} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Atmospheric Dining Photo with Red Box Accent */}
+              <div
+                style={{
+                  position: 'relative',
+                  padding: 'clamp(0.5rem, 2vw, 2rem)',
+                }}
+              >
+                {/* Outer architectural wireframe box accent */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                    width: '92%',
+                    height: '92%',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    borderRadius: '6px',
+                    pointerEvents: 'none',
+                    zIndex: 1,
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '18%',
+                    left: 0,
+                    width: '28px',
+                    height: '2px',
+                    backgroundColor: RED,
+                    zIndex: 3,
+                  }}
+                />
+
+                {/* Photo Container */}
+                <div
+                  style={{
+                    position: 'relative',
+                    zIndex: 2,
+                    width: '100%',
+                    aspectRatio: '16 / 10',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    overflow: 'hidden',
+                    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
+                  }}
+                >
+                  <Image
+                    src={hospitalityService.image || '/images/case-studies/raysons/neora-1.jpg'}
+                    alt={hospitalityService.title || 'Neora Deck experiential dining and rooftop atmosphere'}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 560px"
+                    style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="padding-global" style={{ maxWidth: '1440px', margin: '0 auto' }}>
+        {/* ═══════════════════════════════════════════════════════════════════
+            SECTION 4: CONTENT & BRAND PRODUCTION (03)
+            ═══════════════════════════════════════════════════════════════════ */}
+        {practiceAreasEnabled && productionService && (<section
+          id="brand-production"
+          style={{
+            paddingTop: 'clamp(4.5rem, 7vw, 7rem)',
+            paddingBottom: 'clamp(4.5rem, 7vw, 7rem)',
+          }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))',
+              gap: 'clamp(2.5rem, 5vw, 5rem)',
+              alignItems: 'start',
+            }}
+          >
+            {/* Left Column: Title & Image */}
+            <div>
+              {/* Category Tag */}
+              <div
+                className="tag-mono"
+                style={{
+                  fontSize: '0.65rem',
+                  letterSpacing: '0.18em',
+                  color: RED,
+                  fontWeight: 700,
+                  marginBottom: '0.85rem',
+                }}
+              >
+                {productionService.shortTitle?.toUpperCase() || productionService.title?.toUpperCase() || 'CONTENT & BRAND PRODUCTION'}
+              </div>
+
+              {/* Headline: FULL PRACTICE TITLE (Bigger) */}
+              <h2
+                style={{
+                  fontSize: 'clamp(2.2rem, 3.4vw, 3.2rem)',
+                  lineHeight: 1.1,
+                  letterSpacing: '-0.03em',
+                  fontWeight: 700,
+                  color: DARK,
+                  marginBottom: '0.75rem',
+                  maxWidth: '24ch',
+                }}
+              >
+                {productionService.title || 'Content & Brand Production'}
+              </h2>
+
+              {/* PRACTICE DESCRIPTION (Smaller) */}
+              <p
+                style={{
+                  fontSize: 'clamp(0.92rem, 1.1vw, 1.05rem)',
+                  lineHeight: 1.6,
+                  color: '#52525B',
+                  marginBottom: 'clamp(1.5rem, 2.5vw, 2.25rem)',
+                  maxWidth: '48ch',
+                }}
+              >
+                {productionService.description || productionService.tagline || 'Taking Brand stories from concept and scripting to production and communication.'}
+              </p>
+
+              {/* Rectangular Image */}
+              <div
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '16 / 9',
+                  borderRadius: '6px',
+                  border: '1px solid rgba(0, 0, 0, 0.08)',
+                  overflow: 'hidden',
+                  boxShadow: '0 12px 32px -8px rgba(0, 0, 0, 0.08)',
+                }}
+              >
+                <Image
+                  src={productionService.image || '/uploads/1790516827847-rezang-la-memorial.jpg'}
+                  alt={productionService.title || 'Cinematic production and on-ground brand storytelling'}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 520px"
+                  style={{ objectFit: 'cover', objectPosition: 'center 45%' }}
+                />
+              </div>
+            </div>
+
+            {/* Right Column: Deliverables List */}
+            <div style={{ paddingTop: 'clamp(0.5rem, 2vw, 2rem)' }}>
+              <div
+                className="tag-mono"
+                style={{
+                  fontSize: '0.65rem',
+                  letterSpacing: '0.2em',
+                  color: MUTED,
+                  fontWeight: 700,
+                  marginBottom: '1.25rem',
+                  paddingBottom: '0.75rem',
+                }}
+              >
+                WHAT WE DELIVER
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                {(productionService.capabilities && productionService.capabilities.length > 0
+                  ? productionService.capabilities
+                  : PRODUCTION_DELIVERABLES.map((d: any) => d.title)
+                ).map((item: any, idx: number) => {
+                  const itemTitle = typeof item === 'string' ? item : item.title;
+                  return (
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '26px 1fr',
+                        alignItems: 'center',
+                        padding: 'clamp(0.85rem, 1.25vw, 1.15rem) 0',
+                        borderTop: '1px solid rgba(0, 0, 0, 0.07)',
+                        transition: 'all 0.25s ease',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.paddingLeft = '8px';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.paddingLeft = '0';
+                      }}
+                    >
+                      <span style={{ fontSize: '0.85rem', color: RED, display: 'inline-flex', alignItems: 'center' }}>
+                        ●
+                      </span>
+                      <span style={{ fontSize: 'clamp(0.92rem, 1.15vw, 1.05rem)', fontWeight: 500, color: '#222225' }}>
+                        {itemTitle}
+                      </span>
+                    </div>
+                  );
+                })}
+                <div style={{ borderTop: '1px solid rgba(0, 0, 0, 0.07)' }} />
+              </div>
+            </div>
+          </div>
+        </section>)}
+
+        {/* ═══════════════════════════════════════════════════════════════════
+            SECTION 6: TEAM STRUCTURE ("Assembled around the brief.")
+            ═══════════════════════════════════════════════════════════════════ */}
+        {servicesCms?.teamStructureEnabled !== false && (<section
+          style={{
+            paddingTop: 'clamp(4rem, 6.5vw, 6.5rem)',
+            paddingBottom: 'clamp(4rem, 6.5vw, 6.5rem)',
+            borderTop: BORDER,
+          }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
+              gap: 'clamp(2.5rem, 5vw, 5rem)',
+              alignItems: 'center',
+            }}
+          >
+            {/* Left Column: Heading & Copy */}
+            <div>
+              {servicesCms?.teamStructure?.showEyebrow !== false && (
+              <div
+                className="tag-mono"
+                style={{
+                  fontSize: '0.65rem',
+                  letterSpacing: '0.18em',
+                  color: RED,
+                  fontWeight: 700,
+                  marginBottom: '0.85rem',
+                }}
+              >
+                {servicesCms?.teamStructure?.eyebrow || 'TEAM STRUCTURE'}
+              </div>
+              )}
+
+              {servicesCms?.teamStructure?.showHeading !== false && (
+              <h2
+                style={{
+                  fontSize: 'clamp(2rem, 3.8vw, 3.6rem)',
+                  fontWeight: 650,
+                  letterSpacing: '-0.035em',
+                  lineHeight: 1.1,
+                  color: DARK,
+                  marginBottom: '1.25rem',
+                }}
+              >
+                {servicesCms?.teamStructure?.heading || 'Assembled around the brief'}<span style={{ color: RED }}>.</span>
+              </h2>
+              )}
+
+              {servicesCms?.teamStructure?.showDescription !== false && (
+              <p
+                style={{
+                  maxWidth: '480px',
+                  fontSize: 'clamp(0.95rem, 1.2vw, 1.1rem)',
+                  lineHeight: 1.65,
+                  color: BODY_TEXT,
+                }}
+              >
+                {servicesCms?.teamStructure?.description || 'We bring together specialists from strategy, creative, design, technology, hospitality and production — depending on your goals, sector and scale.'}
+              </p>
+              )}
+            </div>
+
+            {/* Right Column: Radial Hub Diagram */}
+            <div
+              style={{
+                position: 'relative',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                width: '100%',
+                padding: 'clamp(1rem, 2vw, 2.5rem)',
+              }}
+            >
+              <svg
+                viewBox="0 0 540 380"
+                style={{ width: '100%', maxWidth: '520px', height: 'auto', overflow: 'visible' }}
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                {/* Concentric Outer Circle */}
+                <circle cx="270" cy="190" r="70" fill="none" stroke="rgba(0, 0, 0, 0.08)" strokeWidth="1" />
+                <circle cx="270" cy="190" r="48" fill="none" stroke="rgba(0, 0, 0, 0.14)" strokeWidth="1" />
+
+                {/* Center Circle Hub */}
+                <circle cx="270" cy="190" r="38" fill="#FFFFFF" stroke="rgba(0, 0, 0, 0.2)" strokeWidth="1.5" />
+                <text
+                  x="270"
+                  y="186"
+                  textAnchor="middle"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill="#8E8E94"
+                >
+                  YOUR
+                </text>
+                <text
+                  x="270"
+                  y="200"
+                  textAnchor="middle"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="9.5"
+                  fontWeight="800"
+                  letterSpacing="0.12em"
+                  fill={DARK}
+                >
+                  BRIEF
+                </text>
+
+                {/* Spoke Lines */}
+                {/* 1. Top-Left: STRATEGY */}
+                <line x1="238" y1="166" x2="135" y2="85" stroke="rgba(0, 0, 0, 0.15)" strokeWidth="1" />
+                <circle cx="135" cy="85" r="3" fill={RED} />
+                <text
+                  x="125"
+                  y="88"
+                  textAnchor="end"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill={DARK}
+                >
+                  STRATEGY
+                </text>
+
+                {/* 2. Top-Right: CREATIVE */}
+                <line x1="302" y1="166" x2="405" y2="85" stroke="rgba(0, 0, 0, 0.15)" strokeWidth="1" />
+                <circle cx="405" cy="85" r="3" fill={RED} />
+                <text
+                  x="415"
+                  y="88"
+                  textAnchor="start"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill={DARK}
+                >
+                  CREATIVE
+                </text>
+
+                {/* 3. Left: DESIGN */}
+                <line x1="222" y1="190" x2="115" y2="190" stroke="rgba(0, 0, 0, 0.15)" strokeWidth="1" />
+                <circle cx="115" cy="190" r="3" fill={RED} />
+                <text
+                  x="105"
+                  y="193"
+                  textAnchor="end"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill={DARK}
+                >
+                  DESIGN
+                </text>
+
+                {/* 4. Right: DESIGN */}
+                <line x1="318" y1="190" x2="425" y2="190" stroke="rgba(0, 0, 0, 0.15)" strokeWidth="1" />
+                <circle cx="425" cy="190" r="3" fill={RED} />
+                <text
+                  x="435"
+                  y="193"
+                  textAnchor="start"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill={DARK}
+                >
+                  DESIGN
+                </text>
+
+                {/* 5. Bottom-Left: TECH & ANALYTICS */}
+                <line x1="238" y1="214" x2="135" y2="295" stroke="rgba(0, 0, 0, 0.15)" strokeWidth="1" />
+                <circle cx="135" cy="295" r="3" fill={RED} />
+                <text
+                  x="125"
+                  y="298"
+                  textAnchor="end"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill={DARK}
+                >
+                  TECH & ANALYTICS
+                </text>
+
+                {/* 6. Bottom-Right: PRODUCTION */}
+                <line x1="302" y1="214" x2="405" y2="295" stroke="rgba(0, 0, 0, 0.15)" strokeWidth="1" />
+                <circle cx="405" cy="295" r="3" fill={RED} />
+                <text
+                  x="415"
+                  y="298"
+                  textAnchor="start"
+                  fontFamily="var(--font-mono, monospace)"
+                  fontSize="8"
+                  fontWeight="700"
+                  letterSpacing="0.14em"
+                  fill={DARK}
+                >
+                  PRODUCTION
+                </text>
+              </svg>
+            </div>
+          </div>
+        </section>)}
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          SECTION 7: BOTTOM BANNER ("Don't start with a service.")
+          ═══════════════════════════════════════════════════════════════════ */}
+      {servicesCms?.ctaEnabled !== false && (<section
+        style={{
+          position: 'relative',
+          width: '100%',
+          backgroundColor: '#111113',
+          color: '#ffffff',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Background photo */}
+        <div style={{ position: 'absolute', inset: 0, opacity: 0.38 }}>
+          <Image
+            src="/images/home/hero-mountain-sky.png"
+            alt="Mountain ridge silhouette at dusk"
+            fill
+            sizes="100vw"
+            style={{ objectFit: 'cover', objectPosition: 'center 45%' }}
+          />
+        </div>
+        {/* Gradient dark overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(90deg, rgba(17, 17, 19, 0.94) 0%, rgba(17, 17, 19, 0.7) 60%, rgba(17, 17, 19, 0.4) 100%)',
           }}
         />
 
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12 sm:space-y-16 text-left relative z-10">
-          {/* Header */}
-          <ScrollDrift direction="up" distance={30} duration={1}>
-            <div className="pb-6 border-b border-stodio-border">
-              <span className="text-xs font-mono text-stodio-red font-semibold uppercase tracking-wider block mb-2">
-                [ 02 / Core Pillars ]
-              </span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-stodio-white tracking-tight leading-tight">
-                Our Three Core Practice Areas
-              </h2>
-              <p className="text-sm sm:text-base text-stodio-muted font-normal mt-2">
-                Specialized strategic, operational, and storytelling practices delivered through direct founder leadership.
-              </p>
-            </div>
-          </ScrollDrift>
-
-          {/* D. 3D Perspective Card Stream with Perspective Container */}
+        <div className="padding-global" style={{ maxWidth: '1440px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div
-            className="space-y-12 sm:space-y-16"
-            style={{ perspective: '1200px' }}
+            style={{
+              paddingTop: 'clamp(3.5rem, 6vw, 5.5rem)',
+              paddingBottom: 'clamp(3.5rem, 6vw, 5.5rem)',
+              maxWidth: '720px',
+            }}
           >
-            {SERVICE_PILLARS.map((pillar, idx) => {
-              const categories = getPillarCategories(pillar.number);
+            {servicesCms?.cta?.showEyebrow !== false && (
+            <div
+              className="tag-mono"
+              style={{
+                fontSize: '0.65rem',
+                letterSpacing: '0.2em',
+                color: RED,
+                fontWeight: 700,
+                marginBottom: '1rem',
+              }}
+            >
+              {servicesCms?.cta?.eyebrow || "LET'S BUILD"}
+            </div>
+            )}
 
-              return (
-                <div
-                  key={pillar.number}
-                  ref={(el) => {
-                    pillarCardRefs.current[idx] = el;
-                  }}
-                  id={pillar.number === '01' ? 'digital-growth' : pillar.number === '02' ? 'hospitality-consulting' : 'brand-production'}
-                  data-cursor="none"
-                  onMouseEnter={() => handleCardMouseEnter(pillar.number)}
-                  onMouseLeave={handleCardMouseLeave}
-                  className="w-full rounded-3xl bg-[#090909] border border-white/10 p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 relative overflow-hidden group will-change-transform"
-                  style={{ transformStyle: 'preserve-3d' }}
-                >
-                  {/* Subtle accent glow */}
-                  <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-white/[0.03] to-transparent pointer-events-none rounded-full blur-2xl" />
+            {servicesCms?.cta?.showHeading !== false && (
+            <h2
+              style={{
+                fontSize: 'clamp(2.2rem, 4.4vw, 4.2rem)',
+                fontWeight: 650,
+                letterSpacing: '-0.035em',
+                lineHeight: 1.1,
+                color: '#ffffff',
+                marginBottom: '1.25rem',
+              }}
+            >
+              {servicesCms?.cta?.heading || "Don't start with a service. Start with the problem."}
+            </h2>
+            )}
 
-                  <div className="space-y-8">
-                    {/* Top Row: Meta Header */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pb-6 border-b border-white/10">
-                      <div className="lg:col-span-8 space-y-3">
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono text-stodio-red font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10">
-                            {pillar.number}
-                          </span>
-                          <span className="text-[11px] font-mono text-white/50 uppercase tracking-wider">
-                            Core Practice Pillar
-                          </span>
-                        </div>
-                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-                          {pillar.title}
-                        </h3>
-                        <p className="text-sm sm:text-base text-stodio-red/90 font-medium">
-                          {pillar.subtitle}
-                        </p>
-                        <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-normal max-w-2xl">
-                          {pillar.description}
-                        </p>
-                      </div>
+            {servicesCms?.cta?.showSubheading !== false && (
+            <p
+              style={{
+                fontSize: 'clamp(0.95rem, 1.2vw, 1.12rem)',
+                lineHeight: 1.6,
+                color: 'rgba(255, 255, 255, 0.8)',
+                marginBottom: '2rem',
+              }}
+            >
+              {servicesCms?.cta?.subheading || 'Tell us what you are trying to build, fix or change.'}
+            </p>
+            )}
 
-                      {/* Right Image Frame with GSAP Parallax Scrub */}
-                      <div className="lg:col-span-4">
-                        <div
-                          ref={(el) => {
-                            pillarImageRefs.current[idx] = el;
-                          }}
-                          className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-black/40 border border-white/10 shadow-inner group"
-                        >
-                          <Image
-                            src={pillar.image}
-                            alt={pillar.title}
-                            fill
-                            className="object-cover will-change-transform"
-                            sizes="(max-width: 1024px) 100vw, 30vw"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80" />
-                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                            <span className="text-[10px] font-mono uppercase text-white/90 bg-black/60 px-2.5 py-1 rounded-full border border-white/15">
-                              Pillar {pillar.number}
-                            </span>
-                            <span className="text-[10px] font-mono uppercase text-stodio-red font-semibold bg-black/60 px-2.5 py-1 rounded-full border border-white/15">
-                              Verified Experience
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Compact Capabilities Grid with C. Micro-Interactions */}
-                    <div className="space-y-4">
-                      <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider block">
-                        Direct Capabilities Index
-                      </span>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white/[0.02] border border-white/10 p-5 rounded-2xl">
-                        {categories.map((cat, cIdx) => (
-                          <div key={cIdx} className="space-y-2 border-r last:border-r-0 border-white/5 pr-2">
-                            <span className="text-[10px] font-mono text-stodio-red font-bold uppercase tracking-wide block">
-                              // {cat.title}
-                            </span>
-                            <ul className="space-y-1.5">
-                              {cat.items.map((item, itemIdx) => (
-                                <li
-                                  key={itemIdx}
-                                  className="capability-tag-pill flex items-start gap-1.5 text-xs text-white/70 leading-relaxed cursor-default transition-all duration-200 hover:-translate-y-0.5 hover:text-white"
-                                >
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-stodio-red flex-shrink-0 mt-0.5" />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bottom Row: Notice and Slider CTA Button */}
-                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
-                      {pillar.capabilityNotice ? (
-                        <p className="text-xs text-white/50 leading-relaxed max-w-xl">
-                          {pillar.capabilityNotice}
-                        </p>
-                      ) : (
-                        <div />
-                      )}
-
-                      {/* CTA button with .button-texts-slider */}
-                      <div className="shrink-0">
-                        <Link
-                          href="/contact"
-                          className="group relative inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-wider overflow-hidden hover:bg-stodio-red hover:text-white transition-colors duration-300 shadow-md"
-                        >
-                          <span className="button-texts-slider relative inline-block h-4 overflow-hidden leading-4">
-                            <span className="button-texts-slider-inner flex flex-col transition-transform duration-300 ease-editorial group-hover:-translate-y-full">
-                              <span className="block h-4 leading-4 whitespace-nowrap">
-                                Inquire For {pillar.title}
-                              </span>
-                              <span className="block h-4 leading-4 whitespace-nowrap">
-                                Inquire For {pillar.title}
-                              </span>
-                            </span>
-                          </span>
-                          <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            <div>
+              <Link
+                href="/contact"
+                className="button-editorial"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.65rem',
+                  height: '48px',
+                  padding: '0 1.85rem',
+                  backgroundColor: '#000000',
+                  color: '#ffffff',
+                  border: '1px solid rgba(255, 255, 255, 0.22)',
+                  borderRadius: '4px',
+                  fontSize: '0.88rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)',
+                  transition: 'all 0.25s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = '#222226';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = '#000000';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <span>{servicesCms?.cta?.buttonText || 'Start a Conversation'}</span>
+                <ArrowRight size={16} color="#ffffff" />
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* 3. HOW ENGAGEMENTS CAN WORK (INTERACTIVE FRAMEWORK) */}
-      <section className="py-14 sm:py-20 md:py-28 border-b border-stodio-dashed border-stodio-border bg-stodio-bg text-left relative overflow-hidden">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12 text-left">
-          {/* Header */}
-          <ScrollDrift direction="up" distance={30} duration={1}>
-            <div className="pb-6 border-b border-stodio-border">
-              <span className="text-xs font-mono text-stodio-red font-semibold uppercase tracking-wider block mb-2">
-                [ 03 / Framework ]
-              </span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-stodio-white tracking-tight leading-tight">
-                How engagements can work.
-              </h2>
-              <p className="text-xs sm:text-sm text-stodio-muted font-normal mt-2 leading-relaxed max-w-2xl">
-                Four clear commercial models designed to match the scale, pace and objectives of your business.
-              </p>
-            </div>
-          </ScrollDrift>
-
-          {/* DESKTOP SPLIT SELECTOR */}
-          <EditorialSelector
-            items={ENGAGEMENT_MODELS.map((m, idx) => ({ number: `0${idx + 1}`, title: m.model }))}
-            activeIndex={activeModelIdx}
-            onSelect={setActiveModelIdx}
-            layoutId="frameworkActiveIndicator"
-            footnoteLabel="Engagement Models Index"
-            footnoteRange="01 — 04"
-          >
-            <div className="space-y-5">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-stodio-red font-bold px-3 py-1 rounded-full bg-white border border-stodio-border inline-block shadow-sm">
-                  MODEL 0{activeModelIdx + 1}
-                </span>
-                <span className="text-[10px] font-mono text-stodio-muted uppercase">Framework Structure</span>
-              </div>
-
-              <h3 className="text-2xl font-bold tracking-tight text-stodio-white">
-                {activeModel.model}
-              </h3>
-
-              <div className="space-y-4">
-                <div className="space-y-1">
-                  <span className="text-[10px] font-mono text-stodio-red uppercase tracking-wider block font-semibold">
-                    Best For:
-                  </span>
-                  <p className="text-sm sm:text-base text-stodio-white font-medium">
-                    {activeModel.bestFor}
-                  </p>
-                </div>
-
-                <div className="space-y-1 pt-3 border-t border-stodio-border/60">
-                  <span className="text-[10px] font-mono text-stodio-subtle uppercase tracking-wider block">
-                    How It Operates:
-                  </span>
-                  <p className="text-xs sm:text-sm text-stodio-muted leading-relaxed">
-                    {activeModel.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-stodio-border flex items-center gap-2 text-xs font-mono text-stodio-subtle">
-              <CheckCircle2 className="w-4 h-4 text-stodio-red flex-shrink-0" />
-              <span className="uppercase font-semibold text-stodio-white">Commercial Alignment Model</span>
-            </div>
-          </EditorialSelector>
-
-          {/* MOBILE FRAMEWORK SELECTOR (Screens < lg) */}
-          <EditorialAccordion
-            items={ENGAGEMENT_MODELS.map((m, idx) => ({ number: `0${idx + 1}`, title: m.model }))}
-            activeIndex={activeModelIdx}
-            onSelect={setActiveModelIdx}
-          >
-            {ENGAGEMENT_MODELS.map((item) => (
-              <div key={item.model} className="space-y-4">
-                <div className="space-y-1">
-                  <span className="text-[9px] font-mono text-stodio-red uppercase font-semibold block">Best For:</span>
-                  <p className="text-xs sm:text-sm text-stodio-white font-medium">{item.bestFor}</p>
-                </div>
-
-                <div className="space-y-1 pt-2.5 border-t border-stodio-border/60">
-                  <span className="text-[9px] font-mono text-stodio-subtle uppercase block">How It Operates:</span>
-                  <p className="text-xs text-stodio-muted leading-relaxed">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </EditorialAccordion>
-        </div>
-      </section>
-
-      {/* 4. SERVICES — FINAL CTA */}
-      <section className="py-14 sm:py-20 md:py-28 bg-stodio-bg relative overflow-hidden text-left">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 text-left">
-          <div className="rounded-2xl sm:rounded-3xl bg-stodio-surface border border-stodio-border p-6 sm:p-10 md:p-14 lg:p-16 space-y-6 sm:space-y-8 relative overflow-hidden shadow-card text-left">
-            <ScrollDrift direction="up" distance={25} duration={1} delay={0.05}>
-              <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-3">
-                <AntigravityFloat amplitude={4} duration={6}>
-                  <TagPill variant="red">Next Step</TagPill>
-                </AntigravityFloat>
-              </div>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={45} duration={1.2} delay={0.15}>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tighter text-stodio-white leading-[1.12] text-left w-full break-words">
-                Don’t start with a service. Start with the problem.
-              </h2>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={35} duration={1.2} delay={0.25}>
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-stodio-muted font-normal w-full leading-relaxed text-left break-words">
-                Tell us what you are trying to build, fix or change.
-              </p>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={25} duration={1.2} delay={0.35}>
-              <div className="pt-2 sm:pt-4 flex flex-wrap items-center justify-start gap-3 sm:gap-4">
-                <Button href="/contact" variant="red" size="lg" icon="arrow">
-                  Start A Conversation
-                </Button>
-                <Button href="/work" variant="dark" size="lg" icon="upRight">
-                  See Our Work
-                </Button>
-              </div>
-            </ScrollDrift>
-
-            <ScrollDrift direction="up" distance={20} duration={1.2} delay={0.45}>
-              <div className="pt-4 sm:pt-6 border-t border-stodio-border flex flex-wrap items-center justify-start gap-3 sm:gap-6 text-[10px] sm:text-xs font-mono text-stodio-subtle uppercase text-left">
-                <span>Direct Founder Access</span>
-                <span>·</span>
-                <span>Tailored Scope</span>
-                <span>·</span>
-                <span>Commercial Clarity</span>
-              </div>
-            </ScrollDrift>
-          </div>
-        </div>
-      </section>
+      </section>)}
     </div>
   );
 }

@@ -1,72 +1,86 @@
 import type { Metadata } from 'next';
-import { Poppins, Outfit, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { AdminFloatingTrigger } from '@/components/admin/AdminFloatingTrigger';
-import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
-import { CustomCursor } from '@/components/ui/CustomCursor';
-import { KreovixLoader } from '@/components/motion/KreovixLoader';
-import { SITE_METADATA } from '@/data/navigation';
+import SmoothScroll from '@/components/motion/SmoothScroll';
+import AppShell from '@/components/layout/AppShell';
+import ExperienceLoader from '@/components/common/ExperienceLoader';
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-});
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-outfit',
-  display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#f5f5f3',
+};
 
 export const metadata: Metadata = {
-  title: {
-    default: SITE_METADATA.seo.home.title,
-    template: '%s | Ārohana Consultancy',
-  },
-  description: SITE_METADATA.seo.home.description,
-  metadataBase: new URL('https://byarohana.com'),
-  openGraph: {
-    title: SITE_METADATA.seo.home.title,
-    description: SITE_METADATA.seo.home.description,
-    url: 'https://byarohana.com',
-    siteName: 'Ārohana Consultancy',
-    locale: 'en_IN',
-    type: 'website',
-  },
-  robots: {
-    index: true,
-    follow: true,
+  title: 'Ārohana Consultancy — We Build Brands, Businesses & Experiences',
+  description:
+    'Ārohana combines commercial thinking, sector experience and creative execution for businesses across hospitality, real estate, healthcare and more.',
+  keywords: [
+    'Ārohana Consultancy',
+    'Brand Strategy',
+    'Hospitality Consulting',
+    'Digital Growth',
+    'Content Production',
+    'Tourin Ladakh',
+    'Indian Army Special Projects',
+  ],
+  authors: [{ name: 'Ārohana Consultancy' }],
+  icons: {
+    icon: '/icon.png',
   },
 };
 
-export default function RootLayout({
+import { getSectionContentAsync } from '@/lib/cms/content-manager';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+export default async function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const sections = ['home', 'work', 'services', 'army-projects', 'tourin', 'about', 'partners', 'contact', 'footer', 'settings'];
+  const initialContent: Record<string, any> = {};
+  await Promise.all(
+    sections.map(async (s) => {
+      try {
+        const val = await getSectionContentAsync(s, false);
+        if (val) initialContent[s] = val;
+      } catch (e) {}
+    })
+  );
+
   return (
-    <html lang="en" className={`${poppins.variable} ${outfit.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-stodio-bg text-stodio-white font-sans flex flex-col justify-between selection:bg-stodio-red selection:text-white">
-        <SmoothScrollProvider>
-          <KreovixLoader />
-          <CustomCursor />
-          <Header />
-          <main className="flex-grow pt-24 md:pt-28">{children}</main>
-          <Footer />
-          <AdminFloatingTrigger />
-        </SmoothScrollProvider>
+    <html lang="en">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                // Only run intro experience loader on root homepage
+                if ((window.location.pathname === '/' || window.location.pathname === '') && !sessionStorage.getItem('arohana_loaded')) {
+                  document.documentElement.classList.add('arohana-is-loading');
+                  setTimeout(function() {
+                    document.documentElement.classList.remove('arohana-is-loading');
+                  }, 1800);
+                } else {
+                  document.documentElement.classList.add('arohana-already-loaded');
+                }
+              } catch (e) {
+                document.documentElement.classList.remove('arohana-is-loading');
+              }
+            `,
+          }}
+        />
+      </head>
+      <body>
+        <ExperienceLoader />
+        <div id="root-main-content">
+          <SmoothScroll>
+            <AppShell initialContent={initialContent}>{children}</AppShell>
+          </SmoothScroll>
+        </div>
       </body>
     </html>
   );

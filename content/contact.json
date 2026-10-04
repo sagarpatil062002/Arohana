@@ -1,0 +1,22 @@
+{
+  "heading": "Let's start a conversation.",
+  "subheading": "Every conversation starts with understanding your business, your commercial reality, and what actually needs to be created, fixed, or scaled.",
+  "email": "founder@byarohana.com",
+  "phone": "+91 83800 92241",
+  "locations": "Goa, India",
+  "office": {
+    "name": "ĀROHANA Consultancy",
+    "address": "Goa, India"
+  },
+  "socials": {
+    "linkedin": "https://linkedin.com",
+    "instagram": "https://instagram.com/arohana.studio"
+  },
+  "callCta": {
+    "tag": "DISCOVERY CALL",
+    "title": "Prefer to start with a call?",
+    "description": "Book a 15-minute discovery call to discuss your business challenge.",
+    "buttonText": "Book a call",
+    "buttonPhone": "+91 83800 92241"
+  }
+}

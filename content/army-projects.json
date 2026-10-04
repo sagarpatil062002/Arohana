@@ -1,0 +1,149 @@
+{
+  "hero": {
+    "eyebrow": "Defence & Institutional Production",
+    "title": "Stories of service",
+    "description": "On-location film direction, ceremonial protocol documentation, and high-altitude field production conducted directly with Army formations and institutional headquarters.",
+    "scrollLabel": "SCROLL TO EXPLORE"
+  },
+  "disclaimer": "Institutional Integrity: All presented Indian Army project materials represent verified shoot direction, post-production and communication assignments executed under authorized institutional protocols. No confidential operational details are disclosed.",
+  "projects": [
+    {
+      "id": "western-command-investiture",
+      "num": "01",
+      "command": "WESTERN COMMAND",
+      "location": "HQ Western Command",
+      "date": "February 2026",
+      "title": "Investiture Ceremony",
+      "subtitle": "Shoot · Production · Post-production",
+      "description": "Ārohana handled the ceremonial shoot, protocol direction, and rapid post-production for the prestigious Western Command Investiture Ceremony in February 2026.",
+      "videoUrl": "https://www.youtube.com/watch?v=ScMzIvxBSi4",
+      "redirectionUrl": "",
+      "thumbnail": "/images/army/western-command-1.jpg",
+      "image": "/images/army/western-command-1.jpg",
+      "sidePhotos": [
+        "/images/army/western-command-official.jpg",
+        "/images/army/western-command-2.jpg"
+      ],
+      "category": "western-command",
+      "published": true
+    },
+    {
+      "id": "14-corps-communication",
+      "num": "02",
+      "command": "14 CORPS HEADQUARTERS",
+      "location": "Ladakh",
+      "date": "",
+      "title": "Communication & Production",
+      "subtitle": "Design · Scripting · films",
+      "description": "Ārohana has undertaken visual communication, editorial design and film production work for 14 Corps Headquarters, including visual campaigns, outreach documentation, and First Villages outreach across border regions.",
+      "caseStudyEnabled": true,
+      "caseStudyUrl": "/work/she",
+      "caseStudyLabel": "View case study ↗",
+      "videoUrl": "",
+      "image": "/uploads/1790515799187-high-alltitude-1.jpg",
+      "interactiveCards": [
+        {
+          "id": "c1",
+          "title": "First Villages",
+          "description": "Comprehensive outreach documentation across border settlements.",
+          "image": "/images/army/adgpi-firstvillages.jpg",
+          "link": "/work",
+          "enabled": true
+        },
+        {
+          "id": "c2",
+          "title": "SHE Ladakh",
+          "description": "Women empowerment and healthcare visual communications initiative.",
+          "image": "/images/army/firefury-changthang-health.jpg",
+          "link": "/work/she",
+          "enabled": true
+        },
+        {
+          "id": "c3",
+          "title": "Border Health",
+          "description": "On-ground medical support campaigns in remote high-altitude sectors.",
+          "image": "/images/army/adgpi-she-thumb-2.jpg",
+          "link": "/work",
+          "enabled": true
+        }
+      ],
+      "sidePhotos": [
+        "/images/army/firefury-changthang-health.jpg",
+        "/uploads/1790515822524-high-altitude-2.jpg",
+        "/uploads/1790515846174-highlatude-3.jpg"
+      ],
+      "category": "14-corps",
+      "published": true
+    },
+    {
+      "id": "corps-publications",
+      "num": "03",
+      "command": " 69 Armoured ",
+      "location": "Ladakh",
+      "date": "",
+      "title": " 69 Armoured Regiment",
+      "subtitle": "Collateral designing · Content creation · Publications",
+      "description": "Comprehensive institutional communication, editorial publications, and visual documentation uniting 69 Armoured Regiment collateral designing and content creation",
+      "carouselEnabled": true,
+      "carouselImages": [
+        {
+          "id": "1",
+          "image": "/uploads/1790516375474-firefury1.jpg",
+          "caption": "Fire & Fury XIV Corps Publication Architecture",
+          "enabled": true
+        },
+        {
+          "id": "2",
+          "image": "/images/army/69armoured-2.jpg",
+          "caption": "69 Armoured Regiment Alpine Desert Formations",
+          "enabled": true
+        },
+        {
+          "id": "3",
+          "image": "/uploads/1790516827847-rezang-la-memorial.jpg",
+          "caption": "Rezang La Commemorative Archive",
+          "enabled": true
+        }
+      ],
+      "videoUrl": "",
+      "image": "/uploads/1790516375474-firefury1.jpg",
+      "sidePhotos": [
+        "/images/army/69armoured-2.jpg",
+        "/uploads/1790516827847-rezang-la-memorial.jpg",
+        "/uploads/1790516538989-communtiy.jpg"
+      ],
+      "category": "14-corps",
+      "published": true,
+      "pdfUrl": "/uploads/1790923450984-69-armoured-regimet-.pdf"
+    },
+    {
+      "id": "rezang-la-memorial",
+      "num": "04",
+      "command": "FIRE & FURY CORPS",
+      "location": "Ladakh",
+      "date": "",
+      "title": "Rezang La War Memorial",
+      "subtitle": "Collateral designing | Content production",
+      "description": "Coffee table book designs, editorial layouts, commemorative publication architecture, and visual content production for the Rezang La War Memorial honoring the supreme sacrifice of the 114 gallant soldiers in the 1962 Battle of Rezang La.",
+      "landscapeImage": "/uploads/1790516827847-rezang-la-memorial.jpg",
+      "landscapeImageLink": "",
+      "landscapeImageEnabled": true,
+      "videoUrl": "",
+      "image": "/uploads/1790516737581-rezangla.jpg",
+      "sidePhotos": [
+        "/images/army/rezangla-tribute.jpg",
+        "/uploads/1790516827847-rezang-la-memorial.jpg"
+      ],
+      "category": "border-initiatives",
+      "published": true
+    }
+  ],
+  "closingBanner": {
+    "eyebrow": "PEOPLE · PLACES · SACRIFICE · A STRONGER TOMORROW",
+    "heading": "Documenting\na stronger tomorrow",
+    "description": "Whether covering an investiture, archiving veteran history, or filming at 16,000 feet, Ārohana brings reverence, discipline, and visual depth to institutional defence communication.",
+    "buttonText": "Start a conversation",
+    "buttonUrl": "/contact",
+    "image": "/uploads/1790516827847-rezang-la-memorial.jpg"
+  }
+}
