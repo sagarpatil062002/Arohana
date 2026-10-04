@@ -24,6 +24,7 @@ import {
   ExternalLink,
   Check,
   FileText,
+  MessageSquare,
 } from 'lucide-react';
 import PublishDialog from './PublishDialog';
 import { useCmsContent } from '@/lib/cms/content-context';
@@ -49,6 +50,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   // Home -> Studio/About -> Work -> Case Studies -> Services -> Tourin -> Army Projects -> Contact
   const navItems = [
     { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+    { label: 'Client Inquiries', href: '/admin/leads', icon: MessageSquare },
     { label: 'Home Page', href: '/admin/home', icon: Home },
     { label: 'Studio / About', href: '/admin/about', icon: Users },
     { label: 'Work Page', href: '/admin/work', icon: Briefcase },
@@ -437,26 +439,32 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         /* Natural page scrolling with sticky preview on desktop */
         .admin-split-grid {
           display: grid;
-          grid-template-columns: 1.08fr 0.92fr;
+          grid-template-columns: minmax(0, 1fr) 420px;
           gap: 1.5rem;
           align-items: start;
+          width: 100%;
         }
 
         .admin-preview-sticky {
           position: sticky;
           top: 80px;
           height: calc(100vh - 100px);
-          max-height: 900px;
+          max-height: 920px;
+          min-height: 660px;
+          display: flex !important;
+          flex-direction: column !important;
+          width: 100%;
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 1120px) {
           .admin-split-grid {
             grid-template-columns: 1fr !important;
           }
           .admin-preview-sticky {
             position: relative !important;
             top: 0 !important;
-            height: 600px !important;
+            height: 720px !important;
+            width: 100% !important;
           }
           .admin-main-viewport {
             height: auto !important;

@@ -24,6 +24,8 @@ import {
   ExternalLink,
   RotateCcw,
   GripVertical,
+  Briefcase,
+  FileText,
 } from 'lucide-react';
 
 export default function AdminServicesPage() {
@@ -212,7 +214,7 @@ export default function AdminServicesPage() {
   );
 
   return (
-    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: '1.5rem', alignItems: 'start', position: 'relative' }}>
+    <div className="admin-split-grid">
       {/* Floating Toast Notification */}
       {toastMessage && (
         <div
@@ -247,90 +249,111 @@ export default function AdminServicesPage() {
           borderRadius: '16px',
           border: '1px solid rgba(0, 0, 0, 0.08)',
           overflow: 'hidden',
+          minWidth: 0,
+          width: '100%',
         }}
       >
         {/* Top Header */}
         <div
           style={{
-            padding: '0.85rem 1.25rem',
+            padding: '0.85rem 1.5rem',
             borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#FAFAFA',
-            gap: '0.75rem',
+            backgroundColor: '#FFFFFF',
             flexWrap: 'wrap',
+            gap: '0.75rem',
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div>
-              <h2 style={{ fontSize: '1.05rem', fontWeight: 650, margin: 0, color: '#111113' }}>
-                Practice Areas &amp; Capabilities Editor
-              </h2>
-              <div style={{ fontSize: '0.72rem', color: '#71717A' }}>
-                Strategic overview, consulting scopes, deliverables &amp; images.
-              </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+              Practice Areas &amp; Capabilities
             </div>
+            <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+              {servicesData.services?.length || 3} Practice Areas
+            </span>
 
-            {/* Quick Section Dropdown Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-              <select
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value as any)}
+            {/* Segmented Toggle: Editor vs Order & Visibility */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab(activeTab === 'order' ? 'services' : activeTab)}
                 style={{
-                  padding: '0.35rem 0.65rem',
+                  padding: '0.3rem 0.75rem',
                   borderRadius: '6px',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  backgroundColor: '#FFFFFF',
-                  color: '#111113',
+                  border: 'none',
+                  backgroundColor: activeTab !== 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab !== 'order' ? '#111113' : '#71717A',
                   fontSize: '0.76rem',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  outline: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                <option value="overview">01: Hero &amp; Overview</option>
-                <option value="services">02: Practice Areas</option>
-                <option value="team">03: Team Structure</option>
-                <option value="cta">04: Engagement &amp; CTA</option>
-                <option value="order">05: Order &amp; Visibility</option>
-              </select>
+                <FileText size={12} />
+                Editor
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('order')}
+                style={{
+                  padding: '0.3rem 0.75rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: activeTab === 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab === 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                }}
+              >
+                <GripVertical size={12} />
+                Order &amp; Visibility
+              </button>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            {/* Save Draft Button (Standardized Amber Pill) */}
+            {/* Amber pill: Save Draft */}
             <button
               type="button"
               onClick={handleSave}
-              title="Save changes to Centralized CRM Draft Store without pushing live"
+              title="Save draft to CRM"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
                 padding: '0.45rem 0.95rem',
                 borderRadius: '9999px',
-                border: '1px solid rgba(0, 0, 0, 0.15)',
-                backgroundColor: savedStatus ? '#F0FDF4' : '#FFFFFF',
-                color: savedStatus ? '#16A34A' : '#18181B',
+                border: '1px solid #D97706',
+                backgroundColor: savedStatus ? '#F0FDF4' : '#FEF3C7',
+                color: savedStatus ? '#16A34A' : '#92400E',
                 fontSize: '0.78rem',
-                fontWeight: 650,
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                transition: 'all 0.15s ease',
               }}
             >
-              {savedStatus ? <Check size={14} /> : <Save size={14} />}
-              {savedStatus ? 'Draft Saved' : 'Save Draft'}
+              {savedStatus ? <Check size={13} /> : <FileText size={13} />}
+              <span>{savedStatus ? 'Draft Saved' : 'Save Draft'}</span>
             </button>
 
-            {/* Publish Live Button (Standardized Red Pill) */}
+            {/* Red pill: Publish This Page */}
             <button
               type="button"
               onClick={handlePublishLive}
               disabled={isPublishing}
-              title="Publish ONLY Services live to website"
+              title="Publish live to production"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -340,15 +363,14 @@ export default function AdminServicesPage() {
                 border: 'none',
                 backgroundColor: '#DE322D',
                 color: '#FFFFFF',
-                fontSize: '0.8rem',
-                fontWeight: 650,
+                fontSize: '0.78rem',
+                fontWeight: 600,
                 cursor: isPublishing ? 'wait' : 'pointer',
-                transition: 'all 0.2s ease',
                 boxShadow: '0 2px 8px rgba(222, 50, 45, 0.25)',
               }}
             >
-              {isPublishing ? <Check size={14} /> : <Upload size={14} />}
-              {isPublishing ? 'Publishing...' : 'Publish This Page'}
+              <Upload size={13} />
+              <span>Publish This Page</span>
             </button>
           </div>
         </div>

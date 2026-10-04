@@ -437,7 +437,7 @@ export default function AdminWorkPage() {
   );
 
   return (
-    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+    <div className="admin-split-grid">
       {/* ─── LEFT COLUMN: WORK SECTIONS & FORM EDITOR ─── */}
       <div
         style={{
@@ -447,6 +447,8 @@ export default function AdminWorkPage() {
           borderRadius: '16px',
           border: '1px solid rgba(0, 0, 0, 0.08)',
           position: 'relative',
+          minWidth: 0,
+          width: '100%',
         }}
       >
         {/* Toast notification banner */}
@@ -479,49 +481,85 @@ export default function AdminWorkPage() {
         {/* Top Header */}
         <div
           style={{
-            padding: '1.15rem 1.5rem',
+            padding: '0.85rem 1.5rem',
             borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#FAFAFA',
+            backgroundColor: '#FFFFFF',
             flexWrap: 'wrap',
             gap: '0.75rem',
+            flexShrink: 0,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <div>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 650, margin: 0, color: '#111113' }}>
-                Work &amp; Case Studies Editor
-              </h2>
-              <div style={{ fontSize: '0.76rem', color: '#71717A' }}>
-                Edit portfolio cards, reels carousel, and full detail pages (/work/[slug]).
-              </div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+              Work Page &amp; Reels
             </div>
+            <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+              {workData?.caseStudies?.length || 0} Case Studies
+            </span>
+            <a
+              href="/admin/cases"
+              style={{
+                fontSize: '0.78rem',
+                color: '#DE322D',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                marginLeft: '0.25rem',
+                fontWeight: 600,
+              }}
+            >
+              <FileText size={13} />
+              <span>Go to Case Studies Directory</span>
+            </a>
 
-            {/* Quick Section Dropdown */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-              <select
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value as any)}
+            {/* Segmented Toggle: Editor vs Order & Visibility */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab(activeTab === 'order' ? 'cases' : activeTab)}
                 style={{
-                  padding: '0.35rem 0.65rem',
+                  padding: '0.3rem 0.75rem',
                   borderRadius: '6px',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  backgroundColor: '#FFFFFF',
-                  color: '#111113',
+                  border: 'none',
+                  backgroundColor: activeTab !== 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab !== 'order' ? '#111113' : '#71717A',
                   fontSize: '0.76rem',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  outline: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                <option value="cases">01 Case Studies ({workData?.caseStudies?.length || 0})</option>
-                <option value="reels">02 Featured Reels ({workData?.featuredReels?.length || 0})</option>
-                <option value="header">03 Page Header</option>
-                <option value="order">Order &amp; Visibility</option>
-              </select>
+                <FileText size={12} />
+                Editor
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('order')}
+                style={{
+                  padding: '0.3rem 0.75rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: activeTab === 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab === 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                }}
+              >
+                <GripVertical size={12} />
+                Order &amp; Visibility
+              </button>
             </div>
           </div>
 
@@ -2435,7 +2473,7 @@ export default function AdminWorkPage() {
           </div>
         </div>
 
-        <div style={{ flex: 1, minHeight: 0 }}>
+        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', height: '100%' }}>
           <LivePreviewPanel key={`${effectivePreviewUrl}-${previewKey}`} previewUrl={effectivePreviewUrl} />
         </div>
       </div>

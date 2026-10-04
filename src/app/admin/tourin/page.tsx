@@ -7,7 +7,7 @@ import LivePreviewPanel from '@/components/admin/LivePreviewPanel';
 import MediaPickerModal from '@/components/admin/MediaPickerModal';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import CmsToggle from '@/components/admin/CmsToggle';
-import { Plus, Trash2, Eye, EyeOff, Save, Check, Upload, Compass, ChevronUp, ChevronDown, GripVertical, FileText } from 'lucide-react';
+import { Plus, Trash2, Eye, EyeOff, Save, Check, Upload, Compass, ChevronUp, ChevronDown, GripVertical, FileText, Briefcase } from 'lucide-react';
 
 /**
  * Reusable enable / disable switch used across every Tourin field.
@@ -292,7 +292,7 @@ export default function AdminTourinPage() {
   };
 
   return (
-    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+    <div className="admin-split-grid">
       {/* ─── LEFT COLUMN: SECTION-BY-SECTION TOURIN EDITOR ─── */}
       <div
         style={{
@@ -301,56 +301,75 @@ export default function AdminTourinPage() {
           backgroundColor: '#FFFFFF',
           borderRadius: '16px',
           border: '1px solid rgba(0, 0, 0, 0.08)',
+          minWidth: 0,
+          width: '100%',
         }}
       >
         <div
           style={{
-            padding: '1.15rem 1.5rem',
+            padding: '0.85rem 1.5rem',
             borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#FAFAFA',
+            backgroundColor: '#FFFFFF',
             flexWrap: 'wrap',
             gap: '0.75rem',
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 650, margin: 0, color: '#111113' }}>
-                Tourin Venture &amp; Journeys
-              </h2>
-              <div style={{ fontSize: '0.76rem', color: '#71717A' }}>
-                Destination thinking, high-altitude expeditions &amp; philosophy.
-              </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+              Tourin Journeys
             </div>
+            <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+              {tourinData.journeys?.length || 3} Journeys
+            </span>
 
-            {/* Quick Section Dropdown Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-              <select
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value as any)}
+            {/* Segmented Toggle: Editor vs Order & Visibility */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab(activeTab === 'order' ? 'hero' : activeTab)}
                 style={{
-                  padding: '0.35rem 0.65rem',
+                  padding: '0.3rem 0.75rem',
                   borderRadius: '6px',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  backgroundColor: '#FFFFFF',
-                  color: '#111113',
-                  fontSize: '0.78rem',
-                  fontWeight: 650,
+                  border: 'none',
+                  backgroundColor: activeTab !== 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab !== 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
                   cursor: 'pointer',
-                  outline: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                <option value="hero">01: Hero &amp; Story</option>
-                <option value="genesis">02: The Genesis</option>
-                <option value="destination">03: Where We Go</option>
-                <option value="philosophy">04: Philosophy</option>
-                <option value="journeys">05: Curated Journeys ({tourinData.journeys?.length || 0})</option>
-                <option value="proof">06: Journeys Taken (Proof)</option>
-                <option value="order">Order &amp; Visibility</option>
-              </select>
+                <FileText size={12} />
+                Editor
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('order')}
+                style={{
+                  padding: '0.3rem 0.75rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: activeTab === 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab === 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                }}
+              >
+                <GripVertical size={12} />
+                Order &amp; Visibility
+              </button>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>

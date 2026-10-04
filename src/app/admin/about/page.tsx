@@ -22,6 +22,8 @@ import {
   Layers,
   ArrowRight,
   GripVertical,
+  Briefcase,
+  FileText,
 } from 'lucide-react';
 
 export default function AdminAboutPage() {
@@ -377,7 +379,7 @@ export default function AdminAboutPage() {
   );
 
   return (
-    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
+    <div className="admin-split-grid">
       {/* ─── LEFT COLUMN: ABOUT / STUDIO SECTION EDITOR ─── */}
       <div
         style={{
@@ -388,6 +390,8 @@ export default function AdminAboutPage() {
           border: '1px solid rgba(0, 0, 0, 0.08)',
           overflow: 'hidden',
           position: 'relative',
+          minWidth: 0,
+          width: '100%',
         }}
       >
         {/* Toast notification banner */}
@@ -421,95 +425,103 @@ export default function AdminAboutPage() {
         {/* Header Bar */}
         <div
           style={{
-            padding: '1.15rem 1.5rem',
+            padding: '0.85rem 1.5rem',
             borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#FAFAFA',
+            backgroundColor: '#FFFFFF',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.15rem', fontWeight: 650, margin: 0, color: '#111113' }}>
-                  About / Studio Page
-                </h2>
-                {isDirty ? (
-                  <span style={{ fontSize: '0.72rem', backgroundColor: '#FEF3C7', padding: '2px 8px', borderRadius: '6px', color: '#D97706', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#D97706' }} />
-                    Unsaved Changes
-                  </span>
-                ) : (
-                  <span style={{ fontSize: '0.72rem', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', color: '#047857', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#047857' }} />
-                    Draft Saved
-                  </span>
-                )}
-              </div>
-              <div style={{ fontSize: '0.76rem', color: '#71717A', marginTop: '0.15rem' }}>
-                Every section, card, metric &amp; field editable with enable/disable switches.
-              </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+              Studio / About Us
             </div>
+            <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+              {chapters.length} Chapters
+            </span>
 
-            {/* Quick Section Dropdown Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-              <select
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value as any)}
+            {/* Segmented Toggle: Editor vs Order & Visibility */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab(activeTab === 'order' ? 'hero' : activeTab)}
                 style={{
-                  padding: '0.35rem 0.65rem',
+                  padding: '0.3rem 0.75rem',
                   borderRadius: '6px',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  backgroundColor: '#FFFFFF',
-                  color: '#111113',
-                  fontSize: '0.78rem',
-                  fontWeight: 650,
+                  border: 'none',
+                  backgroundColor: activeTab !== 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab !== 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
                   cursor: 'pointer',
-                  outline: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                <option value="hero">01: Founder &amp; Studio Origin</option>
-                <option value="chapters">02: The 3 Core Chapters</option>
-                <option value="team">03: Team Directory</option>
-                <option value="cta">04: Closing Statement &amp; CTA</option>
-                <option value="order">05: Order &amp; Visibility</option>
-              </select>
+                <FileText size={12} />
+                Editor
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('order')}
+                style={{
+                  padding: '0.3rem 0.75rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: activeTab === 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab === 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                }}
+              >
+                <GripVertical size={12} />
+                Order &amp; Visibility
+              </button>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            {/* Save Draft Button (Standardized Amber Pill) */}
+            {/* Amber pill: Save Draft */}
             <button
               type="button"
               onClick={handleSaveDraft}
-              title="Save changes to Centralized CRM Draft Store without pushing live"
+              title="Save draft to CRM"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
                 padding: '0.45rem 0.95rem',
                 borderRadius: '9999px',
-                border: isDirty ? '1px solid #D97706' : '1px solid rgba(0, 0, 0, 0.15)',
-                backgroundColor: isDirty ? '#FEF3C7' : (savedStatus ? '#F0FDF4' : '#FFFFFF'),
-                color: isDirty ? '#92400E' : (savedStatus ? '#16A34A' : '#18181B'),
+                border: '1px solid #D97706',
+                backgroundColor: savedStatus ? '#F0FDF4' : '#FEF3C7',
+                color: savedStatus ? '#16A34A' : '#92400E',
                 fontSize: '0.78rem',
-                fontWeight: 650,
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                transition: 'all 0.15s ease',
               }}
             >
-              {savedStatus ? <Check size={14} /> : <Save size={14} />}
-              {savedStatus ? 'Draft Saved' : 'Save Draft'}
+              {savedStatus ? <Check size={13} /> : <FileText size={13} />}
+              <span>{savedStatus ? 'Draft Saved' : 'Save Draft'}</span>
             </button>
 
-            {/* Publish Live Button (Standardized Red Pill) */}
+            {/* Red pill: Publish This Page */}
             <button
               type="button"
               onClick={handlePublishLive}
-              title="Publish ONLY About Page to live site"
+              title="Publish live to production"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -517,17 +529,16 @@ export default function AdminAboutPage() {
                 padding: '0.45rem 1.15rem',
                 borderRadius: '9999px',
                 border: 'none',
-                backgroundColor: publishedStatus ? '#16A34A' : '#DE322D',
+                backgroundColor: '#DE322D',
                 color: '#FFFFFF',
-                fontSize: '0.8rem',
-                fontWeight: 650,
+                fontSize: '0.78rem',
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
                 boxShadow: '0 2px 8px rgba(222, 50, 45, 0.25)',
               }}
             >
-              {publishedStatus ? <Check size={14} /> : <Upload size={14} />}
-              {publishedStatus ? 'About Live!' : 'Publish This Page'}
+              <Upload size={13} />
+              <span>Publish This Page</span>
             </button>
           </div>
         </div>

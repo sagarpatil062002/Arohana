@@ -27,6 +27,7 @@ import {
   X,
   Sparkles,
   GripVertical,
+  Briefcase,
 } from 'lucide-react';
 
 export default function AdminArmyProjectsPage() {
@@ -275,15 +276,7 @@ export default function AdminArmyProjectsPage() {
   const projects = armyData.projects || [];
 
   return (
-    <div
-      className="admin-split-grid"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1.08fr 0.92fr',
-        gap: '1.5rem',
-        alignItems: 'start',
-      }}
-    >
+    <div className="admin-split-grid">
       {/* ─── LEFT COLUMN: RESTRUCTURED ARMY SECTION EDITOR ─── */}
       <div
         className="admin-editor-panel"
@@ -295,77 +288,81 @@ export default function AdminArmyProjectsPage() {
           border: '1px solid rgba(0, 0, 0, 0.08)',
           overflow: 'hidden',
           boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
+          minWidth: 0,
+          width: '100%',
         }}
       >
         {/* Editor Top Bar */}
         <div
           style={{
-            padding: '0.85rem 1.25rem',
+            padding: '0.85rem 1.5rem',
             borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#FAFAFA',
-            flexShrink: 0,
-            gap: '1rem',
+            backgroundColor: '#FFFFFF',
             flexWrap: 'wrap',
+            gap: '0.75rem',
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.05rem', fontWeight: 650, margin: 0, color: '#111113' }}>
-                  Army Projects Section Editor
-                </h2>
-                {isDirty ? (
-                  <span style={{ fontSize: '0.72rem', backgroundColor: '#FEF3C7', padding: '2px 8px', borderRadius: '6px', color: '#D97706', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#D97706' }} />
-                    Unsaved Changes
-                  </span>
-                ) : (
-                  <span style={{ fontSize: '0.72rem', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', color: '#047857', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#047857' }} />
-                    Draft Saved
-                  </span>
-                )}
-              </div>
-              <div style={{ fontSize: '0.73rem', color: '#71717A', marginTop: '0.15rem' }}>
-                Structured section cards mirroring the public Army page. Reorder sections with ↑ and ↓.
-              </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+              Indian Army Projects
             </div>
+            <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+              {armyData.projects?.length || 4} Projects
+            </span>
 
-            {/* Quick Section Dropdown Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-              <select
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value as any)}
+            {/* Segmented Toggle: Editor vs Order & Visibility */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => setActiveTab(activeTab === 'order' ? 'all' : activeTab)}
                 style={{
-                  padding: '0.35rem 0.65rem',
+                  padding: '0.3rem 0.75rem',
                   borderRadius: '6px',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  backgroundColor: '#FFFFFF',
-                  color: '#111113',
+                  border: 'none',
+                  backgroundColor: activeTab !== 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab !== 'order' ? '#111113' : '#71717A',
                   fontSize: '0.76rem',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  outline: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                <option value="all">All Sections (Full Stack)</option>
-                <option value="hero">01: Hero &amp; Notice</option>
-                <option value="western-command">02: Western Command</option>
-                <option value="14-corps">03: 14 Corps Headquarters</option>
-                <option value="corps-publications">04: Fire &amp; Fury Corps</option>
-                <option value="rezang-la">05: Rezang La War Memorial</option>
-                <option value="closing">06: Closing Banner</option>
-                <option value="order">07: Order &amp; Visibility</option>
-              </select>
+                <FileText size={12} />
+                Editor
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('order')}
+                style={{
+                  padding: '0.3rem 0.75rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: activeTab === 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeTab === 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeTab === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                }}
+              >
+                <GripVertical size={12} />
+                Order &amp; Visibility
+              </button>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            {/* Add Section Button */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            {/* Add Section Quick Action */}
             <button
               type="button"
               onClick={() => setIsAddSectionOpen(true)}
@@ -386,57 +383,36 @@ export default function AdminArmyProjectsPage() {
               <Plus size={14} /> Add Section
             </button>
 
-            {/* Collapse/Expand Toggle */}
-            <button
-              type="button"
-              onClick={() => {
-                const areAllCollapsed = Object.values(collapsedSections).filter(Boolean).length > 2;
-                handleToggleAllCollapse(!areAllCollapsed);
-              }}
-              style={{
-                padding: '0.45rem 0.75rem',
-                borderRadius: '8px',
-                border: '1px solid rgba(0, 0, 0, 0.1)',
-                backgroundColor: '#F4F4F5',
-                color: '#52525B',
-                fontSize: '0.74rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
-            >
-              {Object.values(collapsedSections).filter(Boolean).length > 2 ? 'Expand All' : 'Collapse All'}
-            </button>
-
-            {/* Save Draft Button (Standardized Amber Pill) */}
+            {/* Amber pill: Save Draft */}
             <button
               type="button"
               onClick={handleSaveDraft}
-              title="Save changes to Centralized CRM Draft Store without pushing live"
+              title="Save draft to CRM"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
                 padding: '0.45rem 0.95rem',
                 borderRadius: '9999px',
-                border: isDirty ? '1px solid #D97706' : '1px solid rgba(0, 0, 0, 0.15)',
-                backgroundColor: isDirty ? '#FEF3C7' : (draftSavedStatus ? '#F0FDF4' : '#FFFFFF'),
-                color: isDirty ? '#92400E' : (draftSavedStatus ? '#16A34A' : '#18181B'),
+                border: '1px solid #D97706',
+                backgroundColor: draftSavedStatus ? '#F0FDF4' : '#FEF3C7',
+                color: draftSavedStatus ? '#16A34A' : '#92400E',
                 fontSize: '0.78rem',
-                fontWeight: 650,
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                transition: 'all 0.15s ease',
               }}
             >
-              {draftSavedStatus ? <Check size={14} /> : <Save size={14} />}
-              {draftSavedStatus ? 'Draft Saved' : 'Save Draft'}
+              {draftSavedStatus ? <Check size={13} /> : <FileText size={13} />}
+              <span>{draftSavedStatus ? 'Draft Saved' : 'Save Draft'}</span>
             </button>
 
-            {/* Publish Page Live Button (Standardized Red Pill) */}
+            {/* Red pill: Publish This Page */}
             <button
               type="button"
               onClick={handlePublishLive}
-              title="Publish ONLY Indian Army Projects to live site"
+              title="Publish live to production"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -444,17 +420,16 @@ export default function AdminArmyProjectsPage() {
                 padding: '0.45rem 1.15rem',
                 borderRadius: '9999px',
                 border: 'none',
-                backgroundColor: publishedStatus ? '#16A34A' : '#DE322D',
+                backgroundColor: '#DE322D',
                 color: '#FFFFFF',
-                fontSize: '0.8rem',
-                fontWeight: 650,
+                fontSize: '0.78rem',
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
                 boxShadow: '0 2px 8px rgba(222, 50, 45, 0.25)',
               }}
             >
-              {publishedStatus ? <Check size={14} /> : <Upload size={14} />}
-              {publishedStatus ? 'Army Live!' : 'Publish This Page'}
+              <Upload size={13} />
+              <span>Publish This Page</span>
             </button>
           </div>
         </div>

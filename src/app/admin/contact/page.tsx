@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useCmsContent } from '@/lib/cms/content-context';
 import { Save, Check, Plus, Trash2, ExternalLink, HelpCircle, Phone, Mail, MapPin, Globe, MessageSquare, Eye, EyeOff, X, GripVertical, Upload, FileText } from 'lucide-react';
 import LivePreviewPanel from '@/components/admin/LivePreviewPanel';
@@ -146,67 +147,88 @@ export default function AdminContactPage() {
       {/* Top Header */}
       <div
         style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '1.5rem',
+          padding: '0.85rem 1.5rem',
           backgroundColor: '#FFFFFF',
-          padding: '1.25rem 1.75rem',
+          borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          marginBottom: '1.25rem',
           borderRadius: '16px',
           border: '1px solid rgba(0,0,0,0.06)',
           boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
-          flexWrap: 'wrap',
-          gap: '0.75rem',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <h1 style={{ fontSize: '1.4rem', fontWeight: 650, margin: 0, color: '#111' }}>
-                Contact &amp; Inquiries CMS
-              </h1>
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  fontFamily: 'var(--font-mono)',
-                  backgroundColor: '#f4f4f5',
-                  padding: '0.2rem 0.6rem',
-                  borderRadius: '6px',
-                  color: '#71717a',
-                }}
-              >
-                /contact
-              </span>
-            </div>
-            <p style={{ margin: '0.25rem 0 0 0', fontSize: '0.82rem', color: '#71717a' }}>
-              Live preview enabled. Re-edit all contact cards, direct channels, and founder FAQs.
-            </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+          <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+            Contact &amp; Inquiries CMS
           </div>
+          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+            Studio Details
+          </span>
+          <Link
+            href="/admin/leads"
+            style={{
+              fontSize: '0.78rem',
+              color: '#DE322D',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              marginLeft: '0.25rem',
+              fontWeight: 600,
+            }}
+          >
+            <MessageSquare size={13} />
+            <span>Client Inquiries &amp; Leads</span>
+          </Link>
 
-          {/* Quick Section Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-            <select
-              value={activeTab}
-              onChange={(e) => setActiveTab(e.target.value as any)}
+          {/* Segmented Toggle: Editor vs Order & Visibility */}
+          <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+            <button
+              type="button"
+              onClick={() => setActiveTab(activeTab === 'order' ? 'header' : activeTab)}
               style={{
-                padding: '0.35rem 0.65rem',
+                padding: '0.3rem 0.75rem',
                 borderRadius: '6px',
-                border: '1px solid rgba(0, 0, 0, 0.15)',
-                backgroundColor: '#FFFFFF',
-                color: '#111113',
+                border: 'none',
+                backgroundColor: activeTab !== 'order' ? '#FFFFFF' : 'transparent',
+                color: activeTab !== 'order' ? '#111113' : '#71717A',
                 fontSize: '0.76rem',
-                fontWeight: 650,
+                fontWeight: 600,
                 cursor: 'pointer',
-                outline: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                boxShadow: activeTab !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
               }}
             >
-              <option value="header">01: Header &amp; Intro</option>
-              <option value="channels">02: Direct Channels &amp; Office</option>
-              <option value="callCta">03: Discovery Call CTA</option>
-              <option value="faqs">04: FAQs Directory</option>
-              <option value="order">Order &amp; Visibility</option>
-            </select>
+              <FileText size={12} />
+              Editor
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('order')}
+              style={{
+                padding: '0.3rem 0.75rem',
+                borderRadius: '6px',
+                border: 'none',
+                backgroundColor: activeTab === 'order' ? '#FFFFFF' : 'transparent',
+                color: activeTab === 'order' ? '#111113' : '#71717A',
+                fontSize: '0.76rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                boxShadow: activeTab === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+              }}
+            >
+              <GripVertical size={12} />
+              Order &amp; Visibility
+            </button>
           </div>
         </div>
 
@@ -236,6 +258,7 @@ export default function AdminContactPage() {
           <button
             type="button"
             onClick={handleSave}
+            title="Save draft to CRM"
             style={{
               display: 'inline-flex',
               alignItems: 'center',

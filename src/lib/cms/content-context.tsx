@@ -131,6 +131,13 @@ export function CmsProvider({
           ...prev,
           [section]: clone(data),
         }));
+      } else if (type === 'CMS_SCROLL' && typeof event.data.deltaY === 'number') {
+        const lenis = (window as any).__lenis;
+        if (lenis && typeof lenis.scrollTo === 'function') {
+          lenis.scrollTo(lenis.scroll + event.data.deltaY, { immediate: true });
+        } else {
+          window.scrollBy({ top: event.data.deltaY, behavior: 'auto' });
+        }
       }
     };
     window.addEventListener('message', handleWindowMessage);

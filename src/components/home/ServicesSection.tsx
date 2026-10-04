@@ -20,29 +20,29 @@ interface CapabilityItemData {
 const CAPABILITIES_DATA: CapabilityItemData[] = [
   {
     title: 'Digital Brand Growth',
-    tags: ['Content Strategy', 'Social Media Management', 'Performance Marketing', 'Digital Production', 'Website Management & Branding'],
+    tags: [],
     image: '/images/services/digital-growth.jpg',
     alt: 'Digital brand growth and social media management',
     description:
-      'Content strategy | Social Media Management | Performance Marketing | Digital production | Website management and branding',
+      'Digital presence that helps brands stay relevant, consistent and connected with their audiences while resulting in business growth.',
     href: '/services#digital-growth',
   },
   {
     title: 'Content Production',
-    tags: ['Content Ideation', 'Scripting', 'Shoot', 'Post-Production', 'Art Direction', 'Photography', 'Influencer & UGC Content', 'AI Content'],
+    tags: [],
     image: '/images/services/content-production.jpg',
     alt: 'Content and brand production from scripting through post-production',
     description:
-      'Content Ideation | Scripting | Shoot | Post-production | Art Direction | Photography | Influencer & UGC content | AI content',
-    href: '/services#brand-production',
+      'Taking brand stories from concept and scripting to production, post-production and multi-platform communication.',
+    href: '/services#content-production',
   },
   {
     title: 'Hospitality & Experience',
-    tags: ['Concept & Menu', 'Food & Space Shoots', 'Kitchen Pass', 'Guest Journeys'],
+    tags: [],
     image: '/images/case-studies/raysons/neora-1.jpg',
     alt: 'Neora Deck hospitality consulting and visual storytelling',
     description:
-      'Menu design, operational systems, staff workflows, revenue optimisation and digital marketing for hospitality brands.',
+      'Menu creation, operational systems, staff training, revenue optimisation and digital marketing — built from actual hospitality experience.',
     href: '/services#hospitality-consulting',
   },
 ];

@@ -10,6 +10,7 @@ import {
   Maximize2,
   Minimize2,
   Sliders,
+  X,
 } from 'lucide-react';
 
 interface LivePreviewPanelProps {
@@ -23,6 +24,42 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [containerDim, setContainerDim] = useState({ width: 600, height: 700 });
   const containerRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // Effortlessly scroll the preview iframe when mouse wheel scrolls anywhere on the black preview panel
+  const handleWheel = (e: React.WheelEvent) => {
+    try {
+      if (iframeRef.current?.contentWindow) {
+        iframeRef.current.contentWindow.scrollBy({ top: e.deltaY, behavior: 'auto' });
+      }
+    } catch (err) {}
+    try {
+      iframeRef.current?.contentWindow?.postMessage({ type: 'CMS_SCROLL', deltaY: e.deltaY }, '*');
+    } catch (err) {}
+  };
+
+  // Prevent admin page from scrolling when mouse wheel is inside the preview area, forwarding scroll to iframe
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      try {
+        if (iframeRef.current?.contentWindow) {
+          iframeRef.current.contentWindow.scrollBy({ top: e.deltaY, behavior: 'auto' });
+        }
+      } catch (err) {}
+      try {
+        iframeRef.current?.contentWindow?.postMessage({ type: 'CMS_SCROLL', deltaY: e.deltaY }, '*');
+      } catch (err) {}
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+    };
+  }, []);
 
   // Measure container dimensions for responsive scaling
   useEffect(() => {
@@ -51,6 +88,17 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
       window.removeEventListener('resize', updateDimensions);
     };
   }, [isFullscreen]);
+
+  // Escape key closes desktop popup and returns to mobile view
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && device === 'desktop') {
+        setDevice('mobile');
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [device]);
 
   // Ensure normalized URL always carries preview=true so CmsProvider loads Centralized Draft Store
   const normalizedPreviewUrl = useMemo(() => {
@@ -119,10 +167,12 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
       return {
         targetWidth: MOBILE_TARGET_WIDTH,
         scale: 1,
-        iframeHeight: ch - 40,
+        iframeHeight: Math.max(580, ch - 40),
         wrapperStyle: {
           width: `${MOBILE_TARGET_WIDTH}px`,
           height: '100%',
+          minHeight: '580px',
+          maxHeight: '840px',
           transform: 'none',
           transformOrigin: 'top center',
         },
@@ -135,10 +185,12 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
 
   return (
     <div
+      onWheel={handleWheel}
       style={{
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
+        minHeight: '660px',
         backgroundColor: '#16161A',
         borderRadius: isFullscreen ? 0 : '16px',
         overflow: 'hidden',
@@ -333,12 +385,13 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
       {/* ─── Viewport Frame Container ─── */}
       <div
         ref={containerRef}
+        onWheel={handleWheel}
         style={{
           flex: 1,
           display: 'flex',
           justifyContent: 'center',
           alignItems: device === 'desktop' ? 'flex-start' : 'center',
-          padding: device === 'desktop' ? '0' : '1.5rem',
+          padding: device === 'desktop' ? '0' : '1.25rem 1rem',
           overflow: 'hidden',
           backgroundColor: '#0F0F12',
           position: 'relative',
@@ -357,6 +410,7 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
           }}
         >
           <iframe
+            ref={iframeRef}
             key={key}
             src={normalizedPreviewUrl}
             title="Ārohana Draft Website Preview"
@@ -370,6 +424,194 @@ export default function LivePreviewPanel({ previewUrl = '/', title }: LivePrevie
           />
         </div>
       </div>
+
+      {/* ─── Desktop Fullscreen Popup Modal ─── */}
+      {device === 'desktop' && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100vw',
+            height: '100vh',
+            backgroundColor: 'rgba(9, 9, 11, 0.92)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            zIndex: 999999,
+            display: 'flex',
+            flexDirection: 'column',
+          }}
+        >
+          {/* Desktop Popup Top Bar */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '0.75rem 1.75rem',
+              backgroundColor: '#111114',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
+              color: '#FFFFFF',
+              flexShrink: 0,
+              boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
+            }}
+          >
+            {/* Left: Indicator & Title */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+              <span
+                style={{
+                  width: '9px',
+                  height: '9px',
+                  borderRadius: '50%',
+                  backgroundColor: '#22C55E',
+                  boxShadow: '0 0 10px rgba(34, 197, 94, 0.8)',
+                }}
+              />
+              <span style={{ fontSize: '0.88rem', fontWeight: 700, letterSpacing: '0.04em', color: '#F4F4F5' }}>
+                {title || 'CRM LIVE PREVIEW'}
+              </span>
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                  color: '#E4E4E7',
+                  padding: '3px 10px',
+                  borderRadius: '9999px',
+                  fontFamily: 'monospace',
+                  fontWeight: 600,
+                }}
+              >
+                DESKTOP FULL VIEW (100% SCALE)
+              </span>
+            </div>
+
+            {/* Center: Live URL Route */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                padding: '0.35rem 1.1rem',
+                borderRadius: '9999px',
+                fontSize: '0.75rem',
+                color: '#A1A1AA',
+                fontFamily: 'monospace',
+                border: '1px solid rgba(255, 255, 255, 0.06)',
+              }}
+            >
+              <span style={{ color: '#DE322D', fontWeight: 700 }}>Ārohana CRM</span>
+              <span>›</span>
+              <span style={{ color: '#FFFFFF' }}>{previewUrl}</span>
+            </div>
+
+            {/* Right: Actions and CLOSE BUTTON */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <button
+                type="button"
+                onClick={() => setKey((k) => k + 1)}
+                title="Reload Preview Frame"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: 'none',
+                  color: '#FFFFFF',
+                  cursor: 'pointer',
+                  padding: '6px 12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  borderRadius: '8px',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                }}
+              >
+                <RotateCcw size={13} />
+                <span>Reload</span>
+              </button>
+
+              <a
+                href={normalizedPreviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open in New Tab"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  border: 'none',
+                  color: '#FFFFFF',
+                  cursor: 'pointer',
+                  padding: '6px 12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  borderRadius: '8px',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
+              >
+                <ExternalLink size={13} />
+                <span>New Tab</span>
+              </a>
+
+              {/* Close Button: Reverts back to Mobile Mode */}
+              <button
+                type="button"
+                onClick={() => setDevice('mobile')}
+                title="Close Desktop Popup & Return to Mobile Mode"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  padding: '0.45rem 1.15rem',
+                  borderRadius: '9999px',
+                  border: 'none',
+                  backgroundColor: '#DE322D',
+                  color: '#FFFFFF',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 14px rgba(222, 50, 45, 0.45)',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                <X size={15} />
+                <span>Close to Mobile View</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop Iframe Frame (Full 100% desktop scale) */}
+          <div
+            style={{
+              flex: 1,
+              width: '100%',
+              height: 'calc(100vh - 60px)',
+              backgroundColor: '#0A0A0C',
+              position: 'relative',
+              overflow: 'hidden',
+              display: 'flex',
+              justifyContent: 'center',
+            }}
+          >
+            <iframe
+              key={key}
+              src={normalizedPreviewUrl}
+              title="Ārohana Desktop Website Preview"
+              style={{
+                width: '100%',
+                maxWidth: '1600px',
+                height: '100%',
+                border: 'none',
+                backgroundColor: '#FFFFFF',
+                boxShadow: '0 0 50px rgba(0,0,0,0.5)',
+                display: 'block',
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

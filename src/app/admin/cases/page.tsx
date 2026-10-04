@@ -94,7 +94,7 @@ const DEFAULT_CASE_DETAILS: Record<string, any> = {
     closingText: 'Have a multi-entity or diversified business challenge? Let’s talk.',
   },
   'she': {
-    subtitle: 'Self Help Empower · Ladakh Border Villages · Operation Sadbhavana',
+    subtitle: 'Health initiative from concept to communities - On ground',
     heroImage: '/images/case-studies/she/she-hero.jpg',
     heroImageCaption: 'SHE Initiative — connecting Ladakh border village women through education, entrepreneurship, and documentary storytelling.',
     sector: 'Institutions · Social Impact · Community Development',
@@ -104,7 +104,7 @@ const DEFAULT_CASE_DETAILS: Record<string, any> = {
       duration: 'Project-Based Engagement',
       coreCapabilities: [
         'Brand Identity Design',
-        'Documentary Production & Storytelling',
+        'Documentary Production',
         'Field Cinematography',
         'Institutional Communication',
         'Operation Sadbhavana Documentation',
@@ -115,7 +115,7 @@ const DEFAULT_CASE_DETAILS: Record<string, any> = {
       'The organisation had meaningful work on the ground but lacked a coherent brand identity and documented communication assets to represent that work to institutional funders, government partners and wider audiences.',
     ],
     realChallenge: [
-      'Communicating the reality of life and development programmes across high-altitude border villages requires on-ground presence, not remote production. The stories exist but needed careful documentation and narrative structure.',
+      'Communicating the reality of health, education and community development initiatives across high-altitude border villages requires on-ground presence, not remote production. The stories exist but needed careful documentation and narrative structure.',
       'The identity had to feel both institutionally credible and human — reflecting the dignity of the women and communities being served.',
     ],
     thinking: [
@@ -595,7 +595,7 @@ export default function AdminCasesPage() {
       </div>
 
       {/* ── SPLIT MAIN WORKSPACE: LEFT EDITOR | RIGHT LIVE PREVIEW ── */}
-      <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '1.5rem', alignItems: 'start', padding: '1rem' }}>
+      <div className="admin-split-grid" style={{ padding: '1rem' }}>
         {/* LEFT COLUMN: CASE STUDIES SELECTOR + SUBTABS EDITOR OR ORDER VIEW */}
         {viewMode === 'order' ? (
           <div
@@ -607,6 +607,8 @@ export default function AdminCasesPage() {
               display: 'flex',
               flexDirection: 'column',
               gap: '1.25rem',
+              minWidth: 0,
+              width: '100%',
             }}
           >
             <div style={{ paddingBottom: '0.75rem', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>

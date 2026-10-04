@@ -283,7 +283,7 @@ export default function AdminHomePage() {
   ];
 
   return (
-    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.08fr 0.92fr', gap: '1.5rem', alignItems: 'start' }}>
+    <div className="admin-split-grid">
       {/* ─── LEFT COLUMN: SECTION-BY-SECTION EDITOR ─── */}
       <div
         style={{
@@ -293,6 +293,8 @@ export default function AdminHomePage() {
           borderRadius: '16px',
           border: '1px solid rgba(0, 0, 0, 0.08)',
           boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
+          minWidth: 0,
+          width: '100%',
         }}
       >
         {/* Editor Top Bar */}
@@ -307,86 +309,91 @@ export default function AdminHomePage() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <h2 style={{ fontSize: '1.05rem', fontWeight: 650, margin: 0, color: '#111113' }}>
-                  Homepage Section Editor
-                </h2>
-                {isDirty ? (
-                  <span style={{ fontSize: '0.72rem', backgroundColor: '#FEF3C7', padding: '2px 8px', borderRadius: '6px', color: '#D97706', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#D97706' }} />
-                    Unsaved Changes
-                  </span>
-                ) : (
-                  <span style={{ fontSize: '0.72rem', backgroundColor: '#ECFDF5', padding: '2px 8px', borderRadius: '6px', color: '#047857', fontWeight: 650, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                    <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#047857' }} />
-                    Draft Saved
-                  </span>
-                )}
-              </div>
-              <div style={{ fontSize: '0.73rem', color: '#71717A', marginTop: '0.15rem' }}>
-                Save Draft updates the centralized CRM Draft Store. Publish publishes live.
-              </div>
+            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111113' }}>
+              Homepage Sections
             </div>
+            <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '9999px', backgroundColor: '#F4F4F5', color: '#52525B', fontWeight: 600 }}>
+              {homeData.sections?.length || 7} Sections
+            </span>
 
-            {/* Quick Section Dropdown Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#52525B' }}>Section:</span>
-              <select
-                value={activeSectionId}
-                onChange={(e) => setActiveSectionId(e.target.value)}
+            {/* Segmented Toggle: Editor vs Order & Visibility */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#F4F4F5', borderRadius: '8px', padding: '2px', marginLeft: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => setActiveSectionId(activeSectionId === 'order' ? 'hero' : activeSectionId)}
                 style={{
-                  padding: '0.35rem 0.65rem',
+                  padding: '0.3rem 0.75rem',
                   borderRadius: '6px',
-                  border: '1px solid rgba(0, 0, 0, 0.15)',
-                  backgroundColor: '#FFFFFF',
-                  color: '#111113',
+                  border: 'none',
+                  backgroundColor: activeSectionId !== 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeSectionId !== 'order' ? '#111113' : '#71717A',
                   fontSize: '0.76rem',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  outline: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeSectionId !== 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
                 }}
               >
-                {sectionTabs.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
+                <FileText size={12} />
+                Editor
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSectionId('order')}
+                style={{
+                  padding: '0.3rem 0.75rem',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: activeSectionId === 'order' ? '#FFFFFF' : 'transparent',
+                  color: activeSectionId === 'order' ? '#111113' : '#71717A',
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  boxShadow: activeSectionId === 'order' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+                }}
+              >
+                <GripVertical size={12} />
+                Order &amp; Visibility
+              </button>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            {/* Save Draft Button (Saves to Centralized CRM Draft Store) */}
+            {/* Amber pill: Save Draft */}
             <button
               type="button"
               onClick={handleSaveDraft}
-              title="Save changes to Centralized CRM Draft Store without pushing live"
+              title="Save draft to CRM"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
                 padding: '0.45rem 0.95rem',
                 borderRadius: '9999px',
-                border: isDirty ? '1px solid #D97706' : '1px solid rgba(0, 0, 0, 0.15)',
-                backgroundColor: isDirty ? '#FEF3C7' : (draftSavedStatus ? '#F0FDF4' : '#FFFFFF'),
-                color: isDirty ? '#92400E' : (draftSavedStatus ? '#16A34A' : '#18181B'),
+                border: '1px solid #D97706',
+                backgroundColor: draftSavedStatus ? '#F0FDF4' : '#FEF3C7',
+                color: draftSavedStatus ? '#16A34A' : '#92400E',
                 fontSize: '0.78rem',
-                fontWeight: 650,
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+                transition: 'all 0.15s ease',
               }}
             >
-              {draftSavedStatus ? <Check size={14} /> : <Save size={14} />}
-              {draftSavedStatus ? 'Draft Saved' : 'Save Draft'}
+              {draftSavedStatus ? <Check size={13} /> : <FileText size={13} />}
+              <span>{draftSavedStatus ? 'Draft Saved' : 'Save Draft'}</span>
             </button>
 
-            {/* Publish Page Live Button (Publishes ONLY Homepage to website) */}
+            {/* Red pill: Publish This Page */}
             <button
               type="button"
               onClick={handlePublishLive}
-              title="Publish ONLY the Homepage live to website"
+              title="Publish live to production"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -394,17 +401,16 @@ export default function AdminHomePage() {
                 padding: '0.45rem 1.15rem',
                 borderRadius: '9999px',
                 border: 'none',
-                backgroundColor: publishedStatus ? '#16A34A' : '#DE322D',
+                backgroundColor: '#DE322D',
                 color: '#FFFFFF',
-                fontSize: '0.8rem',
-                fontWeight: 650,
+                fontSize: '0.78rem',
+                fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
                 boxShadow: '0 2px 8px rgba(222, 50, 45, 0.25)',
               }}
             >
-              {publishedStatus ? <Check size={14} /> : <Upload size={14} />}
-              {publishedStatus ? 'Homepage Live!' : 'Publish This Page'}
+              <Upload size={13} />
+              <span>Publish This Page</span>
             </button>
           </div>
         </div>
