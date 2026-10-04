@@ -68,7 +68,7 @@
         "buttonUrl": "/work",
         "buttonEnabled": true,
         "imageEnabled": true,
-        "enabled": true
+        "enabled": false
       },
       {
         "id": "banner-2",
@@ -296,7 +296,9 @@
         "label": "Commercial Engagements",
         "desc": "Hospitality, enterprise & consumer brands",
         "detail": "Hospitality, enterprise & consumer brands",
-        "enabled": true
+        "enabled": true,
+        "value": 25,
+        "number": 25
       },
       {
         "id": "sectors",

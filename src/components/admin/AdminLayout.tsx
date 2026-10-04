@@ -242,20 +242,21 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       </aside>
 
       {/* ─── MAIN CONTENT AREA ─── */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: '100vh' }}>
         {/* Top Sticky Header */}
         <header
           style={{
             height: '68px',
+            flexShrink: 0,
+            position: 'sticky',
+            top: 0,
+            zIndex: 40,
             backgroundColor: '#FFFFFF',
             borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '0 1.75rem',
-            position: 'sticky',
-            top: 0,
-            zIndex: 40,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -335,9 +336,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           style={{
             flex: 1,
             padding: '1.25rem 1.5rem',
-            overflowY: 'auto',
-            height: 'calc(100vh - 65px)',
             boxSizing: 'border-box',
+            minHeight: 'calc(100vh - 68px)',
           }}
         >
           {children}
@@ -434,16 +434,33 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           height: 0 !important;
         }
 
+        /* Natural page scrolling with sticky preview on desktop */
+        .admin-split-grid {
+          display: grid;
+          grid-template-columns: 1.08fr 0.92fr;
+          gap: 1.5rem;
+          align-items: start;
+        }
+
+        .admin-preview-sticky {
+          position: sticky;
+          top: 80px;
+          height: calc(100vh - 100px);
+          max-height: 900px;
+        }
+
         @media (max-width: 1024px) {
           .admin-split-grid {
             grid-template-columns: 1fr !important;
-            height: auto !important;
-            min-height: 100% !important;
+          }
+          .admin-preview-sticky {
+            position: relative !important;
+            top: 0 !important;
+            height: 600px !important;
           }
           .admin-main-viewport {
             height: auto !important;
-            min-height: calc(100vh - 65px) !important;
-            overflow-y: auto !important;
+            min-height: calc(100vh - 68px) !important;
             padding: 1rem !important;
           }
         }

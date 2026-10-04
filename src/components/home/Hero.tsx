@@ -26,6 +26,7 @@ interface HeroSlide {
   buttonEnabled?: boolean;
   imageEnabled?: boolean;
   enabled?: boolean;
+  openInNewTab?: boolean;
 }
 
 export default function Hero() {
@@ -76,6 +77,7 @@ export default function Hero() {
         buttonEnabled: s.buttonEnabled !== false,
         imageEnabled: s.imageEnabled !== false,
         enabled: s.enabled !== false,
+        openInNewTab: Boolean(s.openInNewTab),
       };
     });
 
@@ -208,6 +210,8 @@ export default function Hero() {
                             return (
                               <Link
                                 href={slide.clickableUrl}
+                                target={slide.openInNewTab ? '_blank' : undefined}
+                                rel={slide.openInNewTab ? 'noopener noreferrer' : undefined}
                                 style={{ display: 'block', width: '100%', height: '100%', position: 'relative', cursor: 'pointer' }}
                                 aria-label={slide.caption || 'Hero banner'}
                               >

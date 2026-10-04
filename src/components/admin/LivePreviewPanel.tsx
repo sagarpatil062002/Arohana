@@ -18,7 +18,7 @@ interface LivePreviewPanelProps {
 }
 
 export default function LivePreviewPanel({ previewUrl = '/', title }: LivePreviewPanelProps) {
-  const [device, setDevice] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [device, setDevice] = useState<'desktop' | 'tablet' | 'mobile'>('mobile');
   const [key, setKey] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [containerDim, setContainerDim] = useState({ width: 600, height: 700 });

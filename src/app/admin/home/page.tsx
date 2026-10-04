@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useCmsContent } from '@/lib/cms/content-context';
 import LivePreviewPanel from '@/components/admin/LivePreviewPanel';
 import MediaPickerModal from '@/components/admin/MediaPickerModal';
+import CmsToggle from '@/components/admin/CmsToggle';
 import {
   GripVertical,
   Eye,
@@ -282,7 +283,7 @@ export default function AdminHomePage() {
   ];
 
   return (
-    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.08fr 0.92fr', gap: '1.5rem', height: '100%', minHeight: 0 }}>
+    <div className="admin-split-grid" style={{ display: 'grid', gridTemplateColumns: '1.08fr 0.92fr', gap: '1.5rem', alignItems: 'start' }}>
       {/* ─── LEFT COLUMN: SECTION-BY-SECTION EDITOR ─── */}
       <div
         style={{
@@ -291,10 +292,7 @@ export default function AdminHomePage() {
           backgroundColor: '#FFFFFF',
           borderRadius: '16px',
           border: '1px solid rgba(0, 0, 0, 0.08)',
-          overflow: 'hidden',
           boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
-          height: '100%',
-          minHeight: 0,
         }}
       >
         {/* Editor Top Bar */}
@@ -528,26 +526,11 @@ export default function AdminHomePage() {
                     Manage the creative agency photographic hero banner, typography, and dynamic action buttons.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={toggleHeroSection}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '6px',
-                    border: '1px solid ' + (homeData.hero?.enabled === false ? '#EF4444' : 'rgba(0,0,0,0.12)'),
-                    backgroundColor: homeData.hero?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                    color: homeData.hero?.enabled === false ? '#DC2626' : '#047857',
-                    fontSize: '0.75rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {homeData.hero?.enabled === false ? <EyeOff size={13} /> : <Eye size={13} />}
-                  {homeData.hero?.enabled === false ? 'Hero Section Hidden' : 'Hero Section Active'}
-                </button>
+                <CmsToggle
+                  checked={homeData.hero?.enabled !== false}
+                  onChange={toggleHeroSection}
+                  size="md"
+                />
               </div>
 
               <div>
@@ -830,30 +813,15 @@ export default function AdminHomePage() {
                           <span style={{ fontSize: '0.78rem', fontWeight: 700, backgroundColor: '#111113', color: '#FFFFFF', padding: '2px 8px', borderRadius: '4px' }}>
                             Banner #{idx + 1}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => {
+                          <CmsToggle
+                            checked={slide.enabled !== false}
+                            onChange={(val) => {
                               const list = [...arr];
-                              list[idx] = { ...list[idx], enabled: list[idx].enabled === false ? true : false };
+                              list[idx] = { ...list[idx], enabled: val };
                               updateField(['hero', 'bannerImages'], list);
                             }}
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                              padding: '2px 8px',
-                              borderRadius: '4px',
-                              border: 'none',
-                              backgroundColor: slide.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                              color: slide.enabled === false ? '#DC2626' : '#047857',
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {slide.enabled === false ? <EyeOff size={12} /> : <Eye size={12} />}
-                            {slide.enabled === false ? 'Disabled' : 'Active Banner'}
-                          </button>
+                            size="sm"
+                          />
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -1124,46 +1092,43 @@ export default function AdminHomePage() {
                           </div>
                         </div>
 
-                        <div>
-                          <span style={{ fontSize: '0.68rem', color: '#71717A', display: 'block', marginBottom: '0.2rem', fontWeight: 600 }}>
-                            URL LINK
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                          <span style={{ fontSize: '0.68rem', color: '#71717A', display: 'block', fontWeight: 600 }}>
+                            CAROUSEL ITEM LINK &amp; NAVIGATION
                           </span>
-                          <input
-                            type="text"
-                            value={slide.clickableUrl || ''}
-                            placeholder="e.g. /work or https://..."
-                            onChange={(e) => {
-                              const list = [...arr];
-                              list[idx] = { ...list[idx], clickableUrl: e.target.value };
-                              updateField(['hero', 'bannerImages'], list);
-                            }}
-                            style={{ ...inputStyle, padding: '0.35rem 0.55rem', fontSize: '0.78rem' }}
-                          />
-                        </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', paddingTop: '0.9rem' }}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const list = [...arr];
-                              list[idx] = { ...list[idx], isImageClickable: list[idx].isImageClickable === false ? true : false };
-                              updateField(['hero', 'bannerImages'], list);
-                            }}
-                            title="Make image clickable through URL link"
-                            style={{
-                              padding: '0.35rem 0.65rem',
-                              borderRadius: '6px',
-                              border: '1px solid rgba(0,0,0,0.12)',
-                              backgroundColor: slide.isImageClickable === false ? '#F4F4F5' : '#EFF6FF',
-                              color: slide.isImageClickable === false ? '#71717A' : '#1D4ED8',
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              cursor: 'pointer',
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {slide.isImageClickable === false ? 'Image Not Clickable' : '✓ Clickable Image'}
-                          </button>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr auto auto', gap: '0.65rem', alignItems: 'center' }}>
+                            <input
+                              type="text"
+                              value={slide.clickableUrl || ''}
+                              placeholder="e.g. /work or https://example.com"
+                              onChange={(e) => {
+                                const list = [...arr];
+                                list[idx] = { ...list[idx], clickableUrl: e.target.value };
+                                updateField(['hero', 'bannerImages'], list);
+                              }}
+                              style={{ ...inputStyle, padding: '0.35rem 0.55rem', fontSize: '0.78rem' }}
+                            />
+                            <CmsToggle
+                              label="Clickable Image"
+                              checked={slide.isImageClickable !== false}
+                              onChange={(val) => {
+                                const list = [...arr];
+                                list[idx] = { ...list[idx], isImageClickable: val };
+                                updateField(['hero', 'bannerImages'], list);
+                              }}
+                              size="sm"
+                            />
+                            <CmsToggle
+                              label="Open in new tab"
+                              checked={Boolean(slide.openInNewTab)}
+                              onChange={(val) => {
+                                const list = [...arr];
+                                list[idx] = { ...list[idx], openInNewTab: val };
+                                updateField(['hero', 'bannerImages'], list);
+                              }}
+                              size="sm"
+                            />
+                          </div>
                         </div>
                       </div>
 
@@ -1201,26 +1166,16 @@ export default function AdminHomePage() {
                             style={{ ...inputStyle, padding: '0.35rem 0.55rem', fontSize: '0.78rem' }}
                           />
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => {
+                        <CmsToggle
+                          label="Button"
+                          checked={slide.buttonEnabled !== false}
+                          onChange={(val) => {
                             const list = [...arr];
-                            list[idx] = { ...list[idx], buttonEnabled: list[idx].buttonEnabled === false ? true : false };
+                            list[idx] = { ...list[idx], buttonEnabled: val };
                             updateField(['hero', 'bannerImages'], list);
                           }}
-                          style={{
-                            padding: '0.4rem 0.65rem',
-                            borderRadius: '6px',
-                            border: '1px solid rgba(0,0,0,0.12)',
-                            backgroundColor: slide.buttonEnabled === false ? '#FEE2E2' : '#F4F4F5',
-                            color: slide.buttonEnabled === false ? '#DC2626' : '#52525B',
-                            fontSize: '0.72rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {slide.buttonEnabled === false ? 'Button Hidden' : 'Button Enabled'}
-                        </button>
+                          size="sm"
+                        />
                       </div>
                     </div>
                   ))}
@@ -1760,26 +1715,11 @@ export default function AdminHomePage() {
                 </div>
 
                 {/* Section Level Enable/Disable Toggle */}
-                <button
-                  type="button"
-                  onClick={toggleBrandsSection}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '6px',
-                    border: '1px solid ' + (homeData.brands?.enabled === false ? '#EF4444' : 'rgba(0,0,0,0.12)'),
-                    backgroundColor: homeData.brands?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                    color: homeData.brands?.enabled === false ? '#DC2626' : '#047857',
-                    fontSize: '0.75rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {homeData.brands?.enabled === false ? <EyeOff size={13} /> : <Eye size={13} />}
-                  {homeData.brands?.enabled === false ? 'Section Hidden' : 'Section Active'}
-                </button>
+                <CmsToggle
+                  checked={homeData.brands?.enabled !== false}
+                  onChange={toggleBrandsSection}
+                  size="md"
+                />
               </div>
 
               <div>
@@ -2289,26 +2229,11 @@ export default function AdminHomePage() {
                 </div>
 
                 {/* Section Level Enable / Disable Toggle */}
-                <button
-                  type="button"
-                  onClick={toggleArmySection}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '6px',
-                    border: 'none',
-                    backgroundColor: homeData.armySpotlight?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                    color: homeData.armySpotlight?.enabled === false ? '#DC2626' : '#047857',
-                    fontSize: '0.76rem',
-                    fontWeight: 650,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {homeData.armySpotlight?.enabled === false ? <EyeOff size={14} /> : <Eye size={14} />}
-                  {homeData.armySpotlight?.enabled === false ? 'Section Hidden' : 'Section Active'}
-                </button>
+                <CmsToggle
+                  checked={homeData.armySpotlight?.enabled !== false}
+                  onChange={toggleArmySection}
+                  size="md"
+                />
               </div>
 
               {/* Eyebrow with Enable/Disable */}
@@ -2768,26 +2693,11 @@ export default function AdminHomePage() {
                 </div>
 
                 {/* Section Level Enable/Disable Toggle */}
-                <button
-                  type="button"
-                  onClick={togglePovSection}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '6px',
-                    border: '1px solid ' + (homeData.pov?.enabled === false ? '#EF4444' : 'rgba(0,0,0,0.12)'),
-                    backgroundColor: homeData.pov?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                    color: homeData.pov?.enabled === false ? '#DC2626' : '#047857',
-                    fontSize: '0.75rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {homeData.pov?.enabled === false ? <EyeOff size={13} /> : <Eye size={13} />}
-                  {homeData.pov?.enabled === false ? 'Section Hidden' : 'Section Active'}
-                </button>
+                <CmsToggle
+                  checked={homeData.pov?.enabled !== false}
+                  onChange={togglePovSection}
+                  size="md"
+                />
               </div>
 
               {/* Founder Portrait & Profile Card (Live on Homepage Right Column) */}
@@ -3167,26 +3077,11 @@ export default function AdminHomePage() {
                 </div>
 
                 {/* Section Level Enable / Disable Toggle */}
-                <button
-                  type="button"
-                  onClick={toggleWorkSection}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '6px',
-                    border: 'none',
-                    backgroundColor: homeData.selectedWork?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                    color: homeData.selectedWork?.enabled === false ? '#DC2626' : '#047857',
-                    fontSize: '0.76rem',
-                    fontWeight: 650,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {homeData.selectedWork?.enabled === false ? <EyeOff size={14} /> : <Eye size={14} />}
-                  {homeData.selectedWork?.enabled === false ? 'Section Hidden' : 'Section Active'}
-                </button>
+                <CmsToggle
+                  checked={homeData.selectedWork?.enabled !== false}
+                  onChange={toggleWorkSection}
+                  size="md"
+                />
               </div>
 
               {/* Eyebrow with Enable/Disable */}
@@ -3609,26 +3504,11 @@ export default function AdminHomePage() {
                 </div>
 
                 {/* Section Level Enable / Disable Toggle */}
-                <button
-                  type="button"
-                  onClick={toggleServicesSection}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    padding: '0.4rem 0.85rem',
-                    borderRadius: '6px',
-                    border: 'none',
-                    backgroundColor: homeData.services?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                    color: homeData.services?.enabled === false ? '#DC2626' : '#047857',
-                    fontSize: '0.76rem',
-                    fontWeight: 650,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {homeData.services?.enabled === false ? <EyeOff size={14} /> : <Eye size={14} />}
-                  {homeData.services?.enabled === false ? 'Section Hidden' : 'Section Active'}
-                </button>
+                <CmsToggle
+                  checked={homeData.services?.enabled !== false}
+                  onChange={toggleServicesSection}
+                  size="md"
+                />
               </div>
 
               {/* Eyebrow with Enable/Disable */}
@@ -4551,26 +4431,11 @@ export default function AdminHomePage() {
                   </div>
 
                   {/* Section Enable/Disable toggle */}
-                  <button
-                    type="button"
-                    onClick={toggleCtaSection}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '5px',
-                      padding: '0.4rem 0.85rem',
-                      borderRadius: '6px',
-                      border: 'none',
-                      backgroundColor: homeData.cta?.enabled === false ? '#FEE2E2' : '#ECFDF5',
-                      color: homeData.cta?.enabled === false ? '#DC2626' : '#047857',
-                      fontSize: '0.76rem',
-                      fontWeight: 650,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {homeData.cta?.enabled === false ? <EyeOff size={14} /> : <Eye size={14} />}
-                    {homeData.cta?.enabled === false ? 'Section Hidden' : 'Section Active'}
-                  </button>
+                  <CmsToggle
+                    checked={homeData.cta?.enabled !== false}
+                    onChange={toggleCtaSection}
+                    size="md"
+                  />
                 </div>
                 <p style={{ fontSize: '0.78rem', color: '#71717A', margin: '0.2rem 0 0 0' }}>
                   Control the closing CTA section, background image, copy, links, and element visibility.
@@ -5098,26 +4963,11 @@ export default function AdminHomePage() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleSectionVisibility(sec.id)}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.35rem',
-                        padding: '0.35rem 0.75rem',
-                        borderRadius: '9999px',
-                        border: '1px solid rgba(0, 0, 0, 0.1)',
-                        backgroundColor: sec.visible ? '#FFFFFF' : '#F4F4F5',
-                        color: sec.visible ? '#16A34A' : '#71717A',
-                        fontSize: '0.74rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {sec.visible ? <Eye size={13} /> : <EyeOff size={13} />}
-                      {sec.visible ? 'Visible' : 'Hidden'}
-                    </button>
+                    <CmsToggle
+                      checked={sec.visible !== false}
+                      onChange={() => handleSectionVisibility(sec.id)}
+                      size="sm"
+                    />
                   </div>
                 ))}
               </div>
@@ -5127,7 +4977,7 @@ export default function AdminHomePage() {
       </div>
 
       {/* ─── RIGHT COLUMN: REAL-TIME LIVE PREVIEW ─── */}
-      <div style={{ height: '100%' }}>
+      <div className="admin-preview-sticky">
         <LivePreviewPanel previewUrl="/" />
       </div>
 
